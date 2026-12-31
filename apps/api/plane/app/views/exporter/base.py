@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
+# Python imports
+from uuid import UUID
+
 # Third Party imports
 from rest_framework import status
 from rest_framework.response import Response
@@ -10,6 +13,8 @@ from plane.app.permissions import allow_permission, ROLE
 from plane.app.serializers import ExporterHistorySerializer
 from plane.bgtasks.export_task import issue_export_task
 from plane.db.models import ExporterHistory, Project, Workspace
+from plane.throttles.export import ExportRateThrottle
+from plane.utils.order_queryset import EXPORTER_HISTORY_ORDER_BY_ALLOWLIST, sanitize_order_by
 
 # Module imports
 from .. import BaseAPIView
@@ -18,6 +23,7 @@ from .. import BaseAPIView
 class ExportIssuesEndpoint(BaseAPIView):
     model = ExporterHistory
     serializer_class = ExporterHistorySerializer
+    throttle_classes = [ExportRateThrottle]
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def post(self, request, slug):
@@ -26,17 +32,31 @@ class ExportIssuesEndpoint(BaseAPIView):
 
         provider = request.data.get("provider", False)
         multiple = request.data.get("multiple", False)
-        project_ids = request.data.get("project", [])
 
         if provider in ["csv", "xlsx", "json"]:
-            if not project_ids:
-                project_ids = Project.objects.filter(
-                    workspace__slug=slug,
-                    project_projectmember__member=request.user,
-                    project_projectmember__is_active=True,
-                    archived_at__isnull=True,
-                ).values_list("id", flat=True)
-                project_ids = [str(project_id) for project_id in project_ids]
+            # An empty list, or no project key, selects every project
+            selection = request.data.get("project", [])
+            try:
+                if not isinstance(selection, list):
+                    raise ValueError
+                selected_ids = {UUID(str(project_id)) for project_id in selection}
+            except ValueError:
+                return Response(
+                    {"error": "project must be a list of project IDs"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            # The projects the export task reads: each one the user is an active member of, once
+            project_ids = Project.objects.filter(
+                workspace__slug=slug,
+                project_projectmember__member=request.user,
+                project_projectmember__is_active=True,
+                project_projectmember__deleted_at__isnull=True,
+                archived_at__isnull=True,
+            ).values_list("id", flat=True)
+            project_ids = [
+                str(project_id) for project_id in project_ids if not selected_ids or project_id in selected_ids
+            ]
 
             exporter = ExporterHistory.objects.create(
                 workspace=workspace,
@@ -66,13 +86,16 @@ class ExportIssuesEndpoint(BaseAPIView):
 
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
     def get(self, request, slug):
-        exporter_history = ExporterHistory.objects.filter(workspace__slug=slug, type="issue_exports").select_related(
-            "workspace", "initiated_by"
-        )
+        # Users see only the exports they initiated.
+        exporter_history = ExporterHistory.objects.filter(
+            workspace__slug=slug, type="issue_exports", initiated_by=request.user
+        ).select_related("workspace", "initiated_by")
 
         if request.GET.get("per_page", False) and request.GET.get("cursor", False):
             return self.paginate(
-                order_by=request.GET.get("order_by", "-created_at"),
+                order_by=sanitize_order_by(
+                    request.GET.get("order_by", "-created_at"), EXPORTER_HISTORY_ORDER_BY_ALLOWLIST, "-created_at"
+                ),
                 request=request,
                 queryset=exporter_history,
                 on_results=lambda exporter_history: ExporterHistorySerializer(exporter_history, many=True).data,

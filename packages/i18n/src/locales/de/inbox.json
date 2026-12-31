@@ -11,7 +11,7 @@
       },
       "snoozed": {
         "title": "Verschoben",
-        "description": "Noch {days, plural, one{# Tag} few{# Tage} other{# Tage}}"
+        "description": "Noch {days, plural, one{# Tag} other{# Tage}}"
       },
       "accepted": {
         "title": "Angenommen",
@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Arbeitselement ablehnen",
-        "content": "Möchten Sie das Arbeitselement {value} wirklich ablehnen?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Arbeitselement löschen",
-        "content": "Möchten Sie das Arbeitselement {value} wirklich löschen?",
         "success": "Arbeitselement erfolgreich gelöscht",
+        "removed_from_intake": "Arbeitselement aus Intake entfernt",
+        "confirm": {
+          "prefix": "Möchten Sie das Arbeitselement ",
+          "suffix": " wirklich löschen?",
+          "deletes_work_item": "Das Arbeitselement wird endgültig gelöscht. Dies kann nicht rückgängig gemacht werden.",
+          "removes_from_intake": "Es wird aus Intake entfernt, bleibt aber im Projekt. Dies kann nicht rückgängig gemacht werden."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Als Duplikat markieren",
       "move": "{value} in die Arbeitselemente des Projekts verschieben"
     },
-    "source": {
-      "in-app": "in der App",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Erstellt am",
       "updated_at": "Aktualisiert am",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Eingang",
     "page_label": "{workspace} - Eingang",
     "modal": {
       "title": "Angenommenes Arbeitselement erstellen",
@@ -79,22 +73,15 @@
       "open": "Offen",
       "closed": "Geschlossen"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Keine offenen Arbeitselemente",
-        "description": "Offene Arbeitselemente werden hier angezeigt. Erstellen Sie ein neues."
-      },
-      "sidebar_closed_tab": {
-        "title": "Keine geschlossenen Arbeitselemente",
-        "description": "Alle angenommenen oder abgelehnten Arbeitselemente erscheinen hier."
-      },
-      "sidebar_filter": {
-        "title": "Keine passenden Arbeitselemente",
-        "description": "Kein Element passt zum Eingang-Filter. Erstellen Sie ein neues."
-      },
-      "detail": {
-        "title": "Wählen Sie ein Arbeitselement, um Details anzuzeigen."
-      }
+    "source": {
+      "in-app": "in der App",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",

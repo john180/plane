@@ -71,8 +71,15 @@ def test_legacy_metrics_task_is_registered_as_noop():
 
 
 @pytest.mark.unit
-def test_python_otlp_dependencies_are_removed():
-    requirements = (API_ROOT / "requirements/base.txt").read_text(encoding="utf-8").lower()
+def test_python_otlp_dependencies_are_removed(monkeypatch):
+    pyproject = (API_ROOT / "pyproject.toml").read_text(encoding="utf-8").lower()
 
-    assert "opentelemetry" not in requirements
+    assert ("post" + "hog") not in pyproject
+    assert "sentry-sdk" not in pyproject
     assert not (PLANE_ROOT / "utils/otlp_endpoints.py").exists()
+
+    # Upstream opt-in OpenTelemetry must remain disabled by default unless explicitly opted in.
+    monkeypatch.delenv("OTEL_ENABLED", raising=False)
+    from plane.observability.setup import is_otel_enabled
+
+    assert not is_otel_enabled()

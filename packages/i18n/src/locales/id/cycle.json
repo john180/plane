@@ -32,22 +32,6 @@
     },
     "work_items_count_tooltip": "There are {count} work items in this cycle"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Tambahkan item kerja ke siklus untuk melihat\n kemajuannya"
-      },
-      "priority": {
-        "title": "Amati item kerja prioritas tinggi yang ditangani dalam\n siklus secara sekilas."
-      },
-      "assignee": {
-        "title": "Tambahkan penanggung jawab ke item kerja untuk melihat\n pembagian pekerjaan berdasarkan penanggung jawab."
-      },
-      "label": {
-        "title": "Tambahkan label ke item kerja untuk melihat\n pembagian pekerjaan berdasarkan label."
-      }
-    }
-  },
   "archived_cycles": {
     "empty_state": {
       "no_matching": {

@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Lịch sử phiên bản",
-          "current_version": "Phiên bản hiện tại",
-          "highlight_changes": "Đánh dấu thay đổi"
+          "current_version": "Phiên bản hiện tại"
         }
+      },
+      "version_history": {
+        "view_only": "Chỉ xem",
+        "loading_details": "Đang tải chi tiết phiên bản",
+        "load_error_description": "Không thể tải phiên bản. Vui lòng thử lại.",
+        "list_error_description": "Không thể tải lịch sử phiên bản.",
+        "try_again": "Thử lại",
+        "restoring": "Đang khôi phục",
+        "restore_success": "Đã khôi phục phiên bản trang.",
+        "restore_failed": "Không thể khôi phục phiên bản trang."
       },
       "assets": {
         "label": "Tài sản",
@@ -42,48 +42,23 @@
           "title": "Thiếu hình ảnh",
           "description": "Thêm hình ảnh để xem chúng ở đây."
         }
-      },
-      "comments": {
-        "label": "Bình luận",
-        "empty_state": {
-          "title": "Không có bình luận",
-          "description": "Thêm bình luận để xem chúng ở đây."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Tên ghi chú không được dài hơn 100 ký tự.",
-        "already_exists": "Đã tồn tại một ghi chú không có mô tả"
-      },
-      "created": {
-        "title": "Đã tạo ghi chú",
-        "message": "Ghi chú đã được tạo thành công"
-      },
-      "not_created": {
-        "title": "Không tạo được ghi chú",
-        "message": "Không thể tạo ghi chú"
-      },
-      "updated": {
-        "title": "Đã cập nhật ghi chú",
-        "message": "Ghi chú đã được cập nhật thành công"
-      },
-      "not_updated": {
-        "title": "Không cập nhật được ghi chú",
-        "message": "Không thể cập nhật ghi chú"
-      },
-      "removed": {
-        "title": "Đã xóa ghi chú",
-        "message": "Ghi chú đã được xóa thành công"
-      },
-      "not_removed": {
-        "title": "Không xóa được ghi chú",
-        "message": "Không thể xóa ghi chú"
       }
     },
     "open_button": "Mở bảng điều hướng",
     "close_button": "Đóng bảng điều hướng",
     "outline_floating_button": "Mở phác thảo"
+  },
+  "page_content_limit_banner": {
+    "message": "Đã đạt giới hạn nội dung và đồng bộ trực tiếp đã tắt. Tạo trang mới hoặc dùng trang lồng nhau để tiếp tục đồng bộ."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
+      }
+    }
   },
   "page_actions": {
     "move_page": {

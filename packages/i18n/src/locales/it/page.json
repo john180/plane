@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Cronologia versioni",
-          "current_version": "Versione corrente",
-          "highlight_changes": "Evidenzia modifiche"
+          "current_version": "Versione corrente"
         }
+      },
+      "version_history": {
+        "view_only": "Sola lettura",
+        "loading_details": "Caricamento dei dettagli della versione",
+        "load_error_description": "Impossibile caricare la versione. Per favore, riprova.",
+        "list_error_description": "Impossibile caricare la cronologia versioni.",
+        "try_again": "Riprova",
+        "restoring": "Ripristino in corso",
+        "restore_success": "Versione della pagina ripristinata.",
+        "restore_failed": "Impossibile ripristinare la versione della pagina."
       },
       "assets": {
         "label": "Risorse",
@@ -42,48 +42,23 @@
           "title": "Immagini mancanti",
           "description": "Aggiungi immagini per vederle qui."
         }
-      },
-      "comments": {
-        "label": "Commenti",
-        "empty_state": {
-          "title": "Nessun commento",
-          "description": "Aggiungi commenti per vederli qui."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Il nome dello sticky non può superare i 100 caratteri.",
-        "already_exists": "Esiste già uno sticky senza descrizione"
-      },
-      "created": {
-        "title": "Sticky creato",
-        "message": "Lo sticky è stato creato con successo"
-      },
-      "not_created": {
-        "title": "Sticky non creato",
-        "message": "Lo sticky non può essere creato"
-      },
-      "updated": {
-        "title": "Sticky aggiornato",
-        "message": "Lo sticky è stato aggiornato con successo"
-      },
-      "not_updated": {
-        "title": "Sticky non aggiornato",
-        "message": "Lo sticky non può essere aggiornato"
-      },
-      "removed": {
-        "title": "Sticky rimosso",
-        "message": "Lo sticky è stato rimosso con successo"
-      },
-      "not_removed": {
-        "title": "Sticky non rimosso",
-        "message": "Lo sticky non può essere rimosso"
       }
     },
     "open_button": "Apri pannello di navigazione",
     "close_button": "Chiudi pannello di navigazione",
     "outline_floating_button": "Apri schema"
+  },
+  "page_content_limit_banner": {
+    "message": "Limite di contenuto raggiunto e la sincronizzazione in tempo reale è disattivata. Crea una nuova pagina o usa pagine annidate per continuare la sincronizzazione."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
+      }
+    }
   },
   "page_actions": {
     "move_page": {

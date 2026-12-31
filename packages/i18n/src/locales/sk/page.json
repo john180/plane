@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "História verzií",
-          "current_version": "Aktuálna verzia",
-          "highlight_changes": "Zvýrazniť zmeny"
+          "current_version": "Aktuálna verzia"
         }
+      },
+      "version_history": {
+        "view_only": "Iba na čítanie",
+        "loading_details": "Načítavajú sa podrobnosti verzie",
+        "load_error_description": "Verziu sa nepodarilo načítať. Skúste to prosím znova.",
+        "list_error_description": "Históriu verzií sa nepodarilo načítať.",
+        "try_again": "Skúsiť znova",
+        "restoring": "Obnovuje sa",
+        "restore_success": "Verzia stránky bola obnovená.",
+        "restore_failed": "Verziu stránky sa nepodarilo obnoviť."
       },
       "assets": {
         "label": "Prílohy",
@@ -42,48 +42,23 @@
           "title": "Chýbajú obrázky",
           "description": "Pridajte obrázky, aby sa tu zobrazili."
         }
-      },
-      "comments": {
-        "label": "Komentáre",
-        "empty_state": {
-          "title": "Žiadne komentáre",
-          "description": "Pridávajte komentáre, aby ste ich videli tu."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Názov poznámky nemôže mať viac ako 100 znakov.",
-        "already_exists": "Už existuje poznámka bez popisu"
-      },
-      "created": {
-        "title": "Poznámka bola vytvorená",
-        "message": "Poznámka bola úspešne vytvorená"
-      },
-      "not_created": {
-        "title": "Poznámka nebola vytvorená",
-        "message": "Poznámku sa nepodarilo vytvoriť"
-      },
-      "updated": {
-        "title": "Poznámka bola aktualizovaná",
-        "message": "Poznámka bola úspešne aktualizovaná"
-      },
-      "not_updated": {
-        "title": "Poznámka nebola aktualizovaná",
-        "message": "Poznámku sa nepodarilo aktualizovať"
-      },
-      "removed": {
-        "title": "Poznámka bola odstránená",
-        "message": "Poznámka bola úspešne odstránená"
-      },
-      "not_removed": {
-        "title": "Poznámka nebola odstránená",
-        "message": "Poznámku sa nepodarilo odstrániť"
       }
     },
     "open_button": "Otvoriť navigačný panel",
     "close_button": "Zavrieť navigačný panel",
     "outline_floating_button": "Otvoriť osnovu"
+  },
+  "page_content_limit_banner": {
+    "message": "Bol dosiahnutý limit obsahu a živá synchronizácia je vypnutá. Vytvorte novú stránku alebo použite vnorené stránky na pokračovanie synchronizácie."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
+      }
+    }
   },
   "page_actions": {
     "move_page": {

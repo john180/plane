@@ -1,9 +1,6 @@
 {
   "stickies": {
     "title": "您的 Stickies",
-    "placeholder": "点击此处输入",
-    "all": "所有 Stickies",
-    "no-data": "记下一个想法，捕捉一个灵感，或记录一个突发奇想。添加 Sticky 开始使用。",
     "add": "添加 Sticky",
     "search_placeholder": "按标题搜索",
     "delete": "删除 Sticky",
@@ -38,10 +35,6 @@
         "title": "Sticky 未创建",
         "message": "无法创建 Sticky"
       },
-      "updated": {
-        "title": "Sticky 已更新",
-        "message": "Sticky 已成功更新"
-      },
       "not_updated": {
         "title": "Sticky 未更新",
         "message": "无法更新 Sticky"
@@ -53,7 +46,13 @@
       "not_removed": {
         "title": "Sticky 未移除",
         "message": "无法移除 Sticky"
+      },
+      "updated": {
+        "title": "Sticky 已更新",
+        "message": "Sticky 已成功更新"
       }
-    }
+    },
+    "all": "所有 Stickies",
+    "no-data": "记下一个想法，捕捉一个灵感，或记录一个突发奇想。添加 Sticky 开始使用。"
   }
 }

@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Historial de versiones",
-          "current_version": "Versión actual",
-          "highlight_changes": "Resaltar cambios"
+          "current_version": "Versión actual"
         }
+      },
+      "version_history": {
+        "view_only": "Solo lectura",
+        "loading_details": "Cargando detalles de la versión",
+        "load_error_description": "No se pudo cargar la versión. Por favor, inténtalo de nuevo.",
+        "list_error_description": "No se pudo cargar el historial de versiones.",
+        "try_again": "Intentar de nuevo",
+        "restoring": "Restaurando",
+        "restore_success": "Versión de la página restaurada.",
+        "restore_failed": "No se pudo restaurar la versión de la página."
       },
       "assets": {
         "label": "Recursos",
@@ -42,48 +42,23 @@
           "title": "Faltan imágenes",
           "description": "Añade imágenes para verlas aquí."
         }
-      },
-      "comments": {
-        "label": "Comentarios",
-        "empty_state": {
-          "title": "Sin comentarios",
-          "description": "Agrega comentarios para verlos aquí."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "El nombre de la nota adhesiva no puede tener más de 100 caracteres.",
-        "already_exists": "Ya existe una nota adhesiva sin descripción"
-      },
-      "created": {
-        "title": "Nota adhesiva creada",
-        "message": "La nota adhesiva se ha creado correctamente"
-      },
-      "not_created": {
-        "title": "Nota adhesiva no creada",
-        "message": "No se pudo crear la nota adhesiva"
-      },
-      "updated": {
-        "title": "Nota adhesiva actualizada",
-        "message": "La nota adhesiva se ha actualizado correctamente"
-      },
-      "not_updated": {
-        "title": "Nota adhesiva no actualizada",
-        "message": "No se pudo actualizar la nota adhesiva"
-      },
-      "removed": {
-        "title": "Nota adhesiva eliminada",
-        "message": "La nota adhesiva se ha eliminado correctamente"
-      },
-      "not_removed": {
-        "title": "Nota adhesiva no eliminada",
-        "message": "No se pudo eliminar la nota adhesiva"
       }
     },
     "open_button": "Abrir panel de navegación",
     "close_button": "Cerrar panel de navegación",
     "outline_floating_button": "Abrir esquema"
+  },
+  "page_content_limit_banner": {
+    "message": "Se alcanzó el límite de contenido y la sincronización en vivo está desactivada. Cree una página nueva o utilice páginas anidadas para continuar sincronizando."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
+      }
+    }
   },
   "page_actions": {
     "move_page": {

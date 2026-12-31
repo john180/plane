@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Odrzuć element pracy",
-        "content": "Czy na pewno chcesz odrzucić element pracy {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Usuń element pracy",
-        "content": "Czy na pewno chcesz usunąć element pracy {value}?",
         "success": "Element pracy usunięto pomyślnie",
+        "removed_from_intake": "Element pracy usunięto z Intake",
+        "confirm": {
+          "prefix": "Czy na pewno usunąć element pracy ",
+          "suffix": "?",
+          "deletes_work_item": "Element pracy zostanie trwale usunięty. Tej akcji nie można cofnąć.",
+          "removes_from_intake": "Zostanie usunięty z Intake, ale pozostanie w projekcie. Tej akcji nie można cofnąć."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Oznacz jako duplikat",
       "move": "Przenieś {value} do elementów pracy projektu"
     },
-    "source": {
-      "in-app": "w aplikacji",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Utworzono dnia",
       "updated_at": "Zaktualizowano dnia",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Zgłoszenia",
     "page_label": "{workspace} - Zgłoszenia",
     "modal": {
       "title": "Utwórz przyjęty element pracy",
@@ -79,22 +73,15 @@
       "open": "Otwarte",
       "closed": "Zamknięte"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Brak otwartych elementów pracy",
-        "description": "Tutaj znajdziesz otwarte elementy pracy. Utwórz nowy."
-      },
-      "sidebar_closed_tab": {
-        "title": "Brak zamkniętych elementów pracy",
-        "description": "Wszystkie zaakceptowane lub odrzucone elementy pracy pojawią się tutaj."
-      },
-      "sidebar_filter": {
-        "title": "Brak pasujących elementów pracy",
-        "description": "Żaden element nie pasuje do filtra w zgłoszeniach. Utwórz nowy."
-      },
-      "detail": {
-        "title": "Wybierz element pracy, aby zobaczyć szczegóły."
-      }
+    "source": {
+      "in-app": "w aplikacji",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",

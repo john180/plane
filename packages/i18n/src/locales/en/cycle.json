@@ -32,22 +32,6 @@
     },
     "work_items_count_tooltip": "{count, plural, one {There is # work item in this cycle} other {There are # work items in this cycle}}"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Add work items to the cycle to view it's\n progress"
-      },
-      "priority": {
-        "title": "Observe high priority work items tackled in\n the cycle at a glance."
-      },
-      "assignee": {
-        "title": "Add assignees to work items to see a\n breakdown of work by assignees."
-      },
-      "label": {
-        "title": "Add labels to work items to see the\n breakdown of work by labels."
-      }
-    }
-  },
   "archived_cycles": {
     "empty_state": {
       "no_matching": {

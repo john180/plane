@@ -1,4 +1,7 @@
 {
+  "formatting_toolbar": {
+    "label": "Formátování"
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Přetáhněte soubory pro nahrání externích souborů"
@@ -19,44 +22,6 @@
     },
     "aria": {
       "click_to_upload": "Klikněte pro nahrání přílohy"
-    }
-  },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Převést na vložený obsah",
-      "convert_to_link": "Převést na odkaz",
-      "convert_to_richcard": "Převést na bohatou kartu"
-    },
-    "placeholder": {
-      "insert_embed": "Vložte svůj preferovaný odkaz pro vložení, například video YouTube, design Figma atd.",
-      "link": "Zadejte nebo vložte odkaz"
-    },
-    "input_modal": {
-      "embed": "Vložit",
-      "works_with_links": "Funguje s YouTube, Figma, Google Docs a dalšími"
-    },
-    "error": {
-      "not_valid_link": "Zadejte prosím platnou URL adresu."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Popište obsah tohoto bloku",
-      "generated_here": "Zde bude vygenerován obsah AI"
-    },
-    "block_types": {
-      "placeholder": "Vyberte typ bloku",
-      "summarize_page": "Shrnout stránku",
-      "custom_prompt": "Vlastní prompt"
-    },
-    "actions": {
-      "discard": "Zahodit",
-      "generate": "Vygenerovat",
-      "generating": "Generování",
-      "rewriting": "Přepisování",
-      "rewrite": "Přepsat",
-      "use_this": "Použít toto",
-      "refine": "Upřesnit"
     }
   }
 }

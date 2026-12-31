@@ -46,10 +46,9 @@ export const IssuesLayoutsRoot = observer(function IssuesLayoutsRoot(props: Prop
     { revalidateIfStale: false, revalidateOnFocus: false }
   );
 
+  // the cards take their highlight from the stored id, so clear it when the route has no valid one
   useEffect(() => {
-    if (peekId) {
-      issueDetailStore.setPeekId(peekId.toString());
-    }
+    issueDetailStore.setPeekId(peekId ?? null);
   }, [peekId, issueDetailStore]);
 
   if (!anchor) return null;
@@ -70,7 +69,7 @@ export const IssuesLayoutsRoot = observer(function IssuesLayoutsRoot(props: Prop
             </div>
           )}
           {activeLayout === "kanban" && (
-            <div className="relative mx-auto size-full p-5">
+            <div className="relative mx-auto size-full">
               <IssueKanbanLayoutRoot anchor={anchor} />
             </div>
           )}

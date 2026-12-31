@@ -1,4 +1,7 @@
 {
+  "formatting_toolbar": {
+    "label": "Biçimlendirme"
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Harici dosyaları yüklemek için sürükle ve bırak"
@@ -19,44 +22,6 @@
     },
     "aria": {
       "click_to_upload": "Ek yüklemek için tıklayın"
-    }
-  },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Gömülü içeriğe dönüştür",
-      "convert_to_link": "Bağlantıya dönüştür",
-      "convert_to_richcard": "Zengin karta dönüştür"
-    },
-    "placeholder": {
-      "insert_embed": "YouTube videosu, Figma tasarımı vb. tercih ettiğiniz gömme bağlantısını buraya ekleyin",
-      "link": "Bir bağlantı girin veya yapıştırın"
-    },
-    "input_modal": {
-      "embed": "Göm",
-      "works_with_links": "YouTube, Figma, Google Docs ve daha fazlasıyla çalışır"
-    },
-    "error": {
-      "not_valid_link": "Lütfen geçerli bir URL girin."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Bu bloğun içeriğini açıklayın",
-      "generated_here": "AI içeriğiniz burada oluşturulacak"
-    },
-    "block_types": {
-      "placeholder": "Blok türü seçin",
-      "summarize_page": "Sayfayı Özetle",
-      "custom_prompt": "Özel İstem"
-    },
-    "actions": {
-      "discard": "Vazgeç",
-      "generate": "Oluştur",
-      "generating": "Oluşturuluyor",
-      "rewriting": "Yeniden yazılıyor",
-      "rewrite": "Yeniden yaz",
-      "use_this": "Bunu kullan",
-      "refine": "İyileştir"
     }
   }
 }

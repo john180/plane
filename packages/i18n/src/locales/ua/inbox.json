@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Відхилити робочу одиницю",
-        "content": "Справді відхилити робочу одиницю {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Видалити робочу одиницю",
-        "content": "Справді видалити робочу одиницю {value}?",
         "success": "Робочу одиницю успішно видалено",
+        "removed_from_intake": "Робочу одиницю видалено з Intake",
+        "confirm": {
+          "prefix": "Ви впевнені, що хочете видалити робочу одиницю ",
+          "suffix": "?",
+          "deletes_work_item": "Робочу одиницю буде остаточно видалено. Цю дію не можна скасувати.",
+          "removes_from_intake": "Її буде видалено з Intake, але вона залишиться в проєкті. Цю дію не можна скасувати."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Позначити як дублікат",
       "move": "Перемістити {value} до робочих одиниць проєкту"
     },
-    "source": {
-      "in-app": "в застосунку",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Створено",
       "updated_at": "Оновлено",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Надходження",
     "page_label": "{workspace} - Надходження",
     "modal": {
       "title": "Створити прийняту робочу одиницю",
@@ -79,22 +73,15 @@
       "open": "Відкриті",
       "closed": "Закриті"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Немає відкритих робочих одиниць",
-        "description": "Тут будуть відкриті робочі одиниці. Створіть нову."
-      },
-      "sidebar_closed_tab": {
-        "title": "Немає закритих робочих одиниць",
-        "description": "Усі прийняті або відхилені робочі одиниці будуть тут."
-      },
-      "sidebar_filter": {
-        "title": "Немає робочих одиниць за фільтром",
-        "description": "Немає одиниць, що відповідають фільтру у надходженнях. Створіть нову."
-      },
-      "detail": {
-        "title": "Виберіть робочу одиницю для перегляду деталей."
-      }
+    "source": {
+      "in-app": "в застосунку",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",

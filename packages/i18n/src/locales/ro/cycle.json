@@ -32,22 +32,6 @@
     },
     "work_items_count_tooltip": "There are {count} work items in this cycle"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Adaugă elemente de lucru la ciclu pentru a-i vedea\n progresul"
-      },
-      "priority": {
-        "title": "Observă elementele de lucru cu prioritate ridicată abordate în\n ciclu dintr-o privire."
-      },
-      "assignee": {
-        "title": "Adaugă responsabili la elementele de lucru pentru a vedea o\n defalcare a muncii după responsabili."
-      },
-      "label": {
-        "title": "Adaugă etichete la elementele de lucru pentru a vedea\n defalcarea muncii după etichete."
-      }
-    }
-  },
   "archived_cycles": {
     "empty_state": {
       "no_matching": {

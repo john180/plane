@@ -38,7 +38,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "22.18.0"
+          node-version-file: .node-version
 
       - name: Enable Corepack and pnpm
         run: corepack enable pnpm
@@ -95,24 +95,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
-          python-version: "3.12.x"
-          cache: "pip"
-          cache-dependency-path: "apps/api/requirements/*.txt"
-
-      - name: Ensure PostgreSQL client headers
-        run: |
-          if ! command -v pg_config >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq libpq-dev
-          fi
+          version-file: "apps/api/pyproject.toml"
+          python-version: "3.12.12"
+          enable-cache: true
+          cache-dependency-glob: "apps/api/uv.lock"
 
       - name: Install API test dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r apps/api/requirements/test.txt
+        working-directory: apps/api
+        run: uv sync --locked --no-default-groups --group test
 
       - name: Mask ephemeral test credentials
         shell: bash
@@ -155,4 +148,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: test-ephemeral-secret-key
           AWS_S3_BUCKET_NAME: test-uploads
           LIVE_SERVER_SECRET_KEY: test-ephemeral-live-secret
-        run: python -m pytest -v --tb=short
+        run: uv run --no-sync pytest -v --tb=short

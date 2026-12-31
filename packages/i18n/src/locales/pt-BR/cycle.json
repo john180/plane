@@ -32,22 +32,6 @@
     },
     "work_items_count_tooltip": "There are {count} work items in this cycle"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Adicione itens de trabalho ao ciclo para visualizar seu\n progresso"
-      },
-      "priority": {
-        "title": "Observe itens de trabalho de alta prioridade abordados no\n ciclo rapidamente."
-      },
-      "assignee": {
-        "title": "Adicione responsáveis aos itens de trabalho para ver uma\n divisão do trabalho por responsáveis."
-      },
-      "label": {
-        "title": "Adicione etiquetas aos itens de trabalho para ver a\n divisão do trabalho por etiquetas."
-      }
-    }
-  },
   "archived_cycles": {
     "empty_state": {
       "no_matching": {

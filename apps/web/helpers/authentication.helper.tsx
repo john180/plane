@@ -61,6 +61,7 @@ export enum EAuthenticationErrorCodes {
   // Sign In
   USER_DOES_NOT_EXIST = "5060",
   AUTHENTICATION_FAILED_SIGN_IN = "5065",
+  PASSWORD_SIGN_IN_LIMITED = "5066",
   REQUIRED_EMAIL_PASSWORD_SIGN_IN = "5070",
   INVALID_EMAIL_SIGN_IN = "5075",
   INVALID_EMAIL_MAGIC_SIGN_IN = "5080",
@@ -112,6 +113,17 @@ export type TAuthErrorInfo = {
 
 type TTranslate = TTranslationStore["t"];
 
+/**
+ * Carries the current page's next_path over to another auth screen, so moving
+ * between sign-in and sign-up keeps the page to return to once signed in
+ * (an invite link, with its token, for one).
+ */
+export const withNextPath = (href: string): string => {
+  if (typeof window === "undefined") return href;
+  const nextPath = new URLSearchParams(window.location.search).get("next_path");
+  if (!nextPath) return href;
+  return `${href}${href.includes("?") ? "&" : "?"}next_path=${encodeURIComponent(nextPath)}`;
+};
 const errorCodeMessages: {
   [key in EAuthenticationErrorCodes]: { title: string; message: string };
 } = {
@@ -198,6 +210,10 @@ const errorCodeMessages: {
   [EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN]: {
     title: `Authentication failed`,
     message: `Authentication failed. Please try again.`,
+  },
+  [EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
+    title: "",
+    message: `Too many incorrect password attempts. Please try again later.`,
   },
   [EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN]: {
     title: `Invalid email`,
@@ -353,13 +369,13 @@ const linkedErrorCodes: Partial<
   >
 > = {
   [EAuthenticationErrorCodes.USER_ALREADY_EXIST]: {
-    href: (email = undefined) => `/sign-in${email ? `?email=${encodeURIComponent(email)}` : ``}`,
+    href: (email = undefined) => withNextPath(`/sign-in${email ? `?email=${encodeURIComponent(email)}` : ``}`),
     prefix: "Your account is already registered. ",
     link: "Sign In",
     suffix: " now.",
   },
   [EAuthenticationErrorCodes.USER_DOES_NOT_EXIST]: {
-    href: (email = undefined) => `/${email ? `?email=${encodeURIComponent(email)}` : ``}`,
+    href: (email = undefined) => withNextPath(`/${email ? `?email=${encodeURIComponent(email)}` : ``}`),
     prefix: "No account found. ",
     link: "Create one",
     suffix: " to get started.",
@@ -386,6 +402,10 @@ const getSimpleAuthErrorMessage = (
   fallback: string,
   t: TTranslate | undefined
 ) => {
+  if (errorCode === EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED) {
+    return getAuthErrorText(t, "auth.common.password.errors.too_many_wrong", fallback);
+  }
+
   if (errorCode === EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED) {
     const contact = SUPPORT_EMAIL || getAuthErrorText(t, "auth.errors.contact.administrator", "administrator");
     return getAuthErrorText(t, `auth.errors.${errorCode}.message`, fallback.replace("{contact}", contact), {
@@ -442,6 +462,7 @@ export const authErrorHandler = (
     EAuthenticationErrorCodes.MAGIC_SIGN_UP_EMAIL_CODE_REQUIRED,
     EAuthenticationErrorCodes.USER_DOES_NOT_EXIST,
     EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
+    EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
     EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_IN,
     EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN,
     EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_IN,

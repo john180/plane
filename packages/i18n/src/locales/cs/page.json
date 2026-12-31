@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Historie verzí",
-          "current_version": "Aktuální verze",
-          "highlight_changes": "Zvýraznit změny"
+          "current_version": "Aktuální verze"
         }
+      },
+      "version_history": {
+        "view_only": "Pouze pro čtení",
+        "loading_details": "Načítání podrobností verze",
+        "load_error_description": "Verzi se nepodařilo načíst. Zkuste to prosím znovu.",
+        "list_error_description": "Historii verzí se nepodařilo načíst.",
+        "try_again": "Zkusit znovu",
+        "restoring": "Obnovování",
+        "restore_success": "Verze stránky byla obnovena.",
+        "restore_failed": "Verzi stránky se nepodařilo obnovit."
       },
       "assets": {
         "label": "Přílohy",
@@ -42,48 +42,23 @@
           "title": "Chybí obrázky",
           "description": "Přidejte obrázky, aby se zde zobrazily."
         }
-      },
-      "comments": {
-        "label": "Komentáře",
-        "empty_state": {
-          "title": "Žádné komentáře",
-          "description": "Přidejte komentáře, aby se zde zobrazily."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Název poznámky nesmí být delší než 100 znaků.",
-        "already_exists": "Již existuje poznámka bez popisu"
-      },
-      "created": {
-        "title": "Poznámka vytvořena",
-        "message": "Poznámka byla úspěšně vytvořena"
-      },
-      "not_created": {
-        "title": "Poznámka nebyla vytvořena",
-        "message": "Poznámku se nepodařilo vytvořit"
-      },
-      "updated": {
-        "title": "Poznámka aktualizována",
-        "message": "Poznámka byla úspěšně aktualizována"
-      },
-      "not_updated": {
-        "title": "Poznámka nebyla aktualizována",
-        "message": "Poznámku se nepodařilo aktualizovat"
-      },
-      "removed": {
-        "title": "Poznámka odstraněna",
-        "message": "Poznámka byla úspěšně odstraněna"
-      },
-      "not_removed": {
-        "title": "Poznámka nebyla odstraněna",
-        "message": "Poznámku se nepodařilo odstranit"
       }
     },
     "open_button": "Otevřít navigační panel",
     "close_button": "Zavřít navigační panel",
     "outline_floating_button": "Otevřít osnovu"
+  },
+  "page_content_limit_banner": {
+    "message": "Byl dosažen limit obsahu a živá synchronizace je vypnutá. Vytvořte novou stránku nebo použijte vnořené stránky a pokračujte v synchronizaci."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
+      }
+    }
   },
   "page_actions": {
     "move_page": {

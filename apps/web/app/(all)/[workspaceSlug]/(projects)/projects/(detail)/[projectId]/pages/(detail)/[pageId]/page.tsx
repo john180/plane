@@ -9,13 +9,11 @@ import { observer } from "mobx-react";
 import Link from "next/link";
 import useSWR from "swr";
 // plane types
-import { useTranslation } from "@plane/i18n";
-import { getButtonStyling } from "@plane/propel/button";
+import { Button } from "@makeplane/propel/elements/button";
 import type { TSearchEntityRequestPayload, TWebhookConnectionQueryParams } from "@plane/types";
 import { EFileAssetType } from "@plane/types";
 // plane ui
 // plane utils
-import { cn } from "@plane/utils";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { PageHead } from "@/components/core/page-title";
@@ -34,6 +32,7 @@ import { WorkspaceService } from "@/services/workspace.service";
 // services
 import { ProjectPageService, ProjectPageVersionService } from "@/services/page";
 import type { Route } from "./+types/page";
+import { useTranslation } from "@plane/i18n";
 const workspaceService = new WorkspaceService();
 const projectPageService = new ProjectPageService();
 const projectPageVersionService = new ProjectPageVersionService();
@@ -164,14 +163,18 @@ function PageDetailsPage({ params }: Route.ComponentProps) {
   if (pageDetailsError || !canCurrentUserAccessPage)
     return (
       <div className="flex h-full w-full flex-col items-center justify-center">
-        <h3 className="text-center text-16 font-semibold">{t("page_detail.empty_state.not_found.title")}</h3>
-        <p className="mt-3 text-center text-13 text-secondary">{t("page_detail.empty_state.not_found.description")}</p>
-        <Link
-          href={`/${workspaceSlug}/projects/${projectId}/pages`}
-          className={cn(getButtonStyling("secondary", "base"), "mt-5")}
+        <h3 className="text-center text-body-md-semibold">{t("page_detail.empty_state.not_found.title")}</h3>
+        <p className="mt-3 text-center text-body-xs-regular text-secondary">
+          {t("page_detail.empty_state.not_found.description")}
+        </p>
+        <Button
+          variant="secondary"
+          size="sm"
+          stretch="auto"
+          render={<Link href={`/${workspaceSlug}/projects/${projectId}/pages`} className="mt-5" />}
         >
           {t("page_detail.empty_state.not_found.primary_button")}
-        </Link>
+        </Button>
       </div>
     );
 

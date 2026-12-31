@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Tolak item kerja",
-        "content": "Apakah Anda yakin ingin menolak item kerja {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Hapus item kerja",
-        "content": "Apakah Anda yakin ingin menghapus item kerja {value}?",
         "success": "Item kerja berhasil dihapus",
+        "removed_from_intake": "Item kerja dihapus dari Intake",
+        "confirm": {
+          "prefix": "Apakah Anda yakin ingin menghapus item kerja ",
+          "suffix": "?",
+          "deletes_work_item": "Item kerja akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+          "removes_from_intake": "Item kerja akan dihapus dari Intake tetapi tetap ada di proyek. Tindakan ini tidak dapat dibatalkan."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Tandai sebagai duplikat",
       "move": "Pindahkan {value} ke item kerja proyek"
     },
-    "source": {
-      "in-app": "dalam aplikasi",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Dibuat pada",
       "updated_at": "Diperbarui pada",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Pendapat",
     "page_label": "{workspace} - Pendapat",
     "modal": {
       "title": "Buat item kerja pendapat",
@@ -79,22 +73,15 @@
       "open": "Terbuka",
       "closed": "Tutup"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Tidak ada item kerja terbuka",
-        "description": "Temukan item kerja terbuka di sini. Buat item kerja baru."
-      },
-      "sidebar_closed_tab": {
-        "title": "Tidak ada item kerja tertutup",
-        "description": "Semua item kerja yang diterima atau ditolak dapat ditemukan di sini."
-      },
-      "sidebar_filter": {
-        "title": "Tidak ada item kerja yang cocok",
-        "description": "Tidak ada item kerja yang cocok dengan filter yang diterapkan dalam pendapat. Buat item kerja baru."
-      },
-      "detail": {
-        "title": "Pilih item kerja untuk melihat detailnya."
-      }
+    "source": {
+      "in-app": "dalam aplikasi",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",

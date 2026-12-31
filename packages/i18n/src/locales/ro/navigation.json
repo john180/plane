@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Niciun rezultat găsit"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Mai multe",
+    "hide": "Ascunde",
     "stickies": "Notițe",
     "your_work": "Munca ta",
     "projects": "Proiecte",
@@ -14,16 +9,12 @@
     "new_work_item": "Activitate nouă",
     "home": "Acasă",
     "inbox": "Căsuță de mesaje",
-    "workspace": "Spațiu de lucru",
     "views": "Perspective",
     "analytics": "Statistici",
     "work_items": "Activități",
     "cycles": "Cicluri",
     "modules": "Module",
     "intake": "Cereri",
-    "drafts": "Schițe",
-    "favorites": "Favorite",
-    "pi_chat": "Plane AI",
-    "epics": "Epice"
+    "drafts": "Schițe"
   }
 }

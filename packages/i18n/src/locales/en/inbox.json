@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Decline work item",
-        "content": "Are you sure you want to decline work item {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Delete work item",
-        "content": "Are you sure you want to delete work item {value}?",
         "success": "Work item deleted successfully",
+        "removed_from_intake": "Work item removed from Intake",
+        "confirm": {
+          "prefix": "Are you sure you want to delete work item ",
+          "suffix": "?",
+          "deletes_work_item": "The work item will be permanently deleted. This can't be undone.",
+          "removes_from_intake": "It will be removed from Intake but stays in the project. This can't be undone."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Mark as duplicate",
       "move": "Move {value} to project work items"
     },
-    "source": {
-      "in-app": "in-app",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Created at",
       "updated_at": "Updated at",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Intake",
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Create intake work item",
@@ -79,22 +73,15 @@
       "open": "Open",
       "closed": "Closed"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "No open work items",
-        "description": "Find open work items here. Create new work item."
-      },
-      "sidebar_closed_tab": {
-        "title": "No closed work items",
-        "description": "All the work items whether accepted or declined can be found here."
-      },
-      "sidebar_filter": {
-        "title": "No matching work items",
-        "description": "No work item matches filter applied in intake. Create a new work item."
-      },
-      "detail": {
-        "title": "Select a work item to view its details."
-      }
+    "source": {
+      "in-app": "in-app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",

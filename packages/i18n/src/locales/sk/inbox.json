@@ -25,13 +25,18 @@
     "modals": {
       "decline": {
         "title": "Odmietnuť pracovnú položku",
-        "content": "Naozaj chcete odmietnuť pracovnú položku {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Zmazať pracovnú položku",
-        "content": "Naozaj chcete zmazať pracovnú položku {value}?",
         "success": "Pracovná položka bola úspešne zmazaná",
+        "removed_from_intake": "Pracovná položka bola odstránená z Intake",
+        "confirm": {
+          "prefix": "Naozaj chcete zmazať pracovnú položku ",
+          "suffix": "?",
+          "deletes_work_item": "Pracovná položka bude natrvalo zmazaná. Túto akciu nie je možné vrátiť späť.",
+          "removes_from_intake": "Bude odstránená z Intake, ale zostane v projekte. Túto akciu nie je možné vrátiť späť."
+        },
         "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
@@ -53,22 +58,11 @@
       "mark_as_duplicate": "Označiť ako duplikát",
       "move": "Presunúť {value} do pracovných položiek projektu"
     },
-    "source": {
-      "in-app": "v aplikácii",
-      "forms_user": "Intake Form user"
-    },
     "order_by": {
       "created_at": "Vytvorené dňa",
       "updated_at": "Aktualizované dňa",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Príjem",
     "page_label": "{workspace} - Príjem",
     "modal": {
       "title": "Vytvoriť prijatú pracovnú položku",
@@ -79,22 +73,15 @@
       "open": "Otvorené",
       "closed": "Uzavreté"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Žiadne otvorené pracovné položky",
-        "description": "Tu nájdete otvorené pracovné položky. Vytvorte novú."
-      },
-      "sidebar_closed_tab": {
-        "title": "Žiadne uzavreté pracovné položky",
-        "description": "Všetky prijaté alebo odmietnuté pracovné položky nájdete tu."
-      },
-      "sidebar_filter": {
-        "title": "Žiadne zodpovedajúce pracovné položky",
-        "description": "Žiadna položka nezodpovedá filtru v príjme. Vytvorte novú."
-      },
-      "detail": {
-        "title": "Vyberte pracovnú položku pre zobrazenie detailov."
-      }
+    "source": {
+      "in-app": "v aplikácii",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
     },
     "duplicate_modal": {
       "select_work_item": "Select work item",
