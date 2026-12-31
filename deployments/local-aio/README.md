@@ -34,6 +34,12 @@ docker compose up --build -d
 
 Then open `http://localhost` unless you changed `LISTEN_HTTP_PORT` or `SITE_ADDRESS`.
 
+## Proxy trust boundary (`TRUSTED_PROXIES`)
+
+- `TRUSTED_PROXIES` defaults to `private_ranges` so Caddy only trusts `X-Forwarded-For` / `X-Real-IP` headers from private and loopback addresses by default.
+- If you run this stack behind an external reverse proxy, load balancer, or CDN with public IP ranges, explicitly configure `TRUSTED_PROXIES` in `.env` (space-separated, e.g. `TRUSTED_PROXIES="private_ranges 203.0.113.0/24"`).
+- **Upgrade note**: If your existing `.env` file already sets `TRUSTED_PROXIES` explicitly (for example, `TRUSTED_PROXIES=0.0.0.0/0` copied from an earlier `.env.example`), Compose will keep that value after upgrading. Manually review `.env` after upgrading and update `TRUSTED_PROXIES` to `private_ranges` (plus only the specific proxy CIDR ranges you trust).
+
 ## Common operations
 
 ```bash
