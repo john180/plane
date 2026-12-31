@@ -3,7 +3,6 @@
 # See the LICENSE file for details.
 
 # Python imports
-import hashlib
 import hmac
 import logging
 import time
@@ -157,13 +156,11 @@ class APITokenLogMiddleware:
 
         try:
             log_data = {
-                # Tokenize the (high-entropy) API key into a stable, non-reversible
-                # identifier so logs can be correlated to a token without ever
-                # persisting the raw key. A keyed HMAC is used rather than a bare
-                # hash so the digest cannot be precomputed from a known key value.
-                "token_identifier": hmac.new(
-                    settings.SECRET_KEY.encode(), api_key.encode(), hashlib.sha256
-                ).hexdigest(),
+                # Derive a stable, non-reversible correlation identifier for activity logs
+                # from an already-authenticated, high-entropy random API token (not used
+                # for password storage or verification). Keyed HMAC-SHA256 prevents
+                # precomputing digests from a known token value without persisting the raw key.
+                "token_identifier": hmac.digest(settings.SECRET_KEY.encode(), api_key.encode(), "sha256").hex(),
                 "path": request.path,
                 "method": request.method,
                 "query_params": request.META.get("QUERY_STRING", ""),

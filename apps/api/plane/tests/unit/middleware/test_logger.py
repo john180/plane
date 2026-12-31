@@ -10,16 +10,13 @@ Covers the credential-hygiene guarantees of the external API request logger:
 - sensitive request headers are redacted before being logged
 """
 
-import hashlib
-import hmac
 import uuid
 from unittest.mock import Mock, patch
 
 import pytest
-from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.http import HttpResponse
-from django.test import RequestFactory
+from django.test import RequestFactory, override_settings
 
 from plane.middleware.logger import APITokenLogMiddleware, RequestLoggerMiddleware
 
@@ -55,12 +52,13 @@ class TestAPITokenLogMiddleware:
             assert process_logs.delay.called
             return process_logs.delay.call_args.kwargs["log_data"]
 
+    @override_settings(SECRET_KEY="test-secret-key-for-hmac-vector")
     def test_token_identifier_is_hashed_not_plaintext(self, middleware, request_factory):
         log_data = self._captured_log_data(middleware, request_factory)
 
-        expected_hash = hmac.new(
-            settings.SECRET_KEY.encode(), self.API_KEY.encode(), hashlib.sha256
-        ).hexdigest()
+        # Independent fixed HMAC-SHA256 test vector for SECRET_KEY and API_KEY
+        # verifying byte-for-byte compatibility with upstream token_identifier output.
+        expected_hash = "7849ccf51c1a7f310e9e02aac50039eb23c13b27d3a35546d2fa1b002fd22526"
         assert log_data["token_identifier"] == expected_hash
         assert self.API_KEY not in log_data["token_identifier"]
 
