@@ -147,11 +147,10 @@ class APITokenLogMiddleware:
         return str(redacted)
 
     def process_request(self, request, response, request_body):
-        api_key_header = "X-Api-Key"
-        api_key = request.headers.get(api_key_header)
+        header_value = request.headers.get("X-Api-Key")
 
         # Only log requests that authenticated with an API key (marked by APIKeyAuthentication)
-        if not api_key or not getattr(request, "api_key_authenticated", False):
+        if not header_value or not getattr(request, "api_key_authenticated", False):
             return
 
         try:
@@ -160,7 +159,7 @@ class APITokenLogMiddleware:
                 # from an already-authenticated, high-entropy random API token (not used
                 # for password storage or verification). Keyed HMAC-SHA256 prevents
                 # precomputing digests from a known token value without persisting the raw key.
-                "token_identifier": hmac.digest(settings.SECRET_KEY.encode(), api_key.encode(), "sha256").hex(),
+                "token_identifier": hmac.digest(settings.SECRET_KEY.encode(), header_value.encode(), "sha256").hex(),
                 "path": request.path,
                 "method": request.method,
                 "query_params": request.META.get("QUERY_STRING", ""),
