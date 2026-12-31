@@ -11,6 +11,7 @@ Covers the credential-hygiene guarantees of the external API request logger:
 """
 
 import hashlib
+import hmac
 import uuid
 from unittest.mock import Mock, patch
 
@@ -20,11 +21,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.http import HttpResponse
 from django.test import RequestFactory
 
-from plane.middleware.logger import (
-    APITokenLogMiddleware,
-    RequestLoggerMiddleware,
-    TOKEN_IDENTIFIER_ITERATIONS,
-)
+from plane.middleware.logger import APITokenLogMiddleware, RequestLoggerMiddleware
 
 
 @pytest.fixture
@@ -61,12 +58,9 @@ class TestAPITokenLogMiddleware:
     def test_token_identifier_is_hashed_not_plaintext(self, middleware, request_factory):
         log_data = self._captured_log_data(middleware, request_factory)
 
-        expected_hash = hashlib.pbkdf2_hmac(
-            "sha256",
-            self.API_KEY.encode(),
-            settings.SECRET_KEY.encode(),
-            TOKEN_IDENTIFIER_ITERATIONS,
-        ).hex()
+        expected_hash = hmac.new(
+            settings.SECRET_KEY.encode(), self.API_KEY.encode(), hashlib.sha256
+        ).hexdigest()
         assert log_data["token_identifier"] == expected_hash
         assert self.API_KEY not in log_data["token_identifier"]
 

@@ -44,6 +44,7 @@
         "title": "Sticky kunde inte tas bort",
         "message": "Det gick inte att ta bort Sticky"
       }
-    }
+    },
+    "all": "Alla Stickies"
   }
 }

@@ -389,7 +389,11 @@
     "remove": "Elimină",
     "archiving": "Se arhivează",
     "archive": "Arhivează",
-    "access": "Acces",
+    "access": {
+      "label": "Acces",
+      "public": "Public",
+      "private": "Privat"
+    },
     "done": "Gata",
     "sub_work_items": "Sub-activități",
     "comment": "Comentariu",

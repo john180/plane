@@ -44,6 +44,7 @@
         "title": "Sticky 未移除",
         "message": "无法移除 Sticky"
       }
-    }
+    },
+    "all": "所有 Stickies"
   }
 }

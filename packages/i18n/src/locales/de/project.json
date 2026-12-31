@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Ansicht löschen",
+    "delete_view": {
+      "label": "Ansicht löschen",
+      "title": "Sind Sie sicher, dass Sie diese Ansicht löschen möchten?",
+      "content": "Wenn Sie bestätigen, werden alle Sortier-, Filter- und Anzeigeoptionen + das Layout, das Sie für diese Ansicht gewählt haben, dauerhaft gelöscht und können nicht wiederhergestellt werden."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

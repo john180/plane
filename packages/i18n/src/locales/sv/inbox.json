@@ -95,6 +95,12 @@
       "delete_success": "Arbetsobjektet togs bort.",
       "delete_failed": "Kunde inte ta bort arbetsobjektet.",
       "update_failed": "Kunde inte uppdatera arbetsobjektet."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Inga stängda arbetsuppgifter",
+        "description": "Alla arbetsuppgifter, oavsett om de är godkända eller avvisade, finns här."
+      }
     }
   }
 }

@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Șterge vizualizarea",
+    "delete_view": {
+      "label": "Șterge vizualizarea",
+      "title": "Sunteți sigur că doriți să ștergeți această vizualizare?",
+      "content": "Dacă confirmați, toate opțiunile de sortare, filtrare și afișare + aspectul pe care l-ați ales pentru această vizualizare vor fi șterse permanent fără nicio modalitate de a le restaura."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

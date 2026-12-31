@@ -389,7 +389,11 @@
     "remove": "Odstrániť",
     "archiving": "Archivovanie",
     "archive": "Archivovať",
-    "access": "Prístup",
+    "access": {
+      "label": "Prístup",
+      "public": "Verejný",
+      "private": "Súkromný"
+    },
     "done": "Hotovo",
     "sub_work_items": "Podriadené pracovné položky",
     "comment": "Komentár",

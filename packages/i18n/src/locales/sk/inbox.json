@@ -95,6 +95,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Žiadne uzavreté pracovné položky",
+        "description": "Všetky prijaté alebo odmietnuté pracovné položky nájdete tu."
+      }
     }
   }
 }

@@ -47,7 +47,7 @@ export const usePowerKModuleContextBasedActions = (): TPowerKCommandConfig[] => 
           setToast({
             type: "error",
             title: "Error!",
-            message: t("project_module.update.toast.error.message"),
+            message: t("module_create_update.toasts.update_error"),
           });
         }
       );

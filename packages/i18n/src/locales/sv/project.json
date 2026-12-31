@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Ta bort vy",
+    "delete_view": {
+      "label": "Ta bort vy",
+      "title": "Vill du verkligen ta bort den här vyn?",
+      "content": "Om du bekräftar tas alla sorterings-, filter- och visningsalternativ samt layouten du har valt för den här vyn bort permanent och kan inte återställas."
+    },
     "empty_state": {
       "project_view": {
         "title": "Vyns arbetsobjekt visas här",

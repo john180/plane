@@ -95,6 +95,12 @@
       "delete_success": "Werkitem succesvol verwijderd.",
       "delete_failed": "Verwijderen van werkitem mislukt.",
       "update_failed": "Bijwerken van werkitem mislukt."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Geen gesloten werkitems",
+        "description": "Alle werkitems, of ze nu geaccepteerd of afgewezen zijn, zijn hier te vinden."
+      }
     }
   }
 }

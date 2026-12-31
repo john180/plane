@@ -101,7 +101,7 @@ export function StateForm(props: TStateForm) {
               type="text"
               name="name"
               aria-label={t("name")}
-              placeholder={t("common.name")}
+              placeholder={t("name")}
               value={formData?.name}
               onChange={(e) => handleFormData("name", e.target.value)}
               maxLength={100}

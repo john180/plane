@@ -298,4 +298,109 @@ describe("i18n missing keys & locale parity regression", () => {
     await setLanguage("zh-CN");
     verifyComponentKeysForLocale("zh-CN");
   });
+
+  it("resolves every direct t() call across apps/ and packages/ source files to a non-empty string in en and zh-CN", async () => {
+    const walkSourceFiles = (dir: string, acc: string[] = []): string[] => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (["node_modules", ".next", "dist", "build", ".turbo"].includes(entry.name)) continue;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walkSourceFiles(full, acc);
+        } else if (
+          /\.(ts|tsx)$/.test(entry.name) &&
+          !/\.(test|spec|stories)\.(ts|tsx)$/.test(entry.name) &&
+          !full.includes(path.join("packages", "i18n", "src", "types"))
+        ) {
+          acc.push(full);
+        }
+      }
+      return acc;
+    };
+
+    const sourceFiles = [
+      ...walkSourceFiles(path.join(REPO_ROOT, "apps")),
+      ...walkSourceFiles(path.join(REPO_ROOT, "packages")),
+    ];
+
+    const directCalls: { file: string; key: string }[] = [];
+    const seen = new Set<string>();
+    for (const file of sourceFiles) {
+      const content = fs.readFileSync(file, "utf-8");
+      const rel = path.relative(REPO_ROOT, file);
+      for (const m of content.matchAll(/(?:^|[^\w.$])t\(\s*["']([a-z][a-z0-9_.-]*)["']\s*(?:,|\))/gm)) {
+        const key = m[1];
+        const sig = `${rel}::${key}`;
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          directCalls.push({ file: rel, key });
+        }
+      }
+    }
+
+    // Ensure real repository-wide coverage rather than a tiny hardcoded list
+    expect(directCalls.length).toBeGreaterThan(500);
+
+    const verifyAllCalls = (locale: "en" | "zh-CN") => {
+      const failures: string[] = [];
+      for (const { file, key } of directCalls) {
+        const rendered: unknown = i18nInstance.t(
+          key as never,
+          {
+            count: 2,
+            entity: "items",
+            name: "test",
+            days: 2,
+            contact: "admin",
+          } as never
+        );
+        if (typeof rendered !== "string" || !rendered || rendered === key || rendered.includes("[object Object]")) {
+          failures.push(`${locale} ${file} -> t("${key}") => ${JSON.stringify(rendered)}`);
+        }
+      }
+      expect(failures, `Unresolved direct t() calls in ${locale}`).toEqual([]);
+    };
+
+    await setLanguage("en");
+    verifyAllCalls("en");
+    await setLanguage("zh-CN");
+    verifyAllCalls("zh-CN");
+  });
+
+  it("renders restored view access, delete view, inbox closed tab, and stickies keys in en, zh-CN, and new locales", async () => {
+    const restoredKeys = [
+      "common.access.label",
+      "common.access.public",
+      "common.access.private",
+      "project_views.delete_view.label",
+      "project_views.delete_view.title",
+      "project_views.delete_view.content",
+      "inbox_issue.empty_state.sidebar_closed_tab.title",
+      "inbox_issue.empty_state.sidebar_closed_tab.description",
+      "stickies.all",
+      "common.layout.label",
+    ];
+
+    for (const key of restoredKeys) {
+      expect(typeof enFlat[key], `en missing ${key}`).toBe("string");
+      expect(typeof zhFlat[key], `zh-CN missing ${key}`).toBe("string");
+    }
+
+    for (const locale of ["bg", "ka-ge", "nl", "sv"]) {
+      const locFlat = loadLocaleFlat(locale);
+      for (const key of restoredKeys) {
+        expect(locFlat[key], `${locale} missing ${key}`).toBeTruthy();
+        if (locale === "sv" && key === "common.layout.label") continue;
+        expect(locFlat[key], `${locale} still English for ${key}`).not.toBe(enFlat[key]);
+      }
+    }
+
+    await setLanguage("zh-CN");
+    for (const key of restoredKeys) {
+      const rendered = i18nInstance.t(key as never);
+      expect(typeof rendered).toBe("string");
+      expect(rendered).not.toBe(key);
+      expect(rendered).not.toContain("[object Object]");
+      expect(rendered).toBeTruthy();
+    }
+  });
 });

@@ -44,6 +44,7 @@
         "title": "Sticky non supprimé",
         "message": "Le sticky n’a pas pu être supprimé"
       }
-    }
+    },
+    "all": "Toutes les post-it"
   }
 }

@@ -104,7 +104,7 @@ class FileAsset(BaseModel):
 
         return None
 
-    def is_project_accessible_to(self, user):
+    def is_project_accessible_to(self, user, *, allow_own_unbound_upload=False):
         """Return whether ``user`` may read this asset within its project.
 
         The user must be an active member of the project that owns the asset. That is
@@ -124,6 +124,10 @@ class FileAsset(BaseModel):
 
         Assets bound to nothing project-owned (workspace logos, user avatars and covers,
         workspace-level pages) are workspace-level, so this returns True for them.
+
+        ``allow_own_unbound_upload`` defaults to False and is only opted into by
+        ``GenericAssetEndpoint.patch`` so an active restricted guest can confirm an
+        unbound upload they just created without widening read/copy/delete access.
         """
         if self.draft_issue_id or self.entity_type in (
             self.EntityTypeContext.DRAFT_ISSUE_ATTACHMENT,
@@ -185,6 +189,8 @@ class FileAsset(BaseModel):
             return owner.get("comment__issue__created_by_id") == user.id
         if self.page_id:
             return owner.get("page__owned_by_id") == user.id
-        # Nothing bound: only the project cover is project-level, and an uploader may
-        # still reach their own unbound upload (e.g. to confirm it); the rest is not for restricted guests.
-        return self.entity_type == self.EntityTypeContext.PROJECT_COVER or self.created_by_id == user.id
+        # Nothing bound: only the project cover is project-level, the rest is not for restricted guests.
+        # Only GenericAssetEndpoint.patch opts into allow_own_unbound_upload=True to confirm an upload.
+        if allow_own_unbound_upload and self.created_by_id == user.id:
+            return True
+        return self.entity_type == self.EntityTypeContext.PROJECT_COVER

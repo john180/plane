@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Görünümü Sil",
+    "delete_view": {
+      "label": "Görünümü Sil",
+      "title": "Bu görünümü silmek istediğinizden emin misiniz?",
+      "content": "Onaylarsanız, bu görünüm için seçtiğiniz tüm sıralama, filtreleme ve görüntüleme seçenekleri + düzen kalıcı olarak silinecek ve geri yükleme imkanı olmayacaktır."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

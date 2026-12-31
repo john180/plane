@@ -44,6 +44,7 @@
         "title": "Sticky no eliminado",
         "message": "No se pudo eliminar el sticky"
       }
-    }
+    },
+    "all": "Todas las notas adhesivas"
   }
 }

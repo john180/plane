@@ -389,7 +389,11 @@
     "remove": "Kaldır",
     "archiving": "Arşivleniyor",
     "archive": "Arşivle",
-    "access": "Erişim",
+    "access": {
+      "label": "Erişim",
+      "public": "Herkese Açık",
+      "private": "Özel"
+    },
     "done": "Tamamlandı",
     "sub_work_items": "Alt iş öğeleri",
     "comment": "Yorum",

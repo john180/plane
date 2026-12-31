@@ -31,7 +31,7 @@ export function MobileLayoutSelection({
       <Menu>
         {/* The trigger fills the grown cell (legacy `customButtonClassName`) so the whole cell opens the menu. */}
         <MenuTrigger
-          aria-label={t("common.layout")}
+          aria-label={t("common.layout.label")}
           render={
             <button type="button" className="flex flex-grow justify-center text-body-xs-regular text-secondary" />
           }

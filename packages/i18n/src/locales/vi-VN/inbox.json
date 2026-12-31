@@ -95,6 +95,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Không có mục công việc đã xử lý",
+        "description": "Tất cả mục công việc đã chấp nhận hoặc từ chối có thể được tìm thấy ở đây."
+      }
     }
   }
 }

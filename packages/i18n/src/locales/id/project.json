@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Hapus Tampilan",
+    "delete_view": {
+      "label": "Hapus Tampilan",
+      "title": "Apakah Anda yakin ingin menghapus tampilan ini?",
+      "content": "Jika Anda mengonfirmasi, semua opsi pengurutan, filter, dan tampilan + tata letak yang telah Anda pilih untuk tampilan ini akan dihapus secara permanen tanpa cara untuk memulihkannya."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

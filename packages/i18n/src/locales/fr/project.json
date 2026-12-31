@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Supprimer la vue",
+    "delete_view": {
+      "label": "Supprimer la vue",
+      "title": "Êtes-vous sûr de vouloir supprimer cette vue ?",
+      "content": "Si vous confirmez, toutes les options de tri, de filtrage et d’affichage et la mise en page que vous avez choisie pour cette vue seront définitivement supprimées sans possibilité de les restaurer."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

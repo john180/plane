@@ -95,6 +95,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Tidak ada item kerja tertutup",
+        "description": "Semua item kerja yang diterima atau ditolak dapat ditemukan di sini."
+      }
     }
   }
 }

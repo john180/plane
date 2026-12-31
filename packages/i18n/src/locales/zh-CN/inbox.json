@@ -95,6 +95,12 @@
       "delete_success": "工作项删除成功。",
       "delete_failed": "工作项删除失败。",
       "update_failed": "工作项更新失败。"
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "没有已处理的工作项",
+        "description": "所有已接受或已拒绝的工作项都可以在这里找到。"
+      }
     }
   }
 }

@@ -180,10 +180,15 @@ class TestWorkItemByIdentifierGuestScope:
         )
         response = _client_for(outsider).get(url)
 
-        assert response.status_code in (
-            status.HTTP_403_FORBIDDEN,
-            status.HTTP_404_NOT_FOUND,
-        ), f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
+        assert response.status_code == status.HTTP_404_NOT_FOUND, (
+            f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
+        )
+        body = response.content.decode("utf-8", errors="replace")
+        assert str(foreign_issue.id) not in body
+        assert foreign_issue.name not in body
+        if isinstance(getattr(response, "data", None), dict):
+            assert "id" not in response.data
+            assert "name" not in response.data
 
 
 @pytest.fixture

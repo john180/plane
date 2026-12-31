@@ -44,6 +44,7 @@
         "title": "Mazání selhalo",
         "message": "Poznámku nelze smazat"
       }
-    }
+    },
+    "all": "Všechny poznámky"
   }
 }

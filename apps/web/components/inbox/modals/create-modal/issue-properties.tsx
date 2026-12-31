@@ -105,7 +105,7 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
           value={getDate(data?.start_date) ?? null}
           onChange={(date) => handleData("start_date", date ? renderFormattedPayloadDate(date) : "")}
           minDate={minDate ?? undefined}
-          placeholder={t("common.start_date")}
+          placeholder={t("start_date")}
           icon={<CalendarOutline />}
           weekStartsOn={userProfile?.start_of_the_week}
           clearable
@@ -187,9 +187,9 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
                   }
                 />
                 <MenuContent side="bottom" align="start">
-                  <MenuItem label={t("issue.select.change_parent")} onClick={() => setParentIssueModalOpen(true)} />
+                  <MenuItem label={t("change_parent_issue")} onClick={() => setParentIssueModalOpen(true)} />
                   <MenuItem
-                    label={t("issue.select.remove_parent")}
+                    label={t("remove_parent_issue")}
                     onClick={() => {
                       handleData("parent_id", "");
                       setSelectedParentIssue(undefined);

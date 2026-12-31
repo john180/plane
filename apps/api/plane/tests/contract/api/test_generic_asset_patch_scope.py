@@ -14,7 +14,7 @@ from uuid import uuid4
 import pytest
 from rest_framework import status
 
-from plane.db.models import FileAsset, Project, ProjectMember, WorkspaceMember
+from plane.db.models import FileAsset, Issue, Project, ProjectMember, WorkspaceMember
 from plane.tests.factories import UserFactory
 
 
@@ -93,3 +93,57 @@ class TestGenericAssetPatchScope:
         assert response.status_code == status.HTTP_204_NO_CONTENT, getattr(response, "data", None)
         asset.refresh_from_db()
         assert asset.is_uploaded is True
+
+    @pytest.mark.django_db
+    def test_restricted_guest_cannot_get_own_unbound_upload(
+        self, api_key_client, workspace, guest_project, create_user
+    ):
+        """Default is_project_accessible_to stays strict: GET is refused even for the uploader."""
+        asset = _attachment(workspace, guest_project, create_user, is_uploaded=True)
+
+        assert asset.is_project_accessible_to(create_user) is False
+        assert asset.is_project_accessible_to(create_user, allow_own_unbound_upload=True) is True
+
+        with mock.patch("plane.api.views.asset.S3Storage", autospec=True) as mock_storage:
+            mock_storage.return_value.generate_presigned_url.return_value = "https://example.com/s"
+            response = api_key_client.get(asset_detail_url(workspace.slug, asset.id))
+
+        assert response.status_code == status.HTTP_403_FORBIDDEN, getattr(response, "data", None)
+        mock_storage.return_value.generate_presigned_url.assert_not_called()
+
+    @pytest.mark.django_db
+    def test_removed_project_member_cannot_patch_own_unbound_upload(
+        self, api_key_client, workspace, guest_project, create_user
+    ):
+        """Active project membership is still required even for the uploader confirming their own asset."""
+        asset = _attachment(workspace, guest_project, create_user, is_uploaded=False)
+        ProjectMember.objects.filter(project=guest_project, member=create_user).update(is_active=False)
+
+        response = api_key_client.patch(
+            asset_detail_url(workspace.slug, asset.id), {"is_uploaded": True}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_403_FORBIDDEN, getattr(response, "data", None)
+        asset.refresh_from_db()
+        assert asset.is_uploaded is False
+
+    @pytest.mark.django_db
+    def test_restricted_guest_cannot_patch_asset_bound_to_foreign_issue(
+        self, api_key_client, workspace, guest_project, create_user
+    ):
+        """Once bound to another user's issue, the unbound upload exception does not apply."""
+        other_user = UserFactory()
+        foreign_issue = Issue(name="Other user's work item", project=guest_project, workspace=workspace)
+        foreign_issue.save(created_by_id=other_user.id)
+
+        asset = _attachment(workspace, guest_project, create_user, is_uploaded=False)
+        asset.issue = foreign_issue
+        asset.save(update_fields=["issue"])
+
+        response = api_key_client.patch(
+            asset_detail_url(workspace.slug, asset.id), {"is_uploaded": True}, format="json"
+        )
+
+        assert response.status_code == status.HTTP_403_FORBIDDEN, getattr(response, "data", None)
+        asset.refresh_from_db()
+        assert asset.is_uploaded is False

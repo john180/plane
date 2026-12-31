@@ -389,7 +389,11 @@
     "remove": "Verwijderen",
     "archiving": "Archiveren",
     "archive": "Archiveren",
-    "access": "Toegang",
+    "access": {
+      "label": "Toegang",
+      "public": "Openbaar",
+      "private": "Privé"
+    },
     "done": "Klaar",
     "sub_work_items": "Subwerkitems",
     "comment": "Reactie",

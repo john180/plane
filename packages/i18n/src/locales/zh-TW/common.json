@@ -389,7 +389,11 @@
     "remove": "移除",
     "archiving": "封存中",
     "archive": "封存",
-    "access": "存取權限",
+    "access": {
+      "label": "存取權限",
+      "public": "公開",
+      "private": "私人"
+    },
     "done": "完成",
     "sub_work_items": "子工作事項",
     "comment": "留言",

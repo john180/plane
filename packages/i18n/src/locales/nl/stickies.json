@@ -44,6 +44,7 @@
         "title": "Sticky niet verwijderd",
         "message": "De sticky kon niet worden verwijderd"
       }
-    }
+    },
+    "all": "Alle stickies"
   }
 }

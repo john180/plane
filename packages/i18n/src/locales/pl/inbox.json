@@ -95,6 +95,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Brak zamkniętych elementów pracy",
+        "description": "Wszystkie zaakceptowane lub odrzucone elementy pracy pojawią się tutaj."
+      }
     }
   }
 }

@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Weergave verwijderen",
+    "delete_view": {
+      "label": "Weergave verwijderen",
+      "title": "Weet je zeker dat je deze weergave wilt verwijderen?",
+      "content": "Als je bevestigt, worden alle sorteer-, filter- en weergaveopties plus de indeling die je voor deze weergave hebt gekozen permanent verwijderd zonder enige mogelijkheid tot herstel."
+    },
     "empty_state": {
       "project_view": {
         "title": "Werkitems van de weergave verschijnen hier",

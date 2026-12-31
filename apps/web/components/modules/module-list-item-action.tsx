@@ -115,7 +115,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
         setToast({
           type: "success",
           title: "Success!",
-          message: t("project_module.update.toast.success.message"),
+          message: t("module_create_update.toasts.updated"),
         });
       })
       .catch((err) => {

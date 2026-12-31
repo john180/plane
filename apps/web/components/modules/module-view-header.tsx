@@ -84,7 +84,7 @@ export const ModuleViewHeader = observer(function ModuleViewHeader() {
       />
       <div className="hidden md:block">
         <Tabs value={displayFilters?.layout ?? null} variant="contained" stretch="auto">
-          <TabsList aria-label={t("common.layout")}>
+          <TabsList aria-label={t("common.layout.label")}>
             {MODULE_VIEW_LAYOUTS.map((layout) => (
               <Tooltip key={layout.key} label={t(layout.i18n_title)} disabled={isMobile}>
                 <Tab

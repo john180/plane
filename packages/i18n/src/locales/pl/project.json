@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Usuń widok",
+    "delete_view": {
+      "label": "Usuń widok",
+      "title": "Czy na pewno chcesz usunąć ten widok?",
+      "content": "Jeśli potwierdzisz, wszystkie opcje sortowania, filtrowania i wyświetlania + układ, który wybrałeś dla tego widoku, zostaną trwale usunięte bez możliwości przywrócenia."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

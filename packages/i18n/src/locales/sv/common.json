@@ -389,7 +389,11 @@
     "remove": "Ta bort",
     "archiving": "Arkiverar",
     "archive": "Arkivera",
-    "access": "Åtkomst",
+    "access": {
+      "label": "Åtkomst",
+      "public": "Offentlig",
+      "private": "Privat"
+    },
     "done": "Klar",
     "sub_work_items": "Underuppgifter",
     "comment": "Kommentar",

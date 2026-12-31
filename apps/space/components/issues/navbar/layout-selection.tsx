@@ -56,7 +56,7 @@ export const IssuesLayoutSelection = observer(function IssuesLayoutSelection(pro
   return (
     <div
       role="group"
-      aria-label={t("common.layout")}
+      aria-label={t("common.layout.label")}
       className="flex items-center gap-0.25 rounded-lg bg-layer-3 p-0.5"
     >
       {visibleLayouts.map((layout) => {

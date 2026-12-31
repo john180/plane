@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Xóa chế độ xem",
+    "delete_view": {
+      "label": "Xóa chế độ xem",
+      "title": "Bạn có chắc chắn muốn xóa chế độ xem này không?",
+      "content": "Nếu bạn xác nhận, tất cả các tùy chọn sắp xếp, lọc và hiển thị + bố cục mà bạn đã chọn cho chế độ xem này sẽ bị xóa vĩnh viễn mà không có cách nào khôi phục."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

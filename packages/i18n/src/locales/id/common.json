@@ -389,7 +389,11 @@
     "remove": "Hapus",
     "archiving": "Mengarsipkan",
     "archive": "Arsip",
-    "access": "Akses",
+    "access": {
+      "label": "Akses",
+      "public": "Publik",
+      "private": "Pribadi"
+    },
     "done": "Selesai",
     "sub_work_items": "Sub-item kerja",
     "comment": "Komentar",

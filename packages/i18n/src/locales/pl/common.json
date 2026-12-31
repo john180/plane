@@ -389,7 +389,11 @@
     "remove": "Usuń",
     "archiving": "Archiwizowanie",
     "archive": "Archiwizuj",
-    "access": "Dostęp",
+    "access": {
+      "label": "Dostęp",
+      "public": "Publiczny",
+      "private": "Prywatny"
+    },
     "done": "Gotowe",
     "sub_work_items": "Podrzędne elementy pracy",
     "comment": "Komentarz",

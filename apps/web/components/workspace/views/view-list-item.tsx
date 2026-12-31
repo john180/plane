@@ -90,7 +90,7 @@ export const GlobalViewListItem = observer(function GlobalViewListItem(props: Pr
                       />
                       <MenuItem
                         icon={<Icon icon={DeleteOutline} />}
-                        label={t("project_views.delete_view")}
+                        label={t("project_views.delete_view.label")}
                         onClick={() => setDeleteViewModal(true)}
                       />
                     </MenuContent>

@@ -22,7 +22,7 @@ export const FilterStartDate = observer(function FilterStartDate(props: Props) {
 
   return (
     <DateFilterSubmenu
-      label={t("common.start_date")}
+      label={t("start_date")}
       options={DATE_AFTER_FILTER_OPTIONS}
       appliedFilters={appliedFilters}
       onToggleOption={handleUpdate}

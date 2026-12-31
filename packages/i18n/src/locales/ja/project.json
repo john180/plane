@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "ビューを削除",
+    "delete_view": {
+      "label": "ビューを削除",
+      "title": "このビューを削除してもよろしいですか？",
+      "content": "削除すると、このビューの並べ替え、フィルター、表示オプション、レイアウトがすべて完全に削除されます。この操作は元に戻せません。"
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

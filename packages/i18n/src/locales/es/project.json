@@ -99,7 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": "Eliminar vista",
+    "delete_view": {
+      "label": "Eliminar vista",
+      "title": "¿Estás seguro de que quieres eliminar esta vista?",
+      "content": "Si confirmas, todas las opciones de ordenación, filtro y visualización + el diseño que has elegido para esta vista se eliminarán permanentemente sin posibilidad de restaurarlas."
+    },
     "empty_state": {
       "project_view": {
         "title": "View work items will appear here",

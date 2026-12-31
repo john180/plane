@@ -651,7 +651,9 @@ class GenericAssetEndpoint(BaseAPIView):
             asset = FileAsset.objects.get(id=asset_id, workspace__slug=slug, is_deleted=False)
 
             # A project-bound asset requires active membership of its project.
-            if not asset.is_project_accessible_to(request.user):
+            # Confirming an upload is the only path that allows a restricted guest to
+            # reach their own unbound upload (still gated by active membership and can_modify_asset).
+            if not asset.is_project_accessible_to(request.user, allow_own_unbound_upload=True):
                 return Response(
                     {"error": "You don't have access to this asset."},
                     status=status.HTTP_403_FORBIDDEN,

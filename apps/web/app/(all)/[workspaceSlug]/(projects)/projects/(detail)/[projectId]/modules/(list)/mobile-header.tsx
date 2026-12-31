@@ -31,7 +31,7 @@ export const ModulesListMobileHeader = observer(function ModulesListMobileHeader
               />
             }
           >
-            <span>{t("common.layout")}</span>
+            <span>{t("common.layout.label")}</span>
             <ChevronDownOutline className="my-auto h-4 w-4 text-secondary" />
           </MenuTrigger>
         </div>

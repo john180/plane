@@ -33,7 +33,7 @@ export function LayoutSelection(props: Props) {
 
   return (
     <Tabs variant="contained" value={selectedLayout ?? null} onValueChange={handleOnChange}>
-      <TabsList aria-label={t("common.layout")}>
+      <TabsList aria-label={t("common.layout.label")}>
         {ISSUE_LAYOUTS.map((layout) => {
           if (!layouts.includes(layout.key)) return null;
           const label = t(layout.i18n_title);

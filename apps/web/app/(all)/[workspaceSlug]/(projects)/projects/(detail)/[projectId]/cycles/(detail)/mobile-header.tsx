@@ -104,7 +104,7 @@ export const CycleIssuesMobileHeader = observer(function CycleIssuesMobileHeader
               <button type="button" className="flex flex-grow justify-center text-body-xs-regular text-secondary" />
             }
           >
-            {t("common.layout")}
+            {t("common.layout.label")}
           </MenuTrigger>
           <MenuContent side="bottom" align="start">
             {SUPPORTED_LAYOUTS.map((layout, index) => (

@@ -44,6 +44,7 @@
         "title": "Sticky не е премахнат",
         "message": "Sticky не можа да бъде премахнат"
       }
-    }
+    },
+    "all": "Всички Stickies"
   }
 }

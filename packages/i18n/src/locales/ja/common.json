@@ -389,7 +389,11 @@
     "remove": "削除",
     "archiving": "アーカイブ中",
     "archive": "アーカイブ",
-    "access": "アクセス",
+    "access": {
+      "label": "アクセス",
+      "public": "公開",
+      "private": "非公開"
+    },
     "done": "完了",
     "sub_work_items": "サブ作業項目",
     "comment": "コメント",

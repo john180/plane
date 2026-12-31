@@ -31,7 +31,7 @@ export const FilterAccess = observer(function FilterAccess(props: Props) {
 
   return (
     <FilterSubmenu
-      label={t("common.access")}
+      label={t("common.access.label")}
       options={options}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}

@@ -44,6 +44,7 @@
         "title": "Löschen fehlgeschlagen",
         "message": "Notiz konnte nicht gelöscht werden"
       }
-    }
+    },
+    "all": "Alle Notizen"
   }
 }
