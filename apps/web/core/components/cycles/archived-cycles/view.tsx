@@ -42,9 +42,7 @@ export const ArchivedCyclesView = observer(function ArchivedCyclesView(props: IA
             className="mx-auto h-36 w-36 sm:h-48 sm:w-48"
             alt={t("archived_cycles.empty_state.no_matching.title")}
           />
-          <h5 className="mt-7 mb-1 text-18 font-medium">
-            {t("archived_cycles.empty_state.no_matching.title")}
-          </h5>
+          <h5 className="mt-7 mb-1 text-18 font-medium">{t("archived_cycles.empty_state.no_matching.title")}</h5>
           <p className="text-14 text-placeholder">
             {archivedCyclesSearchQuery.trim() === ""
               ? t("archived_cycles.empty_state.no_matching.description_filters")
