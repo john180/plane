@@ -244,15 +244,24 @@ class TestIssueKanbanCrudAndMoveApp:
     def test_authorized_member_crud_lifecycle_and_public_fields(
         self, session_client, member_client, workspace, project, project_states
     ):
-        """Authorized member can create, retrieve, list, patch, and authorized admin can delete the created issue."""
+        """Authorized member can create with an explicit non-default state, retrieve, list, patch,
+        and authorized admin can delete the created issue."""
         list_url = ISSUES_URL.format(slug=workspace.slug, project_id=project.id)
         todo_state = project_states["todo"]
+        in_progress_state = project_states["in_progress"]
 
-        # 1. Create (POST) as MEMBER (role=15)
+        # Verify project default state is Todo and distinct from the requested In Progress state
+        default_state = State.objects.get(project=project, default=True)
+        assert default_state.id == todo_state.id
+        assert default_state.name == "Todo"
+        assert in_progress_state.default is False
+        assert in_progress_state.id != default_state.id
+
+        # 1. Create (POST) as MEMBER (role=15) specifying non-default state "In Progress"
         create_payload = {
             "name": "Kanban CRUD work item",
             "priority": "high",
-            "state_id": str(todo_state.id),
+            "state_id": str(in_progress_state.id),
             "sort_order": 1000.0,
             "description_html": "<p>Initial description</p>",
         }
@@ -264,7 +273,7 @@ class TestIssueKanbanCrudAndMoveApp:
         assert EXPECTED_ISSUE_CREATE_FIELDS.issubset(created.keys())
         assert created["name"] == "Kanban CRUD work item"
         assert created["priority"] == "high"
-        assert str(created["state_id"]) == str(todo_state.id)
+        assert str(created["state_id"]) == str(in_progress_state.id)
         assert created["sort_order"] == 1000.0
         assert str(created["project_id"]) == str(project.id)
         issue_id = created["id"]
@@ -279,7 +288,7 @@ class TestIssueKanbanCrudAndMoveApp:
         assert detail["id"] == issue_id
         assert detail["name"] == "Kanban CRUD work item"
         assert detail["priority"] == "high"
-        assert str(detail["state_id"]) == str(todo_state.id)
+        assert str(detail["state_id"]) == str(in_progress_state.id)
         assert "<p>Initial description</p>" in detail["description_html"]
 
         # 3. List (GET collection)
@@ -676,9 +685,19 @@ class TestIssueGuestRbacApp:
         assert not Issue.objects.filter(id=issue.id).exists()
 
     def test_guest_cannot_retrieve_or_list_foreign_issue_when_view_all_disabled(
-        self, guest_client, member_client, create_user, workspace, project, project_states
+        self, guest_client, guest_user, member_client, create_user, workspace, project, project_states
     ):
-        """With guest_view_all_features=False, GUEST gets 403 on foreign detail and empty list; MEMBER sees it."""
+        """With guest_view_all_features=False, GUEST can read/list own issue but gets 403/exclusion on foreign issue;
+        MEMBER can read and list both."""
+        assert project.guest_view_all_features is False
+
+        own_issue = _make_issue(
+            "Guest Authored Issue",
+            project=project,
+            workspace=workspace,
+            author=guest_user,
+            state=project_states["todo"],
+        )
         foreign_issue = _make_issue(
             "Private Member Issue",
             project=project,
@@ -686,21 +705,28 @@ class TestIssueGuestRbacApp:
             author=create_user,
             state=project_states["todo"],
         )
-        detail_url = ISSUE_DETAIL_URL.format(slug=workspace.slug, project_id=project.id, pk=foreign_issue.id)
+        own_detail_url = ISSUE_DETAIL_URL.format(slug=workspace.slug, project_id=project.id, pk=own_issue.id)
+        foreign_detail_url = ISSUE_DETAIL_URL.format(slug=workspace.slug, project_id=project.id, pk=foreign_issue.id)
         list_url = ISSUES_URL.format(slug=workspace.slug, project_id=project.id)
 
-        # GUEST cannot retrieve foreign issue detail
-        guest_detail_resp = guest_client.get(detail_url)
-        assert guest_detail_resp.status_code == status.HTTP_403_FORBIDDEN
+        # GUEST can retrieve own issue detail (200) with matching ID
+        guest_own_detail_resp = guest_client.get(own_detail_url)
+        assert guest_own_detail_resp.status_code == status.HTTP_200_OK
+        assert guest_own_detail_resp.json()["id"] == str(own_issue.id)
 
-        # GUEST list does not include foreign issue
+        # GUEST cannot retrieve foreign issue detail (403)
+        guest_foreign_detail_resp = guest_client.get(foreign_detail_url)
+        assert guest_foreign_detail_resp.status_code == status.HTTP_403_FORBIDDEN
+
+        # GUEST list includes own issue and excludes foreign issue
         guest_list_resp = guest_client.get(list_url)
         assert guest_list_resp.status_code == status.HTTP_200_OK
         guest_ids = {str(item["id"]) for item in guest_list_resp.json()["results"]}
+        assert str(own_issue.id) in guest_ids
         assert str(foreign_issue.id) not in guest_ids
 
-        # Positive control: MEMBER can retrieve and list the issue
-        member_detail_resp = member_client.get(detail_url)
+        # Positive control: MEMBER can retrieve and list foreign issue (and own issue)
+        member_detail_resp = member_client.get(foreign_detail_url)
         assert member_detail_resp.status_code == status.HTTP_200_OK
         assert member_detail_resp.json()["id"] == str(foreign_issue.id)
 
@@ -708,3 +734,4 @@ class TestIssueGuestRbacApp:
         assert member_list_resp.status_code == status.HTTP_200_OK
         member_ids = {str(item["id"]) for item in member_list_resp.json()["results"]}
         assert str(foreign_issue.id) in member_ids
+        assert str(own_issue.id) in member_ids
