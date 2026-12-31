@@ -12,7 +12,7 @@ request and response bodies are capped.
 from unittest.mock import patch
 
 import pytest
-from django.test import RequestFactory
+from django.test import RequestFactory, override_settings
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -72,3 +72,18 @@ class TestAPITokenLogAuthenticatedOnly:
         for field in ("body", "response_body"):
             assert len(log_data[field]) == MAX_LOGGED_BODY_LENGTH + len(TRUNCATION_MARKER)
             assert log_data[field].endswith(TRUNCATION_MARKER)
+
+    @override_settings(SECRET_KEY="test-secret-key-for-hmac-vector")
+    def test_authenticated_request_logs_compatible_token_identifier(self, create_user):
+        token = APIToken.objects.create(
+            user=create_user,
+            label="Vector Token",
+            token="plane_api_supersecretvalue",
+        ).token
+
+        response, log_data = _post(token, "hello")
+
+        assert response.status_code == 200
+        assert log_data["token_identifier"] == "7849ccf51c1a7f310e9e02aac50039eb23c13b27d3a35546d2fa1b002fd22526"
+        assert token not in log_data["headers"]
+        assert "[REDACTED]" in log_data["headers"]
