@@ -24,7 +24,8 @@
     },
     "modals": {
       "decline": {
-        "title": "სამუშაო ელემენტის უარყოფა"
+        "title": "სამუშაო ელემენტის უარყოფა",
+        "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "სამუშაო ელემენტის წაშლა",
@@ -35,13 +36,16 @@
           "suffix": "?",
           "deletes_work_item": "სამუშაო ელემენტი სამუდამოდ წაიშლება. ეს მოქმედება ვერ გაუქმდება.",
           "removes_from_intake": "ის წაიშლება Intake-დან, მაგრამ დარჩება პროექტში. ეს მოქმედება ვერ გაუქმდება."
-        }
+        },
+        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
     "errors": {
       "snooze_permission": "მხოლოდ პროექტის ადმინებს შეუძლიათ სამუშაო ელემენტების გადადება/გაუქმება",
       "accept_permission": "მხოლოდ პროექტის ადმინებს შეუძლიათ სამუშაო ელემენტების მიღება",
-      "decline_permission": "მხოლოდ პროექტის ადმინებს შეუძლიათ სამუშაო ელემენტების უარყოფა"
+      "decline_permission": "მხოლოდ პროექტის ადმინებს შეუძლიათ სამუშაო ელემენტების უარყოფა",
+      "permission_denied": "Permission denied",
+      "duplicate_permission": "Only project admins can mark work items as duplicate"
     },
     "actions": {
       "accept": "მიღება",
@@ -61,11 +65,37 @@
     },
     "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Intake-ის სამუშაო ელემენტის შექმნა"
+      "title": "Intake-ის სამუშაო ელემენტის შექმნა",
+      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
+      "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "ღია",
       "closed": "დახურული"
+    },
+    "source": {
+      "in-app": "in-app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
+    },
+    "duplicate_modal": {
+      "select_work_item": "Select work item",
+      "search_placeholder": "Search..."
+    },
+    "navigation": {
+      "previous_work_item": "Previous work item",
+      "next_work_item": "Next work item"
+    },
+    "toasts": {
+      "created": "Work item created successfully.",
+      "delete_success": "Work item deleted successfully.",
+      "delete_failed": "Work item delete failed.",
+      "update_failed": "Work item update failed."
     }
   }
 }

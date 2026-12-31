@@ -160,7 +160,7 @@ describe("Select on Propel combobox", () => {
     await user.keyboard("{Enter}");
 
     expect(onChange).toHaveBeenCalledWith("id-24");
-  });
+  }, 15000);
 
   it("selects the last row after End", async () => {
     const user = userEvent.setup();

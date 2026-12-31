@@ -28,11 +28,13 @@ export const PageOfflineBadge = observer(function PageOfflineBadge({ page }: Pro
   if (!page.isContentEditable || isOnline) return null;
 
   return (
-    <Tooltip
-      label={t("page_editor.offline.tooltip_content")}
-      layout="stacked"
-    >
-      <Badge variant="neutral" size="sm" startIcon={<Icon icon={WebDisabledOutline} />} label={t("page_editor.offline.label")} />
+    <Tooltip label={t("page_editor.offline.tooltip_content")} layout="stacked">
+      <Badge
+        variant="neutral"
+        size="sm"
+        startIcon={<Icon icon={WebDisabledOutline} />}
+        label={t("page_editor.offline.label")}
+      />
     </Tooltip>
   );
 });

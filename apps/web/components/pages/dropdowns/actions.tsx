@@ -110,7 +110,8 @@ export const PageActions = observer(function PageActions(props: Props) {
           action: () => {
             pageOperations.toggleAccess();
           },
-          title: access === EPageAccess.PUBLIC ? t("page_actions.menu.make_private") : t("page_actions.menu.make_public"),
+          title:
+            access === EPageAccess.PUBLIC ? t("page_actions.menu.make_private") : t("page_actions.menu.make_public"),
           icon: access === EPageAccess.PUBLIC ? LockOutline : GlobeOutline,
           shouldRender: canCurrentUserChangeAccess && !archived_at,
         },

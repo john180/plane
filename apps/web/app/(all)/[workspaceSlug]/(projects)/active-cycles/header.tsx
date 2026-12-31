@@ -18,7 +18,10 @@ export const WorkspaceActiveCycleHeader = observer(function WorkspaceActiveCycle
   const { t } = useTranslation();
   const activeCyclesBreadcrumb = useMemo(
     () => (
-      <BreadcrumbLink label={t("active_cycles")} icon={<CyclesOutline className="h-4 w-4 rotate-180 text-tertiary" />} />
+      <BreadcrumbLink
+        label={t("active_cycles")}
+        icon={<CyclesOutline className="h-4 w-4 rotate-180 text-tertiary" />}
+      />
     ),
     [t]
   );

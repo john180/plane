@@ -228,7 +228,6 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
 
   const [isInvitationDisabled, setIsInvitationDisabled] = useState(true);
 
-
   const { workspaces } = useWorkspace();
   const workspacesList = Object.values(workspaces ?? {});
   const workspace = workspacesList[0];
@@ -309,10 +308,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
         if (e.code === "Enter") e.preventDefault();
       }}
     >
-      <CommonOnboardingHeader
-        title={t("onboarding.team.title")}
-        description={t("onboarding.team.description")}
-      />
+      <CommonOnboardingHeader title={t("onboarding.team.title")} description={t("onboarding.team.description")} />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">
           <div className="space-y-2">

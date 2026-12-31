@@ -29,5 +29,12 @@ export const FilterStatus = observer(function FilterStatus(props: Props) {
     icon: <ModuleStatusIcon status={status.value} />,
   }));
 
-  return <FilterSubmenu label={t("common.search.no_matches_found")} options={options} appliedFilters={appliedFilters} onToggle={handleUpdate} />;
+  return (
+    <FilterSubmenu
+      label={t("common.search.no_matches_found")}
+      options={options}
+      appliedFilters={appliedFilters}
+      onToggle={handleUpdate}
+    />
+  );
 });

@@ -462,7 +462,9 @@
       "label": "Zoeken",
       "placeholder": "Typ om te zoeken",
       "no_matches_found": "Geen overeenkomsten gevonden",
-      "no_matching_results": "Geen overeenkomende resultaten"
+      "no_matching_results": "Geen overeenkomende resultaten",
+      "view_all": "View all",
+      "view_less": "View less"
     },
     "actions": {
       "edit": "Bewerken",
@@ -495,9 +497,6 @@
     "coming_soon": "Binnenkort beschikbaar",
     "members": "Leden",
     "you": "Jij",
-    "upgrade_cta": {
-      "talk_to_sales": "Praat met sales"
-    },
     "saving": "Opslaan",
     "delete": "Verwijderen",
     "pending": "In behandeling",
@@ -519,7 +518,8 @@
       "created_on_date": "Aangemaakt op {date}",
       "priority": "Prioriteit: {value}"
     },
-    "locked": "Vergrendeld"
+    "locked": "Vergrendeld",
+    "custom": "Custom"
   },
   "form": {
     "title": {
@@ -680,5 +680,11 @@
       "allowed_characters": "Slug mag alleen letters, cijfers, koppeltekens en onderstrepingstekens bevatten"
     }
   },
-  "untitled": "Naamloos"
+  "untitled": "Naamloos",
+  "created_date": "Created date",
+  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
+  "good_morning_with_name": "Good morning, {name}",
+  "good_afternoon_with_name": "Good afternoon, {name}",
+  "good_evening_with_name": "Good evening, {name}",
+  "clear_filters": "Clear filters"
 }

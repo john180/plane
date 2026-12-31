@@ -462,7 +462,9 @@
       "label": "ძიება",
       "placeholder": "ჩაწერეთ ძიებისთვის",
       "no_matches_found": "შესაბამისი არ მოიძებნა",
-      "no_matching_results": "შესაბამისი შედეგები არ მოიძებნა"
+      "no_matching_results": "შესაბამისი შედეგები არ მოიძებნა",
+      "view_all": "View all",
+      "view_less": "View less"
     },
     "actions": {
       "edit": "რედაქტირება",
@@ -495,9 +497,6 @@
     "coming_soon": "მალე იქნება",
     "members": "წევრები",
     "you": "თქვენ",
-    "upgrade_cta": {
-      "talk_to_sales": "დაელაპარაკეთ გაყიდვების გუნდს"
-    },
     "saving": "შენახვა",
     "delete": "წაშლა",
     "pending": "მომლოდინე",
@@ -519,7 +518,8 @@
       "created_on_date": "შექმნილია {date}",
       "priority": "პრიორიტეტი: {value}"
     },
-    "locked": "დაბლოკილი"
+    "locked": "დაბლოკილი",
+    "custom": "Custom"
   },
   "form": {
     "title": {
@@ -680,5 +680,11 @@
       "allowed_characters": "სლაგი შეიძლება შეიცავდეს მხოლოდ ასოებს, ციფრებს, დეფისებსა და ქვედა ტირეებს"
     }
   },
-  "untitled": "უსათაურო"
+  "untitled": "უსათაურო",
+  "created_date": "Created date",
+  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
+  "good_morning_with_name": "Good morning, {name}",
+  "good_afternoon_with_name": "Good afternoon, {name}",
+  "good_evening_with_name": "Good evening, {name}",
+  "clear_filters": "Clear filters"
 }

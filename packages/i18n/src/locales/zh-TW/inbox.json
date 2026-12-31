@@ -83,24 +83,6 @@
       "last_updated_date": "最後更新日期",
       "status_title": "工作事項狀態"
     },
-    "label": "Intake",
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "沒有開啟的工作事項",
-        "description": "在這裡尋找開啟的工作事項。建立新工作事項。"
-      },
-      "sidebar_closed_tab": {
-        "title": "沒有已關閉的工作事項",
-        "description": "所有已接受或拒絕的工作事項都可以在這裡找到。"
-      },
-      "sidebar_filter": {
-        "title": "沒有符合的工作事項",
-        "description": "沒有工作事項符合 Intake 中套用的篩選條件。建立新工作事項。"
-      },
-      "detail": {
-        "title": "選擇工作事項以檢視其詳細資訊。"
-      }
-    },
     "duplicate_modal": {
       "select_work_item": "選擇工作事項",
       "search_placeholder": "搜尋……"

@@ -462,7 +462,9 @@
       "label": "Търсене",
       "placeholder": "Въведете текст за търсене",
       "no_matches_found": "Няма намерени съвпадения",
-      "no_matching_results": "Няма съвпадащи резултати"
+      "no_matching_results": "Няма съвпадащи резултати",
+      "view_all": "View all",
+      "view_less": "View less"
     },
     "actions": {
       "edit": "Редактирай",
@@ -495,9 +497,6 @@
     "coming_soon": "Очаквайте скоро",
     "members": "Членове",
     "you": "Вие",
-    "upgrade_cta": {
-      "talk_to_sales": "Свържете се с търговския отдел"
-    },
     "saving": "Запазване",
     "delete": "Изтрий",
     "pending": "Изчакващо",
@@ -519,7 +518,8 @@
       "created_on_date": "Създадено на {date}",
       "priority": "Приоритет: {value}"
     },
-    "locked": "Заключено"
+    "locked": "Заключено",
+    "custom": "Custom"
   },
   "form": {
     "title": {
@@ -680,5 +680,11 @@
       "allowed_characters": "Идентификаторът може да съдържа само букви, цифри, тирета и долни черти"
     }
   },
-  "untitled": "Без заглавие"
+  "untitled": "Без заглавие",
+  "created_date": "Created date",
+  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
+  "good_morning_with_name": "Good morning, {name}",
+  "good_afternoon_with_name": "Good afternoon, {name}",
+  "good_evening_with_name": "Good evening, {name}",
+  "clear_filters": "Clear filters"
 }

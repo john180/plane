@@ -462,7 +462,9 @@
       "label": "Sök",
       "placeholder": "Skriv för att söka",
       "no_matches_found": "Inga träffar hittades",
-      "no_matching_results": "Inga matchande resultat"
+      "no_matching_results": "Inga matchande resultat",
+      "view_all": "View all",
+      "view_less": "View less"
     },
     "actions": {
       "edit": "Redigera",
@@ -495,9 +497,6 @@
     "coming_soon": "Kommer snart",
     "members": "Medlemmar",
     "you": "Du",
-    "upgrade_cta": {
-      "talk_to_sales": "Kontakta sälj"
-    },
     "saving": "Sparar",
     "delete": "Ta bort",
     "pending": "Väntande",
@@ -519,7 +518,8 @@
       "created_on_date": "Skapad {date}",
       "priority": "Prioritet: {value}"
     },
-    "locked": "Låst"
+    "locked": "Låst",
+    "custom": "Custom"
   },
   "form": {
     "title": {
@@ -680,5 +680,11 @@
       "allowed_characters": "Sluggen får bara innehålla bokstäver, siffror, bindestreck och understreck"
     }
   },
-  "untitled": "Namnlös"
+  "untitled": "Namnlös",
+  "created_date": "Created date",
+  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
+  "good_morning_with_name": "Good morning, {name}",
+  "good_afternoon_with_name": "Good afternoon, {name}",
+  "good_evening_with_name": "Good evening, {name}",
+  "clear_filters": "Clear filters"
 }

@@ -126,9 +126,15 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
               className="transition-all duration-200"
             />
             {hasPasswordMismatch && (
-              <p className="mt-1 text-caption-sm-regular text-danger-primary">{t("auth.common.password.errors.match")}</p>
+              <p className="mt-1 text-caption-sm-regular text-danger-primary">
+                {t("auth.common.password.errors.match")}
+              </p>
             )}
-            {isPasswordValid && <p className="mt-1 text-caption-sm-regular text-success-primary">{t("onboarding.profile.passwords_match")}</p>}
+            {isPasswordValid && (
+              <p className="mt-1 text-caption-sm-regular text-success-primary">
+                {t("onboarding.profile.passwords_match")}
+              </p>
+            )}
           </div>
         </div>
       </div>

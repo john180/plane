@@ -24,7 +24,8 @@
     },
     "modals": {
       "decline": {
-        "title": "Werkitem afwijzen"
+        "title": "Werkitem afwijzen",
+        "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Werkitem verwijderen",
@@ -35,13 +36,16 @@
           "suffix": " wilt verwijderen?",
           "deletes_work_item": "Het werkitem wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
           "removes_from_intake": "Het wordt uit Intake verwijderd, maar blijft in het project. Dit kan niet ongedaan worden gemaakt."
-        }
+        },
+        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
       }
     },
     "errors": {
       "snooze_permission": "Alleen projectbeheerders kunnen werkitems uitstellen of het uitstel opheffen",
       "accept_permission": "Alleen projectbeheerders kunnen werkitems accepteren",
-      "decline_permission": "Alleen projectbeheerders kunnen werkitems weigeren"
+      "decline_permission": "Alleen projectbeheerders kunnen werkitems weigeren",
+      "permission_denied": "Permission denied",
+      "duplicate_permission": "Only project admins can mark work items as duplicate"
     },
     "actions": {
       "accept": "Accepteren",
@@ -61,11 +65,37 @@
     },
     "page_label": "{workspace} - Intake",
     "modal": {
-      "title": "Intake-werkitem aanmaken"
+      "title": "Intake-werkitem aanmaken",
+      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
+      "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Open",
       "closed": "Gesloten"
+    },
+    "source": {
+      "in-app": "in-app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status"
+    },
+    "duplicate_modal": {
+      "select_work_item": "Select work item",
+      "search_placeholder": "Search..."
+    },
+    "navigation": {
+      "previous_work_item": "Previous work item",
+      "next_work_item": "Next work item"
+    },
+    "toasts": {
+      "created": "Work item created successfully.",
+      "delete_success": "Work item deleted successfully.",
+      "delete_failed": "Work item delete failed.",
+      "update_failed": "Work item update failed."
     }
   }
 }

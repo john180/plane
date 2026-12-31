@@ -105,7 +105,9 @@ export function CreateUpdateModuleLinkModal(props: Props) {
           <DialogMain>
             <DialogHeader>
               <DialogHeading>
-                <DialogTitle>{data ? t("module.links.modal.update_title") : t("module.links.modal.add_title")}</DialogTitle>
+                <DialogTitle>
+                  {data ? t("module.links.modal.update_title") : t("module.links.modal.add_title")}
+                </DialogTitle>
               </DialogHeading>
             </DialogHeader>
             <DialogBody tabIndex={0}>
@@ -162,7 +164,13 @@ export function CreateUpdateModuleLinkModal(props: Props) {
               type="submit"
               loading={isSubmitting}
               label={
-                data ? (isSubmitting ? t("module.links.modal.updating") : t("common.update_link")) : isSubmitting ? t("module.links.modal.adding") : t("common.add_link")
+                data
+                  ? isSubmitting
+                    ? t("module.links.modal.updating")
+                    : t("common.update_link")
+                  : isSubmitting
+                    ? t("module.links.modal.adding")
+                    : t("common.add_link")
               }
             />
           </DialogActions>

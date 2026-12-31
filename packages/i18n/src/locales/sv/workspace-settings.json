@@ -63,11 +63,6 @@
         "description": "Hantera åtkomst till den här arbetsytan.",
         "leave_title": "Lämna arbetsyta?"
       },
-      "billing_and_plans": {
-        "heading": "Fakturering och planer",
-        "description": "Välj din plan, hantera prenumerationer och uppgradera enkelt i takt med att dina behov växer.",
-        "title": "Fakturering och planer"
-      },
       "exports": {
         "heading": "Exporter",
         "description": "Exportera din projektdata i olika format och kom åt din exporthistorik med nedladdningslänkar.",

@@ -16,10 +16,7 @@
       },
       "search": {
         "title": "这与您的任何 Stickies 都不匹配。",
-        "description": "尝试使用不同的术语，或如果您确定\n搜索是正确的，请告诉我们。",
-        "primary_button": {
-          "text": "添加 Sticky"
-        }
+        "description": "尝试使用不同的术语，或如果您确定\n搜索是正确的，请告诉我们。"
       }
     },
     "toasts": {
@@ -46,13 +43,7 @@
       "not_removed": {
         "title": "Sticky 未移除",
         "message": "无法移除 Sticky"
-      },
-      "updated": {
-        "title": "Sticky 已更新",
-        "message": "Sticky 已成功更新"
       }
-    },
-    "all": "所有 Stickies",
-    "no-data": "记下一个想法，捕捉一个灵感，或记录一个突发奇想。添加 Sticky 开始使用。"
+    }
   }
 }
