@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-export type ZhCnIssueKind = "blank_value" | "placeholder_mismatch" | "icu_syntax_error";
+export type ZhCnIssueKind = "blank_value" | "non_string_value" | "placeholder_mismatch" | "icu_syntax_error";
 
 export interface ZhCnIssue {
   key: string;
@@ -12,7 +12,7 @@ export interface ZhCnIssue {
   kind: ZhCnIssueKind;
   message: string;
   enValue: string;
-  zhValue: string;
+  zhValue: unknown;
 }
 
 export interface ParsedPlaceholders {
@@ -82,7 +82,13 @@ export const ALLOWED_BRAND_AND_TECH_TERMS = new Set<string>([
 const URL_OR_EMAIL_OR_DOMAIN_RE =
   /^(?:https?:\/\/\S+|api:\/\/\S+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?:[a-z0-9-]+\.)+[a-z]{2,})(?:\s+(?:https?:\/\/\S+))*$/i;
 
-const PLACEHOLDER_ONLY_RE = /^(?:\s*(?:\{\{?[a-zA-Z0-9_.-]+\}?\}|[().,:;!?/\-\s]))+$/;
+const PLACEHOLDER_TOKEN_RE = /\{\{[a-zA-Z0-9_.-]+\}\}|\{[a-zA-Z0-9_.-]+\}/g;
+const PUNCTUATION_OR_SPACE_ONLY_RE = /^[().,:;!?/\-\s]*$/;
+
+function isPlaceholderOnly(value: string): boolean {
+  const withoutPlaceholders = value.replace(PLACEHOLDER_TOKEN_RE, "");
+  return PUNCTUATION_OR_SPACE_ONLY_RE.test(withoutPlaceholders);
+}
 
 /** Returns true when a value is allowed to stay identical between en and zh-CN. */
 export function isAllowedSameAsEnglish(value: string): boolean {
@@ -90,7 +96,7 @@ export function isAllowedSameAsEnglish(value: string): boolean {
   if (trimmed === "") return true;
   if (ALLOWED_BRAND_AND_TECH_TERMS.has(trimmed)) return true;
   if (URL_OR_EMAIL_OR_DOMAIN_RE.test(trimmed)) return true;
-  if (PLACEHOLDER_ONLY_RE.test(trimmed)) return true;
+  if (isPlaceholderOnly(trimmed)) return true;
   return false;
 }
 
@@ -105,37 +111,32 @@ const ICU_SIMPLE_TYPES = new Set(["number", "date", "time", "spellout", "ordinal
 export function parsePlaceholders(input: string): ParsedPlaceholders {
   const placeholders = new Set<string>();
   const errors: string[] = [];
-
-  // Extract double-brace i18next interpolation tokens first so single-brace ICU parsing doesn't confuse them.
-  const stripped = input.replace(/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g, (_, name: string) => {
-    placeholders.add(`{{${name}}}`);
-    return "";
-  });
+  const doubleBraceAtRe = /\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/y;
 
   let index = 0;
 
   function skipWhitespace() {
-    while (index < stripped.length && /\s/.test(stripped[index]!)) {
+    while (index < input.length && /\s/.test(input[index]!)) {
       index++;
     }
   }
 
   function parseMessage(inBranchedClause: boolean) {
-    while (index < stripped.length) {
-      const ch = stripped[index]!;
+    while (index < input.length) {
+      const ch = input[index]!;
 
       // ICU apostrophe escaping: '' -> literal ', or '{...}' quoting syntax chars
       if (ch === "'") {
-        const next = stripped[index + 1];
+        const next = input[index + 1];
         if (next === "'") {
           index += 2;
           continue;
         }
         if (next === "{" || next === "}" || (inBranchedClause && next === "#")) {
           index += 2;
-          while (index < stripped.length) {
-            if (stripped[index] === "'") {
-              if (stripped[index + 1] === "'") {
+          while (index < input.length) {
+            if (input[index] === "'") {
+              if (input[index + 1] === "'") {
                 index += 2;
                 continue;
               }
@@ -160,6 +161,18 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
       }
 
       if (ch === "{") {
+        // Context-aware double-brace i18next interpolation ({{var}}) inside message text.
+        // ICU branch delimiters (e.g. `one {{name}}`) consume the outer `{` in parseArgument()
+        // before entering parseMessage(true), so nested `{name}` is parsed as a single-brace ICU arg.
+        if (input[index + 1] === "{") {
+          doubleBraceAtRe.lastIndex = index;
+          const match = doubleBraceAtRe.exec(input);
+          if (match) {
+            placeholders.add(`{{${match[1]!}}}`);
+            index = doubleBraceAtRe.lastIndex;
+            continue;
+          }
+        }
         index++; // consume '{'
         parseArgument();
         continue;
@@ -172,10 +185,10 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
   function parseArgument() {
     skipWhitespace();
     const nameStart = index;
-    while (index < stripped.length && /[^,}\s{]/.test(stripped[index]!)) {
+    while (index < input.length && /[^,}\s{]/.test(input[index]!)) {
       index++;
     }
-    const name = stripped.slice(nameStart, index);
+    const name = input.slice(nameStart, index);
     if (!name) {
       errors.push(`Empty or invalid placeholder at position ${nameStart}`);
     } else if (!/^[a-zA-Z0-9_.-]+$/.test(name)) {
@@ -183,12 +196,12 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
     }
 
     skipWhitespace();
-    if (index >= stripped.length) {
+    if (index >= input.length) {
       errors.push(`Unclosed placeholder "${name || "<empty>"}"`);
       return;
     }
 
-    if (stripped[index] === "}") {
+    if (input[index] === "}") {
       index++; // consume '}'
       if (name) {
         placeholders.add(`{${name}}`);
@@ -196,7 +209,7 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
       return;
     }
 
-    if (stripped[index] !== ",") {
+    if (input[index] !== ",") {
       errors.push(`Expected "," or "}" after placeholder "${name}" at position ${index}`);
       return;
     }
@@ -204,10 +217,10 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
     index++; // consume ','
     skipWhitespace();
     const typeStart = index;
-    while (index < stripped.length && /[^,}\s{]/.test(stripped[index]!)) {
+    while (index < input.length && /[^,}\s{]/.test(input[index]!)) {
       index++;
     }
-    const formatType = stripped.slice(typeStart, index);
+    const formatType = input.slice(typeStart, index);
     if (!formatType) {
       errors.push(`Missing ICU format type for "${name}" at position ${typeStart}`);
       return;
@@ -222,7 +235,7 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
     }
 
     skipWhitespace();
-    if (index < stripped.length && stripped[index] === "}") {
+    if (index < input.length && input[index] === "}") {
       if (ICU_BRANCHED_TYPES.has(formatType)) {
         errors.push(`ICU ${formatType} argument "${name}" is missing branch clauses`);
       }
@@ -230,7 +243,7 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
       return;
     }
 
-    if (index >= stripped.length || stripped[index] !== ",") {
+    if (index >= input.length || input[index] !== ",") {
       errors.push(`Expected "," or "}" after ICU type "${formatType}" for "${name}"`);
       return;
     }
@@ -241,9 +254,9 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
       let hasOtherBranch = false;
       let branchCount = 0;
 
-      while (index < stripped.length) {
+      while (index < input.length) {
         skipWhitespace();
-        if (stripped[index] === "}") {
+        if (input[index] === "}") {
           index++; // consume closing '}' of ICU arg
           if (branchCount === 0) {
             errors.push(`ICU ${formatType} argument "${name}" has no branches`);
@@ -254,10 +267,10 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
         }
 
         const selectorStart = index;
-        while (index < stripped.length && /[^\s{}]/.test(stripped[index]!)) {
+        while (index < input.length && /[^\s{}]/.test(input[index]!)) {
           index++;
         }
-        const selector = stripped.slice(selectorStart, index);
+        const selector = input.slice(selectorStart, index);
         if (!selector) {
           errors.push(`Expected selector in ICU ${formatType} argument "${name}" at position ${selectorStart}`);
           return;
@@ -272,7 +285,7 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
         }
 
         skipWhitespace();
-        if (stripped[index] !== "{") {
+        if (input[index] !== "{") {
           errors.push(`Expected "{" after selector "${selector}" in ICU ${formatType} "${name}"`);
           return;
         }
@@ -280,7 +293,7 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
         branchCount++;
         parseMessage(true);
 
-        if (stripped[index] !== "}") {
+        if (input[index] !== "}") {
           errors.push(`Unclosed branch "${selector}" in ICU ${formatType} "${name}"`);
           return;
         }
@@ -292,10 +305,10 @@ export function parsePlaceholders(input: string): ParsedPlaceholders {
     }
 
     // Simple ICU style (e.g. {amount, number, currency})
-    while (index < stripped.length && stripped[index] !== "}") {
+    while (index < input.length && input[index] !== "}") {
       index++;
     }
-    if (stripped[index] === "}") {
+    if (input[index] === "}") {
       index++;
     } else {
       errors.push(`Unclosed ICU ${formatType} argument "${name}"`);
@@ -325,14 +338,31 @@ export function checkZhCnValues(
 
   for (const [key, enRaw] of enValues) {
     if (!zhValues.has(key)) continue;
-    const zhRaw = zhValues.get(key);
-    if (typeof enRaw !== "string" || typeof zhRaw !== "string") continue;
+    if (typeof enRaw !== "string") continue;
 
+    const zhRaw = zhValues.get(key);
     const file = keyToFile?.get(key);
     const enTrimmed = enRaw.trim();
+
+    // 1. Non-string zh-CN value check when en is a non-empty string
+    if (typeof zhRaw !== "string") {
+      if (enTrimmed.length > 0) {
+        const zhType = zhRaw === null ? "null" : Array.isArray(zhRaw) ? "array" : typeof zhRaw;
+        issues.push({
+          key,
+          file,
+          kind: "non_string_value",
+          message: `zh-CN value is ${zhType} while en is a non-empty string (triggers English fallback or breaks rendering)`,
+          enValue: enRaw,
+          zhValue: zhRaw,
+        });
+      }
+      continue;
+    }
+
     const zhTrimmed = zhRaw.trim();
 
-    // 1. Blank value check (both-empty is intentionally allowed)
+    // 2. Blank value check (both-empty is intentionally allowed)
     if (enTrimmed.length > 0 && zhTrimmed.length === 0) {
       issues.push({
         key,
