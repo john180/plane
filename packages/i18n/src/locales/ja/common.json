@@ -260,6 +260,7 @@
   "workspace_name": "ワークスペース名",
   "deactivate_your_account": "アカウントを無効化",
   "deactivate_your_account_description": "無効化すると、作業項目を割り当てられなくなり、ワークスペースの請求対象外となります。アカウントを再有効化するには、このメールアドレスでワークスペースへの招待が必要です。",
+  "deactivate_your_account_self_managed_description": "無効化すると、作業項目を割り当てられなくなります。アカウントを再有効化するには、このメールアドレスでワークスペースへの招待が必要です。",
   "deactivating": "無効化中",
   "confirm": "確認",
   "confirming": "確認中",

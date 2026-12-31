@@ -260,6 +260,7 @@
   "workspace_name": "작업 공간 이름",
   "deactivate_your_account": "계정 비활성화",
   "deactivate_your_account_description": "계정을 비활성화하면 작업 항목에 할당될 수 없으며 작업 공간에 대한 청구가 발생하지 않습니다. 계정을 다시 활성화하려면 이 이메일 주소로 작업 공간 초대가 필요합니다.",
+  "deactivate_your_account_self_managed_description": "계정을 비활성화하면 작업 항목에 할당될 수 없습니다. 계정을 다시 활성화하려면 이 이메일 주소로 작업 공간 초대가 필요합니다.",
   "deactivating": "비활성화 중",
   "confirm": "확인",
   "confirming": "확인 중",

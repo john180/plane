@@ -260,6 +260,7 @@
   "workspace_name": "nazwa-przestrzeni-roboczej",
   "deactivate_your_account": "Dezaktywuj swoje konto",
   "deactivate_your_account_description": "Po dezaktywacji nie będziesz mógł być przypisywany do elementów pracy, a opłaty za przestrzeń roboczą nie będą naliczane. Aby ponownie aktywować konto, będziesz potrzebować zaproszenia na ten adres e-mail.",
+  "deactivate_your_account_self_managed_description": "Po dezaktywacji nie będziesz mógł być przypisywany do elementów pracy. Aby ponownie aktywować konto, będziesz potrzebować zaproszenia na ten adres e-mail.",
   "deactivating": "Dezaktywowanie",
   "confirm": "Potwierdź",
   "confirming": "Potwierdzanie",

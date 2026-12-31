@@ -260,6 +260,7 @@
   "workspace_name": "nume-spațiu-de-lucru",
   "deactivate_your_account": "Dezactivează-ți contul",
   "deactivate_your_account_description": "Odată dezactivat, nu vei mai putea primi activități sau fi taxat pentru spațiul tău de lucru. Pentru a-ți reactiva contul, vei avea nevoie de o invitație către un spațiu de lucru la această adresă de email.",
+  "deactivate_your_account_self_managed_description": "Odată dezactivat, nu vei mai putea primi activități. Pentru a-ți reactiva contul, vei avea nevoie de o invitație către un spațiu de lucru la această adresă de email.",
   "deactivating": "Se dezactivează",
   "confirm": "Confirmă",
   "confirming": "Se confirmă",

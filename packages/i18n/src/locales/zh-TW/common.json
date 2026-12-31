@@ -260,6 +260,7 @@
   "workspace_name": "工作區名稱",
   "deactivate_your_account": "停用您的帳號",
   "deactivate_your_account_description": "一旦停用，您將無法被指派工作事項，並且不會被收費。若要重新啟用帳號，您需要使用此電子郵件地址收到工作區的邀請。",
+  "deactivate_your_account_self_managed_description": "一旦停用，您將無法被指派工作事項。若要重新啟用帳號，您需要使用此電子郵件地址收到工作區的邀請。",
   "deactivating": "停用中",
   "confirm": "確認",
   "confirming": "確認中",

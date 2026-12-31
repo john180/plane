@@ -260,6 +260,7 @@
   "workspace_name": "工作区名称",
   "deactivate_your_account": "停用您的账户",
   "deactivate_your_account_description": "一旦停用，您将无法被分配工作项，也不会被计入工作区的账单。要重新激活您的账户，您需要收到发送到此电子邮件地址的工作区邀请。",
+  "deactivate_your_account_self_managed_description": "一旦停用，您将无法被分配工作项。要重新激活您的账户，您需要收到发送到此电子邮件地址的工作区邀请。",
   "deactivating": "正在停用",
   "confirm": "确认",
   "confirming": "确认中",

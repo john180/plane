@@ -5,6 +5,7 @@
  */
 
 import { useState } from "react";
+import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 // ui
 import { Button } from "@plane/propel/button";
@@ -12,6 +13,7 @@ import { TrashIcon } from "@plane/propel/icons";
 import { TOAST_TYPE, setToast } from "@plane/propel/toast";
 import { EModalPosition, EModalWidth, ModalCore } from "@plane/ui";
 // hooks
+import { useInstance } from "@/hooks/store/use-instance";
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
 
@@ -20,15 +22,21 @@ type Props = {
   onClose: () => void;
 };
 
-export function DeactivateAccountModal(props: Props) {
+export const DeactivateAccountModal = observer(function DeactivateAccountModal(props: Props) {
   const router = useAppRouter();
   const { isOpen, onClose } = props;
   // hooks
   const { t } = useTranslation();
+  const { config: instanceConfig } = useInstance();
   const { deactivateAccount, signOut } = useUser();
 
   // states
   const [isDeactivating, setIsDeactivating] = useState(false);
+
+  const isSelfManaged = instanceConfig?.is_self_managed === true;
+  const descriptionKey = isSelfManaged
+    ? "deactivate_your_account_self_managed_description"
+    : "deactivate_your_account_description";
 
   const handleClose = () => {
     setIsDeactivating(false);
@@ -73,9 +81,7 @@ export function DeactivateAccountModal(props: Props) {
             </div>
             <div>
               <h3 className="my-4 text-20 leading-6 font-medium text-primary">{t("deactivate_your_account")}</h3>
-              <p className="mt-6 list-disc pr-4 text-14 font-regular text-secondary">
-                {t("deactivate_your_account_description")}
-              </p>
+              <p className="mt-6 list-disc pr-4 text-14 font-regular text-secondary">{t(descriptionKey)}</p>
             </div>
           </div>
         </div>
@@ -90,4 +96,4 @@ export function DeactivateAccountModal(props: Props) {
       </div>
     </ModalCore>
   );
-}
+});

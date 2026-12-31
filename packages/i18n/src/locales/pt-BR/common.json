@@ -260,6 +260,7 @@
   "workspace_name": "nome-do-espaço-de-trabalho",
   "deactivate_your_account": "Desativar sua conta",
   "deactivate_your_account_description": "Uma vez desativada, você não poderá ser atribuído a itens de trabalho e ser cobrado pelo seu espaço de trabalho. Para reativar sua conta, você precisará de um convite para um espaço de trabalho neste endereço de e-mail.",
+  "deactivate_your_account_self_managed_description": "Uma vez desativada, você não poderá ser atribuído a itens de trabalho. Para reativar sua conta, você precisará de um convite para um espaço de trabalho neste endereço de e-mail.",
   "deactivating": "Desativando",
   "confirm": "Confirmar",
   "confirming": "Confirmando",

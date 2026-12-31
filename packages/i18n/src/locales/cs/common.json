@@ -260,6 +260,7 @@
   "workspace_name": "název-pracovního-prostoru",
   "deactivate_your_account": "Deaktivovat váš účet",
   "deactivate_your_account_description": "Po deaktivaci nebudete moci být přiřazeni k pracovním položkám a nebude vám účtován poplatek za pracovní prostor. Pro opětovnou aktivaci účtu budete potřebovat pozvánku do pracovního prostoru na tento e-mail.",
+  "deactivate_your_account_self_managed_description": "Po deaktivaci nebudete moci být přiřazeni k pracovním položkám. Pro opětovnou aktivaci účtu budete potřebovat pozvánku do pracovního prostoru na tento e-mail.",
   "deactivating": "Deaktivace",
   "confirm": "Potvrdit",
   "confirming": "Potvrzování",

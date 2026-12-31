@@ -260,6 +260,7 @@
   "workspace_name": "workspace-name",
   "deactivate_your_account": "Deactivate your account",
   "deactivate_your_account_description": "Once deactivated, you can't be assigned work items and be billed for your workspace. To reactivate your account, you will need an invite to a workspace at this email address.",
+  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
   "deactivating": "Deactivating",
   "confirm": "Confirm",
   "confirming": "Confirming",
