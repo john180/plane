@@ -146,8 +146,15 @@ class APITokenLogMiddleware:
         }
         return str(redacted)
 
+    def _extract_request_header(self, request, header_name: str):
+        target_name = header_name.lower()
+        for name, value in request.headers.items():
+            if name.lower() == target_name:
+                return value
+        return None
+
     def process_request(self, request, response, request_body):
-        header_value = request.headers.get("X-Api-Key")
+        header_value = self._extract_request_header(request, "X-Api-Key")
 
         # Only log requests that authenticated with an API key (marked by APIKeyAuthentication)
         if not header_value or not getattr(request, "api_key_authenticated", False):
