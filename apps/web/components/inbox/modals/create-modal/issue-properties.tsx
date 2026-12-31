@@ -120,7 +120,7 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
         value={getDate(data?.target_date) ?? null}
         onChange={(date) => handleData("target_date", date ? renderFormattedPayloadDate(date) : "")}
         minDate={minDate ?? undefined}
-        placeholder={t("common.due_date")}
+        placeholder={t("due_date")}
         icon={<CalendarOutline />}
         weekStartsOn={userProfile?.start_of_the_week}
         clearable

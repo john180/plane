@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { i18nInstance, setLanguage } from "./index";
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
+const REPO_ROOT = path.resolve(__dirname, "../../../..");
 
 function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
   const result: Record<string, string> = {};
@@ -157,5 +158,144 @@ describe("i18n missing keys & locale parity regression", () => {
     await setLanguage("zh-CN");
     expect(i18nInstance.t("issue.layouts.calendar.label" as never)).toBe("日历");
     expect(i18nInstance.t("issue.layouts.gantt.label" as never)).toBe("时间线");
+  });
+
+  it("resolves every dynamic EAuthenticationErrorCodes entry from authentication.helper.tsx in en and zh-CN", async () => {
+    const authHelperPath = path.join(REPO_ROOT, "apps/web/helpers/authentication.helper.tsx");
+    const source = fs.readFileSync(authHelperPath, "utf-8");
+
+    const enumMatch = source.match(/export enum EAuthenticationErrorCodes \{([\s\S]*?)\n\}/);
+    expect(enumMatch, "failed to locate EAuthenticationErrorCodes enum").toBeTruthy();
+
+    const codes = Array.from(enumMatch![1].matchAll(/=\s*"(\d+)"/g)).map((m) => m[1]);
+    expect(codes.length).toBeGreaterThanOrEqual(50);
+
+    // Linked error codes render prefix / link / suffix keys instead of a single .message string
+    const linkedCodes = new Set(["5030", "5060", "5180", "5185"]);
+
+    const verifyAuthErrorsForLocale = (locale: "en" | "zh-CN") => {
+      for (const code of codes) {
+        const titleKey = `auth.errors.${code}.title`;
+        const title = i18nInstance.t(titleKey as never);
+        expect(typeof title, `${locale} ${titleKey} must resolve to string`).toBe("string");
+        expect(title, `${locale} ${titleKey} fell back to raw key`).not.toBe(titleKey);
+        expect(title, `${locale} ${titleKey} rendered empty`).toBeTruthy();
+
+        if (linkedCodes.has(code)) {
+          for (const part of ["prefix", "link", "suffix"] as const) {
+            const partKey = `auth.errors.${code}.message.${part}`;
+            const rendered = i18nInstance.t(partKey as never);
+            expect(typeof rendered, `${locale} ${partKey} must resolve to string`).toBe("string");
+            expect(rendered, `${locale} ${partKey} fell back to raw key`).not.toBe(partKey);
+          }
+        } else if (code === "5066") {
+          const rendered = i18nInstance.t("auth.common.password.errors.too_many_wrong" as never);
+          expect(rendered).not.toBe("auth.common.password.errors.too_many_wrong");
+          expect(rendered).toBeTruthy();
+        } else {
+          const msgKey = `auth.errors.${code}.message`;
+          const rendered =
+            code === "5019"
+              ? i18nInstance.t(msgKey as never, { contact: "admin" } as never)
+              : i18nInstance.t(msgKey as never);
+          expect(typeof rendered, `${locale} ${msgKey} must resolve to string`).toBe("string");
+          expect(rendered, `${locale} ${msgKey} fell back to raw key`).not.toBe(msgKey);
+          expect(rendered, `${locale} ${msgKey} rendered empty`).toBeTruthy();
+        }
+      }
+    };
+
+    await setLanguage("en");
+    verifyAuthErrorsForLocale("en");
+    await setLanguage("zh-CN");
+    verifyAuthErrorsForLocale("zh-CN");
+  });
+
+  it("resolves all layout keys from packages/constants and cycle/module mobile headers as strings", async () => {
+    const layoutSource = fs.readFileSync(path.join(REPO_ROOT, "packages/constants/src/issue/layout.ts"), "utf-8");
+    const layoutKeys = Array.from(
+      layoutSource.matchAll(/(?:i18n_title|i18n_label|titleTranslationKey):\s*"([^"]+)"/g)
+    ).map((m) => m[1]);
+    expect(layoutKeys.length).toBeGreaterThanOrEqual(10);
+
+    const mobileHeaderFiles = [
+      "apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/cycles/(detail)/mobile-header.tsx",
+      "apps/web/app/(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/modules/(detail)/mobile-header.tsx",
+    ];
+    for (const relPath of mobileHeaderFiles) {
+      const content = fs.readFileSync(path.join(REPO_ROOT, relPath), "utf-8");
+      for (const m of content.matchAll(/\b(?:label|i18n_label|i18n_title):\s*"(issue\.layouts\.[^"]+)"/g)) {
+        layoutKeys.push(m[1]);
+      }
+      // Ensure raw object keys are never referenced as leaf labels
+      expect(content).not.toMatch(/["']issue\.layouts\.(?:calendar|gantt)["']/);
+    }
+
+    const verifyLayoutKeysForLocale = (locale: "en" | "zh-CN") => {
+      for (const key of layoutKeys) {
+        const rendered = i18nInstance.t(key as never);
+        expect(typeof rendered, `${locale} ${key} should be string`).toBe("string");
+        expect(rendered, `${locale} ${key} fell back to raw key`).not.toBe(key);
+        expect(rendered, `${locale} ${key} rendered as object`).not.toContain("[object Object]");
+        expect(rendered, `${locale} ${key} rendered empty`).toBeTruthy();
+      }
+    };
+
+    await setLanguage("en");
+    verifyLayoutKeysForLocale("en");
+    await setLanguage("zh-CN");
+    verifyLayoutKeysForLocale("zh-CN");
+  });
+
+  it("resolves all static t() translation keys in reviewed web components and keeps settings/projects free of plane.so", async () => {
+    const reviewedComponents = [
+      "apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/page.tsx",
+      "apps/web/components/account/auth-forms/auth-header.tsx",
+      "apps/web/components/account/auth-forms/reset-password.tsx",
+      "apps/web/components/issues/issue-layouts/kanban/default.tsx",
+      "apps/web/components/issues/issue-layouts/kanban/swimlanes.tsx",
+      "apps/web/components/issues/issue-layouts/list/default.tsx",
+      "apps/web/components/issues/issue-detail-widgets/sub-issues/issues-list/root.tsx",
+      "apps/web/components/issues/issue-detail/issue-activity/root.tsx",
+      "apps/web/components/modules/links/list-item.tsx",
+      "apps/web/components/cycles/transfer-issues.tsx",
+      "apps/web/components/cycles/transfer-issues-modal.tsx",
+      "apps/web/components/onboarding/steps/role/root.tsx",
+      "apps/web/components/onboarding/steps/usecase/root.tsx",
+      "apps/web/components/onboarding/steps/workspace/create.tsx",
+      "apps/web/components/inbox/content/inbox-issue-header.tsx",
+      "apps/web/components/inbox/content/issue-properties.tsx",
+    ];
+
+    // Guard against external plane.so link regression in settings/projects
+    const projectsSettingsSource = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/web/app/(all)/[workspaceSlug]/(settings)/settings/projects/page.tsx"),
+      "utf-8"
+    );
+    expect(projectsSettingsSource).not.toContain("plane.so");
+
+    const discoveredKeys: { file: string; key: string }[] = [];
+    for (const relPath of reviewedComponents) {
+      const content = fs.readFileSync(path.join(REPO_ROOT, relPath), "utf-8");
+      for (const m of content.matchAll(/(?:^|[^\w.])t\(\s*["']([a-z0-9_.-]+)["']\s*(?:,|\))/gm)) {
+        discoveredKeys.push({ file: relPath, key: m[1] });
+      }
+    }
+    expect(discoveredKeys.length).toBeGreaterThanOrEqual(30);
+
+    const verifyComponentKeysForLocale = (locale: "en" | "zh-CN") => {
+      for (const { file, key } of discoveredKeys) {
+        const rendered = i18nInstance.t(key as never, { count: 2, entity: "items", name: "test" } as never);
+        expect(typeof rendered, `${locale} ${file} -> ${key} must be string`).toBe("string");
+        expect(rendered, `${locale} ${file} -> t("${key}") fell back to raw key`).not.toBe(key);
+        expect(rendered, `${locale} ${file} -> t("${key}") rendered object`).not.toContain("[object Object]");
+        expect(rendered, `${locale} ${file} -> t("${key}") rendered empty`).toBeTruthy();
+      }
+    };
+
+    await setLanguage("en");
+    verifyComponentKeysForLocale("en");
+    await setLanguage("zh-CN");
+    verifyComponentKeysForLocale("zh-CN");
   });
 });

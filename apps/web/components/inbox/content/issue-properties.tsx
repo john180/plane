@@ -71,7 +71,7 @@ export const InboxIssueContentProperties = observer(function InboxIssueContentPr
         <div className={`divide-y-2 divide-subtle-1 ${!isEditable ? "opacity-60" : ""}`}>
           <div className="flex flex-col gap-3">
             {/* Intake State */}
-            <SidebarPropertyListItem icon={StateOutline} label="State">
+            <SidebarPropertyListItem icon={StateOutline} label={t("common.state")}>
               {issue?.state_id &&
                 (isIntakeAccepted ? (
                   <StateSelect
@@ -93,7 +93,7 @@ export const InboxIssueContentProperties = observer(function InboxIssueContentPr
                 ))}
             </SidebarPropertyListItem>
             {/* Assignee */}
-            <SidebarPropertyListItem icon={MembersOutline} label="Assignees">
+            <SidebarPropertyListItem icon={MembersOutline} label={t("common.assignees")}>
               <MemberSelect
                 value={issue?.assignee_ids ?? []}
                 onChange={(val) => {
@@ -109,7 +109,7 @@ export const InboxIssueContentProperties = observer(function InboxIssueContentPr
               />
             </SidebarPropertyListItem>
             {/* Priority */}
-            <SidebarPropertyListItem icon={PriorityOutline} label="Priority">
+            <SidebarPropertyListItem icon={PriorityOutline} label={t("common.priority")}>
               <PrioritySelect
                 value={issue?.priority}
                 onChange={(val) => {
@@ -125,7 +125,7 @@ export const InboxIssueContentProperties = observer(function InboxIssueContentPr
         <div className={`mt-3 divide-y-2 divide-subtle-1 ${!isEditable ? "opacity-60" : ""}`}>
           <div className="flex flex-col gap-3">
             {/* Due Date */}
-            <SidebarPropertyListItem icon={DueDateOutline} label={t("common.due_date")}>
+            <SidebarPropertyListItem icon={DueDateOutline} label={t("due_date")}>
               <DateSelect
                 placeholder={t("inbox_issue.actions.add_due_date")}
                 value={getDate(issue.target_date) ?? null}
@@ -144,7 +144,7 @@ export const InboxIssueContentProperties = observer(function InboxIssueContentPr
               />
             </SidebarPropertyListItem>
             {/* Labels */}
-            <SidebarPropertyListItem icon={LabelsOutline} label="Labels">
+            <SidebarPropertyListItem icon={LabelsOutline} label={t("common.labels")}>
               {issue?.id && (
                 <IssueLabel
                   workspaceSlug={workspaceSlug}
