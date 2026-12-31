@@ -1,0 +1,158 @@
+name: Preview Tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - "preview"
+    types:
+      - "opened"
+      - "synchronize"
+      - "reopened"
+      - "ready_for_review"
+  push:
+    branches:
+      - "preview"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  vitest-tests:
+    name: Frontend Vitest Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    env:
+      NODE_OPTIONS: "--max-old-space-size=4096"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22.18.0"
+
+      - name: Enable Corepack and pnpm
+        run: corepack enable pnpm
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Vitest suites
+        run: pnpm test
+
+  pytest-tests:
+    name: Backend Pytest Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    services:
+      postgres:
+        image: postgres:15.7-alpine
+        env:
+          POSTGRES_USER: plane_test
+          POSTGRES_PASSWORD: plane_test_ephemeral_pw
+          POSTGRES_DB: plane_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U plane_test -d plane_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12.x"
+          cache: "pip"
+          cache-dependency-path: "apps/api/requirements/*.txt"
+
+      - name: Ensure PostgreSQL client headers
+        run: |
+          if ! command -v pg_config >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq libpq-dev
+          fi
+
+      - name: Install API test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r apps/api/requirements/test.txt
+
+      - name: Mask ephemeral test credentials
+        shell: bash
+        env:
+          POSTGRES_PASSWORD: plane_test_ephemeral_pw
+          DATABASE_URL: postgresql://plane_test:plane_test_ephemeral_pw@127.0.0.1:5432/plane_test
+          AWS_SECRET_ACCESS_KEY: test-ephemeral-secret-key
+          LIVE_SERVER_SECRET_KEY: test-ephemeral-live-secret
+        run: |
+          echo "::add-mask::${POSTGRES_PASSWORD}"
+          echo "::add-mask::${DATABASE_URL}"
+          echo "::add-mask::${AWS_SECRET_ACCESS_KEY}"
+          echo "::add-mask::${LIVE_SERVER_SECRET_KEY}"
+
+      - name: Prepare static root for Django tests
+        working-directory: apps/api
+        run: mkdir -p plane/static-assets/collected-static
+
+      - name: Run pytest suite
+        working-directory: apps/api
+        env:
+          DJANGO_SETTINGS_MODULE: plane.settings.test
+          POSTGRES_HOST: 127.0.0.1
+          POSTGRES_PORT: "5432"
+          POSTGRES_USER: plane_test
+          POSTGRES_PASSWORD: plane_test_ephemeral_pw
+          POSTGRES_DB: plane_test
+          DATABASE_URL: postgresql://plane_test:plane_test_ephemeral_pw@127.0.0.1:5432/plane_test
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: "6379"
+          REDIS_URL: redis://127.0.0.1:6379/0
+          AMQP_URL: redis://127.0.0.1:6379/1
+          WEB_URL: http://localhost:8000
+          APP_BASE_URL: http://localhost:3000
+          ADMIN_BASE_URL: http://localhost:3001
+          SPACE_BASE_URL: http://localhost:3002
+          LIVE_BASE_URL: http://localhost:3100
+          EMAIL_HOST: test-smtp.invalid
+          AWS_ACCESS_KEY_ID: test-ephemeral-access-key
+          AWS_SECRET_ACCESS_KEY: test-ephemeral-secret-key
+          AWS_S3_BUCKET_NAME: test-uploads
+          LIVE_SERVER_SECRET_KEY: test-ephemeral-live-secret
+        run: python -m pytest --tb=short
