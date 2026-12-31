@@ -10,12 +10,19 @@ from pathlib import Path
 import pytest
 
 
-REPO_ROOT = Path(__file__).resolve().parents[5]
-LOCAL_AIO_DIR = REPO_ROOT / "deployments" / "local-aio"
+def _find_repo_root() -> Path | None:
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "deployments" / "local-aio").is_dir() and (parent / "apps" / "api").is_dir():
+            return parent
+    return None
+
+
+REPO_ROOT = _find_repo_root()
+LOCAL_AIO_DIR = REPO_ROOT / "deployments" / "local-aio" if REPO_ROOT is not None else None
 
 
 def _require_local_aio_dir() -> Path:
-    if not LOCAL_AIO_DIR.is_dir():
+    if LOCAL_AIO_DIR is None or not LOCAL_AIO_DIR.is_dir():
         pytest.skip("deployments/local-aio is outside the mounted test directory")
     return LOCAL_AIO_DIR
 

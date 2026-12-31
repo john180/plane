@@ -37,11 +37,6 @@ def _get_website_url() -> str | None:
     return os.getenv("PLANE_MCP_WEBSITE_URL", "").strip() or None
 
 
-MCP_ICON_URL = os.getenv("PLANE_MCP_ICON_URL", "").strip()
-MCP_WEBSITE_URL = _get_website_url()
-ICONS = _get_icons()
-
-
 def _configured(mcp: FastMCP) -> FastMCP:
     """The middleware stack and tools every transport shares."""
     mcp.add_middleware(PlaneLoggingMiddleware(include_payloads=LOG_PAYLOADS))
