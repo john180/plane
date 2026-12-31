@@ -182,6 +182,7 @@
       "upload_image": "上傳頭像",
       "change_image": "更換頭像",
       "name": {
+        "label": "姓名",
         "placeholder": "輸入您的全名",
         "errors": {
           "required": "請輸入姓名",

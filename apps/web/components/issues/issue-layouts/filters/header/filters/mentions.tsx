@@ -5,6 +5,7 @@
  */
 
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 // components
 import { MemberFilterSubmenu } from "@/components/common/filters/member-filter-submenu";
 
@@ -16,10 +17,11 @@ type Props = {
 
 export const FilterMentions = observer(function FilterMentions(props: Props) {
   const { appliedFilters, handleUpdate, memberIds } = props;
+  const { t } = useTranslation();
 
   return (
     <MemberFilterSubmenu
-      label="Mentions"
+      label={t("mentions")}
       memberIds={memberIds}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}

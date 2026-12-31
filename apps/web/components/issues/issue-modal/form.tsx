@@ -456,7 +456,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                     } else {
                       setToast({
                         type: "error",
-                        title: "Error!",
+                        title: t("common.error.label"),
                         message: t("issue.editor.still_processing"),
                       });
                     }

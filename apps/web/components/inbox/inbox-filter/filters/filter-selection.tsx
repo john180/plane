@@ -32,7 +32,7 @@ export const InboxIssueFilterSelection = observer(function InboxIssueFilterSelec
       {/* Priority */}
       <FilterPriority />
       {/* assignees */}
-      <FilterMember filterKey="assignees" label="Assignees" memberIds={projectMemberIds ?? []} />
+      <FilterMember filterKey="assignees" label={t("common.assignees")} memberIds={projectMemberIds ?? []} />
       {/* Created By */}
       <FilterMember filterKey="created_by" label={t("common.created_by")} memberIds={projectMemberIds ?? []} />
       {/* Labels */}

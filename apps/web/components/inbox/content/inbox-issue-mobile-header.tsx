@@ -180,7 +180,7 @@ export const InboxIssueActionsMobileHeader = observer(function InboxIssueActions
                     handleActionWithPermission(
                       isProjectAdmin,
                       handleIssueSnoozeAction,
-                      "Only project admins can snooze/Un-snooze work items"
+                      t("inbox_issue.errors.snooze_permission")
                     )
                   }
                 />
@@ -193,7 +193,7 @@ export const InboxIssueActionsMobileHeader = observer(function InboxIssueActions
                     handleActionWithPermission(
                       isProjectAdmin,
                       () => setSelectDuplicateIssue(true),
-                      "Only project admins can mark work items as duplicate"
+                      t("inbox_issue.errors.duplicate_permission")
                     )
                   }
                 />
@@ -207,7 +207,7 @@ export const InboxIssueActionsMobileHeader = observer(function InboxIssueActions
                     handleActionWithPermission(
                       isProjectAdmin,
                       () => setAcceptIssueModal(true),
-                      "Only project admins can accept work items"
+                      t("inbox_issue.errors.accept_permission")
                     )
                   }
                 />
@@ -220,7 +220,7 @@ export const InboxIssueActionsMobileHeader = observer(function InboxIssueActions
                     handleActionWithPermission(
                       isProjectAdmin,
                       () => setDeclineIssueModal(true),
-                      "Only project admins can deny work items"
+                      t("inbox_issue.errors.decline_permission")
                     )
                   }
                 />
@@ -229,7 +229,7 @@ export const InboxIssueActionsMobileHeader = observer(function InboxIssueActions
                 <MenuItem
                   variant="danger"
                   icon={<Icon icon={DeleteOutline} />}
-                  label="Delete"
+                  label={t("inbox_issue.actions.delete")}
                   onClick={() => setDeleteIssueModal(true)}
                 />
               )}

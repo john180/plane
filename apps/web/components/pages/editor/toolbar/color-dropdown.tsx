@@ -35,8 +35,8 @@ export const ColorDropdown = memo(function ColorDropdown(props: Props) {
   return (
     <Popover>
       {/* Propel's ToolbarMenuTrigger only wraps a Menu; this is its Popover twin until Propel ships one */}
-      <PopoverTrigger render={<ToolbarMenuTriggerButton aria-label="Color" />}>
-        <ToolbarMenuTriggerLabel>Color</ToolbarMenuTriggerLabel>
+      <PopoverTrigger render={<ToolbarMenuTriggerButton aria-label={t("editor.color.label")} />}>
+        <ToolbarMenuTriggerLabel>{t("editor.color.label")}</ToolbarMenuTriggerLabel>
         <span className="inline-flex transition-transform duration-200 group-data-popup-open:rotate-180">
           <Icon icon={ChevronDownOutline} tint="secondary" />
         </span>

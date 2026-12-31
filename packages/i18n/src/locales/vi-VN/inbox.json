@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Chỉ quản trị viên dự án mới có thể tạm hoãn/hủy tạm hoãn mục công việc",
+      "duplicate_permission": "Chỉ quản trị viên dự án mới có thể đánh dấu mục công việc là trùng lặp",
       "accept_permission": "Chỉ quản trị viên dự án mới có thể chấp nhận mục công việc",
       "decline_permission": "Chỉ quản trị viên dự án mới có thể từ chối mục công việc",
       "permission_denied": "Permission denied"

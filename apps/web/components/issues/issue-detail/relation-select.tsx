@@ -57,7 +57,7 @@ export const IssueRelationSelect = observer(function IssueRelationSelect(props: 
     if (data.length === 0) {
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("common.error.label"),
         message: t("issue.relation.select_at_least_one"),
       });
       return;

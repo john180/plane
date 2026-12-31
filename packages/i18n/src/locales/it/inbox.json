@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Solo gli amministratori del progetto possono snoozare/non snoozare gli elementi di lavoro",
+      "duplicate_permission": "Solo gli amministratori del progetto possono contrassegnare gli elementi di lavoro come duplicati",
       "accept_permission": "Solo gli amministratori del progetto possono accettare gli elementi di lavoro",
       "decline_permission": "Solo gli amministratori del progetto possono rifiutare gli elementi di lavoro",
       "permission_denied": "Permission denied"

@@ -182,6 +182,7 @@
       "upload_image": "Ladda upp bild",
       "change_image": "Byt bild",
       "name": {
+        "label": "Namn",
         "placeholder": "Ange ditt fullständiga namn",
         "errors": {
           "required": "Namn krävs",

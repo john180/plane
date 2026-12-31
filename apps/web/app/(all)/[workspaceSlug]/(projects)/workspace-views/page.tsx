@@ -41,7 +41,7 @@ function WorkspaceViewsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("common.search.label")}
-              aria-label="Search"
+              aria-label={t("common.search.label")}
             />
           </InputGroup>
         </div>

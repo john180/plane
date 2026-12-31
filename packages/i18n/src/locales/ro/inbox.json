@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Doar administratorii proiectului pot amâna/dezactiva amânarea activităților",
+      "duplicate_permission": "Doar administratorii proiectului pot marca activitățile ca duplicate",
       "accept_permission": "Doar administratorii proiectului pot accepta activități",
       "decline_permission": "Doar administratorii proiectului pot respinge activități",
       "permission_denied": "Permission denied"

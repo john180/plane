@@ -24,6 +24,8 @@ const getCycleStatus = (status: TCycleGroups | undefined) =>
 
 export const FilterCycle = observer(function FilterCycle(props: Props) {
   const { appliedFilters, handleUpdate } = props;
+  // i18n
+  const { t } = useTranslation();
   // router
   const { projectId } = useParams();
   // store hooks
@@ -47,6 +49,12 @@ export const FilterCycle = observer(function FilterCycle(props: Props) {
   });
 
   return (
-    <FilterSubmenu label="Cycle" options={options} appliedFilters={appliedFilters} onToggle={handleUpdate} searchable />
+    <FilterSubmenu
+      label={t("common.cycle")}
+      options={options}
+      appliedFilters={appliedFilters}
+      onToggle={handleUpdate}
+      searchable
+    />
   );
 });

@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "只有项目管理员可以暂停/取消暂停工作项",
+      "duplicate_permission": "只有项目管理员可以将工作项标记为重复",
       "accept_permission": "只有项目管理员可以接受工作项",
       "decline_permission": "只有项目管理员可以拒绝工作项",
       "permission_denied": "权限不足"

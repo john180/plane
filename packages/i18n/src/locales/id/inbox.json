@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Hanya admin proyek yang bisa menunda/menghapus penundaan item kerja",
+      "duplicate_permission": "Hanya admin proyek yang bisa menandai item kerja sebagai duplikat",
       "accept_permission": "Hanya admin proyek yang bisa menerima item kerja",
       "decline_permission": "Hanya admin proyek yang bisa menolak item kerja",
       "permission_denied": "Permission denied"

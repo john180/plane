@@ -182,6 +182,7 @@
       "upload_image": "Afbeelding uploaden",
       "change_image": "Afbeelding wijzigen",
       "name": {
+        "label": "Naam",
         "placeholder": "Voer je volledige naam in",
         "errors": {
           "required": "Naam is vereist",

@@ -82,13 +82,13 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
 
       setToast({
         type: "success",
-        title: "Success!",
+        title: t("common.success"),
         message: t("issue.add.cycle.success", { count: issues.length }),
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("common.error.label"),
         message: t("issue.add.cycle.failed"),
       });
     }

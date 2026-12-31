@@ -297,12 +297,12 @@ export function ExportPageModal(props: Props) {
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={handleClose} />
           <Button
             variant="primary"
             size="md"
             stretch="auto"
-            label={isExporting ? t("page_export.exporting") : "Export"}
+            label={isExporting ? t("page_export.exporting") : t("export")}
             loading={isExporting}
             onClick={handleExport}
           />

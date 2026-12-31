@@ -223,7 +223,7 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
                 size="xl"
                 orientation="vertical"
                 type="text"
-                label="Name"
+                label={t("onboarding.profile.name.label")}
                 required
                 value={value}
                 onChange={(e) => onChange(e.target.value)}

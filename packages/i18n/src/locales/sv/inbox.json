@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Endast projektadministratörer kan skjuta upp eller ångra uppskjutning av arbetsuppgifter",
+      "duplicate_permission": "Endast projektadministratörer kan markera arbetsuppgifter som dubbletter",
       "accept_permission": "Endast projektadministratörer kan godkänna arbetsuppgifter",
       "decline_permission": "Endast projektadministratörer kan avvisa arbetsuppgifter",
       "permission_denied": "Åtkomst nekad"

@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Seuls les administrateurs du projet peuvent reporter/annuler le report des éléments de travail",
+      "duplicate_permission": "Seuls les administrateurs du projet peuvent marquer les éléments de travail comme doublons",
       "accept_permission": "Seuls les administrateurs du projet peuvent accepter les éléments de travail",
       "decline_permission": "Seuls les administrateurs du projet peuvent refuser les éléments de travail",
       "permission_denied": "Permission denied"

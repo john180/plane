@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Pouze správci projektu mohou odkládat/zrušit odložení pracovních položek",
+      "duplicate_permission": "Pouze správci projektu mohou označovat pracovní položky jako duplicitní",
       "accept_permission": "Pouze správci projektu mohou přijímat pracovní položky",
       "decline_permission": "Pouze správci projektu mohou odmítnout pracovní položky",
       "permission_denied": "Permission denied"

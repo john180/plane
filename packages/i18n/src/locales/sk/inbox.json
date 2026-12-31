@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Iba správcovia projektu môžu odkladať/zrušiť odloženie pracovných položiek",
+      "duplicate_permission": "Iba správcovia projektu môžu označovať pracovné položky ako duplicitné",
       "accept_permission": "Iba správcovia projektu môžu prijímať pracovné položky",
       "decline_permission": "Iba správcovia projektu môžu odmietnuť pracovné položky",
       "permission_denied": "Permission denied"

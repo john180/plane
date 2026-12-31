@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "プロジェクト管理者のみが作業項目をスヌーズ/スヌーズ解除できます",
+      "duplicate_permission": "プロジェクト管理者のみが作業項目を重複としてマークできます",
       "accept_permission": "プロジェクト管理者のみが作業項目を承認できます",
       "decline_permission": "プロジェクト管理者のみが作業項目を却下できます",
       "permission_denied": "Permission denied"

@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Tylko administratorzy projektu mogą odkładać/odkładać ponownie elementy pracy",
+      "duplicate_permission": "Tylko administratorzy projektu mogą oznaczać elementy pracy jako duplikaty",
       "accept_permission": "Tylko administratorzy projektu mogą akceptować elementy pracy",
       "decline_permission": "Tylko administratorzy projektu mogą odrzucać elementy pracy",
       "permission_denied": "Permission denied"

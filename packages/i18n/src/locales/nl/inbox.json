@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Alleen projectbeheerders kunnen werkitems uitstellen of het uitstel opheffen",
+      "duplicate_permission": "Alleen projectbeheerders kunnen werkitems als duplicaat markeren",
       "accept_permission": "Alleen projectbeheerders kunnen werkitems accepteren",
       "decline_permission": "Alleen projectbeheerders kunnen werkitems weigeren",
       "permission_denied": "Toegang geweigerd"

@@ -21,6 +21,7 @@ type Props = {
 export const FilterState = observer(function FilterState(props: Props) {
   const { states } = props;
   // hooks
+  const { t } = useTranslation();
   const { inboxFilters, handleInboxIssueFilters } = useProjectInbox();
   // derived values
   const filterValue = inboxFilters?.state || [];
@@ -37,6 +38,12 @@ export const FilterState = observer(function FilterState(props: Props) {
     );
 
   return (
-    <FilterSubmenu label="State" options={options} appliedFilters={filterValue} onToggle={handleToggle} searchable />
+    <FilterSubmenu
+      label={t("common.state")}
+      options={options}
+      appliedFilters={filterValue}
+      onToggle={handleToggle}
+      searchable
+    />
   );
 });

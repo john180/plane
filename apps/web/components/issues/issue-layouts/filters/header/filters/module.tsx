@@ -20,6 +20,8 @@ type Props = {
 
 export const FilterModule = observer(function FilterModule(props: Props) {
   const { appliedFilters, handleUpdate } = props;
+  // i18n
+  const { t } = useTranslation();
   // router
   const { projectId } = useParams();
   // store hooks
@@ -40,7 +42,7 @@ export const FilterModule = observer(function FilterModule(props: Props) {
 
   return (
     <FilterSubmenu
-      label="Module"
+      label={t("common.module")}
       options={options}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}

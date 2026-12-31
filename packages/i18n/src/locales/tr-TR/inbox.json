@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Yalnızca proje yöneticileri iş öğelerini erteleyebilir/ertelemeyi kaldırabilir",
+      "duplicate_permission": "Yalnızca proje yöneticileri iş öğelerini yinelenen olarak işaretleyebilir",
       "accept_permission": "Yalnızca proje yöneticileri iş öğelerini kabul edebilir",
       "decline_permission": "Yalnızca proje yöneticileri iş öğelerini reddedebilir",
       "permission_denied": "Permission denied"

@@ -20,6 +20,7 @@ type Props = {
 
 export const FilterState = observer(function FilterState(props: Props) {
   const { appliedFilters, handleUpdate, states } = props;
+  const { t } = useTranslation();
   // derived values
   const options = (states ?? []).map((state) => ({
     value: state.id,
@@ -28,6 +29,12 @@ export const FilterState = observer(function FilterState(props: Props) {
   }));
 
   return (
-    <FilterSubmenu label="State" options={options} appliedFilters={appliedFilters} onToggle={handleUpdate} searchable />
+    <FilterSubmenu
+      label={t("common.state")}
+      options={options}
+      appliedFilters={appliedFilters}
+      onToggle={handleUpdate}
+      searchable
+    />
   );
 });

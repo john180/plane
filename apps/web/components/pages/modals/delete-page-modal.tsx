@@ -65,7 +65,7 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("common.error.label"),
         message: t("page_delete_modal.toasts.error"),
       });
     } finally {

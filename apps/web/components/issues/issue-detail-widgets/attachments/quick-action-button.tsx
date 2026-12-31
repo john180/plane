@@ -68,7 +68,7 @@ export const IssueAttachmentActionButton = observer(function IssueAttachmentActi
           .catch(() => {
             setToast({
               type: "error",
-              title: "Error!",
+              title: t("common.error.label"),
               message: t("issue.attachment.toasts.attach.error_message"),
             });
           })
@@ -82,7 +82,7 @@ export const IssueAttachmentActionButton = observer(function IssueAttachmentActi
 
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("common.error.label"),
         message:
           totalAttachedFiles > 1
             ? t("issue.attachment.toasts.attach.single_file_only")

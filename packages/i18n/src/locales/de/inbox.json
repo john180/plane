@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Nur Projektadministratoren können Arbeitselemente verschieben/wiederherstellen",
+      "duplicate_permission": "Nur Projektadministratoren können Arbeitselemente als Duplikat markieren",
       "accept_permission": "Nur Projektadministratoren können Arbeitselemente annehmen",
       "decline_permission": "Nur Projektadministratoren können Arbeitselemente ablehnen",
       "permission_denied": "Permission denied"

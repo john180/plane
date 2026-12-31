@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import type { TInboxIssueFilterMemberKeys } from "@plane/types";
 // components
 import { MemberFilterSubmenu } from "@/components/common/filters/member-filter-submenu";
@@ -19,8 +20,9 @@ type Props = {
 };
 
 export const FilterMember = observer(function FilterMember(props: Props) {
-  const { filterKey, label = "Members", memberIds } = props;
+  const { filterKey, label, memberIds } = props;
   // hooks
+  const { t } = useTranslation();
   const { inboxFilters, handleInboxIssueFilters } = useProjectInbox();
   // derived values
   const filterValue = inboxFilters?.[filterKey] || [];
@@ -32,6 +34,11 @@ export const FilterMember = observer(function FilterMember(props: Props) {
     );
 
   return (
-    <MemberFilterSubmenu label={label} memberIds={memberIds} appliedFilters={filterValue} onToggle={handleToggle} />
+    <MemberFilterSubmenu
+      label={label ?? t("common.members")}
+      memberIds={memberIds}
+      appliedFilters={filterValue}
+      onToggle={handleToggle}
+    />
   );
 });

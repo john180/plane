@@ -41,6 +41,7 @@
     },
     "errors": {
       "snooze_permission": "Solo los administradores del proyecto pueden posponer/desposponer elementos de trabajo",
+      "duplicate_permission": "Solo los administradores del proyecto pueden marcar elementos de trabajo como duplicados",
       "accept_permission": "Solo los administradores del proyecto pueden aceptar elementos de trabajo",
       "decline_permission": "Solo los administradores del proyecto pueden rechazar elementos de trabajo",
       "permission_denied": "Permission denied"

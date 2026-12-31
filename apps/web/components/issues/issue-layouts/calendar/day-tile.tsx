@@ -95,7 +95,7 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
       if (diffInDays < 0) {
         setToast({
           type: "error",
-          title: "Error!",
+          title: t("common.error.label"),
           message: t("issue.layouts.calendar.due_before_start"),
         });
         return false;
