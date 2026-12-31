@@ -76,11 +76,13 @@
       "list": "Lista",
       "kanban": "Tavla",
       "calendar": {
+        "label": "Kalender",
         "action_failed": "Kunde inte utföra åtgärden",
         "due_before_start": "Förfallodatum kan inte vara före arbetsobjektets startdatum."
       },
       "spreadsheet": "Tabell",
       "gantt": {
+        "label": "Tidslinje",
         "update_dates_error": "Fel vid uppdatering av arbetsobjektets datum. Försök igen senare."
       },
       "title": {

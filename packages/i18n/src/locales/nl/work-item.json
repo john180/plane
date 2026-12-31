@@ -76,11 +76,13 @@
       "list": "Lijst",
       "kanban": "Bord",
       "calendar": {
+        "label": "Agenda",
         "action_failed": "Kan deze actie niet uitvoeren",
         "due_before_start": "De vervaldatum kan niet vóór de startdatum van het werkitem liggen."
       },
       "spreadsheet": "Tabel",
       "gantt": {
+        "label": "Tijdlijn",
         "update_dates_error": "Fout bij het bijwerken van de datums van het werkitem. Probeer het later opnieuw."
       },
       "title": {

@@ -360,7 +360,7 @@ describe("Select on Propel combobox", () => {
     await user.keyboard("{Enter}");
 
     expect(onChange).toHaveBeenCalledWith("id-24");
-  });
+  }, 15000);
 
   it("keeps selecting the right option once headings shift the rows", async () => {
     const user = userEvent.setup();

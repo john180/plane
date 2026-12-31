@@ -27,7 +27,7 @@ function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string
 function loadLocaleFlat(locale: string): Record<string, string> {
   const dir = path.join(LOCALES_DIR, locale);
   const flat: Record<string, string> = {};
-  for (const file of fs.readdirSync(dir).sort()) {
+  for (const file of fs.readdirSync(dir).toSorted()) {
     if (!file.endsWith(".json")) continue;
     const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8")) as Record<string, unknown>;
     Object.assign(flat, flattenObject(raw));
@@ -41,7 +41,7 @@ describe("i18n missing keys & locale parity regression", () => {
   const allLocales = fs
     .readdirSync(LOCALES_DIR)
     .filter((entry) => fs.statSync(path.join(LOCALES_DIR, entry)).isDirectory())
-    .sort();
+    .toSorted();
 
   it("includes all 9 previously missing or remapped keys in en and zh-CN", async () => {
     const requiredKeys = [
@@ -74,9 +74,9 @@ describe("i18n missing keys & locale parity regression", () => {
   });
 
   it("keeps all 23 locales in 100% key parity with en", () => {
-    const enKeys = Object.keys(enFlat).sort();
+    const enKeys = Object.keys(enFlat).toSorted();
     for (const locale of allLocales) {
-      const localeKeys = Object.keys(loadLocaleFlat(locale)).sort();
+      const localeKeys = Object.keys(loadLocaleFlat(locale)).toSorted();
       expect(localeKeys, `key mismatch in locale ${locale}`).toEqual(enKeys);
     }
   });
@@ -100,11 +100,15 @@ describe("i18n missing keys & locale parity regression", () => {
     }
   });
 
-  it("preserves dynamic auth.errors.* keys and default fallback entries", () => {
+  it("preserves dynamic auth.errors.* keys and default fallback entries", async () => {
     const dynamicErrorKeys = [
       "auth.errors.5000.title",
       "auth.errors.5000.message",
+      "auth.errors.5017.title",
+      "auth.errors.5017.message",
       "auth.errors.5019.message",
+      "auth.errors.5066.title",
+      "auth.common.password.errors.too_many_wrong",
       "auth.errors.5900.message",
       "auth.errors.contact.administrator",
       "auth.errors.default.title",
@@ -112,8 +116,46 @@ describe("i18n missing keys & locale parity regression", () => {
     ];
 
     for (const key of dynamicErrorKeys) {
-      expect(enFlat[key]).toBeTruthy();
-      expect(zhFlat[key]).toBeTruthy();
+      expect(enFlat[key], `en missing ${key}`).toBeTruthy();
+      expect(zhFlat[key], `zh-CN missing ${key}`).toBeTruthy();
     }
+
+    // 5066 uses auth.common.password.errors.too_many_wrong for its body message
+    expect(enFlat["auth.errors.5066.message"]).toBeUndefined();
+    expect(zhFlat["auth.errors.5066.message"]).toBeUndefined();
+
+    await setLanguage("zh-CN");
+    for (const key of [
+      "auth.errors.5017.title",
+      "auth.errors.5017.message",
+      "auth.errors.5066.title",
+      "auth.common.password.errors.too_many_wrong",
+    ]) {
+      const rendered = i18nInstance.t(key as never);
+      expect(rendered, `t("${key}") fell back to raw key`).not.toBe(key);
+      expect(rendered, `t("${key}") rendered empty`).toBeTruthy();
+    }
+  });
+
+  it("exposes string leaf keys for calendar and gantt layout labels alongside nested subkeys", async () => {
+    const layoutLabelKeys = [
+      "issue.layouts.list",
+      "issue.layouts.kanban",
+      "issue.layouts.calendar.label",
+      "issue.layouts.spreadsheet",
+      "issue.layouts.gantt.label",
+      "issue.layouts.calendar.action_failed",
+      "issue.layouts.calendar.due_before_start",
+      "issue.layouts.gantt.update_dates_error",
+    ];
+
+    for (const key of layoutLabelKeys) {
+      expect(typeof enFlat[key], `en ${key} should be string`).toBe("string");
+      expect(typeof zhFlat[key], `zh-CN ${key} should be string`).toBe("string");
+    }
+
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("issue.layouts.calendar.label" as never)).toBe("日历");
+    expect(i18nInstance.t("issue.layouts.gantt.label" as never)).toBe("时间线");
   });
 });

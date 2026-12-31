@@ -76,11 +76,13 @@
       "list": "Daftar",
       "kanban": "Papan",
       "calendar": {
+        "label": "Kalender",
         "action_failed": "Failed to perform this action",
         "due_before_start": "Due date cannot be before the start date of the work item."
       },
       "spreadsheet": "Tabel",
       "gantt": {
+        "label": "Garis Waktu",
         "update_dates_error": "Error while updating work item dates. Please try again later."
       },
       "title": {

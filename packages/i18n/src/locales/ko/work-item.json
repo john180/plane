@@ -76,11 +76,13 @@
       "list": "목록",
       "kanban": "보드",
       "calendar": {
+        "label": "캘린더",
         "action_failed": "Failed to perform this action",
         "due_before_start": "Due date cannot be before the start date of the work item."
       },
       "spreadsheet": "테이블",
       "gantt": {
+        "label": "타임라인",
         "update_dates_error": "Error while updating work item dates. Please try again later."
       },
       "title": {

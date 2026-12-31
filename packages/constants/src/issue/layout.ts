@@ -48,7 +48,7 @@ export const ISSUE_LAYOUT_MAP: TIssueLayoutMap = {
   [EIssueLayoutTypes.CALENDAR]: {
     key: EIssueLayoutTypes.CALENDAR,
     i18n_title: "issue.layouts.title.calendar",
-    i18n_label: "issue.layouts.calendar",
+    i18n_label: "issue.layouts.calendar.label",
   },
   [EIssueLayoutTypes.SPREADSHEET]: {
     key: EIssueLayoutTypes.SPREADSHEET,
@@ -58,7 +58,7 @@ export const ISSUE_LAYOUT_MAP: TIssueLayoutMap = {
   [EIssueLayoutTypes.GANTT]: {
     key: EIssueLayoutTypes.GANTT,
     i18n_title: "issue.layouts.title.gantt",
-    i18n_label: "issue.layouts.gantt",
+    i18n_label: "issue.layouts.gantt.label",
   },
 };
 

@@ -76,11 +76,13 @@
       "list": "清單",
       "kanban": "看板",
       "calendar": {
+        "label": "日曆",
         "action_failed": "無法執行此操作",
         "due_before_start": "截止日期不能早於工作事項的開始日期。"
       },
       "spreadsheet": "試算表",
       "gantt": {
+        "label": "甘特圖",
         "update_dates_error": "更新工作事項日期時發生錯誤。請稍後再試。"
       },
       "title": {

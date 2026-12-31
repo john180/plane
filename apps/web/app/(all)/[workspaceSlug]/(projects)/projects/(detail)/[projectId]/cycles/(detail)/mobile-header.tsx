@@ -27,7 +27,7 @@ import { useProject } from "@/hooks/store/use-project";
 const SUPPORTED_LAYOUTS = [
   { key: "list", titleTranslationKey: "issue.layouts.list", icon: ListOutline },
   { key: "kanban", titleTranslationKey: "issue.layouts.kanban", icon: BoardOutline },
-  { key: "calendar", titleTranslationKey: "issue.layouts.calendar", icon: CalendarOutline },
+  { key: "calendar", titleTranslationKey: "issue.layouts.calendar.label", icon: CalendarOutline },
 ];
 
 export const CycleIssuesMobileHeader = observer(function CycleIssuesMobileHeader() {
