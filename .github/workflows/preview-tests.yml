@@ -155,4 +155,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: test-ephemeral-secret-key
           AWS_S3_BUCKET_NAME: test-uploads
           LIVE_SERVER_SECRET_KEY: test-ephemeral-live-secret
-        run: python -m pytest --tb=short
+        run: python -m pytest -v --tb=short
