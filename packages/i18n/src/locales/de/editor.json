@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formatierung"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Dateien hierher ziehen oder klicken, um hochzuladen"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "In nächster Zeile einfügen",
+      "answering": "KI antwortet...",
+      "regenerate_response": "Antwort neu generieren"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Datei zu groß.",
-        "description": "Maximale Größe pro Datei ist {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Nicht unterstützter Dateityp.",
-        "description": "Unterstützte Formate anzeigen"
-      },
-      "default": {
-        "title": "Upload fehlgeschlagen.",
-        "description": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut."
-      }
+    "alignment": {
+      "center": "Zentrieren",
+      "left": "Linksbündig",
+      "right": "Rechtsbündig",
+      "text": "Textausrichtung"
     },
-    "aria": {
-      "click_to_upload": "Klicken Sie, um Anhang hochzuladen"
+    "code": {
+      "copied": "Code kopiert",
+      "copy": "Code kopieren"
+    },
+    "color": {
+      "background_color": "Hintergrundfarbe",
+      "background_color_option": "Hintergrundfarbe {color}",
+      "background_colors": "Hintergrundfarben",
+      "clear_background_color": "Hintergrundfarbe entfernen",
+      "clear_text_color": "Textfarbe entfernen",
+      "label": "Farbe",
+      "text_color_option": "Textfarbe {color}",
+      "text_colors": "Textfarben"
+    },
+    "image": {
+      "align": "Bild ausrichten",
+      "align_option": "Bild {alignment} ausrichten",
+      "alignment": "Bildausrichtung",
+      "choose": "Bild auswählen",
+      "controls": "Bildsteuerung",
+      "preview": "Vorschau",
+      "viewer_controls": "Steuerung der Bildansicht",
+      "zoom": "Bildzoom"
+    },
+    "link": {
+      "apply": "Link anwenden",
+      "edit": "Link bearbeiten",
+      "remove": "Link entfernen",
+      "url": "Link-URL"
+    },
+    "table": {
+      "column_options": "Spaltenoptionen",
+      "row_options": "Zeilenoptionen"
+    },
+    "toolbar": {
+      "formatting": "Formatierungsleiste",
+      "text_formatting": "Textformatierung"
     }
   }
 }

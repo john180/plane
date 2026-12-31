@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formatering"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Drop files here or click to upload"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Lägg till på nästa rad",
+      "answering": "AI svarar...",
+      "regenerate_response": "Generera svar igen"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "File too large.",
-        "description": "Maximum size per file is {maxFileSize}MB"
-      },
-      "unsupported_file_type": {
-        "title": "Unsupported file type.",
-        "description": "See supported formats"
-      },
-      "default": {
-        "title": "Upload failed.",
-        "description": "Something went wrong. Please try again."
-      }
+    "alignment": {
+      "center": "Centrera",
+      "left": "Vänsterjustera",
+      "right": "Högerjustera",
+      "text": "Textjustering"
     },
-    "aria": {
-      "click_to_upload": "Click to upload attachment"
+    "code": {
+      "copied": "Kod kopierad",
+      "copy": "Kopiera kod"
+    },
+    "color": {
+      "background_color": "Bakgrundsfärg",
+      "background_color_option": "Bakgrundsfärg {color}",
+      "background_colors": "Bakgrundsfärger",
+      "clear_background_color": "Rensa bakgrundsfärg",
+      "clear_text_color": "Rensa textfärg",
+      "label": "Färg",
+      "text_color_option": "Textfärg {color}",
+      "text_colors": "Textfärger"
+    },
+    "image": {
+      "align": "Justera bild",
+      "align_option": "Justera bild {alignment}",
+      "alignment": "Bildjustering",
+      "choose": "Välj bild",
+      "controls": "Bildkontroller",
+      "preview": "Förhandsgranskning",
+      "viewer_controls": "Kontroller för bildvisare",
+      "zoom": "Bildzoom"
+    },
+    "link": {
+      "apply": "Tillämpa länk",
+      "edit": "Redigera länk",
+      "remove": "Ta bort länk",
+      "url": "Länk-URL"
+    },
+    "table": {
+      "column_options": "Kolumnalternativ",
+      "row_options": "Radalternativ"
+    },
+    "toolbar": {
+      "formatting": "Formateringsverktygsfält",
+      "text_formatting": "Textformatering"
     }
   }
 }

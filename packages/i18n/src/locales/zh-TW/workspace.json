@@ -182,7 +182,6 @@
       "upload_image": "上傳頭像",
       "change_image": "更換頭像",
       "name": {
-        "label": "姓名",
         "placeholder": "輸入您的全名",
         "errors": {
           "required": "請輸入姓名",
@@ -198,7 +197,8 @@
         "error": {
           "message": "個人資料設定失敗。請再試一次！"
         }
-      }
+      },
+      "new_password_placeholder": "新密碼..."
     },
     "role": {
       "title": "您的角色是什麼？",
@@ -220,21 +220,11 @@
       "select_one_or_more": "選擇一項或多項",
       "errors": {
         "required": "請至少選擇一個選項"
-      },
-      "options": {
-        "plan_product_roadmaps": "規劃和追蹤產品路線圖",
-        "manage_engineering_sprints": "管理工程衝刺",
-        "coordinate_cross_functional_projects": "協調跨職能專案",
-        "replace_current_tool": "取代目前的工具",
-        "just_exploring": "只是先探索看看"
       }
     },
     "workspace": {
       "description": "所有工作，統一管理。",
       "name_placeholder": "輸入工作區名稱",
-      "organization_size": {
-        "just_myself": "只有我自己"
-      },
       "join_existing": "加入現有工作區",
       "create_new": "建立新工作區",
       "creation_restricted": "您似乎沒有任何工作區邀請，而且您的執行個體管理員已限制建立新工作區。請先請工作區擁有者或管理員邀請您加入工作區，然後回到此畫面加入。",
@@ -246,7 +236,6 @@
     "team": {
       "title": "邀請您的團隊成員",
       "description": "與團隊一起使用 Plane 效果最佳。現在邀請他們，充分發揮 Plane 的潛力。",
-      "role": "角色",
       "add_another": "再新增一位",
       "invalid_email": "這看起來不像電子郵件地址。",
       "do_it_later": "稍後再說",
@@ -255,6 +244,15 @@
           "message": "邀請已成功傳送。"
         }
       }
+    },
+    "invitations": {
+      "create_own_workspace": "建立您自己的工作區",
+      "select_label": "選擇工作區邀請",
+      "title": "您已收到邀請！"
+    },
+    "switch_account": {
+      "title": "切換帳戶",
+      "wrong_email": "電子郵件地址有誤？"
     }
   },
   "workspace_invitation": {
@@ -268,5 +266,12 @@
     "continue_to_home": "繼續前往首頁",
     "start_empty_project": "或從空白專案開始",
     "sign_in_to_continue": "登入以繼續"
+  },
+  "workspace": {
+    "check_pending_invites": "查看待處理的邀請",
+    "not_found": {
+      "description": "找不到此網址對應的工作區，可能不存在或您沒有權限檢視。",
+      "title": "找不到工作區"
+    }
   }
 }

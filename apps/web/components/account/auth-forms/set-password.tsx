@@ -112,7 +112,7 @@ export const SetPasswordForm = observer(function SetPasswordForm() {
 
   return (
     <FormContainer>
-      <AuthFormHeader title="Set password" description="Create a new password." />
+      <AuthFormHeader title={t("auth.set_password.title")} description={t("auth.set_password.description")} />
       <form className="space-y-4" onSubmit={(e) => handleSubmit(e)}>
         <InputField
           size="xl"

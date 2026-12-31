@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { observer } from "mobx-react";
 import { GlobeOutline, InfoOutline, LockOutline } from "@makeplane/propel/icons";
 // plane imports
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export const BlockItemAction = observer(function BlockItemAction(props: Props) {
+  const { t } = useTranslation();
   const { page, parentRef, storeType } = props;
   // store hooks
   const { getUserDetails } = useMember();
@@ -50,7 +52,7 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
       </div>
       {/* page details */}
       <div className="grid size-6 cursor-default place-items-center">
-        <Tooltip label={`Owned by: ${ownerDetails?.display_name ?? ""}`} layout="stacked">
+        <Tooltip label={t("page_editor.owned_by", { name: ownerDetails?.display_name ?? "" })} layout="stacked">
           <Avatar
             alt={ownerDetails?.display_name}
             fallback={ownerDetails?.display_name?.[0]?.toUpperCase()}

@@ -25,62 +25,55 @@
   "cycle_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Cycle does not exist",
-        "description": "The cycle you are looking for does not exist or has been deleted.",
-        "primary_button": "View other cycles"
+        "title": "Cyclus bestaat niet",
+        "description": "De cyclus die je zoekt bestaat niet of is verwijderd.",
+        "primary_button": "Andere cycli bekijken"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this cycle} other {There are # work items in this cycle}}"
-  },
-  "archived_cycles": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching cycles",
-        "description_filters": "Remove the filters to see all cycles",
-        "description_search": "Remove the search criteria to see all cycles"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {Er is # werkitem in deze cyclus} other {Er zijn # werkitems in deze cyclus}}"
   },
   "cycle_delete_modal": {
-    "title": "Delete cycle",
-    "content": "Are you sure you want to delete cycle \"{name}\"? All of the data related to the cycle will be permanently removed. This action cannot be undone.",
+    "title": "Cyclus verwijderen",
+    "content": "Weet je zeker dat je cyclus \"{name}\" wilt verwijderen? Alle gegevens van deze cyclus worden permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
     "toasts": {
-      "success": "Cycle deleted successfully.",
-      "unexpected_error": "Something went wrong. Please try again later."
+      "success": "Cyclus succesvol verwijderd.",
+      "unexpected_error": "Er is iets misgegaan. Probeer het later opnieuw."
     }
   },
   "cycle_transfer": {
-    "title": "Transfer work items",
-    "search_placeholder": "Search for a cycle...",
-    "completed_not_editable": "Completed cycles are not editable.",
+    "title": "Werkitems overdragen",
+    "search_placeholder": "Zoek een cyclus...",
+    "completed_not_editable": "Voltooide cycli kunnen niet worden bewerkt.",
     "empty_state": {
-      "no_current_cycle": "You do not have any current cycle. Please create one to transfer the work items."
+      "no_current_cycle": "Je hebt geen actieve cyclus. Maak er een aan om de werkitems over te dragen."
     },
     "toasts": {
-      "success": "Work items have been transferred successfully.",
-      "error": "Unable to transfer work items. Please try again.",
-      "fetch_error": "Unable to fetch cycle details."
+      "success": "Werkitems zijn succesvol overgedragen.",
+      "error": "Werkitems konden niet worden overgedragen. Probeer het opnieuw.",
+      "fetch_error": "Cyclusgegevens konden niet worden opgehaald."
     }
   },
   "cycle_archive_modal": {
-    "title": "Archive cycle {name}",
-    "content": "Are you sure you want to archive the cycle? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "Cyclus {name} archiveren",
+    "content": "Weet je zeker dat je deze cyclus wilt archiveren? Alle archieven kunnen later worden hersteld.",
+    "archiving": "Archiveren",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "Archiveren geslaagd",
+        "message": "Je archieven zijn terug te vinden in de projectarchieven."
       },
-      "error": "Cycle could not be archived. Please try again."
+      "error": "Cyclus kon niet worden gearchiveerd. Probeer het opnieuw."
     }
   },
   "cycle_create_update": {
     "toasts": {
-      "created": "Cycle created successfully.",
-      "create_error": "Error in creating cycle. Please try again.",
-      "updated": "Cycle updated successfully.",
-      "update_error": "Error in updating cycle. Please try again.",
-      "date_conflict": "You already have a cycle on the given dates. To create a draft cycle, remove the dates."
+      "created": "Cyclus succesvol aangemaakt.",
+      "create_error": "Fout bij het aanmaken van de cyclus. Probeer het opnieuw."
     }
+  },
+  "cycle_stats": {
+    "target_date_label": "Streefdatum: {date}",
+    "title_label": "Titel: {title}",
+    "work_items_axis": "werkitems"
   }
 }

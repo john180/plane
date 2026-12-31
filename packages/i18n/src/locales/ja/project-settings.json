@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "メンバーを招待",
         "sub_heading": "プロジェクトに参加するメンバーを招待します。"
-      }
+      },
+      "guest_access": "ゲストアクセス"
     },
     "states": {
       "heading": "ステータス",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "{groupKey}グループのステータスがありません",
         "description": "新しいステータスを作成してください"
-      }
+      },
+      "delete_title": "ステータスを削除",
+      "describe_placeholder": "メンバー向けにこのステータスを説明してください。"
     },
     "labels": {
       "heading": "ラベル",
@@ -123,7 +126,9 @@
           "label": "時間",
           "hours": "時間"
         }
-      }
+      },
+      "delete_system_title": "見積もりシステムを削除",
+      "toggle": "見積もりを切り替え"
     },
     "automations": {
       "label": "自動化",
@@ -181,7 +186,28 @@
         "description": "ワークフローを中断することなく、非メンバーがバグ、フィードバック、提案を共有できるようにします。",
         "toggle_title": "受付を有効にする",
         "toggle_description": "プロジェクトメンバーがアプリ内で受付リクエストを作成できるようにします。"
-      }
+      },
+      "toggle": "プロジェクト機能を切り替え"
+    },
+    "mobile": {
+      "toggle_menu": "設定メニューを切り替え"
+    },
+    "publish": {
+      "allow_comments": "コメントを許可",
+      "allow_reactions": "リアクションを許可",
+      "allow_voting": "投票を許可",
+      "anyone_with_link": "リンクを知っている全員がアクセス可能",
+      "live_on_web": "このプロジェクトは Web で公開されています",
+      "title": "プロジェクトを公開"
+    },
+    "sidebar": {
+      "back_to_project": "プロジェクトに戻る",
+      "title": "プロジェクト設定"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "ワークスペース設定"
     }
   }
 }

@@ -223,7 +223,7 @@ export const InboxIssueActionsHeader = observer(function InboxIssueActionsHeader
     else {
       setToast({
         type: "error",
-        title: "Permission denied",
+        title: t("inbox_issue.errors.permission_denied"),
         message: errorMessage,
       });
     }
@@ -326,14 +326,14 @@ export const InboxIssueActionsHeader = observer(function InboxIssueActionsHeader
                 variant="secondary"
                 size="md"
                 icon={<Icon icon={ChevronUpOutline} />}
-                aria-label="Previous work item"
+                aria-label={t("inbox_issue.navigation.previous_work_item")}
                 onClick={() => handleInboxIssueNavigation("prev")}
               />
               <IconButton
                 variant="secondary"
                 size="md"
                 icon={<Icon icon={ChevronDownOutline} />}
-                aria-label="Next work item"
+                aria-label={t("inbox_issue.navigation.next_work_item")}
                 onClick={() => handleInboxIssueNavigation("next")}
               />
             </div>

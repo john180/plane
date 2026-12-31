@@ -335,7 +335,12 @@
     "estimate": "Оценка",
     "created_at": "Създадено на",
     "updated_at": "Обновено на",
-    "layout": "Оформление",
+    "layout": {
+      "gallery": "Галериен изглед",
+      "label": "Оформление",
+      "list": "Списъчен изглед",
+      "timeline": "Хронологичен изглед"
+    },
     "filters": "Филтри",
     "display": "Показване",
     "load_more": "Зареди още",
@@ -384,10 +389,7 @@
     "remove": "Премахни",
     "archiving": "Архивиране",
     "archive": "Архивирай",
-    "access": {
-      "public": "Публичен",
-      "private": "Частен"
-    },
+    "access": "Достъп",
     "done": "Готово",
     "sub_work_items": "Подчинени работни елементи",
     "comment": "Коментар",
@@ -432,7 +434,28 @@
         "title": "Грешка!",
         "message": "Нещо се обърка. Опитайте отново."
       },
-      "required": "Това поле е задължително"
+      "required": "Това поле е задължително",
+      "dev": {
+        "development_mode": "Режим на разработка",
+        "error_data": "Данни за грешката",
+        "route_error": "Отговор за грешка в маршрута",
+        "runtime_error": "Грешка по време на изпълнение",
+        "stack_trace": "Проследяване на стека",
+        "unknown_error": "Неизвестна грешка"
+      },
+      "not_authorized": {
+        "page_description": "Нямате права за достъп до тази страница.",
+        "page_title": "Опа! Нямате права да преглеждате тази страница",
+        "title": "Нямате оторизация!"
+      },
+      "not_found": {
+        "description": "Съжаляваме, търсената страница не може да бъде намерена. Може да е премахната, преименувана или временно недостъпна.",
+        "title": "Опа! Нещо се обърка."
+      },
+      "prod": {
+        "description": "Моля, проверете регистрационните файлове на приложението за подробности. Ако проблемът продължава, свържете се с вашия администратор. Междувременно опитайте да презаредите.",
+        "title": "Изглежда нещо се обърка!"
+      }
     },
     "update_link": "Обнови връзката",
     "attach": "Прикачи",
@@ -462,9 +485,7 @@
       "label": "Търсене",
       "placeholder": "Въведете текст за търсене",
       "no_matches_found": "Няма намерени съвпадения",
-      "no_matching_results": "Няма съвпадащи резултати",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Няма съвпадащи резултати"
     },
     "actions": {
       "edit": "Редактирай",
@@ -519,7 +540,56 @@
       "priority": "Приоритет: {value}"
     },
     "locked": "Заключено",
-    "custom": "Custom"
+    "custom": "Персонализирано",
+    "add_item": "Добавяне на {item}",
+    "all_projects": "Всички проекти",
+    "completion_percentage": "Процент на завършване",
+    "copy_link": "Копиране на връзка",
+    "download_config": "Изтегляне на конфигурация",
+    "enter_months": "Въведете месеци",
+    "favorite": "Любими",
+    "favorites": "Любими",
+    "get_started": "Започнете",
+    "go_to_home": "Към началото",
+    "gpt": {
+      "no_response": "Не можа да бъде генериран отговор. Това може да се дължи на недостатъчно съдържание или информация за задачата. Моля, опитайте отново.",
+      "third_party_consent": "Използвайки тази функция, се съгласявате съобщението да бъде споделено с услуга на трета страна.",
+      "use_response": "Използване на този отговор"
+    },
+    "import_config": "Импортиране на конфигурация",
+    "label_with_name": "Етикет: {name}",
+    "labels_with_names": "Етикети: {names}",
+    "lead": "Ръководител",
+    "loading_more_rows": "Зареждане на още редове",
+    "loading_options": "Зареждане на опции",
+    "my_projects": "Моите проекти",
+    "no_images_found": "Не са намерени изображения.",
+    "open_in_new_tab": "Отваряне в нов раздел",
+    "reload": "Презареждане",
+    "reload_page": "Презареждане на страницата",
+    "roles": "Роли",
+    "search_cycles": "Търсене на цикли...",
+    "search_estimates": "Търсене на оценки...",
+    "search_for_projects": "Търсене на проекти",
+    "search_labels": "Търсене на етикети...",
+    "search_modules": "Търсене на модули...",
+    "search_projects": "Търсене на проекти...",
+    "search_states": "Търсене на състояния...",
+    "select_all_in_group": "Избиране на всички в групата",
+    "select_cover_image": "Избор на корично изображение {index}",
+    "select_coworker": "Избор на колега",
+    "select_image": "Избор на изображение",
+    "select_image_with_name": "Избор на изображение: {name}",
+    "select_language": "Изберете език",
+    "select_role": "Избор на роля",
+    "select_timezone": "Изберете часова зона",
+    "set_date": "Задаване на дата",
+    "supported_image_formats": "Поддържани файлови формати: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Превключване на страничната лента",
+    "toggle_workspace_search": "Превключване на търсенето в работното пространство",
+    "upload_image": "Качване на изображение",
+    "upload_progress": "Напредък на качването",
+    "visit_profile": "Преглед на профила"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity}: премахването е успешно",
       "failed": "Грешка при премахване на {entity}"
-    }
+    },
+    "all": "Всички {entity}"
   },
   "attachment": {
     "error": "Файлът не можа да бъде прикачен. Опитайте да го качите отново.",
@@ -681,10 +752,15 @@
     }
   },
   "untitled": "Без заглавие",
-  "created_date": "Created date",
-  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
-  "good_morning_with_name": "Good morning, {name}",
-  "good_afternoon_with_name": "Good afternoon, {name}",
-  "good_evening_with_name": "Good evening, {name}",
-  "clear_filters": "Clear filters"
+  "created_date": "Дата на създаване",
+  "deactivate_your_account_self_managed_description": "След деактивиране няма да можете да получавате възложени работни елементи. За да активирате акаунта си отново, ще ви е необходима покана за работно пространство на този имейл адрес.",
+  "good_morning_with_name": "Добро утро, {name}",
+  "good_afternoon_with_name": "Добър ден, {name}",
+  "good_evening_with_name": "Добър вечер, {name}",
+  "clear_filters": "Изчистване на филтрите",
+  "copied_to_clipboard_description": "URL адресът бе успешно копиран в клипборда",
+  "not_found": {
+    "description": "Проверете URL адреса, който въвеждате в адресната лента на браузъра, и опитайте отново.",
+    "title": "Това не сработи"
+  }
 }

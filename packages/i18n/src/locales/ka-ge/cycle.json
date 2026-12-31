@@ -25,62 +25,55 @@
   "cycle_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Cycle does not exist",
-        "description": "The cycle you are looking for does not exist or has been deleted.",
-        "primary_button": "View other cycles"
+        "title": "ციკლი არ არსებობს",
+        "description": "თქვენს მიერ მოძებნილი ციკლი არ არსებობს ან წაშლილია.",
+        "primary_button": "სხვა ციკლების ნახვა"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this cycle} other {There are # work items in this cycle}}"
-  },
-  "archived_cycles": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching cycles",
-        "description_filters": "Remove the filters to see all cycles",
-        "description_search": "Remove the search criteria to see all cycles"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {ამ ციკლში არის # სამუშაო ელემენტი} other {ამ ციკლში არის # სამუშაო ელემენტი}}"
   },
   "cycle_delete_modal": {
-    "title": "Delete cycle",
-    "content": "Are you sure you want to delete cycle \"{name}\"? All of the data related to the cycle will be permanently removed. This action cannot be undone.",
+    "title": "ციკლის წაშლა",
+    "content": "დარწმუნებული ხართ, რომ გსურთ ციკლის \"{name}\" წაშლა? მასთან დაკავშირებული ყველა მონაცემი სამუდამოდ წაიშლება. ეს მოქმედება შეუქცევადია.",
     "toasts": {
-      "success": "Cycle deleted successfully.",
-      "unexpected_error": "Something went wrong. Please try again later."
+      "success": "ციკლი წარმატებით წაიშალა.",
+      "unexpected_error": "რაღაც არასწორად წარიმართა. გთხოვთ სცადოთ მოგვიანებით."
     }
   },
   "cycle_transfer": {
-    "title": "Transfer work items",
-    "search_placeholder": "Search for a cycle...",
-    "completed_not_editable": "Completed cycles are not editable.",
+    "title": "სამუშაო ელემენტების გადატანა",
+    "search_placeholder": "ციკლის ძებნა...",
+    "completed_not_editable": "დასრულებული ციკლების რედაქტირება შეუძლებელია.",
     "empty_state": {
-      "no_current_cycle": "You do not have any current cycle. Please create one to transfer the work items."
+      "no_current_cycle": "ამჟამად აქტიური ციკლი არ გაქვთ. გთხოვთ შექმნათ ციკლი სამუშაო ელემენტების გადასატანად."
     },
     "toasts": {
-      "success": "Work items have been transferred successfully.",
-      "error": "Unable to transfer work items. Please try again.",
-      "fetch_error": "Unable to fetch cycle details."
+      "success": "სამუშაო ელემენტები წარმატებით გადაიტანა.",
+      "error": "სამუშაო ელემენტების გადატანა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან.",
+      "fetch_error": "ციკლის დეტალების ჩატვირთვა ვერ მოხერხდა."
     }
   },
   "cycle_archive_modal": {
-    "title": "Archive cycle {name}",
-    "content": "Are you sure you want to archive the cycle? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "ციკლის დაარქივება: {name}",
+    "content": "დარწმუნებული ხართ, რომ გსურთ ციკლის დაარქივება? ყველა არქივის აღდგენა შესაძლებელია მოგვიანებით.",
+    "archiving": "არქივაცია",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "დაარქივება წარმატებულია",
+        "message": "თქვენი არქივები შეგიძლიათ იხილოთ პროექტის არქივებში."
       },
-      "error": "Cycle could not be archived. Please try again."
+      "error": "ციკლის დაარქივება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     }
   },
   "cycle_create_update": {
     "toasts": {
-      "created": "Cycle created successfully.",
-      "create_error": "Error in creating cycle. Please try again.",
-      "updated": "Cycle updated successfully.",
-      "update_error": "Error in updating cycle. Please try again.",
-      "date_conflict": "You already have a cycle on the given dates. To create a draft cycle, remove the dates."
+      "created": "ციკლი წარმატებით შეიქმნა.",
+      "create_error": "ციკლის შექმნის შეცდომა. გთხოვთ სცადოთ თავიდან."
     }
+  },
+  "cycle_stats": {
+    "target_date_label": "სამიზნე თარიღი: {date}",
+    "title_label": "სათაური: {title}",
+    "work_items_axis": "სამუშაო ელემენტები"
   }
 }

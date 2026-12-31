@@ -25,7 +25,11 @@ from plane_mcp.tools import register_tools
 # operator asks for them.
 LOG_PAYLOADS = os.getenv("LOG_PAYLOADS", "false").lower() == "true"
 
-ICONS = [Icon(src="https://plane.so/favicon.ico", alt="Plane MCP Server")]
+# Optional operator-configured metadata URLs; disabled by default to avoid
+# outbound requests to Plane cloud endpoints in self-hosted environments.
+MCP_ICON_URL = os.getenv("PLANE_MCP_ICON_URL", "").strip()
+MCP_WEBSITE_URL = os.getenv("PLANE_MCP_WEBSITE_URL", "").strip() or None
+ICONS = [Icon(src=MCP_ICON_URL, alt="Plane MCP Server")] if MCP_ICON_URL else None
 
 
 def _configured(mcp: FastMCP) -> FastMCP:
@@ -44,7 +48,7 @@ def get_header_mcp() -> FastMCP:
         "Plane MCP Server",
         instructions=SERVER_INSTRUCTIONS,
         icons=ICONS,
-        website_url="https://plane.so",
+        website_url=MCP_WEBSITE_URL,
         auth=PlaneHeaderAuthProvider(
             required_scopes=["read", "write"],
         ),
@@ -58,6 +62,6 @@ def get_stdio_mcp() -> FastMCP:
         "Plane MCP Server (stdio)",
         instructions=SERVER_INSTRUCTIONS,
         icons=ICONS,
-        website_url="https://plane.so",
+        website_url=MCP_WEBSITE_URL,
     )
     return _configured(stdio_mcp)

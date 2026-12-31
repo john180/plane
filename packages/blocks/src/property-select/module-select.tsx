@@ -5,6 +5,7 @@
  */
 
 import { Badge, BadgeLabel } from "@makeplane/propel/elements/badge";
+import { useTranslation } from "@plane/i18n";
 import { ModuleOutline } from "@makeplane/propel/icons";
 import type { TPaginatedResponse } from "@plane/types";
 import { Select } from "../select/select";
@@ -62,6 +63,7 @@ function triggerLabel(selected: ModuleOption[], showCountOnMultiple: boolean, pl
  * single-select (breadcrumb navigation, inline picker).
  */
 export function ModuleSelect(props: ModuleSelectProps) {
+  const { t } = useTranslation();
   if (!props.multiple) {
     const {
       getValues,
@@ -70,7 +72,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
       variant,
       disabled = false,
       placeholder = "",
-      searchPlaceholder = "Search modules...",
+      searchPlaceholder,
       onClose,
       className,
       showIdentifier = false,
@@ -86,7 +88,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
         onChange={onChange}
         disabled={disabled}
         placeholder={placeholder}
-        searchPlaceholder={searchPlaceholder}
+        searchPlaceholder={searchPlaceholder ?? t("common.search_modules")}
         onClose={onClose}
         getOptionValue={(module) => module.id}
         getOptionLabel={(module) => module.name}
@@ -124,7 +126,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
     variant,
     disabled = false,
     placeholder = "",
-    searchPlaceholder = "Search modules...",
+    searchPlaceholder,
     onClose,
     className,
     showIdentifier = false,
@@ -144,7 +146,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
       onChange={onChange}
       disabled={disabled}
       placeholder={placeholder}
-      searchPlaceholder={searchPlaceholder}
+      searchPlaceholder={searchPlaceholder ?? t("common.search_modules")}
       onClose={onClose}
       getOptionValue={(module) => module.id}
       getOptionLabel={(module) => module.name}

@@ -335,7 +335,12 @@
     "estimate": "Estimate",
     "created_at": "Created at",
     "updated_at": "Updated at",
-    "layout": "Layout",
+    "layout": {
+      "label": "Layout",
+      "list": "List layout",
+      "gallery": "Gallery layout",
+      "timeline": "Timeline layout"
+    },
     "filters": "Filters",
     "display": "Display",
     "load_more": "Load more",
@@ -384,10 +389,7 @@
     "remove": "Remove",
     "archiving": "Archiving",
     "archive": "Archive",
-    "access": {
-      "public": "Public",
-      "private": "Private"
-    },
+    "access": "Access",
     "done": "Done",
     "sub_work_items": "Sub-work items",
     "comment": "Comment",
@@ -432,7 +434,28 @@
         "title": "Error!",
         "message": "Something went wrong. Please try again."
       },
-      "required": "This field is required"
+      "required": "This field is required",
+      "prod": {
+        "title": "Looks like something went wrong!",
+        "description": "Please check your application logs for details. If the problem persists, contact your administrator. In the meantime, try refreshing."
+      },
+      "dev": {
+        "route_error": "Route Error Response",
+        "error_data": "Error Data",
+        "runtime_error": "Runtime Error",
+        "stack_trace": "Stack Trace",
+        "development_mode": "Development Mode",
+        "unknown_error": "Unknown Error"
+      },
+      "not_found": {
+        "title": "Oops! Something went wrong.",
+        "description": "Sorry, the page you are looking for cannot be found. It may have been removed, had its name changed, or is temporarily unavailable."
+      },
+      "not_authorized": {
+        "title": "Not Authorized!",
+        "page_title": "Oops! You are not authorized to view this page",
+        "page_description": "You are not authorized to access this page."
+      }
     },
     "update_link": "Update link",
     "attach": "Attach",
@@ -462,9 +485,7 @@
       "label": "Search",
       "placeholder": "Type to search",
       "no_matches_found": "No matches found",
-      "no_matching_results": "No matching results",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "No matching results"
     },
     "actions": {
       "edit": "Edit",
@@ -519,7 +540,56 @@
       "priority": "Priority: {value}"
     },
     "locked": "Locked",
-    "custom": "Custom"
+    "custom": "Custom",
+    "loading_options": "Loading options",
+    "loading_more_rows": "Loading more rows",
+    "search_cycles": "Search cycles...",
+    "search_estimates": "Search estimates...",
+    "search_labels": "Search labels...",
+    "search_modules": "Search modules...",
+    "search_projects": "Search projects...",
+    "search_states": "Search states...",
+    "toggle_sidebar": "Toggle sidebar",
+    "reload": "Reload",
+    "reload_page": "Reload page",
+    "go_to_home": "Go to home",
+    "visit_profile": "Visit Profile",
+    "get_started": "Get started",
+    "favorite": "Favorite",
+    "favorites": "Favorites",
+    "lead": "Lead",
+    "select_image": "Select image",
+    "select_image_with_name": "Select image: {name}",
+    "select_cover_image": "Select cover image {index}",
+    "no_images_found": "No images found.",
+    "supported_image_formats": "File formats supported- .jpeg, .jpg, .png, .webp",
+    "upload_image": "Upload image",
+    "select_all_in_group": "Select all in group",
+    "download_config": "Download config",
+    "import_config": "Import config",
+    "all_projects": "All projects",
+    "select_timezone": "Select a timezone",
+    "select_language": "Select a language",
+    "upload_progress": "Upload progress",
+    "roles": "Roles",
+    "my_projects": "My projects",
+    "open_in_new_tab": "Open in new tab",
+    "copy_link": "Copy link",
+    "select_role": "Select role",
+    "select_coworker": "Select co-worker",
+    "search_for_projects": "Search for projects",
+    "label_with_name": "Label: {name}",
+    "labels_with_names": "Labels: {names}",
+    "add_item": "Add {item}",
+    "toggle_workspace_search": "Toggle workspace level search",
+    "gpt": {
+      "use_response": "Use this response",
+      "no_response": "No response could be generated. This may be due to insufficient content or task information. Please try again.",
+      "third_party_consent": "By using this feature, you consent to sharing the message with a 3rd party service."
+    },
+    "completion_percentage": "Completion percentage",
+    "set_date": "Set date",
+    "enter_months": "Enter Months"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} removed successfully",
       "failed": "Error removing {entity}"
-    }
+    },
+    "all": "All {entity}"
   },
   "attachment": {
     "error": "File could not be attached. Try uploading again.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Good morning, {name}",
   "good_afternoon_with_name": "Good afternoon, {name}",
   "good_evening_with_name": "Good evening, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "The URL has been successfully copied to your clipboard",
+  "not_found": {
+    "title": "That didn't work",
+    "description": "Check the URL you are entering in the browser's address bar and try again."
+  }
 }

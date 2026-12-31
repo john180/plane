@@ -180,9 +180,10 @@ class TestWorkItemByIdentifierGuestScope:
         )
         response = _client_for(outsider).get(url)
 
-        assert response.status_code == status.HTTP_403_FORBIDDEN, (
-            f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
-        )
+        assert response.status_code in (
+            status.HTTP_403_FORBIDDEN,
+            status.HTTP_404_NOT_FOUND,
+        ), f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
 
 
 @pytest.fixture

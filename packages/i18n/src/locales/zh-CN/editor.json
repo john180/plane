@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "格式"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "拖拽上传外部文件"
+  "editor": {
+    "link": {
+      "edit": "编辑链接",
+      "remove": "移除链接",
+      "url": "链接地址",
+      "apply": "应用链接"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "文件过大。",
-        "description": "每个文件的最大大小为 {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "不支持的文件类型。",
-        "description": "查看支持的格式"
-      },
-      "default": {
-        "title": "上传失败。",
-        "description": "出现错误。请重试。"
-      }
+    "alignment": {
+      "left": "左对齐",
+      "center": "居中对齐",
+      "right": "右对齐",
+      "text": "文本对齐"
     },
-    "aria": {
-      "click_to_upload": "点击上传附件"
+    "color": {
+      "text_colors": "文字颜色",
+      "text_color_option": "{color}文字颜色",
+      "clear_text_color": "清除文字颜色",
+      "background_colors": "背景颜色",
+      "background_color_option": "{color}背景颜色",
+      "clear_background_color": "清除背景颜色",
+      "label": "颜色",
+      "background_color": "背景颜色"
+    },
+    "toolbar": {
+      "formatting": "格式工具栏",
+      "text_formatting": "文本格式"
+    },
+    "code": {
+      "copied": "已复制代码",
+      "copy": "复制代码"
+    },
+    "image": {
+      "align": "对齐图片",
+      "alignment": "图片对齐",
+      "align_option": "图片{alignment}对齐",
+      "preview": "预览",
+      "viewer_controls": "图片查看器控件",
+      "zoom": "图片缩放",
+      "controls": "图片控件",
+      "choose": "选择图片"
+    },
+    "table": {
+      "column_options": "列选项",
+      "row_options": "行选项"
+    },
+    "ai": {
+      "add_to_next_line": "添加到下一行",
+      "regenerate_response": "重新生成回复",
+      "answering": "AI 正在回复..."
     }
   }
 }

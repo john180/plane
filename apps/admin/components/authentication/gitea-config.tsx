@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { observer } from "mobx-react";
 import Link from "next/link";
 // icons
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export const GiteaConfiguration = observer(function GiteaConfiguration(props: Props) {
+  const { t } = useTranslation();
   const { disabled, updateConfig } = props;
   // store
   const { formattedConfig } = useInstance();
@@ -44,7 +46,7 @@ export const GiteaConfiguration = observer(function GiteaConfiguration(props: Pr
                 : updateConfig("IS_GITEA_ENABLED", "1");
             }}
             size="sm"
-            aria-label="Enable Gitea"
+            aria-label={t("aria_labels.admin.enable_provider", { provider: "Gitea" })}
             disabled={disabled}
           />
         </div>

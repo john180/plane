@@ -47,6 +47,31 @@
       "previous_page": "Перейти на предыдущую страницу",
       "next_page": "Перейти на следующую страницу",
       "go_to_page": "Перейти на страницу {page}"
+    },
+    "admin": {
+      "account_menu": "Меню аккаунта",
+      "admin_user": "Администратор",
+      "allow_signup_without_invite": "Разрешить регистрацию всем даже без приглашения",
+      "enable_email_code_login": "Включить вход по коду из письма",
+      "enable_password_login": "Включить вход по паролю",
+      "enable_provider": "Включить {provider}",
+      "enable_provider_auth": "Включить аутентификацию через {provider}",
+      "enable_smtp_email": "Включить SMTP-почту",
+      "instance_admin": "Администратор инстанса",
+      "instance_admin_menu": "Меню администратора инстанса",
+      "instance_settings": "Настройки инстанса",
+      "oauth_configured_message": "Аутентификация через {provider} настроена. Рекомендуем протестировать её сейчас.",
+      "plane_provided_details": "Данные Plane для {provider}",
+      "prevent_workspace_creation": "Запретить другим пользователям создавать рабочие пространства",
+      "provider_provided_details": "Данные {provider} для Plane",
+      "receiver_email": "Эл. почта получателя",
+      "redirect_to_plane": "Перенаправить в Plane",
+      "select_email_security": "Выбрать защиту электронной почты"
+    },
+    "theme": {
+      "switch_to_dark": "Переключить на тёмную тему",
+      "switch_to_light": "Переключить на светлую тему",
+      "switch_to_mode": "Переключить в режим {mode}"
     }
   }
 }

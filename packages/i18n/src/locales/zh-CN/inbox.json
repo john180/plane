@@ -36,27 +36,26 @@
           "suffix": " 吗？",
           "deletes_work_item": "该工作项将被永久删除。此操作无法撤销。",
           "removes_from_intake": "它将从 Intake 中移除，但仍保留在项目中。此操作无法撤销。"
-        },
-        "content_full": "确定要删除工作项 {value} 吗？该工作项只会从 Intake 中删除，且此操作无法撤销。"
+        }
       }
     },
     "errors": {
       "snooze_permission": "只有项目管理员可以暂停/取消暂停工作项",
       "accept_permission": "只有项目管理员可以接受工作项",
       "decline_permission": "只有项目管理员可以拒绝工作项",
-      "permission_denied": "权限不足",
-      "duplicate_permission": "只有项目管理员可以将工作项标记为重复"
+      "permission_denied": "权限不足"
     },
     "actions": {
       "accept": "接受",
       "decline": "拒绝",
-      "snooze": "暂停",
-      "unsnooze": "取消暂停",
+      "snooze": "延后处理",
+      "unsnooze": "取消延后",
       "copy": "复制工作项链接",
       "delete": "删除",
       "open": "打开工作项",
       "mark_as_duplicate": "标记为重复",
-      "move": "将 {value} 移至项目工作项"
+      "move": "将 {value} 移至项目工作项",
+      "add_due_date": "添加截止日期"
     },
     "order_by": {
       "created_at": "创建时间",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "创建 Intake 工作项",
-      "duplicates_found": "{count, plural, one {发现 # 个重复工作项！} other {发现 # 个重复工作项！}}",
       "editor_processing": "编辑器仍在处理更改。请稍候再继续。"
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "创建日期",
       "updated_date": "更新日期",
       "last_updated_date": "最后更新日期",
-      "status_title": "工作项状态"
+      "status_title": "工作项状态",
+      "label_with_name": "{name}：标签",
+      "state_with_name": "{name}：状态"
     },
     "duplicate_modal": {
-      "select_work_item": "选择工作项",
-      "search_placeholder": "搜索……"
+      "select_work_item": "选择工作项"
     },
     "navigation": {
       "previous_work_item": "上一个工作项",

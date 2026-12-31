@@ -42,7 +42,7 @@ export const FilterStatus = observer(function FilterStatus() {
 
   return (
     <FilterSubmenu
-      label="Work item Status"
+      label={t("inbox_issue.filters.status_title")}
       options={options}
       appliedFilters={filterValue}
       onToggle={handleStatusFilterSelect}

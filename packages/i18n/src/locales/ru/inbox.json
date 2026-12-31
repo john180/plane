@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "Рабочий элемент будет удалён безвозвратно. Это действие нельзя отменить.",
           "removes_from_intake": "Он будет удалён из Intake, но останется в проекте. Это действие нельзя отменить."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Только администраторы проекта могут откладывать/возобновлять рабочие элементы",
       "accept_permission": "Только администраторы проекта могут принимать рабочие элементы",
       "decline_permission": "Только администраторы проекта могут отклонять рабочие элементы",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Принять",
@@ -56,7 +54,8 @@
       "delete": "Удалить",
       "open": "Открыть рабочий элемент",
       "mark_as_duplicate": "Пометить как дубликат",
-      "move": "Перенести {value} в рабочие элементы проекта"
+      "move": "Перенести {value} в рабочие элементы проекта",
+      "add_due_date": "Добавить срок выполнения"
     },
     "order_by": {
       "created_at": "Дата создания",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Входящие",
     "modal": {
       "title": "Создать входящий рабочий элемент",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Метка",
+      "state_with_name": "{name}: Статус"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

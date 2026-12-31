@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 import { CloseCircleOutline, HideOutline, ShowOutline } from "@makeplane/propel/icons";
 // plane imports
 import { API_BASE_URL, E_PASSWORD_STRENGTH } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
@@ -44,6 +45,7 @@ const authService = new AuthService();
 
 export const AuthPasswordForm = observer(function AuthPasswordForm(props: Props) {
   const { email, nextPath, isSMTPConfigured, handleAuthStep, handleEmailClear, mode } = props;
+  const { t } = useTranslation();
   // ref
   const formRef = useRef<HTMLFormElement>(null);
   // states
@@ -142,7 +144,7 @@ export const AuthPasswordForm = observer(function AuthPasswordForm(props: Props)
           {passwordFormData.email.length > 0 && (
             <button
               type="button"
-              aria-label="Clear email"
+              aria-label={t("aria_labels.auth_forms.clear_email")}
               className="absolute right-3 hover:cursor-pointer"
               onClick={handleEmailClear}
               tabIndex={-1}
@@ -177,7 +179,11 @@ export const AuthPasswordForm = observer(function AuthPasswordForm(props: Props)
               type="button"
               variant="ghost"
               size="sm"
-              aria-label={showPassword.password ? "Hide password" : "Show password"}
+              aria-label={
+                showPassword.password
+                  ? t("aria_labels.auth_forms.hide_password")
+                  : t("aria_labels.auth_forms.show_password")
+              }
               aria-pressed={showPassword.password}
               onClick={() => handleShowPassword("password")}
               icon={<Icon icon={showPassword.password ? HideOutline : ShowOutline} />}
@@ -210,7 +216,11 @@ export const AuthPasswordForm = observer(function AuthPasswordForm(props: Props)
                 type="button"
                 variant="ghost"
                 size="sm"
-                aria-label={showPassword.retypePassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword.retypePassword
+                    ? t("aria_labels.auth_forms.hide_password")
+                    : t("aria_labels.auth_forms.show_password")
+                }
                 aria-pressed={showPassword.retypePassword}
                 onClick={() => handleShowPassword("retypePassword")}
                 icon={<Icon icon={showPassword.retypePassword ? HideOutline : ShowOutline} />}

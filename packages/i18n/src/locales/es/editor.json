@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formato"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Arrastra y suelta para subir archivos externos"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Agregar a la siguiente línea",
+      "answering": "La IA está respondiendo...",
+      "regenerate_response": "Volver a generar respuesta"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Archivo demasiado grande.",
-        "description": "El tamaño máximo por archivo es {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Tipo de archivo no compatible.",
-        "description": "Ver formatos compatibles"
-      },
-      "default": {
-        "title": "Error al subir.",
-        "description": "Algo salió mal. Por favor, inténtelo de nuevo."
-      }
+    "alignment": {
+      "center": "Centrar",
+      "left": "Alinear a la izquierda",
+      "right": "Alinear a la derecha",
+      "text": "Alineación del texto"
     },
-    "aria": {
-      "click_to_upload": "Haga clic para subir archivo adjunto"
+    "code": {
+      "copied": "Código copiado",
+      "copy": "Copiar código"
+    },
+    "color": {
+      "background_color": "Color de fondo",
+      "background_color_option": "Color de fondo {color}",
+      "background_colors": "Colores de fondo",
+      "clear_background_color": "Quitar color de fondo",
+      "clear_text_color": "Quitar color de texto",
+      "label": "Color",
+      "text_color_option": "Color de texto {color}",
+      "text_colors": "Colores de texto"
+    },
+    "image": {
+      "align": "Alinear imagen",
+      "align_option": "Alinear imagen: {alignment}",
+      "alignment": "Alineación de imagen",
+      "choose": "Elegir imagen",
+      "controls": "Controles de imagen",
+      "preview": "Vista previa",
+      "viewer_controls": "Controles del visor de imágenes",
+      "zoom": "Zoom de imagen"
+    },
+    "link": {
+      "apply": "Aplicar enlace",
+      "edit": "Editar enlace",
+      "remove": "Eliminar enlace",
+      "url": "URL del enlace"
+    },
+    "table": {
+      "column_options": "Opciones de columna",
+      "row_options": "Opciones de fila"
+    },
+    "toolbar": {
+      "formatting": "Barra de formato",
+      "text_formatting": "Formato de texto"
     }
   }
 }

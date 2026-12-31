@@ -125,6 +125,20 @@
         "title": "Nog geen werkitems",
         "description": "Abonneer je op werkitems die je interesseren en volg ze hier allemaal."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Voer je weergavenaam in",
+      "email_placeholder": "Voer je e-mailadres in",
+      "first_name_placeholder": "Voer je voornaam in",
+      "last_name_placeholder": "Voer je achternaam in",
+      "upload_image": "Profielfoto uploaden"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Probeer het later opnieuw.",
+        "error_title": "Bijwerken mislukt",
+        "success": "Eerste dag van de week succesvol bijgewerkt"
+      }
     }
   }
 }

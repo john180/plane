@@ -32,15 +32,6 @@
     },
     "work_items_count_tooltip": "{count, plural, one {此周期中有 # 个工作项} other {此周期中有 # 个工作项}}"
   },
-  "archived_cycles": {
-    "empty_state": {
-      "no_matching": {
-        "title": "没有匹配的周期",
-        "description_filters": "移除筛选条件以查看所有周期",
-        "description_search": "移除搜索条件以查看所有周期"
-      }
-    }
-  },
   "cycle_delete_modal": {
     "title": "删除周期",
     "content": "确定要删除周期 \"{name}\" 吗？与该周期相关的所有数据都将被永久移除。此操作无法撤销。",
@@ -77,10 +68,12 @@
   "cycle_create_update": {
     "toasts": {
       "created": "周期创建成功。",
-      "create_error": "创建周期时出错。请重试。",
-      "updated": "周期更新成功。",
-      "update_error": "更新周期时出错。请重试。",
-      "date_conflict": "给定日期内已有周期。如需创建草稿周期，请移除日期。"
+      "create_error": "创建周期时出错。请重试。"
     }
+  },
+  "cycle_stats": {
+    "title_label": "标题：{title}",
+    "target_date_label": "目标日期：{date}",
+    "work_items_axis": "工作项"
   }
 }

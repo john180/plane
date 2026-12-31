@@ -335,7 +335,12 @@
     "estimate": "Estimare",
     "created_at": "Creat la",
     "updated_at": "Actualizat la",
-    "layout": "Aspect",
+    "layout": {
+      "gallery": "Aspect galerie",
+      "label": "Aspect",
+      "list": "Aspect listă",
+      "timeline": "Aspect cronologic"
+    },
     "filters": "Filtre",
     "display": "Afișare",
     "load_more": "Încarcă mai mult",
@@ -384,10 +389,7 @@
     "remove": "Elimină",
     "archiving": "Se arhivează",
     "archive": "Arhivează",
-    "access": {
-      "public": "Public",
-      "private": "Privat"
-    },
+    "access": "Acces",
     "done": "Gata",
     "sub_work_items": "Sub-activități",
     "comment": "Comentariu",
@@ -432,7 +434,28 @@
         "title": "Eroare!",
         "message": "Ceva a funcționat greșit. Te rugăm să încerci din nou."
       },
-      "required": "Acest câmp este obligatoriu"
+      "required": "Acest câmp este obligatoriu",
+      "dev": {
+        "development_mode": "Mod dezvoltare",
+        "error_data": "Datele erorii",
+        "route_error": "Răspuns eroare rută",
+        "runtime_error": "Eroare de execuție",
+        "stack_trace": "Urmărire stivă",
+        "unknown_error": "Eroare necunoscută"
+      },
+      "not_authorized": {
+        "page_description": "Nu ești autorizat să accesezi această pagină.",
+        "page_title": "Hopa! Nu ești autorizat să vezi această pagină",
+        "title": "Neautorizat!"
+      },
+      "not_found": {
+        "description": "Ne pare rău, pagina pe care o cauți nu poate fi găsită. Este posibil să fi fost eliminată, redenumită sau să fie temporar indisponibilă.",
+        "title": "Hopa! Ceva nu a mers bine."
+      },
+      "prod": {
+        "description": "Verifică jurnalele aplicației pentru detalii. Dacă problema persistă, contactează administratorul. Între timp, încearcă să reîmprospătezi pagina.",
+        "title": "Se pare că ceva nu a mers bine!"
+      }
     },
     "update_link": "Actualizează link-ul",
     "attach": "Atașează",
@@ -462,9 +485,7 @@
       "label": "Caută",
       "placeholder": "Tastează pentru a căuta",
       "no_matches_found": "Nu s-au găsit rezultate",
-      "no_matching_results": "Nicio potrivire găsită",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Nicio potrivire găsită"
     },
     "actions": {
       "edit": "Editează",
@@ -519,7 +540,56 @@
       "priority": "Prioritate: {value}"
     },
     "locked": "Blocat",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Adaugă {item}",
+    "all_projects": "Toate proiectele",
+    "completion_percentage": "Procent de finalizare",
+    "copy_link": "Copiază linkul",
+    "download_config": "Descarcă configurația",
+    "enter_months": "Introdu numărul de luni",
+    "favorite": "Favorit",
+    "favorites": "Favorite",
+    "get_started": "Începe",
+    "go_to_home": "Mergi la pagina principală",
+    "gpt": {
+      "no_response": "Nu a putut fi generat niciun răspuns. Acest lucru se poate datora lipsei de conținut sau de informații despre sarcină. Te rugăm să încerci din nou.",
+      "third_party_consent": "Folosind această funcție, îți exprimi acordul de a partaja mesajul cu un serviciu terț.",
+      "use_response": "Folosește acest răspuns"
+    },
+    "import_config": "Importă configurația",
+    "label_with_name": "Etichetă: {name}",
+    "labels_with_names": "Etichete: {names}",
+    "lead": "Responsabil",
+    "loading_more_rows": "Se încarcă mai multe rânduri",
+    "loading_options": "Se încarcă opțiunile",
+    "my_projects": "Proiectele mele",
+    "no_images_found": "Nu s-au găsit imagini.",
+    "open_in_new_tab": "Deschide într-o filă nouă",
+    "reload": "Reîncarcă",
+    "reload_page": "Reîncarcă pagina",
+    "roles": "Roluri",
+    "search_cycles": "Caută cicluri...",
+    "search_estimates": "Caută estimări...",
+    "search_for_projects": "Caută proiecte",
+    "search_labels": "Caută etichete...",
+    "search_modules": "Caută module...",
+    "search_projects": "Caută proiecte...",
+    "search_states": "Caută stări...",
+    "select_all_in_group": "Selectează tot din grup",
+    "select_cover_image": "Selectează imaginea de copertă {index}",
+    "select_coworker": "Selectează coleg",
+    "select_image": "Selectează imagine",
+    "select_image_with_name": "Selectează imaginea: {name}",
+    "select_language": "Selectează o limbă",
+    "select_role": "Selectează rolul",
+    "select_timezone": "Selectează un fus orar",
+    "set_date": "Setează data",
+    "supported_image_formats": "Formate de fișiere acceptate: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Comută bara laterală",
+    "toggle_workspace_search": "Comută căutarea în spațiul de lucru",
+    "upload_image": "Încarcă imagine",
+    "upload_progress": "Progresul încărcării",
+    "visit_profile": "Vizitează profilul"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} a fost eliminată cu succes",
       "failed": "Eroare la eliminarea {entity}"
-    }
+    },
+    "all": "Toate {entity}"
   },
   "attachment": {
     "error": "Fișierul nu a putut fi atașat. Încearcă să încarci din nou.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Bună dimineața, {name}",
   "good_afternoon_with_name": "Bună ziua, {name}",
   "good_evening_with_name": "Bună seara, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "Adresa URL a fost copiată în clipboard",
+  "not_found": {
+    "description": "Verifică adresa URL introdusă în bara de adrese a browserului și încearcă din nou.",
+    "title": "Nu a funcționat"
+  }
 }

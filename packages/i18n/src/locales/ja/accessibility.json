@@ -47,6 +47,31 @@
       "previous_page": "前のページへ移動",
       "next_page": "次のページへ移動",
       "go_to_page": "{page}ページへ移動"
+    },
+    "admin": {
+      "account_menu": "アカウントメニュー",
+      "admin_user": "管理者ユーザー",
+      "allow_signup_without_invite": "招待なしでのサインアップを許可",
+      "enable_email_code_login": "メールコードでのログインを有効化",
+      "enable_password_login": "パスワードでのログインを有効化",
+      "enable_provider": "{provider} を有効化",
+      "enable_provider_auth": "{provider} 認証を有効化",
+      "enable_smtp_email": "SMTP メールを有効化",
+      "instance_admin": "インスタンス管理者",
+      "instance_admin_menu": "インスタンス管理者メニュー",
+      "instance_settings": "インスタンス設定",
+      "oauth_configured_message": "{provider} 認証が設定されました。今すぐテストすることをお勧めします。",
+      "plane_provided_details": "{provider} 向けに Plane が提供する詳細",
+      "prevent_workspace_creation": "他のユーザーによるワークスペース作成を制限",
+      "provider_provided_details": "Plane 向けに {provider} が提供する詳細",
+      "receiver_email": "受信者メールアドレス",
+      "redirect_to_plane": "Plane にリダイレクト",
+      "select_email_security": "メールセキュリティを選択"
+    },
+    "theme": {
+      "switch_to_dark": "ダークテーマに切り替え",
+      "switch_to_light": "ライトテーマに切り替え",
+      "switch_to_mode": "{mode} モードに切り替え"
     }
   }
 }

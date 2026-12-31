@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Üyeleri davet et",
         "sub_heading": "Projenizde çalışmaları için üyeleri davet edin."
-      }
+      },
+      "guest_access": "Konuk erişimi"
     },
     "states": {
       "heading": "Durumlar",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "{groupKey} grubu için durum yok",
         "description": "Lütfen yeni bir durum oluşturun"
-      }
+      },
+      "delete_title": "Durumu Sil",
+      "describe_placeholder": "Bu durumu üyeleriniz için açıklayın."
     },
     "labels": {
       "heading": "Etiketler",
@@ -123,7 +126,9 @@
           "label": "Zaman",
           "hours": "Saat"
         }
-      }
+      },
+      "delete_system_title": "Tahmin Sistemini Sil",
+      "toggle": "Tahminleri aç/kapat"
     },
     "automations": {
       "label": "Otomasyonlar",
@@ -181,7 +186,28 @@
         "description": "Üye olmayanların hataları, geri bildirimleri ve önerileri paylaşmasına izin verin; iş akışınızı aksatmadan.",
         "toggle_title": "Alımı etkinleştir",
         "toggle_description": "Proje üyelerinin uygulama içinde alım talepleri oluşturmasına izin verin."
-      }
+      },
+      "toggle": "Proje özelliğini aç/kapat"
+    },
+    "mobile": {
+      "toggle_menu": "Ayarlar menüsünü aç/kapat"
+    },
+    "publish": {
+      "allow_comments": "Yorumlara izin ver",
+      "allow_reactions": "Tepkilere izin ver",
+      "allow_voting": "Oylamaya izin ver",
+      "anyone_with_link": "Bağlantıya sahip herkes erişebilir",
+      "live_on_web": "Bu proje artık web'de yayında",
+      "title": "Projeyi yayınla"
+    },
+    "sidebar": {
+      "back_to_project": "Projeye dön",
+      "title": "Proje ayarları"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Çalışma alanı ayarları"
     }
   }
 }

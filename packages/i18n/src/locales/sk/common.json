@@ -335,7 +335,12 @@
     "estimate": "Odhad",
     "created_at": "Vytvorené dňa",
     "updated_at": "Aktualizované dňa",
-    "layout": "Rozloženie",
+    "layout": {
+      "gallery": "Rozloženie galérie",
+      "label": "Rozloženie",
+      "list": "Rozloženie zoznamu",
+      "timeline": "Rozloženie časovej osi"
+    },
     "filters": "Filtre",
     "display": "Zobrazenie",
     "load_more": "Načítať viac",
@@ -384,10 +389,7 @@
     "remove": "Odstrániť",
     "archiving": "Archivovanie",
     "archive": "Archivovať",
-    "access": {
-      "public": "Verejný",
-      "private": "Súkromný"
-    },
+    "access": "Prístup",
     "done": "Hotovo",
     "sub_work_items": "Podriadené pracovné položky",
     "comment": "Komentár",
@@ -432,7 +434,28 @@
         "title": "Chyba!",
         "message": "Niečo sa pokazilo. Skúste to prosím znova."
       },
-      "required": "Toto pole je povinné"
+      "required": "Toto pole je povinné",
+      "dev": {
+        "development_mode": "Vývojársky režim",
+        "error_data": "Údaje chyby",
+        "route_error": "Chybová odpoveď trasy",
+        "runtime_error": "Chyba behu",
+        "stack_trace": "Výpis zásobníka",
+        "unknown_error": "Neznáma chyba"
+      },
+      "not_authorized": {
+        "page_description": "Nemáte oprávnenie na prístup na túto stránku.",
+        "page_title": "Ups! Nemáte oprávnenie zobraziť túto stránku",
+        "title": "Neoprávnený prístup!"
+      },
+      "not_found": {
+        "description": "Ospravedlňujeme sa, hľadaná stránka sa nenašla. Mohla byť odstránená, premenovaná alebo je dočasne nedostupná.",
+        "title": "Ups! Niečo sa pokazilo."
+      },
+      "prod": {
+        "description": "Podrobnosti nájdete v záznamoch aplikácie. Ak problém pretrváva, kontaktujte správcu. Medzitým skúste stránku obnoviť.",
+        "title": "Zdá sa, že sa niečo pokazilo!"
+      }
     },
     "update_link": "Aktualizovať odkaz",
     "attach": "Pripojiť",
@@ -462,9 +485,7 @@
       "label": "Hľadať",
       "placeholder": "Zadajte hľadaný výraz",
       "no_matches_found": "Nenašli sa žiadne zhody",
-      "no_matching_results": "Žiadne zodpovedajúce výsledky",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Žiadne zodpovedajúce výsledky"
     },
     "actions": {
       "edit": "Upraviť",
@@ -519,7 +540,56 @@
       "priority": "Priorita: {value}"
     },
     "locked": "Uzamknuté",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Pridať {item}",
+    "all_projects": "Všetky projekty",
+    "completion_percentage": "Percento dokončenia",
+    "copy_link": "Kopírovať odkaz",
+    "download_config": "Stiahnuť konfiguráciu",
+    "enter_months": "Zadajte počet mesiacov",
+    "favorite": "Obľúbené",
+    "favorites": "Obľúbené",
+    "get_started": "Začať",
+    "go_to_home": "Prejsť domov",
+    "gpt": {
+      "no_response": "Nepodarilo sa vygenerovať odpoveď. Príčinou môže byť nedostatok obsahu alebo informácií o úlohe. Skúste to prosím znova.",
+      "third_party_consent": "Používaním tejto funkcie súhlasíte so zdieľaním správy so službou tretej strany.",
+      "use_response": "Použiť túto odpoveď"
+    },
+    "import_config": "Importovať konfiguráciu",
+    "label_with_name": "Štítok: {name}",
+    "labels_with_names": "Štítky: {names}",
+    "lead": "Vedúci",
+    "loading_more_rows": "Načítavanie ďalších riadkov",
+    "loading_options": "Načítavanie možností",
+    "my_projects": "Moje projekty",
+    "no_images_found": "Nenašli sa žiadne obrázky.",
+    "open_in_new_tab": "Otvoriť na novej karte",
+    "reload": "Znova načítať",
+    "reload_page": "Znova načítať stránku",
+    "roles": "Roly",
+    "search_cycles": "Hľadať cykly...",
+    "search_estimates": "Hľadať odhady...",
+    "search_for_projects": "Hľadať projekty",
+    "search_labels": "Hľadať štítky...",
+    "search_modules": "Hľadať moduly...",
+    "search_projects": "Hľadať projekty...",
+    "search_states": "Hľadať stavy...",
+    "select_all_in_group": "Vybrať všetko v skupine",
+    "select_cover_image": "Vybrať titulný obrázok {index}",
+    "select_coworker": "Vybrať kolegu",
+    "select_image": "Vybrať obrázok",
+    "select_image_with_name": "Vybrať obrázok: {name}",
+    "select_language": "Vyberte jazyk",
+    "select_role": "Vybrať rolu",
+    "select_timezone": "Vyberte časové pásmo",
+    "set_date": "Nastaviť dátum",
+    "supported_image_formats": "Podporované formáty súborov: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Prepnúť bočný panel",
+    "toggle_workspace_search": "Prepnúť vyhľadávanie v pracovnom priestore",
+    "upload_image": "Nahrať obrázok",
+    "upload_progress": "Priebeh nahrávania",
+    "visit_profile": "Zobraziť profil"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} bola úspešne odstránená",
       "failed": "Chyba pri odstrávaní {entity}"
-    }
+    },
+    "all": "Všetky {entity}"
   },
   "attachment": {
     "error": "Súbor sa nedá pripojiť. Skúste to prosím znova.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Dobré ráno, {name}",
   "good_afternoon_with_name": "Dobré popoludnie, {name}",
   "good_evening_with_name": "Dobrý večer, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "Adresa URL bola úspešne skopírovaná do schránky",
+  "not_found": {
+    "description": "Skontrolujte adresu URL v paneli s adresou prehliadača a skúste to znova.",
+    "title": "Toto nefungovalo"
+  }
 }

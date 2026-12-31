@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 // plane imports
 import { SitesAuthService } from "@plane/services";
+import { useTranslation } from "@plane/i18n";
 import type { IEmailCheckData } from "@plane/types";
 import { OAuthOptions } from "@plane/blocks/auth";
 // helpers
@@ -43,10 +44,11 @@ export const AuthRoot = observer(function AuthRoot() {
   const [isPasswordAutoset, setIsPasswordAutoset] = useState(true);
   // hooks
   const { config } = useInstance();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (error_code) {
-      const errorhandler = authErrorHandler(error_code?.toString() as EAuthenticationErrorCodes);
+      const errorhandler = authErrorHandler(error_code?.toString() as EAuthenticationErrorCodes, undefined, t);
       if (errorhandler) {
         if (
           [
@@ -116,7 +118,7 @@ export const AuthRoot = observer(function AuthRoot() {
             setIsPasswordAutoset(false);
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
-            const errorhandler = authErrorHandler("5005" as EAuthenticationErrorCodes);
+            const errorhandler = authErrorHandler("5005" as EAuthenticationErrorCodes, undefined, t);
             setErrorInfo(errorhandler);
           }
         } else {
@@ -126,14 +128,14 @@ export const AuthRoot = observer(function AuthRoot() {
           } else if (isEmailPasswordEnabled) {
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
-            const errorhandler = authErrorHandler("5006" as EAuthenticationErrorCodes);
+            const errorhandler = authErrorHandler("5006" as EAuthenticationErrorCodes, undefined, t);
             setErrorInfo(errorhandler);
           }
         }
         return;
       })
       .catch((error) => {
-        const errorhandler = authErrorHandler(error?.error_code?.toString(), data?.email || undefined);
+        const errorhandler = authErrorHandler(error?.error_code?.toString(), data?.email || undefined, t);
         if (errorhandler?.type) setErrorInfo(errorhandler);
       });
   };
@@ -145,7 +147,7 @@ export const AuthRoot = observer(function AuthRoot() {
       .generateUniqueCode(payload)
       .then(() => ({ code: "" }))
       .catch((error) => {
-        const errorhandler = authErrorHandler(error?.error_code.toString());
+        const errorhandler = authErrorHandler(error?.error_code.toString(), undefined, t);
         if (errorhandler?.type) setErrorInfo(errorhandler);
         throw error;
       });

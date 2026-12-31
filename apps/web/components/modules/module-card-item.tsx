@@ -240,13 +240,13 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-secondary">
               <WorkItemsOutline className="size-4 text-tertiary" />
-              <span className="text-caption-sm-regular text-tertiary">{issueCount ?? "0 Work item"}</span>
+              <span className="text-caption-sm-regular text-tertiary">{issueCount ?? t("module.zero_work_items")}</span>
             </div>
             <span className="relative z-[1] flex shrink-0 items-center">
               {moduleLeadDetails ? (
                 <ButtonAvatars showTooltip={false} userIds={moduleLeadDetails?.id} />
               ) : (
-                <Tooltip label="No lead">
+                <Tooltip label={t("module.no_lead")}>
                   <span className="grid size-5 place-items-center text-tertiary">
                     <LeadOutline className="size-4" />
                   </span>

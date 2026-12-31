@@ -47,6 +47,31 @@
       "previous_page": "Zur vorherigen Seite",
       "next_page": "Zur nächsten Seite",
       "go_to_page": "Zu Seite {page}"
+    },
+    "admin": {
+      "account_menu": "Kontomenü",
+      "admin_user": "Administrator",
+      "allow_signup_without_invite": "Registrierung auch ohne Einladung erlauben",
+      "enable_email_code_login": "Anmeldung mit E-Mail-Codes aktivieren",
+      "enable_password_login": "Anmeldung mit Passwort aktivieren",
+      "enable_provider": "{provider} aktivieren",
+      "enable_provider_auth": "{provider}-Authentifizierung aktivieren",
+      "enable_smtp_email": "SMTP-E-Mail aktivieren",
+      "instance_admin": "Instanzadministrator",
+      "instance_admin_menu": "Menü für Instanzadministratoren",
+      "instance_settings": "Instanzeinstellungen",
+      "oauth_configured_message": "Ihre {provider}-Authentifizierung ist konfiguriert. Sie sollten sie jetzt testen.",
+      "plane_provided_details": "Von Plane bereitgestellte Angaben für {provider}",
+      "prevent_workspace_creation": "Erstellung von Workspaces durch andere verhindern",
+      "provider_provided_details": "Von {provider} bereitgestellte Angaben für Plane",
+      "receiver_email": "Empfänger-E-Mail",
+      "redirect_to_plane": "Zu Plane weiterleiten",
+      "select_email_security": "E-Mail-Sicherheit auswählen"
+    },
+    "theme": {
+      "switch_to_dark": "Zum dunklen Design wechseln",
+      "switch_to_light": "Zum hellen Design wechseln",
+      "switch_to_mode": "In den Modus {mode} wechseln"
     }
   }
 }

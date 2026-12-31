@@ -125,6 +125,20 @@
         "title": "Žádné odebírané pracovní položky",
         "description": "Odebírejte pracovní položky, které vás zajímají, a sledujte je zde."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Zadejte zobrazované jméno",
+      "email_placeholder": "Zadejte svůj e-mail",
+      "first_name_placeholder": "Zadejte své křestní jméno",
+      "last_name_placeholder": "Zadejte své příjmení",
+      "upload_image": "Nahrát profilový obrázek"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Zkuste to prosím později.",
+        "error_title": "Aktualizace selhala",
+        "success": "První den týdne byl úspěšně aktualizován"
+      }
     }
   }
 }

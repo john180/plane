@@ -16,5 +16,20 @@
     "modules": "Modul",
     "intake": "Intake",
     "drafts": "Draft"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Hanya ikon",
+      "icon_with_name": "Ikon dengan nama"
+    },
+    "customize": {
+      "accordion_description": "Tab fitur akan muncul sebagai item bersarang di bawah proyek dalam bentuk akordeon.",
+      "horizontal_description": "Tab fitur akan muncul sebagai tab horizontal di dalam proyek.",
+      "min_value_1": "Nilai minimum adalah 1",
+      "selected_items_hint": "Item yang dipilih akan selalu terlihat di bilah samping Anda. Item lainnya tetap dapat ditemukan kapan saja melalui menu Lainnya. Perubahan ini bersifat pribadi dan tidak memengaruhi anggota lain di ruang kerja Anda."
+    },
+    "tabs": {
+      "hide_in_more": "Sembunyikan di menu Lainnya"
+    }
   }
 }

@@ -235,19 +235,21 @@ export function ExportPageModal(props: Props) {
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Export page</DialogTitle>
+              <DialogTitle>{t("page_export.title")}</DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <DialogBody>
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 text-body-sm-medium text-primary">Export format</span>
+                <span className="shrink-0 text-body-sm-medium text-primary">
+                  {t("page_export.fields.export_format")}
+                </span>
                 <Controller
                   control={control}
                   name="export_format"
                   render={({ field: { onChange, value } }) => (
                     <ExportOptionSelect
-                      label="Export format"
+                      label={t("page_export.fields.export_format")}
                       options={EXPORT_FORMATS}
                       value={value}
                       onChange={(val) => onChange(val as TExportFormats)}
@@ -256,13 +258,15 @@ export function ExportPageModal(props: Props) {
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="shrink-0 text-body-sm-medium text-primary">Include content</span>
+                <span className="shrink-0 text-body-sm-medium text-primary">
+                  {t("page_export.fields.include_content")}
+                </span>
                 <Controller
                   control={control}
                   name="content_variety"
                   render={({ field: { onChange, value } }) => (
                     <ExportOptionSelect
-                      label="Include content"
+                      label={t("page_export.fields.include_content")}
                       options={CONTENT_VARIETY}
                       value={value}
                       onChange={(val) => onChange(val as TContentVariety)}
@@ -272,13 +276,15 @@ export function ExportPageModal(props: Props) {
               </div>
               {isPDFSelected && (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="shrink-0 text-body-sm-medium text-primary">Page format</span>
+                  <span className="shrink-0 text-body-sm-medium text-primary">
+                    {t("page_export.fields.page_format")}
+                  </span>
                   <Controller
                     control={control}
                     name="page_format"
                     render={({ field: { onChange, value } }) => (
                       <ExportOptionSelect
-                        label="Page format"
+                        label={t("page_export.fields.page_format")}
                         options={PAGE_FORMATS}
                         value={value}
                         onChange={(val) => onChange(val as TPageFormats)}
@@ -296,7 +302,7 @@ export function ExportPageModal(props: Props) {
             variant="primary"
             size="md"
             stretch="auto"
-            label={isExporting ? "Exporting" : "Export"}
+            label={isExporting ? t("page_export.exporting") : "Export"}
             loading={isExporting}
             onClick={handleExport}
           />

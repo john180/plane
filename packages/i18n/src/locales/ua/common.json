@@ -335,7 +335,12 @@
     "estimate": "Оцінка",
     "created_at": "Створено",
     "updated_at": "Оновлено",
-    "layout": "Розташування",
+    "layout": {
+      "gallery": "Макет галереї",
+      "label": "Макет",
+      "list": "Макет списку",
+      "timeline": "Макет часової шкали"
+    },
     "filters": "Фільтри",
     "display": "Відображення",
     "load_more": "Завантажити ще",
@@ -384,10 +389,7 @@
     "remove": "Вилучити",
     "archiving": "Архівація",
     "archive": "Заархівувати",
-    "access": {
-      "public": "Публічний",
-      "private": "Приватний"
-    },
+    "access": "Доступ",
     "done": "Готово",
     "sub_work_items": "Похідні робочі одиниці",
     "comment": "Коментар",
@@ -432,7 +434,28 @@
         "title": "Помилка!",
         "message": "Щось пішло не так. Будь ласка, спробуйте ще раз."
       },
-      "required": "Це поле є обов'язковим"
+      "required": "Це поле є обов'язковим",
+      "dev": {
+        "development_mode": "Режим розробки",
+        "error_data": "Дані про помилку",
+        "route_error": "Відповідь про помилку маршруту",
+        "runtime_error": "Помилка виконання",
+        "stack_trace": "Трасування стека",
+        "unknown_error": "Невідома помилка"
+      },
+      "not_authorized": {
+        "page_description": "У вас немає прав доступу до цієї сторінки.",
+        "page_title": "Ой! У вас немає прав для перегляду цієї сторінки",
+        "title": "Немає доступу!"
+      },
+      "not_found": {
+        "description": "На жаль, сторінку, яку ви шукаєте, не знайдено. Можливо, її було видалено, перейменовано або вона тимчасово недоступна.",
+        "title": "Ой! Щось пішло не так."
+      },
+      "prod": {
+        "description": "Перевірте журнали застосунку для отримання деталей. Якщо проблема не зникає, зверніться до адміністратора. А поки спробуйте оновити сторінку.",
+        "title": "Схоже, щось пішло не так!"
+      }
     },
     "update_link": "Оновити посилання",
     "attach": "Прикріпити",
@@ -462,9 +485,7 @@
       "label": "Пошук",
       "placeholder": "Введіть пошуковий запит",
       "no_matches_found": "Немає збігів",
-      "no_matching_results": "Немає відповідних результатів",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Немає відповідних результатів"
     },
     "actions": {
       "edit": "Редагувати",
@@ -519,7 +540,56 @@
       "priority": "Пріоритет: {value}"
     },
     "locked": "Заблоковано",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Додати {item}",
+    "all_projects": "Усі проєкти",
+    "completion_percentage": "Відсоток виконання",
+    "copy_link": "Копіювати посилання",
+    "download_config": "Завантажити конфігурацію",
+    "enter_months": "Введіть місяці",
+    "favorite": "Обране",
+    "favorites": "Обране",
+    "get_started": "Почати роботу",
+    "go_to_home": "На головну",
+    "gpt": {
+      "no_response": "Не вдалося згенерувати відповідь. Можливо, бракує контексту чи інформації про завдання. Будь ласка, спробуйте ще раз.",
+      "third_party_consent": "Використовуючи цю функцію, ви погоджуєтеся на передачу повідомлення сторонньому сервісу.",
+      "use_response": "Використати цю відповідь"
+    },
+    "import_config": "Імпортувати конфігурацію",
+    "label_with_name": "Мітка: {name}",
+    "labels_with_names": "Мітки: {names}",
+    "lead": "Керівник",
+    "loading_more_rows": "Завантаження додаткових рядків",
+    "loading_options": "Завантаження параметрів",
+    "my_projects": "Мої проєкти",
+    "no_images_found": "Зображень не знайдено.",
+    "open_in_new_tab": "Відкрити в новій вкладці",
+    "reload": "Перезавантажити",
+    "reload_page": "Перезавантажити сторінку",
+    "roles": "Ролі",
+    "search_cycles": "Пошук циклів...",
+    "search_estimates": "Пошук оцінок...",
+    "search_for_projects": "Пошук проєктів",
+    "search_labels": "Пошук міток...",
+    "search_modules": "Пошук модулів...",
+    "search_projects": "Пошук проєктів...",
+    "search_states": "Пошук статусів...",
+    "select_all_in_group": "Вибрати все в групі",
+    "select_cover_image": "Вибрати обкладинку {index}",
+    "select_coworker": "Вибрати колегу",
+    "select_image": "Вибрати зображення",
+    "select_image_with_name": "Вибрати зображення: {name}",
+    "select_language": "Виберіть мову",
+    "select_role": "Вибрати роль",
+    "select_timezone": "Виберіть часовий пояс",
+    "set_date": "Установити дату",
+    "supported_image_formats": "Підтримувані формати файлів: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Перемкнути бічну панель",
+    "toggle_workspace_search": "Перемкнути пошук у робочому просторі",
+    "upload_image": "Завантажити зображення",
+    "upload_progress": "Перебіг завантаження",
+    "visit_profile": "Переглянути профіль"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} успішно видалено",
       "failed": "Помилка під час видалення {entity}"
-    }
+    },
+    "all": "Усі {entity}"
   },
   "attachment": {
     "error": "Не вдалося додати файл. Спробуйте ще раз.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Доброго ранку, {name}",
   "good_afternoon_with_name": "Добрий день, {name}",
   "good_evening_with_name": "Добрий вечір, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL успішно скопійовано до буфера обміну",
+  "not_found": {
+    "description": "Перевірте URL-адресу в адресному рядку браузера та спробуйте ще раз.",
+    "title": "Це не спрацювало"
+  }
 }

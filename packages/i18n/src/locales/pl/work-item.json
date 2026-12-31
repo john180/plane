@@ -14,7 +14,8 @@
       "press_enter": "Naciśnij 'Enter', aby dodać kolejny element pracy",
       "label": "Dodaj element pracy",
       "cycle": {
-        "failed": "Nie udało się dodać elementu pracy do cyklu. Spróbuj ponownie."
+        "failed": "Nie udało się dodać elementu pracy do cyklu. Spróbuj ponownie.",
+        "success": "{count, plural, one {Element pracy został dodany} other {Elementy pracy zostały dodane}} do cyklu."
       },
       "assignee": "Dodaj przypisanego",
       "parent": "Dodaj element nadrzędny",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Pokaż elementy podrzędne",
         "show_empty_groups": "Pokaż puste grupy"
-      }
+      },
+      "sub_group_by": "Podgrupuj według"
     },
     "layouts": {
       "ordered_by_label": "Ten układ jest sortowany według",
@@ -172,7 +174,8 @@
       "relates_to": "Powiązany z",
       "duplicate": "Duplikat",
       "blocked_by": "Zablokowany przez",
-      "blocking": "Blokuje"
+      "blocking": "Blokuje",
+      "select_at_least_one": "Wybierz co najmniej jeden element pracy."
     },
     "copy_link": "Kopiuj link do elementu pracy",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Wybierz elementy pracy do usunięcia"
+    },
+    "draft": {
+      "save_description": "Możesz zapisać ten element pracy w wersjach roboczych, aby wrócić do niego później.",
+      "save_title": "Zapisać tę wersję roboczą?"
+    },
+    "editor": {
+      "still_processing": "Edytor wciąż przetwarza zmiany. Poczekaj chwilę przed kontynuowaniem."
+    },
+    "kanban": {
+      "drop_to_delete": "Upuść tutaj, aby usunąć element pracy."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Tytuł epiku",
       "required": "Tytuł epiku jest wymagany."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Elementy pracy cykliczne",
-      "description": "Ustaw swoją cykliczną pracę raz, a my zajmiemy się powtarzaniem. Wszystko będzie tutaj, gdy będzie to potrzebne.",
-      "new_recurring_work_item": "Nowy cykliczny element pracy",
-      "update_recurring_work_item": "Zaktualizuj cykliczny element pracy",
-      "form": {
-        "interval": {
-          "title": "Harmonogram",
-          "start_date": {
-            "validation": {
-              "required": "Data rozpoczęcia jest wymagana"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Typ interwału jest wymagany"
-            }
-          }
-        },
-        "button": {
-          "create": "Utwórz cykliczny element pracy",
-          "update": "Zaktualizuj cykliczny element pracy"
-        }
-      },
-      "create_button": {
-        "label": "Utwórz cykliczny element pracy",
-        "no_permission": "Skontaktuj się z administratorem projektu, aby utworzyć cykliczne elementy pracy"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Utwórz swój pierwszy cykliczny element pracy"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Cykliczny element pracy utworzony",
-          "message": "{name}, cykliczny element pracy, jest już dostępny w Twojej przestrzeni roboczej."
-        },
-        "error": {
-          "title": "Nie udało się utworzyć cyklicznego elementu pracy.",
-          "message": "Spróbuj ponownie zapisać dane lub skopiuj je do nowego cyklicznego elementu pracy, najlepiej w innej karcie."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Cykliczny element pracy zaktualizowany",
-          "message": "{name}, cykliczny element pracy, został zaktualizowany."
-        },
-        "error": {
-          "title": "Nie udało się zapisać zmian w tym cyklicznym elemencie pracy.",
-          "message": "Spróbuj ponownie zapisać dane lub wróć do tego cyklicznego elementu pracy później. Jeśli problem będzie się powtarzał, skontaktuj się z nami."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Cykliczny element pracy usunięty",
-          "message": "{name}, cykliczny element pracy, został usunięty z Twojej przestrzeni roboczej."
-        },
-        "error": {
-          "title": "Nie udało się usunąć cyklicznego elementu pracy.",
-          "message": "Spróbuj usunąć go ponownie lub wróć do niego później. Jeśli nadal nie możesz go usunąć, skontaktuj się z nami."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Usuń cykliczny element pracy",
-      "description": {
-        "prefix": "Czy na pewno chcesz usunąć cykliczny element pracy-",
-        "suffix": "? Wszystkie dane powiązane z cyklicznym elementem pracy zostaną trwale usunięte. Tej operacji nie można cofnąć."
-      }
     }
   }
 }

@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Czy na pewno chcesz usunąć ten widok?",
-      "content": "Jeśli potwierdzisz, wszystkie opcje sortowania, filtrowania i wyświetlania + układ, który wybrałeś dla tego widoku, zostaną trwale usunięte bez możliwości przywrócenia."
-    },
+    "delete_view": "Usuń widok",
     "empty_state": {
-      "general": {
-        "title": "Zapisuj filtry jako widoki.",
-        "description": "Widoki to zapisane filtry zapewniające łatwy dostęp. Udostępnij je zespołowi.",
-        "primary_button": {
-          "text": "Utwórz pierwszy widok",
-          "comic": {
-            "title": "Widoki działają z właściwościami elementów pracy.",
-            "description": "Utwórz widok z żądanymi filtrami."
-          }
-        },
-        "filter": {
-          "title": "Brak pasujących widoków",
-          "description": "Żadne widoki nie pasują do kryteriów wyszukiwania.\n Utwórz nowy widok."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Brak zarchiwizowanych elementów pracy",
-        "description": "Ręcznie lub przez automatyzację możesz archiwizować elementy pracy, które są ukończone lub anulowane. Znajdziesz je tutaj po zarchiwizowaniu.",
-        "primary_button": {
-          "text": "Ustaw automatyzację"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Nie znaleziono elementów pracy pasujących do zastosowanych filtrów",
-        "secondary_button": {
-          "text": "Wyczyść wszystkie filtry"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Brak publicznych stron",
-        "description": "Zobacz strony udostępnione wszystkim w Twoim projekcie tutaj.",
-        "primary_button": {
-          "text": "Utwórz pierwszą stronę"
-        }
-      },
-      "archived": {
-        "title": "Brak zarchiwizowanych stron",
-        "description": "Archiwizuj strony, które nie są już na Twoim radarze. Uzyskaj do nich dostęp tutaj, gdy będą potrzebne."
-      },
-      "shared": {
-        "title": "Brak udostępnionych stron",
-        "description": "Strony, które inni Ci udostępnili, pojawią się tutaj."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Edytuj widok"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Rola"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} z {total} projektów pasuje do zastosowanych filtrów."
+    },
+    "join_modal": {
+      "title": "Dołączyć do projektu?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Brak projektów",
+      "start_first_project": "Rozpocznij swój pierwszy projekt"
     }
   }
 }

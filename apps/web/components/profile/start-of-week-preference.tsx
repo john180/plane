@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { observer } from "mobx-react";
 // plane imports
 import { SelectField } from "@makeplane/propel/components/select-field";
@@ -18,15 +19,24 @@ import { useUserProfile } from "@/hooks/store/user";
 export const StartOfWeekPreference = observer(function StartOfWeekPreference(props: {
   option: { title: string; description: string };
 }) {
+  const { t } = useTranslation();
   // hooks
   const { data: userProfile, updateUserProfile } = useUserProfile();
 
   const handleStartOfWeekChange = async (val: EStartOfTheWeek) => {
     try {
       await updateUserProfile({ start_of_the_week: val });
-      setToast({ type: "success", title: "Success", message: "First day of the week updated successfully" });
+      setToast({
+        type: "success",
+        title: t("common.success"),
+        message: t("profile.preferences.start_of_week.success"),
+      });
     } catch (_error) {
-      setToast({ type: "error", title: "Update failed", message: "Please try again later." });
+      setToast({
+        type: "error",
+        title: t("profile.preferences.start_of_week.error_title"),
+        message: t("profile.preferences.start_of_week.error_message"),
+      });
     }
   };
 

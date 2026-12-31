@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 // types
 import { Button } from "@makeplane/propel/components/button";
@@ -32,6 +33,7 @@ type TJoinProjectModalProps = {
 };
 
 export function JoinProjectModal(props: TJoinProjectModalProps) {
+  const { t } = useTranslation();
   const { handleClose, isOpen, project, workspaceSlug } = props;
   // states
   const [isJoiningLoading, setIsJoiningLoading] = useState(false);
@@ -68,7 +70,7 @@ export function JoinProjectModal(props: TJoinProjectModalProps) {
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Join Project?</DialogTitle>
+              <DialogTitle>{t("project.join_modal.title")}</DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <DialogBody>

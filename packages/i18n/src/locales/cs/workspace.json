@@ -182,7 +182,6 @@
       "upload_image": "Upload image",
       "change_image": "Change image",
       "name": {
-        "label": "Name",
         "placeholder": "Enter your full name",
         "errors": {
           "required": "Name is required",
@@ -198,7 +197,8 @@
         "error": {
           "message": "Profile setup failed. Please try again!"
         }
-      }
+      },
+      "new_password_placeholder": "Nové heslo..."
     },
     "role": {
       "title": "What's your role?",
@@ -220,21 +220,11 @@
       "select_one_or_more": "Select one or more",
       "errors": {
         "required": "Please select at least one option"
-      },
-      "options": {
-        "plan_product_roadmaps": "Plan and track product roadmaps",
-        "manage_engineering_sprints": "Manage engineering sprints",
-        "coordinate_cross_functional_projects": "Coordinate cross-functional projects",
-        "replace_current_tool": "Replace our current tool",
-        "just_exploring": "Just exploring"
       }
     },
     "workspace": {
       "description": "All your work — unified.",
       "name_placeholder": "Enter workspace name",
-      "organization_size": {
-        "just_myself": "Just myself"
-      },
       "join_existing": "Join existing workspace",
       "create_new": "Create new workspace",
       "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
@@ -246,7 +236,6 @@
     "team": {
       "title": "Invite your teammates",
       "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
-      "role": "Role",
       "add_another": "Add another",
       "invalid_email": "That doesn't look like an email address.",
       "do_it_later": "I’ll do it later",
@@ -255,6 +244,15 @@
           "message": "Invitations sent successfully."
         }
       }
+    },
+    "invitations": {
+      "create_own_workspace": "Vytvořit vlastní pracovní prostor",
+      "select_label": "Vybrat pozvánku do pracovního prostoru",
+      "title": "Byli jste pozváni!"
+    },
+    "switch_account": {
+      "title": "Přepnout účet",
+      "wrong_email": "Špatná e-mailová adresa?"
     }
   },
   "workspace_invitation": {
@@ -268,5 +266,12 @@
     "continue_to_home": "Continue to home",
     "start_empty_project": "Or start from an empty project",
     "sign_in_to_continue": "Sign in to continue"
+  },
+  "workspace": {
+    "check_pending_invites": "Zkontrolovat čekající pozvánky",
+    "not_found": {
+      "description": "Pod touto adresou URL nebyl nalezen žádný pracovní prostor. Možná neexistuje nebo nemáte oprávnění k jeho zobrazení.",
+      "title": "Pracovní prostor nenalezen"
+    }
   }
 }

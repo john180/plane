@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Invite members",
         "sub_heading": "Invite members to work on your project."
-      }
+      },
+      "guest_access": "Guest access"
     },
     "states": {
       "heading": "States",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "No states available for the {groupKey} group",
         "description": "Please create a new state"
-      }
+      },
+      "describe_placeholder": "Describe this state for your members.",
+      "delete_title": "Delete State"
     },
     "labels": {
       "heading": "Labels",
@@ -123,7 +126,9 @@
           "label": "Time",
           "hours": "Hours"
         }
-      }
+      },
+      "delete_system_title": "Delete Estimate System",
+      "toggle": "Toggle estimates"
     },
     "automations": {
       "label": "Automations",
@@ -181,7 +186,28 @@
         "description": "Let non-members share bugs, feedback, and suggestions; without disrupting your workflow.",
         "toggle_title": "Enable intake",
         "toggle_description": "Let project members create in app intake requests."
-      }
+      },
+      "toggle": "Toggle project feature"
+    },
+    "sidebar": {
+      "back_to_project": "Back to project",
+      "title": "Project settings"
+    },
+    "publish": {
+      "title": "Publish project",
+      "live_on_web": "This project is now live on web",
+      "allow_comments": "Allow comments",
+      "allow_reactions": "Allow reactions",
+      "allow_voting": "Allow voting",
+      "anyone_with_link": "Anyone with the link can access"
+    },
+    "mobile": {
+      "toggle_menu": "Toggle settings menu"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Workspace settings"
     }
   }
 }

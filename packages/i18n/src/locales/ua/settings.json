@@ -125,6 +125,20 @@
         "title": "Немає підписаних робочих одиниць",
         "description": "Підпишіться на потрібні одиниці, й вони з'являться тут."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Введіть відображуване ім'я",
+      "email_placeholder": "Введіть вашу ел. пошту",
+      "first_name_placeholder": "Введіть ваше ім'я",
+      "last_name_placeholder": "Введіть ваше прізвище",
+      "upload_image": "Завантажити фото профілю"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Будь ласка, спробуйте пізніше.",
+        "error_title": "Помилка оновлення",
+        "success": "Перший день тижня успішно оновлено"
+      }
     }
   }
 }

@@ -23,6 +23,8 @@ import { cn } from "@plane/utils";
 import { EOnboardingSteps } from "@plane/types";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+import { useTranslation } from "@plane/i18n";
+import type { TTranslationKeys } from "@plane/i18n";
 // local components
 import { CommonOnboardingHeader } from "../common";
 import type { TProfileSetupFormValues } from "../profile/root";
@@ -31,14 +33,14 @@ type Props = {
   handleStepChange: (step: EOnboardingSteps, skipInvites?: boolean) => void;
 };
 
-const ROLES = [
-  { id: "product-manager", label: "Product Manager", icon: CubeOutline },
-  { id: "engineering-manager", label: "Engineering Manager", icon: ViewsOutline },
-  { id: "designer", label: "Designer", icon: PenToolOutline },
-  { id: "developer", label: "Developer", icon: MonitorOutline },
-  { id: "founder-executive", label: "Founder/Executive", icon: RocketOutline },
-  { id: "operations-manager", label: "Operations Manager", icon: RefreshOutline },
-  { id: "others", label: "Others", icon: CubeOutline },
+const ROLES: { id: string; labelKey: TTranslationKeys; icon: typeof CubeOutline }[] = [
+  { id: "product-manager", labelKey: "onboarding.role.options.product_manager", icon: CubeOutline },
+  { id: "engineering-manager", labelKey: "onboarding.role.options.engineering_manager", icon: ViewsOutline },
+  { id: "designer", labelKey: "onboarding.role.options.designer", icon: PenToolOutline },
+  { id: "developer", labelKey: "onboarding.role.options.developer", icon: MonitorOutline },
+  { id: "founder-executive", labelKey: "onboarding.role.options.founder_executive", icon: RocketOutline },
+  { id: "operations-manager", labelKey: "onboarding.role.options.operations_manager", icon: RefreshOutline },
+  { id: "others", labelKey: "onboarding.role.options.others", icon: CubeOutline },
 ];
 
 const defaultValues = {
@@ -46,6 +48,7 @@ const defaultValues = {
 };
 
 export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange }: Props) {
+  const { t } = useTranslation();
   // store hooks
   const { data: profile, updateUserProfile } = useUserProfile();
   // form info
@@ -70,14 +73,14 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
       [await updateUserProfile(profileUpdatePayload)];
       setToast({
         type: "success",
-        title: "Success",
-        message: "Profile setup completed!",
+        title: t("common.success"),
+        message: t("onboarding.profile.toast.success.message"),
       });
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "Profile setup failed. Please try again!",
+        title: t("common.error.label"),
+        message: t("onboarding.profile.toast.error.message"),
       });
     }
   };
@@ -97,15 +100,15 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What's your role?" description="Let's set up Plane for how you work." />
+      <CommonOnboardingHeader title={t("onboarding.role.title")} description={t("onboarding.role.description")} />
       {/* Role Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className="mb-3 text-body-sm-semibold text-placeholder">Select one</legend>
+        <legend className="mb-3 text-body-sm-semibold text-placeholder">{t("onboarding.role.select_one")}</legend>
         <Controller
           control={control}
           name="role"
           rules={{
-            required: "This field is required",
+            required: t("common.errors.required"),
           }}
           render={({ field: { value, onChange } }) => (
             <div className="flex flex-col gap-2">
@@ -151,7 +154,7 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
                         "text-primary": !isSelected,
                       })}
                     >
-                      {role.label}
+                      {t(role.labelKey)}
                     </span>
                   </button>
                 );
@@ -163,14 +166,21 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
       </fieldset>
       {/* Action Buttons */}
       <div className="space-y-3">
-        <Button variant="primary" type="submit" stretch="full" size="lg" disabled={isButtonDisabled} label="Continue" />
+        <Button
+          variant="primary"
+          type="submit"
+          stretch="full"
+          size="lg"
+          disabled={isButtonDisabled}
+          label={t("common.continue")}
+        />
         <Button
           variant="ghost"
           onClick={handleSkip}
           stretch="full"
           size="lg"
           render={<button type="button" />}
-          label="Skip"
+          label={t("onboarding.common.skip")}
         />
       </div>
     </form>

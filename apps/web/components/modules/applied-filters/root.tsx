@@ -104,8 +104,8 @@ export function ModuleAppliedFiltersList(props: Props) {
               <span className="text-caption-sm-regular text-tertiary capitalize">Modules</span>
               <RemovableChip
                 variant="soft"
-                label="Favorite"
-                ariaLabel="Favorite"
+                label={t("common.favorite")}
+                ariaLabel={t("common.favorite")}
                 onRemove={
                   isEditingAllowed
                     ? () =>

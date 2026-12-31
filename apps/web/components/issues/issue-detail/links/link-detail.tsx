@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { DeleteOutline, EditOutline, NewTabOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
@@ -22,6 +23,7 @@ export type TIssueLinkDetail = {
 };
 
 export function IssueLinkDetail(props: TIssueLinkDetail) {
+  const { t } = useTranslation();
   // props
   const { linkId, linkOperations, isNotAllowed } = props;
   // hooks
@@ -54,7 +56,7 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
             setToast({
               type: "success",
               title: "Link copied!",
-              message: "Link copied to clipboard",
+              message: t("common.link_copied_to_clipboard"),
             });
           }}
         >

@@ -83,13 +83,13 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
       setToast({
         type: "success",
         title: "Success!",
-        message: "Work items added to the cycle successfully.",
+        message: t("issue.add.cycle.success", { count: issues.length }),
       });
     } catch (_error) {
       setToast({
         type: "error",
         title: "Error!",
-        message: "Selected work items could not be added to the cycle. Please try again.",
+        message: t("issue.add.cycle.failed"),
       });
     }
   };
@@ -143,13 +143,13 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
               />
               <MenuContent side="bottom" align="start">
                 <MenuItem
-                  label="Create work item"
+                  label={t("issue.create.label")}
                   onClick={() => {
                     setIsOpen(true);
                   }}
                 />
                 <MenuItem
-                  label="Add an existing work item"
+                  label={t("issue.add.existing")}
                   onClick={() => {
                     setOpenExistingIssueListModal(true);
                   }}

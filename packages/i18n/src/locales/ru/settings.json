@@ -125,6 +125,20 @@
         "title": "Нет отслеживаемых рабочих элементов",
         "description": "Подпишитесь на интересующие рабочие элементы."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Введите отображаемое имя",
+      "email_placeholder": "Введите адрес эл. почты",
+      "first_name_placeholder": "Введите имя",
+      "last_name_placeholder": "Введите фамилию",
+      "upload_image": "Загрузить фото профиля"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Пожалуйста, попробуйте позже.",
+        "error_title": "Ошибка обновления",
+        "success": "Первый день недели успешно обновлён"
+      }
     }
   }
 }

@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Undang anggota",
         "sub_heading": "Undang anggota untuk bekerja di proyek Anda."
-      }
+      },
+      "guest_access": "Akses tamu"
     },
     "states": {
       "heading": "Status",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Tidak ada status yang tersedia untuk grup {groupKey}",
         "description": "Silakan buat status baru"
-      }
+      },
+      "delete_title": "Hapus Status",
+      "describe_placeholder": "Jelaskan status ini untuk anggota Anda."
     },
     "labels": {
       "heading": "Label",
@@ -123,7 +126,9 @@
           "label": "Waktu",
           "hours": "Jam"
         }
-      }
+      },
+      "delete_system_title": "Hapus Sistem Estimasi",
+      "toggle": "Alihkan estimasi"
     },
     "automations": {
       "label": "Otomatisasi",
@@ -181,7 +186,28 @@
         "description": "Biarkan non-anggota berbagi bug, umpan balik, dan saran; tanpa mengganggu alur kerja Anda.",
         "toggle_title": "Aktifkan penerimaan",
         "toggle_description": "Izinkan anggota proyek membuat permintaan penerimaan dalam aplikasi."
-      }
+      },
+      "toggle": "Alihkan fitur proyek"
+    },
+    "mobile": {
+      "toggle_menu": "Alihkan menu pengaturan"
+    },
+    "publish": {
+      "allow_comments": "Izinkan komentar",
+      "allow_reactions": "Izinkan reaksi",
+      "allow_voting": "Izinkan pemungutan suara",
+      "anyone_with_link": "Siapa saja dengan tautan dapat mengakses",
+      "live_on_web": "Proyek ini kini tayang di web",
+      "title": "Publikasikan proyek"
+    },
+    "sidebar": {
+      "back_to_project": "Kembali ke proyek",
+      "title": "Pengaturan proyek"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Pengaturan ruang kerja"
     }
   }
 }

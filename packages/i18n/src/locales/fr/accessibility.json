@@ -47,6 +47,31 @@
       "previous_page": "Aller à la page précédente",
       "next_page": "Aller à la page suivante",
       "go_to_page": "Aller à la page {page}"
+    },
+    "admin": {
+      "account_menu": "Menu du compte",
+      "admin_user": "Administrateur",
+      "allow_signup_without_invite": "Autoriser l'inscription sans invitation",
+      "enable_email_code_login": "Activer la connexion par code e-mail",
+      "enable_password_login": "Activer la connexion par mot de passe",
+      "enable_provider": "Activer {provider}",
+      "enable_provider_auth": "Activer l'authentification {provider}",
+      "enable_smtp_email": "Activer l'e-mail SMTP",
+      "instance_admin": "Administrateur de l'instance",
+      "instance_admin_menu": "Menu administrateur de l'instance",
+      "instance_settings": "Paramètres de l'instance",
+      "oauth_configured_message": "Votre authentification {provider} est configurée. Vous devriez la tester maintenant.",
+      "plane_provided_details": "Informations fournies par Plane pour {provider}",
+      "prevent_workspace_creation": "Empêcher d'autres utilisateurs de créer un espace de travail",
+      "provider_provided_details": "Informations fournies par {provider} pour Plane",
+      "receiver_email": "E-mail du destinataire",
+      "redirect_to_plane": "Rediriger vers Plane",
+      "select_email_security": "Sélectionner la sécurité de l'e-mail"
+    },
+    "theme": {
+      "switch_to_dark": "Passer au thème sombre",
+      "switch_to_light": "Passer au thème clair",
+      "switch_to_mode": "Passer en mode {mode}"
     }
   }
 }

@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Bu görünümü silmek istediğinizden emin misiniz?",
-      "content": "Onaylarsanız, bu görünüm için seçtiğiniz tüm sıralama, filtreleme ve görüntüleme seçenekleri + düzen kalıcı olarak silinecek ve geri yükleme imkanı olmayacaktır."
-    },
+    "delete_view": "Görünümü Sil",
     "empty_state": {
-      "general": {
-        "title": "Projeniz için filtreli görünümleri kaydedin. İhtiyacınız olduğu kadar oluşturun",
-        "description": "Görünümler, sık kullandığınız veya kolay erişim istediğiniz kayıtlı filtrelerdir. Bir projedeki tüm meslektaşlarınız herkesin görünümlerini görebilir ve ihtiyaçlarına en uygun olanı seçebilir.",
-        "primary_button": {
-          "text": "İlk görünümünüzü oluşturun",
-          "comic": {
-            "title": "Görünümler İş Öğesi özellikleri üzerinde çalışır.",
-            "description": "Buradan istediğiniz kadar özellikle filtre içeren bir görünüm oluşturabilirsiniz."
-          }
-        },
-        "filter": {
-          "title": "Eşleşen görünüm yok",
-          "description": "Arama kriterleriyle eşleşen görünüm yok.\n Bunun yerine yeni bir görünüm oluşturun."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Henüz arşivlenmiş iş öğesi yok",
-        "description": "Manuel olarak veya otomasyon aracılığıyla, tamamlanan veya iptal edilen iş öğelerini arşivleyebilirsiniz. Arşivlendikten sonra burada bulabilirsiniz.",
-        "primary_button": {
-          "text": "Otomasyon ayarla"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Uygulanan filtrelerle eşleşen iş öğesi bulunamadı",
-        "secondary_button": {
-          "text": "Tüm filtreleri temizle"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Henüz genel sayfa yok",
-        "description": "Projenizdeki herkesle paylaşılan sayfaları burada görün.",
-        "primary_button": {
-          "text": "İlk sayfanızı oluşturun"
-        }
-      },
-      "archived": {
-        "title": "Henüz arşivlenmiş sayfa yok",
-        "description": "Radarınızda olmayan sayfaları arşivleyin. İhtiyaç duyduğunuzda buradan erişin."
-      },
-      "shared": {
-        "title": "Henüz paylaşılan sayfa yok",
-        "description": "Başkalarının sizinle paylaştığı sayfalar burada görünecek."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Görünümü Düzenle"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Rol"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "Toplam {total} projeden {matched} tanesi uygulanan filtrelerle eşleşiyor."
+    },
+    "join_modal": {
+      "title": "Projeye katıl?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Henüz proje yok",
+      "start_first_project": "İlk projenizi başlatın"
     }
   }
 }

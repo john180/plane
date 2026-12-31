@@ -125,6 +125,20 @@
         "title": "作業項目がまだありません",
         "description": "興味のある作業項目を購読して、ここですべてを追跡できます。"
       }
+    },
+    "general": {
+      "display_name_placeholder": "表示名を入力",
+      "email_placeholder": "メールアドレスを入力",
+      "first_name_placeholder": "名を入力",
+      "last_name_placeholder": "姓を入力",
+      "upload_image": "プロフィール画像をアップロード"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "しばらくしてからもう一度お試しください。",
+        "error_title": "更新に失敗しました",
+        "success": "週の開始曜日を更新しました"
+      }
     }
   }
 }

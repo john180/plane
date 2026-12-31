@@ -10,91 +10,83 @@
     },
     "links": {
       "modal": {
-        "add_title": "Add link",
-        "update_title": "Update link",
-        "adding": "Adding link",
-        "updating": "Updating link"
+        "add_title": "Link toevoegen",
+        "update_title": "Link bijwerken",
+        "adding": "Link toevoegen",
+        "updating": "Link bijwerken"
       },
       "toasts": {
-        "created": "Module link created successfully.",
-        "updated": "Module link updated successfully.",
-        "deleted": "Module link deleted successfully."
+        "created": "Modulelink succesvol aangemaakt.",
+        "updated": "Modulelink succesvol bijgewerkt.",
+        "deleted": "Modulelink succesvol verwijderd."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "door {name}",
+      "added": "Toegevoegd"
     },
     "quick_actions": {
       "toasts": {
-        "link_copied": "Module link copied to clipboard.",
+        "link_copied": "Modulelink gekopieerd naar klembord.",
         "restore_success": {
-          "title": "Restore success",
-          "message": "Your module can be found in project modules."
+          "title": "Herstellen geslaagd",
+          "message": "Je module is terug te vinden bij de projectmodules."
         },
-        "restore_error": "Module could not be restored. Please try again."
+        "restore_error": "Module kon niet worden hersteld. Probeer het opnieuw."
       }
     },
-    "no_lead": "No lead",
-    "work_items_count": "{count, plural, one {# work item} other {# work items}}",
-    "completed_work_items_count": "{completed}/{total} work items",
+    "no_lead": "Geen verantwoordelijke",
+    "work_items_count": "{count, plural, one {# werkitem} other {# werkitems}}",
+    "completed_work_items_count": "{completed}/{total} werkitems",
     "favorite": {
       "add": {
-        "loading": "Adding module to favorites...",
-        "success": "Module added to favorites.",
-        "error": "Couldn't add the module to favorites. Please try again."
+        "loading": "Module toevoegen aan favorieten...",
+        "success": "Module toegevoegd aan favorieten.",
+        "error": "Module kon niet aan favorieten worden toegevoegd. Probeer het opnieuw."
       },
       "remove": {
-        "loading": "Removing module from favorites...",
-        "success": "Module removed from favorites.",
-        "error": "Couldn't remove the module from favorites. Please try again."
+        "loading": "Module verwijderen uit favorieten...",
+        "success": "Module verwijderd uit favorieten.",
+        "error": "Module kon niet uit favorieten worden verwijderd. Probeer het opnieuw."
       }
     },
-    "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "estimate_points_count": "{count, plural, one {# punt} other {# punten}}",
+    "completed_estimate_points_count": "{completed}/{total} punten",
+    "zero_work_items": "0 werkitems"
   },
   "module_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Module does not exist",
-        "description": "The module you are looking for does not exist or has been deleted.",
-        "primary_button": "View other modules"
+        "title": "Module bestaat niet",
+        "description": "De module die je zoekt bestaat niet of is verwijderd.",
+        "primary_button": "Andere modules bekijken"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this module} other {There are # work items in this module}}"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {Er is # werkitem in deze module} other {Er zijn # werkitems in deze module}}"
   },
   "module_create_update": {
     "toasts": {
-      "created": "Module created successfully.",
-      "create_error": "Module could not be created. Please try again.",
-      "updated": "Module updated successfully.",
-      "update_error": "Module could not be updated. Please try again."
+      "created": "Module succesvol aangemaakt.",
+      "create_error": "Module kon niet worden aangemaakt. Probeer het opnieuw.",
+      "updated": "Module succesvol bijgewerkt.",
+      "update_error": "Module kon niet worden bijgewerkt. Probeer het opnieuw."
     }
   },
   "module_delete_modal": {
-    "title": "Delete module",
-    "content": "Are you sure you want to delete module \"{name}\"? All of the data related to the module will be permanently removed. This action cannot be undone.",
+    "title": "Module verwijderen",
+    "content": "Weet je zeker dat je module \"{name}\" wilt verwijderen? Alle gegevens van deze module worden permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
     "toasts": {
-      "success": "Module deleted successfully."
+      "success": "Module succesvol verwijderd."
     }
   },
   "module_archive_modal": {
-    "title": "Archive module {name}",
-    "content": "Are you sure you want to archive the module? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "Module {name} archiveren",
+    "content": "Weet je zeker dat je deze module wilt archiveren? Alle archieven kunnen later worden hersteld.",
+    "archiving": "Archiveren",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "Archiveren geslaagd",
+        "message": "Je archieven zijn terug te vinden in de projectarchieven."
       },
-      "error": "Module could not be archived. Please try again."
+      "error": "Module kon niet worden gearchiveerd. Probeer het opnieuw."
     }
   }
 }

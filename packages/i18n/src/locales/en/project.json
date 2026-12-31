@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Are you sure you want to delete this view?",
-      "content": "If you confirm, all the sort, filter, and display options + the layout you have chosen for this view will be permanently deleted without any way to restore them."
-    },
+    "delete_view": "Delete View",
     "empty_state": {
-      "general": {
-        "title": "Save filtered views for your project. Create as many as you need",
-        "description": "Views are a set of saved filters that you use frequently or want easy access to. All your colleagues in a project can see everyone's views and choose whichever suits their needs best.",
-        "primary_button": {
-          "text": "Create your first view",
-          "comic": {
-            "title": "Views work atop Work item properties.",
-            "description": "You can create a view from here with as many properties as filters as you see fit."
-          }
-        },
-        "filter": {
-          "title": "No matching views",
-          "description": "No views match the search criteria.\n Create a new view instead."
-        }
-      },
-      "no_archived_issues": {
-        "title": "No archived work items yet",
-        "description": "Manually or through automation, you can archive work items that are completed or cancelled. Find them here once archived.",
-        "primary_button": {
-          "text": "Set automation"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "No work items found matching the filters applied",
-        "secondary_button": {
-          "text": "Clear all filters"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "No public pages yet",
-        "description": "See pages shared with everyone in your project right here.",
-        "primary_button": {
-          "text": "Create your first page"
-        }
-      },
-      "archived": {
-        "title": "No archived pages yet",
-        "description": "Archive pages not on your radar. Access them here when needed."
-      },
-      "shared": {
-        "title": "No shared pages yet",
-        "description": "Pages that others have shared with you will appear here."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Edit View"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Role"
   },
   "project_archives": {
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in project archives} other {There are # work items in project archives}}",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "{count, plural, one {There is # work item in project archives} other {There are # work items in project archives}}"
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "No projects yet",
+      "start_first_project": "Start your first project"
+    }
+  },
+  "project": {
+    "join_modal": {
+      "title": "Join Project?"
+    },
+    "applied_filters": {
+      "match_count": "{matched} of {total} projects match the applied filters."
     }
   }
 }

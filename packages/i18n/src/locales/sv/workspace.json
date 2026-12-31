@@ -142,13 +142,13 @@
     "detail": {
       "empty_state": {
         "not_found": {
-          "title": "View does not exist",
-          "description": "The view you are looking for does not exist or you don't have permission to view it.",
-          "primary_button": "Go to All work items"
+          "title": "Vyn finns inte",
+          "description": "Vyn du letar efter finns inte eller så saknar du behörighet att visa den.",
+          "primary_button": "Gå till Alla arbetsobjekt"
         }
       }
     },
-    "page_label": "{workspace} - All views"
+    "page_label": "{workspace} - Alla vyer"
   },
   "workspace_draft_issues": {
     "draft_an_issue": "Skapa utkast till arbetsuppgift",
@@ -174,99 +174,104 @@
   },
   "onboarding": {
     "common": {
-      "skip": "Skip"
+      "skip": "Hoppa över"
     },
     "profile": {
-      "title": "Create your profile.",
-      "description": "This is how you will appear in Plane.",
-      "upload_image": "Upload image",
-      "change_image": "Change image",
+      "title": "Skapa din profil.",
+      "description": "Så här kommer du att visas i Plane.",
+      "upload_image": "Ladda upp bild",
+      "change_image": "Byt bild",
       "name": {
-        "label": "Name",
-        "placeholder": "Enter your full name",
+        "placeholder": "Ange ditt fullständiga namn",
         "errors": {
-          "required": "Name is required",
-          "max_length": "Name must be within 50 characters."
+          "required": "Namn krävs",
+          "max_length": "Namnet får vara högst 50 tecken."
         }
       },
-      "passwords_match": "✓ Passwords match",
-      "marketing_consent": "I agree to Plane marketing communications",
+      "passwords_match": "✓ Lösenorden matchar",
+      "marketing_consent": "Jag samtycker till marknadsföringsutskick från Plane",
       "toast": {
         "success": {
-          "message": "Profile setup completed!"
+          "message": "Profilinställningen slutförd!"
         },
         "error": {
-          "message": "Profile setup failed. Please try again!"
+          "message": "Profilinställningen misslyckades. Försök igen!"
         }
-      }
+      },
+      "new_password_placeholder": "Nytt lösenord..."
     },
     "role": {
-      "title": "What's your role?",
-      "description": "Let's set up Plane for how you work.",
-      "select_one": "Select one",
+      "title": "Vilken är din roll?",
+      "description": "Låt oss konfigurera Plane efter hur du arbetar.",
+      "select_one": "Välj ett alternativ",
       "options": {
-        "product_manager": "Product Manager",
-        "engineering_manager": "Engineering Manager",
+        "product_manager": "Produktchef",
+        "engineering_manager": "Utvecklingschef",
         "designer": "Designer",
-        "developer": "Developer",
-        "founder_executive": "Founder/Executive",
-        "operations_manager": "Operations Manager",
-        "others": "Others"
+        "developer": "Utvecklare",
+        "founder_executive": "Grundare / Ledning",
+        "operations_manager": "Driftchef",
+        "others": "Övrigt"
       }
     },
     "use_case": {
-      "title": "What brings you to Plane?",
-      "description": "Tell us your goals and team size.",
-      "select_one_or_more": "Select one or more",
+      "title": "Vad tar dig till Plane?",
+      "description": "Berätta om dina mål och teamets storlek.",
+      "select_one_or_more": "Välj ett eller flera",
       "errors": {
-        "required": "Please select at least one option"
-      },
-      "options": {
-        "plan_product_roadmaps": "Plan and track product roadmaps",
-        "manage_engineering_sprints": "Manage engineering sprints",
-        "coordinate_cross_functional_projects": "Coordinate cross-functional projects",
-        "replace_current_tool": "Replace our current tool",
-        "just_exploring": "Just exploring"
+        "required": "Välj minst ett alternativ"
       }
     },
     "workspace": {
-      "description": "All your work — unified.",
-      "name_placeholder": "Enter workspace name",
-      "organization_size": {
-        "just_myself": "Just myself"
-      },
-      "join_existing": "Join existing workspace",
-      "create_new": "Create new workspace",
-      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
+      "description": "Allt ditt arbete — samlat.",
+      "name_placeholder": "Ange namn på arbetsytan",
+      "join_existing": "Gå med i befintlig arbetsyta",
+      "create_new": "Skapa ny arbetsyta",
+      "creation_restricted": "Du verkar inte ha några inbjudningar till en arbetsyta och din instansadministratör har begränsat skapandet av nya arbetsytor. Be en ägare eller administratör för en arbetsyta att bjuda in dig först och återvänd sedan hit för att gå med.",
       "join_invites": {
-        "title": "Join invites or create a workspace",
-        "empty": "No invitations found"
+        "title": "Acceptera inbjudningar eller skapa en arbetsyta",
+        "empty": "Inga inbjudningar hittades"
       }
     },
     "team": {
-      "title": "Invite your teammates",
-      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
-      "role": "Role",
-      "add_another": "Add another",
-      "invalid_email": "That doesn't look like an email address.",
-      "do_it_later": "I’ll do it later",
+      "title": "Bjud in dina kollegor",
+      "description": "Arbetet i Plane fungerar bäst med ditt team. Bjud in dem nu för att få ut det mesta av Plane.",
+      "add_another": "Lägg till en till",
+      "invalid_email": "Det ser inte ut som en giltig e-postadress.",
+      "do_it_later": "Jag gör det senare",
       "toast": {
         "success": {
-          "message": "Invitations sent successfully."
+          "message": "Inbjudningar skickades."
         }
       }
+    },
+    "invitations": {
+      "create_own_workspace": "Skapa en egen arbetsyta",
+      "select_label": "Välj inbjudan till arbetsyta",
+      "title": "Du är inbjuden!"
+    },
+    "switch_account": {
+      "title": "Byt konto",
+      "wrong_email": "Fel e-postadress?"
     }
   },
   "workspace_invitation": {
-    "not_found": "Invitation not found",
-    "invited_title": "You have been invited to {workspace}",
-    "already_member_title": "You are already a member of {workspace}",
-    "inactive_title": "This invitation link is not active anymore.",
-    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
-    "accept": "Accept",
-    "ignore": "Ignore",
-    "continue_to_home": "Continue to home",
-    "start_empty_project": "Or start from an empty project",
-    "sign_in_to_continue": "Sign in to continue"
+    "not_found": "Inbjudan hittades inte",
+    "invited_title": "Du har blivit inbjuden till {workspace}",
+    "already_member_title": "Du är redan medlem i {workspace}",
+    "inactive_title": "Den här inbjudningslänken är inte längre aktiv.",
+    "description": "Din arbetsyta är platsen där du skapar projekt, samarbetar kring arbetsobjekt och organiserar olika arbetsflöden i ditt Plane-konto.",
+    "accept": "Acceptera",
+    "ignore": "Ignorera",
+    "continue_to_home": "Fortsätt till startsidan",
+    "start_empty_project": "Eller börja med ett tomt projekt",
+    "sign_in_to_continue": "Logga in för att fortsätta"
+  },
+  "workspace": {
+    "check_pending_invites": "Visa väntande inbjudningar",
+    "not_found": {
+      "description": "Ingen arbetsyta hittades med den URL:en. Den kanske inte finns eller så saknar du behörighet att visa den.",
+      "title": "Arbetsytan hittades inte"
+    }
   }
 }

@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Pozvať členov",
         "sub_heading": "Pozvite členov do projektu."
-      }
+      },
+      "guest_access": "Prístup pre hostí"
     },
     "states": {
       "heading": "Stavy",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Žiadne stavy pre skupinu {groupKey}",
         "description": "Vytvorte nový stav"
-      }
+      },
+      "delete_title": "Odstrániť stav",
+      "describe_placeholder": "Popíšte tento stav pre svojich členov."
     },
     "labels": {
       "heading": "Štítky",
@@ -123,7 +126,9 @@
           "label": "Čas",
           "hours": "Hodiny"
         }
-      }
+      },
+      "delete_system_title": "Odstrániť systém odhadov",
+      "toggle": "Prepnúť odhady"
     },
     "automations": {
       "label": "Automatizácie",
@@ -181,7 +186,28 @@
         "description": "Umožnite nečlenom zdieľať chyby, spätnú väzbu a návrhy; bez narušenia vášho pracovného postupu.",
         "toggle_title": "Povoliť príjem",
         "toggle_description": "Povoliť členom projektu vytvárať žiadosti o príjem v aplikácii."
-      }
+      },
+      "toggle": "Prepnúť funkciu projektu"
+    },
+    "mobile": {
+      "toggle_menu": "Prepnúť ponuku nastavení"
+    },
+    "publish": {
+      "allow_comments": "Povoliť komentáre",
+      "allow_reactions": "Povoliť reakcie",
+      "allow_voting": "Povoliť hlasovanie",
+      "anyone_with_link": "Prístup má ktokoľvek s odkazom",
+      "live_on_web": "Tento projekt je teraz zverejnený na webe",
+      "title": "Zverejniť projekt"
+    },
+    "sidebar": {
+      "back_to_project": "Späť na projekt",
+      "title": "Nastavenia projektu"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Nastavenia pracovného priestoru"
     }
   }
 }

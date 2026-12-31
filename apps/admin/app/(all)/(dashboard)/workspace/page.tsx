@@ -111,7 +111,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                     }
                   }}
                   size="sm"
-                  aria-label="Prevent anyone else from creating a workspace"
+                  aria-label={t("aria_labels.admin.prevent_workspace_creation")}
                   disabled={isSubmitting}
                 />
               </div>

@@ -54,7 +54,7 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
         {
           key: "full-screen",
           action: () => handleFullWidth(!isFullWidth),
-          title: "Full width",
+          title: t("page_editor.toolbar.full_width"),
           // The row itself does the toggling; the switch is the state readout at the row's end.
           customContent: (
             <span className="pointer-events-none">
@@ -65,7 +65,7 @@ export const PageOptionsDropdown = observer(function PageOptionsDropdown(props: 
         {
           key: "sticky-toolbar",
           action: () => handleStickyToolbar(!isStickyToolbarEnabled),
-          title: "Sticky toolbar",
+          title: t("page_editor.toolbar.sticky_toolbar"),
           customContent: (
             <span className="pointer-events-none">
               <Switch size="sm" checked={isStickyToolbarEnabled} aria-hidden tabIndex={-1} />

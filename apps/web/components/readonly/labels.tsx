@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useEffect } from "react";
 import { observer } from "mobx-react";
 // plane imports
@@ -23,6 +24,7 @@ export type TReadonlyLabelsProps = {
 };
 
 export const ReadonlyLabels = observer(function ReadonlyLabels(props: TReadonlyLabelsProps) {
+  const { t } = useTranslation();
   const { className, value, projectId, workspaceSlug } = props;
 
   const { getLabelById, fetchProjectLabels } = useLabel();
@@ -42,7 +44,7 @@ export const ReadonlyLabels = observer(function ReadonlyLabels(props: TReadonlyL
       {labels && (
         <>
           <Tooltip
-            label={`Labels: ${labels.map((l) => l?.name).join(", ")}`}
+            label={t("common.labels_with_names", { names: labels.map((l) => l?.name).join(", ") })}
             layout="stacked"
             disabled={labels.length === 0 || isMobile}
           >

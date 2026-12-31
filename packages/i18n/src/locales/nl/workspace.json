@@ -142,13 +142,13 @@
     "detail": {
       "empty_state": {
         "not_found": {
-          "title": "View does not exist",
-          "description": "The view you are looking for does not exist or you don't have permission to view it.",
-          "primary_button": "Go to All work items"
+          "title": "Weergave bestaat niet",
+          "description": "De weergave die je zoekt bestaat niet of je hebt geen toestemming om deze te bekijken.",
+          "primary_button": "Ga naar Alle werkitems"
         }
       }
     },
-    "page_label": "{workspace} - All views"
+    "page_label": "{workspace} - Alle weergaven"
   },
   "workspace_draft_issues": {
     "draft_an_issue": "Werkitem als concept opstellen",
@@ -174,99 +174,104 @@
   },
   "onboarding": {
     "common": {
-      "skip": "Skip"
+      "skip": "Overslaan"
     },
     "profile": {
-      "title": "Create your profile.",
-      "description": "This is how you will appear in Plane.",
-      "upload_image": "Upload image",
-      "change_image": "Change image",
+      "title": "Maak je profiel aan.",
+      "description": "Zo word je weergegeven in Plane.",
+      "upload_image": "Afbeelding uploaden",
+      "change_image": "Afbeelding wijzigen",
       "name": {
-        "label": "Name",
-        "placeholder": "Enter your full name",
+        "placeholder": "Voer je volledige naam in",
         "errors": {
-          "required": "Name is required",
-          "max_length": "Name must be within 50 characters."
+          "required": "Naam is vereist",
+          "max_length": "Naam mag maximaal 50 tekens bevatten."
         }
       },
-      "passwords_match": "✓ Passwords match",
-      "marketing_consent": "I agree to Plane marketing communications",
+      "passwords_match": "✓ Wachtwoorden komen overeen",
+      "marketing_consent": "Ik ga akkoord met marketingberichten van Plane",
       "toast": {
         "success": {
-          "message": "Profile setup completed!"
+          "message": "Profiel instellen voltooid!"
         },
         "error": {
-          "message": "Profile setup failed. Please try again!"
+          "message": "Profiel instellen mislukt. Probeer het opnieuw!"
         }
-      }
+      },
+      "new_password_placeholder": "Nieuw wachtwoord..."
     },
     "role": {
-      "title": "What's your role?",
-      "description": "Let's set up Plane for how you work.",
-      "select_one": "Select one",
+      "title": "Wat is jouw rol?",
+      "description": "Laten we Plane instellen op jouw manier van werken.",
+      "select_one": "Selecteer er één",
       "options": {
         "product_manager": "Product Manager",
         "engineering_manager": "Engineering Manager",
-        "designer": "Designer",
-        "developer": "Developer",
-        "founder_executive": "Founder/Executive",
+        "designer": "Ontwerper",
+        "developer": "Ontwikkelaar",
+        "founder_executive": "Oprichter / Bestuurder",
         "operations_manager": "Operations Manager",
-        "others": "Others"
+        "others": "Overig"
       }
     },
     "use_case": {
-      "title": "What brings you to Plane?",
-      "description": "Tell us your goals and team size.",
-      "select_one_or_more": "Select one or more",
+      "title": "Wat brengt je naar Plane?",
+      "description": "Vertel ons je doelen en teamgrootte.",
+      "select_one_or_more": "Selecteer een of meer",
       "errors": {
-        "required": "Please select at least one option"
-      },
-      "options": {
-        "plan_product_roadmaps": "Plan and track product roadmaps",
-        "manage_engineering_sprints": "Manage engineering sprints",
-        "coordinate_cross_functional_projects": "Coordinate cross-functional projects",
-        "replace_current_tool": "Replace our current tool",
-        "just_exploring": "Just exploring"
+        "required": "Selecteer ten minste één optie"
       }
     },
     "workspace": {
-      "description": "All your work — unified.",
-      "name_placeholder": "Enter workspace name",
-      "organization_size": {
-        "just_myself": "Just myself"
-      },
-      "join_existing": "Join existing workspace",
-      "create_new": "Create new workspace",
-      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
+      "description": "Al je werk — op één plek.",
+      "name_placeholder": "Voer werkruimtenaam in",
+      "join_existing": "Deelnemen aan bestaande werkruimte",
+      "create_new": "Nieuwe werkruimte aanmaken",
+      "creation_restricted": "Je lijkt geen uitnodigingen voor een werkruimte te hebben en je instantiebeheerder heeft het aanmaken van nieuwe werkruimten beperkt. Vraag eerst een eigenaar of beheerder van een werkruimte om je uit te nodigen en keer daarna terug naar dit scherm om deel te nemen.",
       "join_invites": {
-        "title": "Join invites or create a workspace",
-        "empty": "No invitations found"
+        "title": "Accepteer een uitnodiging of maak een werkruimte aan",
+        "empty": "Geen uitnodigingen gevonden"
       }
     },
     "team": {
-      "title": "Invite your teammates",
-      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
-      "role": "Role",
-      "add_another": "Add another",
-      "invalid_email": "That doesn't look like an email address.",
-      "do_it_later": "I’ll do it later",
+      "title": "Nodig je teamgenoten uit",
+      "description": "Werken in Plane gaat het best met je team. Nodig ze nu uit om Plane optimaal te gebruiken.",
+      "add_another": "Nog iemand toevoegen",
+      "invalid_email": "Dat lijkt geen geldig e-mailadres te zijn.",
+      "do_it_later": "Ik doe dit later",
       "toast": {
         "success": {
-          "message": "Invitations sent successfully."
+          "message": "Uitnodigingen succesvol verzonden."
         }
       }
+    },
+    "invitations": {
+      "create_own_workspace": "Maak je eigen werkruimte aan",
+      "select_label": "Werkruimte-uitnodiging selecteren",
+      "title": "Je bent uitgenodigd!"
+    },
+    "switch_account": {
+      "title": "Account wisselen",
+      "wrong_email": "Verkeerd e-mailadres?"
     }
   },
   "workspace_invitation": {
-    "not_found": "Invitation not found",
-    "invited_title": "You have been invited to {workspace}",
-    "already_member_title": "You are already a member of {workspace}",
-    "inactive_title": "This invitation link is not active anymore.",
-    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
-    "accept": "Accept",
-    "ignore": "Ignore",
-    "continue_to_home": "Continue to home",
-    "start_empty_project": "Or start from an empty project",
-    "sign_in_to_continue": "Sign in to continue"
+    "not_found": "Uitnodiging niet gevonden",
+    "invited_title": "Je bent uitgenodigd voor {workspace}",
+    "already_member_title": "Je bent al lid van {workspace}",
+    "inactive_title": "Deze uitnodigingslink is niet meer actief.",
+    "description": "Je werkruimte is de plek waar je projecten aanmaakt, samenwerkt aan werkitems en verschillende werkstromen organiseert in je Plane-account.",
+    "accept": "Accepteren",
+    "ignore": "Negeren",
+    "continue_to_home": "Doorgaan naar startpagina",
+    "start_empty_project": "Of start vanuit een leeg project",
+    "sign_in_to_continue": "Log in om door te gaan"
+  },
+  "workspace": {
+    "check_pending_invites": "Openstaande uitnodigingen bekijken",
+    "not_found": {
+      "description": "Geen werkruimte gevonden met deze URL. Deze bestaat mogelijk niet of je hebt geen toegang.",
+      "title": "Werkruimte niet gevonden"
+    }
   }
 }

@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formatowanie"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Przeciągnij i upuść, aby przesłać pliki zewnętrzne"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Dodaj w następnym wierszu",
+      "answering": "AI odpowiada...",
+      "regenerate_response": "Wygeneruj odpowiedź ponownie"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Plik za duży.",
-        "description": "Maksymalny rozmiar na plik to {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Nieobsługiwany typ pliku.",
-        "description": "Zobacz obsługiwane formaty"
-      },
-      "default": {
-        "title": "Przesyłanie nie powiodło się.",
-        "description": "Coś poszło nie tak. Spróbuj ponownie."
-      }
+    "alignment": {
+      "center": "Wyśrodkuj",
+      "left": "Wyrównaj do lewej",
+      "right": "Wyrównaj do prawej",
+      "text": "Wyrównanie tekstu"
     },
-    "aria": {
-      "click_to_upload": "Kliknij, aby przesłać załącznik"
+    "code": {
+      "copied": "Skopiowano kod",
+      "copy": "Kopiuj kod"
+    },
+    "color": {
+      "background_color": "Kolor tła",
+      "background_color_option": "Kolor tła {color}",
+      "background_colors": "Kolory tła",
+      "clear_background_color": "Wyczyść kolor tła",
+      "clear_text_color": "Wyczyść kolor tekstu",
+      "label": "Kolor",
+      "text_color_option": "Kolor tekstu {color}",
+      "text_colors": "Kolory tekstu"
+    },
+    "image": {
+      "align": "Wyrównaj obraz",
+      "align_option": "Wyrównaj obraz: {alignment}",
+      "alignment": "Wyrównanie obrazu",
+      "choose": "Wybierz obraz",
+      "controls": "Sterowanie obrazem",
+      "preview": "Podgląd",
+      "viewer_controls": "Sterowanie przeglądarką obrazów",
+      "zoom": "Powiększenie obrazu"
+    },
+    "link": {
+      "apply": "Zastosuj link",
+      "edit": "Edytuj link",
+      "remove": "Usuń link",
+      "url": "Adres URL linku"
+    },
+    "table": {
+      "column_options": "Opcje kolumny",
+      "row_options": "Opcje wiersza"
+    },
+    "toolbar": {
+      "formatting": "Pasek formatowania",
+      "text_formatting": "Formatowanie tekstu"
     }
   }
 }

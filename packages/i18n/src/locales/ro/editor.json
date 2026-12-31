@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formatare"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Trageți și plasați pentru a încărca fișiere externe"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Adaugă pe linia următoare",
+      "answering": "AI răspunde...",
+      "regenerate_response": "Regenerează răspunsul"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Fișier prea mare.",
-        "description": "Dimensiunea maximă per fișier este {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Tip de fișier neacceptat.",
-        "description": "Vezi formatele acceptate"
-      },
-      "default": {
-        "title": "Încărcarea a eșuat.",
-        "description": "Ceva a mers prost. Vă rugăm să încercați din nou."
-      }
+    "alignment": {
+      "center": "Aliniază la centru",
+      "left": "Aliniază la stânga",
+      "right": "Aliniază la dreapta",
+      "text": "Aliniere text"
     },
-    "aria": {
-      "click_to_upload": "Faceți clic pentru a încărca atașamentul"
+    "code": {
+      "copied": "Cod copiat",
+      "copy": "Copiază codul"
+    },
+    "color": {
+      "background_color": "Culoare de fundal",
+      "background_color_option": "Culoare de fundal {color}",
+      "background_colors": "Culori de fundal",
+      "clear_background_color": "Șterge culoarea de fundal",
+      "clear_text_color": "Șterge culoarea textului",
+      "label": "Culoare",
+      "text_color_option": "Culoare text {color}",
+      "text_colors": "Culori text"
+    },
+    "image": {
+      "align": "Aliniază imaginea",
+      "align_option": "Aliniază imaginea: {alignment}",
+      "alignment": "Aliniere imagine",
+      "choose": "Alege imaginea",
+      "controls": "Controale imagine",
+      "preview": "Previzualizare",
+      "viewer_controls": "Controale vizualizator imagini",
+      "zoom": "Zoom imagine"
+    },
+    "link": {
+      "apply": "Aplică linkul",
+      "edit": "Editează linkul",
+      "remove": "Elimină linkul",
+      "url": "URL link"
+    },
+    "table": {
+      "column_options": "Opțiuni coloană",
+      "row_options": "Opțiuni rând"
+    },
+    "toolbar": {
+      "formatting": "Bară de formatare",
+      "text_formatting": "Formatare text"
     }
   }
 }

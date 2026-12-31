@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import React from "react";
 import { observer } from "mobx-react";
 // plane imports
@@ -22,6 +23,7 @@ type Props = {
 };
 
 export const NotAuthorizedView = observer(function NotAuthorizedView(props: Props) {
+  const { t } = useTranslation();
   const { actionButton, className } = props;
 
   return (
@@ -30,7 +32,7 @@ export const NotAuthorizedView = observer(function NotAuthorizedView(props: Prop
         align="center"
         assetKey="no-access"
         assetClassName="size-40"
-        title="Oops! You are not authorized to view this page"
+        title={t("common.errors.not_authorized.page_title")}
         customButton={actionButton}
       />
     </DefaultLayout>

@@ -335,7 +335,12 @@
     "estimate": "見積もり",
     "created_at": "クリエイテッド アット",
     "updated_at": "更新日時",
-    "layout": "レイアウト",
+    "layout": {
+      "gallery": "ギャラリーレイアウト",
+      "label": "レイアウト",
+      "list": "リストレイアウト",
+      "timeline": "タイムラインレイアウト"
+    },
     "filters": "フィルター",
     "display": "表示",
     "load_more": "もっと読み込む",
@@ -384,10 +389,7 @@
     "remove": "削除",
     "archiving": "アーカイブ中",
     "archive": "アーカイブ",
-    "access": {
-      "public": "公開",
-      "private": "非公開"
-    },
+    "access": "アクセス",
     "done": "完了",
     "sub_work_items": "サブ作業項目",
     "comment": "コメント",
@@ -432,7 +434,28 @@
         "title": "エラー！",
         "message": "問題が発生しました。もう一度お試しください。"
       },
-      "required": "この項目は必須です"
+      "required": "この項目は必須です",
+      "dev": {
+        "development_mode": "開発モード",
+        "error_data": "エラーデータ",
+        "route_error": "ルートエラーレスポンス",
+        "runtime_error": "実行時エラー",
+        "stack_trace": "スタックトレース",
+        "unknown_error": "不明なエラー"
+      },
+      "not_authorized": {
+        "page_description": "このページにアクセスする権限がありません。",
+        "page_title": "このページを表示する権限がありません",
+        "title": "権限がありません！"
+      },
+      "not_found": {
+        "description": "お探しのページが見つかりません。削除されたか、名前が変更されたか、一時的に利用できない可能性があります。",
+        "title": "問題が発生しました。"
+      },
+      "prod": {
+        "description": "詳細はアプリケーションログをご確認ください。問題が解決しない場合は管理者にお問い合わせください。まずはページの再読み込みをお試しください。",
+        "title": "問題が発生したようです！"
+      }
     },
     "update_link": "リンクを更新",
     "attach": "添付",
@@ -462,9 +485,7 @@
       "label": "検索",
       "placeholder": "検索するキーワードを入力",
       "no_matches_found": "一致する結果が見つかりません",
-      "no_matching_results": "一致する結果がありません",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "一致する結果がありません"
     },
     "actions": {
       "edit": "編集",
@@ -519,7 +540,56 @@
       "priority": "優先度：{value}"
     },
     "locked": "ロック中",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "{item}を追加",
+    "all_projects": "すべてのプロジェクト",
+    "completion_percentage": "完了率",
+    "copy_link": "リンクをコピー",
+    "download_config": "設定をダウンロード",
+    "enter_months": "月数を入力",
+    "favorite": "お気に入り",
+    "favorites": "お気に入り",
+    "get_started": "始める",
+    "go_to_home": "ホームへ戻る",
+    "gpt": {
+      "no_response": "応答を生成できませんでした。内容やタスク情報が不足している可能性があります。もう一度お試しください。",
+      "third_party_consent": "この機能を使用することで、メッセージがサードパーティサービスと共有されることに同意したことになります。",
+      "use_response": "この応答を使用"
+    },
+    "import_config": "設定をインポート",
+    "label_with_name": "ラベル: {name}",
+    "labels_with_names": "ラベル: {names}",
+    "lead": "リード",
+    "loading_more_rows": "さらに読み込み中",
+    "loading_options": "オプションを読み込み中",
+    "my_projects": "マイプロジェクト",
+    "no_images_found": "画像が見つかりません。",
+    "open_in_new_tab": "新しいタブで開く",
+    "reload": "再読み込み",
+    "reload_page": "ページを再読み込み",
+    "roles": "ロール",
+    "search_cycles": "サイクルを検索...",
+    "search_estimates": "見積もりを検索...",
+    "search_for_projects": "プロジェクトを検索",
+    "search_labels": "ラベルを検索...",
+    "search_modules": "モジュールを検索...",
+    "search_projects": "プロジェクトを検索...",
+    "search_states": "ステータスを検索...",
+    "select_all_in_group": "グループ内をすべて選択",
+    "select_cover_image": "カバー画像 {index} を選択",
+    "select_coworker": "メンバーを選択",
+    "select_image": "画像を選択",
+    "select_image_with_name": "画像を選択: {name}",
+    "select_language": "言語を選択",
+    "select_role": "ロールを選択",
+    "select_timezone": "タイムゾーンを選択",
+    "set_date": "日付を設定",
+    "supported_image_formats": "対応ファイル形式: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "サイドバーを切り替え",
+    "toggle_workspace_search": "ワークスペース検索を切り替え",
+    "upload_image": "画像をアップロード",
+    "upload_progress": "アップロード進捗",
+    "visit_profile": "プロフィールを表示"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity}を削除しました",
       "failed": "{entity}の削除中にエラーが発生しました"
-    }
+    },
+    "all": "すべての {entity}"
   },
   "attachment": {
     "error": "ファイルを添付できませんでした。もう一度アップロードしてください。",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "おはようございます、{name}さん",
   "good_afternoon_with_name": "こんにちは、{name}さん",
   "good_evening_with_name": "こんばんは、{name}さん",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL がクリップボードにコピーされました",
+  "not_found": {
+    "description": "ブラウザーのアドレスバーに入力した URL を確認して、もう一度お試しください。",
+    "title": "処理できませんでした"
+  }
 }

@@ -47,6 +47,31 @@
       "previous_page": "Önceki sayfaya git",
       "next_page": "Sonraki sayfaya git",
       "go_to_page": "{page}. sayfaya git"
+    },
+    "admin": {
+      "account_menu": "Hesap menüsü",
+      "admin_user": "Yönetici kullanıcı",
+      "allow_signup_without_invite": "Davet olmadan da herkesin kaydolmasına izin ver",
+      "enable_email_code_login": "E-posta kodlarıyla girişi etkinleştir",
+      "enable_password_login": "Parolayla girişi etkinleştir",
+      "enable_provider": "{provider} sağlayıcısını etkinleştir",
+      "enable_provider_auth": "{provider} kimlik doğrulamasını etkinleştir",
+      "enable_smtp_email": "SMTP e-postasını etkinleştir",
+      "instance_admin": "Örnek yöneticisi",
+      "instance_admin_menu": "Örnek yöneticisi menüsü",
+      "instance_settings": "Örnek ayarları",
+      "oauth_configured_message": "{provider} kimlik doğrulamanız yapılandırıldı. Şimdi test etmeniz önerilir.",
+      "plane_provided_details": "{provider} için Plane tarafından sağlanan bilgiler",
+      "prevent_workspace_creation": "Başkalarının çalışma alanı oluşturmasını engelle",
+      "provider_provided_details": "Plane için {provider} tarafından sağlanan bilgiler",
+      "receiver_email": "Alıcı e-postası",
+      "redirect_to_plane": "Plane'e yönlendir",
+      "select_email_security": "E-posta güvenliğini seç"
+    },
+    "theme": {
+      "switch_to_dark": "Koyu temaya geç",
+      "switch_to_light": "Açık temaya geç",
+      "switch_to_mode": "{mode} moduna geç"
     }
   }
 }

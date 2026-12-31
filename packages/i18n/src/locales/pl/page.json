@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Przenieś",
-        "loading": "Przenoszenie"
-      },
-      "cannot_move_to_teamspace": "Prywatne i udostępnione strony nie mogą być przenoszone do teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Szukaj projektów i teamspejsów",
-        "workspace_to_project": "Szukaj projektów",
-        "project_to_all": "Szukaj projektów i teamspejsów",
-        "project_to_project": "Szukaj projektów",
-        "project_to_all_with_wiki": "Szukaj kolekcji wiki, projektów i przestrzeni zespołowych",
-        "project_to_project_with_wiki": "Szukaj kolekcji wiki i projektów"
-      },
-      "toasts": {
-        "success": {
-          "title": "Sukces!",
-          "message": "Strona przeniesiona pomyślnie."
-        },
-        "error": {
-          "title": "Błąd!",
-          "message": "Nie udało się przenieść strony. Spróbuj ponownie później."
-        },
-        "collection_error": {
-          "title": "Przeniesiono do wiki",
-          "message": "Strona została przeniesiona do wiki, ale nie udało się dodać jej do wybranej kolekcji. Pozostaje w General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Usuń z kolekcji",
-      "success_message": "Strona została usunięta z kolekcji.",
-      "error_message": "Nie udało się usunąć strony z kolekcji. Spróbuj ponownie."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Zarchiwizowano {date}",
+    "owned_by": "Właściciel: {name}",
+    "unlock": "Odblokuj"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

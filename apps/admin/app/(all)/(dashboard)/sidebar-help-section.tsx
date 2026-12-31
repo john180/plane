@@ -43,14 +43,14 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
       })}
     >
       {isSidebarCollapsed ? (
-        <Tooltip label="Redirect to Plane" side="right">
+        <Tooltip label={t("aria_labels.admin.redirect_to_plane")} side="right">
           <IconButton
             variant="secondary"
             size="md"
-            aria-label="Redirect to Plane"
+            aria-label={t("aria_labels.admin.redirect_to_plane")}
             showTooltip={false}
             nativeButton={false}
-            render={<a href={redirectionLink} aria-label="Redirect to Plane" />}
+            render={<a href={redirectionLink} aria-label={t("aria_labels.admin.redirect_to_plane")} />}
             icon={<Icon icon={NewTabOutline} />}
           />
         </Tooltip>
@@ -60,9 +60,9 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
           size="sm"
           stretch="auto"
           nativeButton={false}
-          render={<a href={redirectionLink} aria-label="Redirect to Plane" />}
+          render={<a href={redirectionLink} aria-label={t("aria_labels.admin.redirect_to_plane")} />}
           icon={<Icon icon={NewTabOutline} />}
-          label="Redirect to Plane"
+          label={t("aria_labels.admin.redirect_to_plane")}
         />
       )}
       <div className={cn("flex items-center gap-1", isSidebarCollapsed ? "flex-col" : "ml-auto")}>

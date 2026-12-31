@@ -205,7 +205,7 @@ export const ProjectSettingsMemberDefaults = observer(function ProjectSettingsMe
               checked={!!currentProjectDetails?.guest_view_all_features}
               onCheckedChange={toggleGuestViewAllIssues}
               disabled={!isAdmin}
-              aria-label="Guest access"
+              aria-label={t("project_settings.members.guest_access")}
             />
           </div>
         </DefaultSettingItem>

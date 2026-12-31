@@ -153,5 +153,27 @@
         "not_used_yet": "尚未使用"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "title": "暂无 API 令牌",
+      "add_token": "添加令牌"
+    },
+    "modal": {
+      "set_expiration_date": "设置过期日期",
+      "copy_secret_key": "复制密钥"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "title": "暂无 Webhook",
+      "add": "添加 Webhook"
+    },
+    "form": {
+      "enable": "启用 Webhook",
+      "danger_zone": "危险区域",
+      "delete_warning": "Webhook 一旦删除将无法恢复，后续事件将不再发送到此 Webhook。",
+      "delete_button": "删除 Webhook"
+    }
   }
 }

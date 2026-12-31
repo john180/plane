@@ -66,7 +66,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
     error = false,
     errorMessage,
     fieldLabel,
-    label = "Select a timezone",
+    label,
     size = "lg",
     width,
     className = "",
@@ -84,10 +84,14 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
     query: option.query,
   }));
 
+  const effectiveLabel = label ?? t("common.select_timezone");
+
   return (
     <div className={cn("w-full", className)}>
       <ComboboxField<string, TTimezoneOption>
-        {...(fieldLabel !== undefined ? { label: fieldLabel, "aria-label": label } : { "aria-label": label })}
+        {...(fieldLabel !== undefined
+          ? { label: fieldLabel, "aria-label": effectiveLabel }
+          : { "aria-label": effectiveLabel })}
         size={size}
         width={width}
         items={options}
@@ -100,7 +104,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
         filter={(option, query) => contains(option.query, query)}
         empty={t("common.search.no_matches_found")}
         searchLabel={t("common.search.label")}
-        placeholder={label}
+        placeholder={label ?? t("common.select_timezone")}
         disabled={isSelectDisabled}
         error={errorMessage ?? (error ? true : undefined)}
       />

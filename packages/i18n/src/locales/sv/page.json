@@ -54,134 +54,70 @@
   "page_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
+        "title": "Sidan hittades inte",
+        "description": "Sidan du försöker öppna finns inte eller så saknar du behörighet att visa den.",
+        "primary_button": "Visa andra sidor"
       }
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Move",
-        "loading": "Moving"
-      },
-      "cannot_move_to_teamspace": "Private and shared pages cannot be moved to a teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Search for projects and teamspaces",
-        "workspace_to_project": "Search for projects",
-        "project_to_all": "Search for projects and teamspaces",
-        "project_to_project": "Search for projects",
-        "project_to_all_with_wiki": "Search for wiki collections, projects, and teamspaces",
-        "project_to_project_with_wiki": "Search for wiki collections and projects"
-      },
-      "toasts": {
-        "success": {
-          "title": "Success!",
-          "message": "Page moved successfully."
-        },
-        "error": {
-          "title": "Error!",
-          "message": "Page could not be moved. Please try again later."
-        },
-        "collection_error": {
-          "title": "Moved to wiki",
-          "message": "Page was moved to wiki, but could not be added to the selected collection. It remains in General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Remove from collection",
-      "success_message": "Page removed from collection.",
-      "error_message": "Page could not be removed from the collection. Please try again."
-    },
     "menu": {
-      "lock": "Lock",
-      "unlock": "Unlock",
-      "make_private": "Make private",
-      "make_public": "Make public",
-      "move": "Move"
+      "lock": "Lås",
+      "unlock": "Lås upp",
+      "make_private": "Gör privat",
+      "make_public": "Gör offentlig",
+      "move": "Flytta"
     }
   },
   "page_list": {
-    "search_placeholder": "Search pages"
+    "search_placeholder": "Sök sidor"
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
-      "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
+      "tooltip_content": "Du kan fortsätta göra ändringar. De synkroniseras när du är online igen.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
-      "full_width": "Full width",
-      "sticky_toolbar": "Sticky toolbar",
-      "copy_markdown": "Copy markdown",
+      "full_width": "Full bredd",
+      "sticky_toolbar": "Fäst verktygsfält",
+      "copy_markdown": "Kopiera markdown",
       "toasts": {
-        "markdown_copied": "Markdown copied to clipboard."
+        "markdown_copied": "Markdown kopierat till urklipp."
       }
-    }
+    },
+    "archived_at": "Arkiverad {date}",
+    "owned_by": "Ägs av: {name}",
+    "unlock": "Lås upp"
   },
   "page_export": {
-    "title": "Export page",
+    "title": "Exportera sida",
     "fields": {
-      "export_format": "Export format",
-      "include_content": "Include content",
-      "page_format": "Page format"
+      "export_format": "Exportformat",
+      "include_content": "Inkludera innehåll",
+      "page_format": "Sidformat"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
-    "exporting": "Exporting",
+    "exporting": "Exporterar",
     "toasts": {
-      "success": "Page exported successfully.",
-      "error": "Page could not be exported. Please try again later."
+      "success": "Sidan exporterades.",
+      "error": "Sidan kunde inte exporteras. Försök igen senare."
     }
   },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
-  },
   "page_create_modal": {
-    "title": "Create page",
+    "title": "Skapa sida",
     "errors": {
-      "name_max_length": "Max length of the name should be less than 255 characters"
+      "name_max_length": "Namnet får vara kortare än 255 tecken"
     },
-    "submit": "Create page",
+    "submit": "Skapa sida",
     "toasts": {
-      "error": "Page could not be created. Please try again."
+      "error": "Sidan kunde inte skapas. Försök igen."
     }
   },
   "page_delete_modal": {
-    "title": "Delete page",
-    "content": "Are you sure you want to delete page \"{name}\"? The page will be deleted permanently. This action cannot be undone.",
+    "title": "Ta bort sida",
+    "content": "Är du säker på att du vill ta bort sidan \"{name}\"? Sidan tas bort permanent. Denna åtgärd kan inte ångras.",
     "toasts": {
-      "success": "Page deleted successfully.",
-      "error": "Page could not be deleted. Please try again."
+      "success": "Sidan togs bort.",
+      "error": "Sidan kunde inte tas bort. Försök igen."
     }
   }
 }

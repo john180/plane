@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme as useNextTheme } from "next-themes";
@@ -31,6 +32,7 @@ import { useTheme, useUser } from "@/hooks/store";
 const authService = new AuthService();
 
 export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
+  const { t } = useTranslation();
   // store hooks
   const { isSidebarCollapsed } = useTheme();
   const { currentUser, signOut } = useUser();
@@ -57,7 +59,9 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
         <MenuLabel>{currentUser?.email}</MenuLabel>
         <MenuItem
           icon={<Icon icon={PaletteOutline} />}
-          label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
+          label={
+            resolvedTheme === "dark" ? t("aria_labels.theme.switch_to_light") : t("aria_labels.theme.switch_to_dark")
+          }
           onClick={handleThemeSwitch}
         />
       </MenuGroup>
@@ -92,7 +96,12 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
           <Menu>
             <MenuTrigger
               render={
-                <IconButton variant="ghost" size="lg" type="button" aria-label="Instance admin menu">
+                <IconButton
+                  variant="ghost"
+                  size="lg"
+                  type="button"
+                  aria-label={t("aria_labels.admin.instance_admin_menu")}
+                >
                   <Icon icon={UserCogOutline} />
                 </IconButton>
               }
@@ -110,9 +119,9 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
             <Menu>
               <MenuTrigger
                 render={
-                  <IconButton variant="ghost" size="lg" type="button" aria-label="Account menu">
+                  <IconButton variant="ghost" size="lg" type="button" aria-label={t("aria_labels.admin.account_menu")}>
                     <Avatar
-                      alt={currentUser.display_name ?? "Admin user"}
+                      alt={currentUser.display_name ?? t("aria_labels.admin.admin_user")}
                       fallback={currentUser.display_name?.[0]?.toUpperCase()}
                       src={getFileURL(currentUser.avatar_url)}
                       size="sm"

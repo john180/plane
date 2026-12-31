@@ -153,5 +153,27 @@
         "not_used_yet": "Aún sin usar"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Agregar token",
+      "title": "No hay tokens de API"
+    },
+    "modal": {
+      "copy_secret_key": "Copiar clave secreta",
+      "set_expiration_date": "Establecer fecha de vencimiento"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Agregar webhook",
+      "title": "No hay webhooks"
+    },
+    "form": {
+      "danger_zone": "Zona de peligro",
+      "delete_button": "Eliminar webhook",
+      "delete_warning": "Una vez eliminado un webhook, no se puede restaurar. Los eventos futuros dejarán de enviarse a este webhook.",
+      "enable": "Habilitar webhook"
+    }
   }
 }

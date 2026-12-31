@@ -185,5 +185,6 @@ class FileAsset(BaseModel):
             return owner.get("comment__issue__created_by_id") == user.id
         if self.page_id:
             return owner.get("page__owned_by_id") == user.id
-        # Nothing bound: only the project cover is project-level, the rest is not for restricted guests.
-        return self.entity_type == self.EntityTypeContext.PROJECT_COVER
+        # Nothing bound: only the project cover is project-level, and an uploader may
+        # still reach their own unbound upload (e.g. to confirm it); the rest is not for restricted guests.
+        return self.entity_type == self.EntityTypeContext.PROJECT_COVER or self.created_by_id == user.id

@@ -67,6 +67,7 @@ export function KanbanCollapsedColumnHoverStyle(props: { columnId: string }) {
   const selector = `[${COLLAPSED_COLUMN_ATTRIBUTE}="${CSS.escape(columnId)}"]`;
 
   return (
+    // i18n-ignore: CSS selector rule, not user-facing text
     <style>{`[${KANBAN_SWIMLANES_ATTRIBUTE}]:has(${selector}:hover) ${selector}{background-color:var(--background-color-layer-1-hover)}`}</style>
   );
 }

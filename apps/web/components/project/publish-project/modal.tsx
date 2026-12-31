@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
@@ -64,6 +65,7 @@ const VIEW_OPTIONS: TViewOption[] = [
 ];
 
 export const PublishProjectModal = observer(function PublishProjectModal(props: Props) {
+  const { t } = useTranslation();
   const { isOpen, onClose, projectId } = props;
   // states
   const [isUnPublishing, setIsUnPublishing] = useState(false);
@@ -207,7 +209,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
             <DialogHeader>
               <div className="flex items-center justify-between gap-2">
                 <DialogHeading>
-                  <DialogTitle>Publish project</DialogTitle>
+                  <DialogTitle>{t("project_settings.publish.title")}</DialogTitle>
                 </DialogHeading>
                 {isProjectPublished && (
                   <Button
@@ -247,7 +249,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                         <div className="flex flex-shrink-0 items-center gap-1">
                           <a
                             href={publishLink}
-                            aria-label="Open in new tab"
+                            aria-label={t("common.open_in_new_tab")}
                             className="grid size-8 place-items-center rounded-sm bg-layer-3 hover:bg-layer-3-hover"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -259,7 +261,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                             className="h-8 rounded-sm bg-layer-3 px-3 py-2 text-caption-sm-medium hover:bg-layer-3-hover"
                             onClick={() => void handleCopyLink()}
                           >
-                            Copy link
+                            {t("common.copy_link")}
                           </button>
                         </div>
                       </div>
@@ -268,7 +270,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                           <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-primary opacity-75" />
                           <span className="relative inline-flex size-1.5 rounded-full bg-accent-primary" />
                         </span>
-                        This project is now live on web
+                        {t("project_settings.publish.live_on_web")}
                       </p>
                     </>
                   )}
@@ -313,32 +315,47 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow comments</div>
+                      <div className="text-body-xs-regular">{t("project_settings.publish.allow_comments")}</div>
                       <Controller
                         control={control}
                         name="is_comments_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow comments" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project_settings.publish.allow_comments")}
+                          />
                         )}
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow reactions</div>
+                      <div className="text-body-xs-regular">{t("project_settings.publish.allow_reactions")}</div>
                       <Controller
                         control={control}
                         name="is_reactions_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow reactions" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project_settings.publish.allow_reactions")}
+                          />
                         )}
                       />
                     </div>
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Allow voting</div>
+                      <div className="text-body-xs-regular">{t("project_settings.publish.allow_voting")}</div>
                       <Controller
                         control={control}
                         name="is_votes_enabled"
                         render={({ field: { onChange, value } }) => (
-                          <Switch size="sm" checked={!!value} onCheckedChange={onChange} aria-label="Allow voting" />
+                          <Switch
+                            size="sm"
+                            checked={!!value}
+                            onCheckedChange={onChange}
+                            aria-label={t("project_settings.publish.allow_voting")}
+                          />
                         )}
                       />
                     </div>
@@ -354,7 +371,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
               <DialogInfoIcon>
                 <GlobeOutline />
               </DialogInfoIcon>
-              Anyone with the link can access
+              {t("project_settings.publish.anyone_with_link")}
             </DialogInfo>
             {!fetchSettingsLoader && (
               <div className="relative flex items-center gap-2">

@@ -10,91 +10,83 @@
     },
     "links": {
       "modal": {
-        "add_title": "Add link",
-        "update_title": "Update link",
-        "adding": "Adding link",
-        "updating": "Updating link"
+        "add_title": "Добавяне на връзка",
+        "update_title": "Актуализиране на връзка",
+        "adding": "Добавяне на връзка",
+        "updating": "Актуализиране на връзка"
       },
       "toasts": {
-        "created": "Module link created successfully.",
-        "updated": "Module link updated successfully.",
-        "deleted": "Module link deleted successfully."
+        "created": "Връзката към модула е създадена успешно.",
+        "updated": "Връзката към модула е актуализирана успешно.",
+        "deleted": "Връзката към модула е изтрита успешно."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "от {name}",
+      "added": "Добавено"
     },
     "quick_actions": {
       "toasts": {
-        "link_copied": "Module link copied to clipboard.",
+        "link_copied": "Връзката към модула е копирана в клипборда.",
         "restore_success": {
-          "title": "Restore success",
-          "message": "Your module can be found in project modules."
+          "title": "Успешно възстановяване",
+          "message": "Можете да намерите модула си в модулите на проекта."
         },
-        "restore_error": "Module could not be restored. Please try again."
+        "restore_error": "Модулът не можа да бъде възстановен. Моля, опитайте отново."
       }
     },
-    "no_lead": "No lead",
-    "work_items_count": "{count, plural, one {# work item} other {# work items}}",
-    "completed_work_items_count": "{completed}/{total} work items",
+    "no_lead": "Няма ръководител",
+    "work_items_count": "{count, plural, one {# работен елемент} other {# работни елемента}}",
+    "completed_work_items_count": "{completed}/{total} работни елемента",
     "favorite": {
       "add": {
-        "loading": "Adding module to favorites...",
-        "success": "Module added to favorites.",
-        "error": "Couldn't add the module to favorites. Please try again."
+        "loading": "Добавяне на модула към любими...",
+        "success": "Модулът е добавен към любими.",
+        "error": "Модулът не можа да бъде добавен към любими. Моля, опитайте отново."
       },
       "remove": {
-        "loading": "Removing module from favorites...",
-        "success": "Module removed from favorites.",
-        "error": "Couldn't remove the module from favorites. Please try again."
+        "loading": "Премахване на модула от любими...",
+        "success": "Модулът е премахнат от любими.",
+        "error": "Модулът не можа да бъде премахнат от любими. Моля, опитайте отново."
       }
     },
-    "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "estimate_points_count": "{count, plural, one {# точка} other {# точки}}",
+    "completed_estimate_points_count": "{completed}/{total} точки",
+    "zero_work_items": "0 работни елемента"
   },
   "module_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Module does not exist",
-        "description": "The module you are looking for does not exist or has been deleted.",
-        "primary_button": "View other modules"
+        "title": "Модулът не съществува",
+        "description": "Търсеният от вас модул не съществува или е бил изтрит.",
+        "primary_button": "Преглед на други модули"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this module} other {There are # work items in this module}}"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {Има # работен елемент в този модул} other {Има # работни елемента в този модул}}"
   },
   "module_create_update": {
     "toasts": {
-      "created": "Module created successfully.",
-      "create_error": "Module could not be created. Please try again.",
-      "updated": "Module updated successfully.",
-      "update_error": "Module could not be updated. Please try again."
+      "created": "Модулът е създаден успешно.",
+      "create_error": "Модулът не можа да бъде създаден. Моля, опитайте отново.",
+      "updated": "Модулът е актуализиран успешно.",
+      "update_error": "Модулът не можа да бъде актуализиран. Моля, опитайте отново."
     }
   },
   "module_delete_modal": {
-    "title": "Delete module",
-    "content": "Are you sure you want to delete module \"{name}\"? All of the data related to the module will be permanently removed. This action cannot be undone.",
+    "title": "Изтриване на модул",
+    "content": "Сигурни ли сте, че искате да изтриете модул \"{name}\"? Всички данни, свързани с модула, ще бъдат премахнати за постоянно. Това действие е необратимо.",
     "toasts": {
-      "success": "Module deleted successfully."
+      "success": "Модулът е изтрит успешно."
     }
   },
   "module_archive_modal": {
-    "title": "Archive module {name}",
-    "content": "Are you sure you want to archive the module? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "Архивиране на модул {name}",
+    "content": "Сигурни ли сте, че искате да архивирате модула? Всички архиви могат да бъдат възстановени по-късно.",
+    "archiving": "Архивиране",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "Успешно архивиране",
+        "message": "Можете да намерите архивите си в архивите на проекта."
       },
-      "error": "Module could not be archived. Please try again."
+      "error": "Модулът не можа да бъде архивиран. Моля, опитайте отново."
     }
   }
 }

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import React, { useState, useRef, useCallback, useMemo } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
@@ -52,6 +53,7 @@ type Props<TFieldValues extends FieldValues = FieldValues> = {
 const fileService = new FileService();
 
 function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldValues>(props: Props<TFieldValues>) {
+  const { t } = useTranslation();
   const { label, value, control, onChange, disabled = false, tabIndex, isProfileCover = false, projectId } = props;
   // states
   const [image, setImage] = useState<File | null>(null);
@@ -232,7 +234,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                                       value={value}
                                       onChange={(e) => setFormData({ ...formData, search: e.target.value })}
                                       ref={ref}
-                                      placeholder="Search for images"
+                                      placeholder={t("common.search.placeholder")}
                                     />
                                   </InputGroup>
                                 )}
@@ -255,7 +257,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                                     key={image.id}
                                     className="relative col-span-2 aspect-video md:col-span-1"
                                     aria-label={
-                                      image.alt_description ? `Select image: ${image.alt_description}` : "Select image"
+                                      image.alt_description
+                                        ? t("common.select_image_with_name", { name: image.alt_description })
+                                        : t("common.select_image")
                                     }
                                     onClick={() => {
                                       setIsOpen(false);
@@ -272,7 +276,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                               </div>
                             ) : (
                               <div className="flex min-h-0 flex-1 items-center justify-center">
-                                <p className="text-center text-caption-md-regular text-tertiary">No images found.</p>
+                                <p className="text-center text-caption-md-regular text-tertiary">
+                                  {t("common.no_images_found")}
+                                </p>
                               </div>
                             )
                           ) : (
@@ -298,7 +304,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                           type="button"
                           key={imageUrl}
                           className="relative col-span-2 aspect-video md:col-span-1"
-                          aria-label={`Select cover image ${index + 1}`}
+                          aria-label={t("common.select_cover_image", { index: index + 1 })}
                           onClick={() => handleStaticImageSelect(imageUrl)}
                         >
                           <img
@@ -353,7 +359,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
 
                       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
                         <p className="min-w-0 truncate text-body-xs-regular text-secondary">
-                          File formats supported- .jpeg, .jpg, .png, .webp
+                          {t("common.supported_image_formats")}
                         </p>
                         <div className="flex flex-shrink-0 items-center gap-2">
                           <Button

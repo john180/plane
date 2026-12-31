@@ -125,6 +125,20 @@
         "title": "No work items yet",
         "description": "Subscribe to work items you are interested in, track all of them here."
       }
+    },
+    "general": {
+      "upload_image": "Upload profile image",
+      "first_name_placeholder": "Enter your first name",
+      "last_name_placeholder": "Enter your last name",
+      "display_name_placeholder": "Enter your display name",
+      "email_placeholder": "Enter your email"
+    },
+    "preferences": {
+      "start_of_week": {
+        "success": "First day of the week updated successfully",
+        "error_title": "Update failed",
+        "error_message": "Please try again later."
+      }
     }
   }
 }

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -25,6 +26,7 @@ import type { Route } from "./+types/page";
 import { WebhookDetailsWorkspaceSettingsHeader } from "./header";
 
 function WebhookDetailsPage({ params }: Route.ComponentProps) {
+  const { t } = useTranslation();
   // states
   const [deleteWebhookModal, setDeleteWebhookModal] = useState(false);
   // router
@@ -82,7 +84,7 @@ function WebhookDetailsPage({ params }: Route.ComponentProps) {
       <>
         <PageHead title={pageTitle} />
         <div className="mt-10 flex h-full w-full justify-center p-4">
-          <p className="text-body-xs-regular text-tertiary">You are not authorized to access this page.</p>
+          <p className="text-body-xs-regular text-tertiary">{t("common.errors.not_authorized.page_description")}</p>
         </div>
       </>
     );

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 // plane imports
 import { ROLE } from "@plane/constants";
@@ -32,6 +33,7 @@ type Props = {
 const workspaceService = new WorkspaceService();
 
 export function Invitations(props: Props) {
+  const { t } = useTranslation();
   const { invitations, handleNextStep, handleCurrentViewChange } = props;
   // states
   const [isJoiningWorkspaces, setIsJoiningWorkspaces] = useState(false);
@@ -66,7 +68,7 @@ export function Invitations(props: Props) {
   return invitations && invitations.length > 0 ? (
     <div className="space-y-4">
       <div className="mx-auto space-y-1 py-4 text-center">
-        <h3 className="text-h3-bold text-primary">You are invited!</h3>
+        <h3 className="text-h3-bold text-primary">{t("onboarding.invitations.title")}</h3>
         <p className="font-medium text-placeholder">Accept the invites to collaborate with your team.</p>
       </div>
       <div>
@@ -93,7 +95,10 @@ export function Invitations(props: Props) {
                   <p className="text-caption-sm-regular text-secondary">{ROLE[invitation.role]}</p>
                 </div>
                 <span className="pointer-events-none flex-shrink-0">
-                  <Checkbox checked={isSelected} aria-label={invitedWorkspace?.name ?? "Select workspace invitation"} />
+                  <Checkbox
+                    checked={isSelected}
+                    aria-label={invitedWorkspace?.name ?? t("onboarding.invitations.select_label")}
+                  />
                 </span>
               </div>
             );
@@ -121,7 +126,7 @@ export function Invitations(props: Props) {
         render={<button type="button" className="bg-surface-2 text-body-sm-regular" />}
         onClick={handleCurrentViewChange}
         disabled={isJoiningWorkspaces}
-        label="Create your own workspace"
+        label={t("onboarding.invitations.create_own_workspace")}
       />
     </div>
   ) : (

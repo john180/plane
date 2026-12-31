@@ -53,7 +53,7 @@ export const InboxIssueAppliedFiltersState = observer(function InboxIssueApplied
         type="button"
         variant="ghost"
         size="xs"
-        aria-label={`${t("aria_labels.common.remove")}: State`}
+        aria-label={t("inbox_issue.filters.state_with_name", { name: t("aria_labels.common.remove") })}
         onClick={clearFilter}
         icon={<Icon icon={CloseOutline} />}
       />

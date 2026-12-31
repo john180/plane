@@ -153,5 +153,27 @@
         "not_used_yet": "Încă neutilizat"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Adaugă token",
+      "title": "Niciun token API"
+    },
+    "modal": {
+      "copy_secret_key": "Copiază cheia secretă",
+      "set_expiration_date": "Setează data de expirare"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Adaugă webhook",
+      "title": "Niciun webhook"
+    },
+    "form": {
+      "danger_zone": "Zonă de pericol",
+      "delete_button": "Șterge webhookul",
+      "delete_warning": "Odată șters, un webhook nu poate fi restaurat. Evenimentele viitoare nu vor mai fi trimise către acest webhook.",
+      "enable": "Activează webhookul"
+    }
   }
 }

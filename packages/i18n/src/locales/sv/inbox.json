@@ -25,7 +25,7 @@
     "modals": {
       "decline": {
         "title": "Avvisa arbetsuppgift",
-        "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
+        "content_full": "Är du säker på att du vill avvisa arbetsobjektet {value}? Denna åtgärd kan inte ångras."
       },
       "delete": {
         "title": "Ta bort arbetsuppgift",
@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "Arbetsuppgiften tas bort permanent. Den här åtgärden kan inte ångras.",
           "removes_from_intake": "Den tas bort från Intake men finns kvar i projektet. Den här åtgärden kan inte ångras."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Endast projektadministratörer kan skjuta upp eller ångra uppskjutning av arbetsuppgifter",
       "accept_permission": "Endast projektadministratörer kan godkänna arbetsuppgifter",
       "decline_permission": "Endast projektadministratörer kan avvisa arbetsuppgifter",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Åtkomst nekad"
     },
     "actions": {
       "accept": "Godkänn",
@@ -56,7 +54,8 @@
       "delete": "Ta bort",
       "open": "Öppna arbetsuppgift",
       "mark_as_duplicate": "Markera som dubblett",
-      "move": "Flytta {value} till projektets arbetsuppgifter"
+      "move": "Flytta {value} till projektets arbetsuppgifter",
+      "add_due_date": "Lägg till förfallodatum"
     },
     "order_by": {
       "created_at": "Skapad",
@@ -66,36 +65,36 @@
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Skapa arbetsuppgift i Intake",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
-      "editor_processing": "Editor is still processing changes. Please wait before proceeding."
+      "editor_processing": "Redigeraren bearbetar fortfarande ändringar. Vänta innan du fortsätter."
     },
     "tabs": {
       "open": "Öppna",
       "closed": "Stängda"
     },
     "source": {
-      "in-app": "in-app",
-      "forms_user": "Intake Form user"
+      "in-app": "i appen",
+      "forms_user": "Användare av intagsformulär"
     },
     "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "created_date": "Skapandedatum",
+      "updated_date": "Uppdateringsdatum",
+      "last_updated_date": "Senast uppdaterad",
+      "status_title": "Status för arbetsobjekt",
+      "label_with_name": "{name}: Etikett",
+      "state_with_name": "{name}: Status"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Välj arbetsobjekt"
     },
     "navigation": {
-      "previous_work_item": "Previous work item",
-      "next_work_item": "Next work item"
+      "previous_work_item": "Föregående arbetsobjekt",
+      "next_work_item": "Nästa arbetsobjekt"
     },
     "toasts": {
-      "created": "Work item created successfully.",
-      "delete_success": "Work item deleted successfully.",
-      "delete_failed": "Work item delete failed.",
-      "update_failed": "Work item update failed."
+      "created": "Arbetsobjektet skapades.",
+      "delete_success": "Arbetsobjektet togs bort.",
+      "delete_failed": "Kunde inte ta bort arbetsobjektet.",
+      "update_failed": "Kunde inte uppdatera arbetsobjektet."
     }
   }
 }

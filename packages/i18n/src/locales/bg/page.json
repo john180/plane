@@ -54,134 +54,70 @@
   "page_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
+        "title": "Страницата не е намерена",
+        "description": "Страницата, до която се опитвате да получите достъп, не съществува или нямате права да я преглеждате.",
+        "primary_button": "Преглед на други страници"
       }
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Move",
-        "loading": "Moving"
-      },
-      "cannot_move_to_teamspace": "Private and shared pages cannot be moved to a teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Search for projects and teamspaces",
-        "workspace_to_project": "Search for projects",
-        "project_to_all": "Search for projects and teamspaces",
-        "project_to_project": "Search for projects",
-        "project_to_all_with_wiki": "Search for wiki collections, projects, and teamspaces",
-        "project_to_project_with_wiki": "Search for wiki collections and projects"
-      },
-      "toasts": {
-        "success": {
-          "title": "Success!",
-          "message": "Page moved successfully."
-        },
-        "error": {
-          "title": "Error!",
-          "message": "Page could not be moved. Please try again later."
-        },
-        "collection_error": {
-          "title": "Moved to wiki",
-          "message": "Page was moved to wiki, but could not be added to the selected collection. It remains in General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Remove from collection",
-      "success_message": "Page removed from collection.",
-      "error_message": "Page could not be removed from the collection. Please try again."
-    },
     "menu": {
-      "lock": "Lock",
-      "unlock": "Unlock",
-      "make_private": "Make private",
-      "make_public": "Make public",
-      "move": "Move"
+      "lock": "Заключване",
+      "unlock": "Отключване",
+      "make_private": "Направи поверителна",
+      "make_public": "Направи публична",
+      "move": "Преместване"
     }
   },
   "page_list": {
-    "search_placeholder": "Search pages"
+    "search_placeholder": "Търсене на страници"
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
-      "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
-      "label": "Offline"
-    },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
+      "tooltip_content": "Можете да продължите да правите промени. Те ще бъдат синхронизирани, когато отново сте онлайн.",
+      "label": "Офлайн"
     },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
-      "full_width": "Full width",
-      "sticky_toolbar": "Sticky toolbar",
-      "copy_markdown": "Copy markdown",
+      "full_width": "Пълна ширина",
+      "sticky_toolbar": "Фиксирана лента с инструменти",
+      "copy_markdown": "Копиране като Markdown",
       "toasts": {
-        "markdown_copied": "Markdown copied to clipboard."
+        "markdown_copied": "Markdown е копиран в клипборда."
       }
-    }
+    },
+    "archived_at": "Архивирана на {date}",
+    "owned_by": "Собственик: {name}",
+    "unlock": "Отключване"
   },
   "page_export": {
-    "title": "Export page",
+    "title": "Експортиране на страница",
     "fields": {
-      "export_format": "Export format",
-      "include_content": "Include content",
-      "page_format": "Page format"
+      "export_format": "Формат за експортиране",
+      "include_content": "Включване на съдържание",
+      "page_format": "Формат на страницата"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
-    "exporting": "Exporting",
+    "exporting": "Експортиране",
     "toasts": {
-      "success": "Page exported successfully.",
-      "error": "Page could not be exported. Please try again later."
+      "success": "Страницата е експортирана успешно.",
+      "error": "Страницата не можа да бъде експортирана. Моля, опитайте отново по-късно."
     }
   },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
-  },
   "page_create_modal": {
-    "title": "Create page",
+    "title": "Създаване на страница",
     "errors": {
-      "name_max_length": "Max length of the name should be less than 255 characters"
+      "name_max_length": "Максималната дължина на името трябва да е под 255 знака"
     },
-    "submit": "Create page",
+    "submit": "Създаване на страница",
     "toasts": {
-      "error": "Page could not be created. Please try again."
+      "error": "Страницата не можа да бъде създадена. Моля, опитайте отново."
     }
   },
   "page_delete_modal": {
-    "title": "Delete page",
-    "content": "Are you sure you want to delete page \"{name}\"? The page will be deleted permanently. This action cannot be undone.",
+    "title": "Изтриване на страница",
+    "content": "Сигурни ли сте, че искате да изтриете страница \"{name}\"? Страницата ще бъде изтрита за постоянно. Това действие е необратимо.",
     "toasts": {
-      "success": "Page deleted successfully.",
-      "error": "Page could not be deleted. Please try again."
+      "success": "Страницата е изтрита успешно.",
+      "error": "Страницата не можа да бъде изтрита. Моля, опитайте отново."
     }
   }
 }

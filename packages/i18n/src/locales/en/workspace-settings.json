@@ -153,5 +153,27 @@
         "not_used_yet": "Not used yet"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "title": "No API tokens",
+      "add_token": "Add token"
+    },
+    "modal": {
+      "set_expiration_date": "Set expiration date",
+      "copy_secret_key": "Copy secret key"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "title": "No webhooks",
+      "add": "Add webhook"
+    },
+    "form": {
+      "enable": "Enable webhook",
+      "danger_zone": "Danger zone",
+      "delete_warning": "Once a webhook is deleted, it cannot be restored. Future events will no longer be delivered to this webhook.",
+      "delete_button": "Delete webhook"
+    }
   }
 }

@@ -47,6 +47,31 @@
       "previous_page": "Go to previous page",
       "next_page": "Go to next page",
       "go_to_page": "Go to page {page}"
+    },
+    "theme": {
+      "switch_to_dark": "Switch to dark theme",
+      "switch_to_light": "Switch to light theme",
+      "switch_to_mode": "Switch to {mode} mode"
+    },
+    "admin": {
+      "instance_admin": "Instance admin",
+      "instance_admin_menu": "Instance admin menu",
+      "account_menu": "Account menu",
+      "admin_user": "Admin user",
+      "instance_settings": "Instance settings",
+      "redirect_to_plane": "Redirect to Plane",
+      "enable_provider_auth": "Enable {provider} authentication",
+      "enable_provider": "Enable {provider}",
+      "allow_signup_without_invite": "Allow anyone to sign up even without an invite",
+      "select_email_security": "Select email security",
+      "enable_smtp_email": "Enable SMTP email",
+      "receiver_email": "Receiver email",
+      "prevent_workspace_creation": "Prevent anyone else from creating a workspace",
+      "enable_email_code_login": "Enable login with email codes",
+      "enable_password_login": "Enable login with passwords",
+      "provider_provided_details": "{provider}-provided details for Plane",
+      "plane_provided_details": "Plane-provided details for {provider}",
+      "oauth_configured_message": "Your {provider} authentication is configured. You should test it now."
     }
   }
 }

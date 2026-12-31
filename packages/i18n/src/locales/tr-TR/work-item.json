@@ -14,7 +14,8 @@
       "press_enter": "Başka bir iş öğesi eklemek için 'Enter'a basın",
       "label": "İş öğesi ekle",
       "cycle": {
-        "failed": "İş öğesi döngüye eklenemedi. Lütfen tekrar deneyin."
+        "failed": "İş öğesi döngüye eklenemedi. Lütfen tekrar deneyin.",
+        "success": "{count, plural, one {İş öğesi} other {İş öğeleri}} döngüye başarıyla eklendi."
       },
       "assignee": "Atanan ekle",
       "parent": "Üst iş öğesi ekle",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Alt iş öğelerini göster",
         "show_empty_groups": "Boş grupları göster"
-      }
+      },
+      "sub_group_by": "Alt gruplama ölçütü"
     },
     "layouts": {
       "ordered_by_label": "Bu düzen şu şekilde sıralanmıştır",
@@ -172,7 +174,8 @@
       "relates_to": "İlişkili",
       "duplicate": "Kopyası",
       "blocked_by": "Engellendi",
-      "blocking": "Engelliyor"
+      "blocking": "Engelliyor",
+      "select_at_least_one": "Lütfen en az bir iş öğesi seçin."
     },
     "copy_link": "İş öğesi bağlantısını kopyala",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Silinecek iş öğelerini seçin"
+    },
+    "draft": {
+      "save_description": "Bu iş öğesini daha sonra dönmek üzere Taslaklar'a kaydedebilirsiniz.",
+      "save_title": "Bu taslak kaydedilsin mi?"
+    },
+    "editor": {
+      "still_processing": "Düzenleyici hâlâ değişiklikleri işliyor. Devam etmeden önce lütfen bekleyin."
+    },
+    "kanban": {
+      "drop_to_delete": "İş öğesini silmek için buraya bırakın."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Epik Başlığı",
       "required": "Epik başlığı gereklidir."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Yinelenen iş öğeleri",
-      "description": "Yinelenen iş öğelerini bir kere ayarlayın, ve biz onları yöneteceğiz. Zamanı geldiğinde burada göreceksin.",
-      "new_recurring_work_item": "Yeni yinelenen iş öğesi",
-      "update_recurring_work_item": "Yinelenen iş öğesini güncelle",
-      "form": {
-        "interval": {
-          "title": "Zamanlama",
-          "start_date": {
-            "validation": {
-              "required": "Başlangıç tarihi gereklidir"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Aralık türü gereklidir"
-            }
-          }
-        },
-        "button": {
-          "create": "Yinelenen iş öğesi oluştur",
-          "update": "Yinelenen iş öğesini güncelle"
-        }
-      },
-      "create_button": {
-        "label": "Yinelenen iş öğesi oluştur",
-        "no_permission": "Yinelenen iş öğeleri oluşturmak için proje yöneticinizle iletişime geçin"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "İlk yinelenen iş öğenizi oluşturun"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Yinelenen iş öğesi oluşturuldu",
-          "message": "{name} adlı yinelenen iş öğesi artık çalışma alanınızda kullanılabilir."
-        },
-        "error": {
-          "title": "Bu sefer yinelenen iş öğesini oluşturamadık.",
-          "message": "Bilgilerinizi tekrar kaydetmeyi deneyin veya bunları yeni bir yinelenen iş öğesine, tercihen başka bir sekmede, kopyalayın."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Yinelenen iş öğesi değiştirildi",
-          "message": "{name} adlı yinelenen iş öğesi değiştirildi."
-        },
-        "error": {
-          "title": "Bu yinelenen iş öğesindeki değişiklikleri kaydedemedik.",
-          "message": "Bilgilerinizi tekrar kaydetmeyi deneyin veya bu yinelenen iş öğesine daha sonra geri dönün. Hala sorun yaşarsanız, bizimle iletişime geçin."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Yinelenen iş öğesi silindi",
-          "message": "{name} adlı yinelenen iş öğesi çalışma alanınızdan silindi."
-        },
-        "error": {
-          "title": "Bu yinelenen iş öğesini silemedik.",
-          "message": "Tekrar silmeyi deneyin veya daha sonra tekrar deneyin. Hala silemiyorsanız, bizimle iletişime geçin."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Yinelenen iş öğesini sil",
-      "description": {
-        "prefix": "Yinelenen iş öğesini silmek istediğinizden emin misiniz-",
-        "suffix": "? Bu yinelenen iş öğesiyle ilgili tüm veriler kalıcı olarak silinecek. Bu işlem geri alınamaz."
-      }
     }
   }
 }

@@ -153,5 +153,27 @@
         "not_used_yet": "Chưa sử dụng"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Thêm mã thông báo",
+      "title": "Không có mã thông báo API"
+    },
+    "modal": {
+      "copy_secret_key": "Sao chép khóa bí mật",
+      "set_expiration_date": "Đặt ngày hết hạn"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Thêm webhook",
+      "title": "Không có webhook"
+    },
+    "form": {
+      "danger_zone": "Vùng nguy hiểm",
+      "delete_button": "Xóa webhook",
+      "delete_warning": "Sau khi xóa webhook, bạn không thể khôi phục lại. Các sự kiện trong tương lai sẽ không còn được gửi đến webhook này nữa.",
+      "enable": "Bật webhook"
+    }
   }
 }

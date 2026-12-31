@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Форматирование"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Перетащите для загрузки внешних файлов"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Добавить на следующую строку",
+      "answering": "ИИ отвечает...",
+      "regenerate_response": "Сгенерировать ответ повторно"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Файл слишком большой.",
-        "description": "Максимальный размер файла {maxFileSize} МБ"
-      },
-      "unsupported_file_type": {
-        "title": "Неподдерживаемый тип файла.",
-        "description": "Посмотреть поддерживаемые форматы"
-      },
-      "default": {
-        "title": "Загрузка не удалась.",
-        "description": "Что-то пошло не так. Попробуйте еще раз."
-      }
+    "alignment": {
+      "center": "По центру",
+      "left": "По левому краю",
+      "right": "По правому краю",
+      "text": "Выравнивание текста"
     },
-    "aria": {
-      "click_to_upload": "Нажмите для загрузки вложения"
+    "code": {
+      "copied": "Код скопирован",
+      "copy": "Копировать код"
+    },
+    "color": {
+      "background_color": "Цвет фона",
+      "background_color_option": "Цвет фона: {color}",
+      "background_colors": "Цвета фона",
+      "clear_background_color": "Очистить цвет фона",
+      "clear_text_color": "Очистить цвет текста",
+      "label": "Цвет",
+      "text_color_option": "Цвет текста: {color}",
+      "text_colors": "Цвета текста"
+    },
+    "image": {
+      "align": "Выровнять изображение",
+      "align_option": "Выравнивание изображения: {alignment}",
+      "alignment": "Выравнивание изображения",
+      "choose": "Выбрать изображение",
+      "controls": "Управление изображением",
+      "preview": "Предпросмотр",
+      "viewer_controls": "Управление просмотрщиком изображений",
+      "zoom": "Масштаб изображения"
+    },
+    "link": {
+      "apply": "Применить ссылку",
+      "edit": "Редактировать ссылку",
+      "remove": "Удалить ссылку",
+      "url": "URL ссылки"
+    },
+    "table": {
+      "column_options": "Параметры столбца",
+      "row_options": "Параметры строки"
+    },
+    "toolbar": {
+      "formatting": "Панель форматирования",
+      "text_formatting": "Форматирование текста"
     }
   }
 }

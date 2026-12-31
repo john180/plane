@@ -6,6 +6,7 @@
 
 import type { ReactNode } from "react";
 import { Logo } from "../emoji-icon-picker/logo";
+import { useTranslation } from "@plane/i18n";
 import { ChevronDownOutline, ProjectsOutline } from "@makeplane/propel/icons";
 import { cn } from "@plane/utils";
 import type { TLogoProps, TPaginatedResponse } from "@plane/types";
@@ -114,6 +115,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
   const showCountOnMultiple = !isSelect;
   // `h-auto` lets a multi-select grow as chips wrap; the floor is the variant's own size step
   // (`min-h-(--control-height-*)`), so the trigger lines up with the field boxes beside it.
+  const { t } = useTranslation();
   const selectClassName = isSelect ? "h-auto" : undefined;
 
   if (!props.multiple) {
@@ -123,7 +125,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
       onChange,
       disabled = false,
       placeholder = "",
-      searchPlaceholder = "Search projects...",
+      searchPlaceholder,
       onClose,
       className,
       tooltip,
@@ -140,7 +142,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
         onChange={onChange}
         disabled={disabled}
         placeholder={placeholder}
-        searchPlaceholder={searchPlaceholder}
+        searchPlaceholder={searchPlaceholder ?? t("common.search_projects")}
         onClose={onClose}
         getOptionValue={(project) => project.id}
         getOptionLabel={(project) => project.name}
@@ -203,7 +205,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
     onChange,
     disabled = false,
     placeholder = "",
-    searchPlaceholder = "Search projects...",
+    searchPlaceholder,
     onClose,
     className,
     tooltip,
@@ -220,7 +222,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
       onChange={onChange}
       disabled={disabled}
       placeholder={placeholder}
-      searchPlaceholder={searchPlaceholder}
+      searchPlaceholder={searchPlaceholder ?? t("common.search_projects")}
       onClose={onClose}
       getOptionValue={(project) => project.id}
       getOptionLabel={(project) => project.name}

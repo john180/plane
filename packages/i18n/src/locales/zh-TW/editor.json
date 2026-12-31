@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "格式設定"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "拖拽上傳外部檔案"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "新增至下一行",
+      "answering": "AI 正在回覆...",
+      "regenerate_response": "重新產生回應"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "檔案過大。",
-        "description": "每個檔案的最大大小為 {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "不支援的檔案類型。",
-        "description": "查看支援的格式"
-      },
-      "default": {
-        "title": "上傳失敗。",
-        "description": "出現錯誤。請重試。"
-      }
+    "alignment": {
+      "center": "置中對齊",
+      "left": "靠左對齊",
+      "right": "靠右對齊",
+      "text": "文字對齊"
     },
-    "aria": {
-      "click_to_upload": "點擊上傳附件"
+    "code": {
+      "copied": "已複製程式碼",
+      "copy": "複製程式碼"
+    },
+    "color": {
+      "background_color": "背景顏色",
+      "background_color_option": "{color} 背景顏色",
+      "background_colors": "背景顏色",
+      "clear_background_color": "清除背景顏色",
+      "clear_text_color": "清除文字顏色",
+      "label": "顏色",
+      "text_color_option": "{color} 文字顏色",
+      "text_colors": "文字顏色"
+    },
+    "image": {
+      "align": "對齊圖片",
+      "align_option": "圖片對齊：{alignment}",
+      "alignment": "圖片對齊",
+      "choose": "選擇圖片",
+      "controls": "圖片控制項",
+      "preview": "預覽",
+      "viewer_controls": "圖片檢視器控制項",
+      "zoom": "圖片縮放"
+    },
+    "link": {
+      "apply": "套用連結",
+      "edit": "編輯連結",
+      "remove": "移除連結",
+      "url": "連結網址"
+    },
+    "table": {
+      "column_options": "欄選項",
+      "row_options": "列選項"
+    },
+    "toolbar": {
+      "formatting": "格式工具列",
+      "text_formatting": "文字格式"
     }
   }
 }

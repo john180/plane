@@ -71,7 +71,7 @@ export const ModulesLinksListItem = observer(function ModulesLinksListItem(props
           </a>
         </Tooltip>
         <p className="truncate text-caption-md-regular text-placeholder">
-          Added {calculateTimeAgo(link.created_at)}{" "}
+          {t("module.links.added")} {calculateTimeAgo(link.created_at)}{" "}
           {createdByDetails && (
             <>
               {t("module.links.added_by", {

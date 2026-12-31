@@ -14,7 +14,8 @@
       "press_enter": "Premi 'Invio' per aggiungere un altro elemento di lavoro",
       "label": "Aggiungi elemento di lavoro",
       "cycle": {
-        "failed": "Impossibile aggiungere l'elemento di lavoro al ciclo. Per favore, riprova."
+        "failed": "Impossibile aggiungere l'elemento di lavoro al ciclo. Per favore, riprova.",
+        "success": "{count, plural, one {Elemento di lavoro aggiunto} other {Elementi di lavoro aggiunti}} al ciclo con successo."
       },
       "assignee": "Aggiungi assegnatari",
       "parent": "Aggiungi elemento di lavoro principale",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Mostra sotto-elementi di lavoro",
         "show_empty_groups": "Mostra gruppi vuoti"
-      }
+      },
+      "sub_group_by": "Sottoraggruppa per"
     },
     "layouts": {
       "ordered_by_label": "Questo layout è ordinato per",
@@ -172,7 +174,8 @@
       "relates_to": "Collegato a",
       "duplicate": "Duplicato di",
       "blocked_by": "Bloccato da",
-      "blocking": "Blocca"
+      "blocking": "Blocca",
+      "select_at_least_one": "Seleziona almeno un elemento di lavoro."
     },
     "copy_link": "Copia link dell'elemento di lavoro",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Seleziona elementi di lavoro da eliminare"
+    },
+    "draft": {
+      "save_description": "Puoi salvare questo elemento di lavoro nelle Bozze per tornarci più tardi.",
+      "save_title": "Salvare questa bozza?"
+    },
+    "editor": {
+      "still_processing": "L'editor sta ancora elaborando le modifiche. Attendi prima di continuare."
+    },
+    "kanban": {
+      "drop_to_delete": "Rilascia qui per eliminare l'elemento di lavoro."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Titolo Epic",
       "required": "Il titolo dell'Epic è obbligatorio."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Elementi di lavoro ricorrenti",
-      "description": "Imposta il tuo lavoro ricorrente una volta e noi ci occupiamo delle ripetizioni. Vedrai tutto qui quando sarà il momento.",
-      "new_recurring_work_item": "Nuovo elemento di lavoro ricorrente",
-      "update_recurring_work_item": "Aggiorna elemento di lavoro ricorrente",
-      "form": {
-        "interval": {
-          "title": "Pianificazione",
-          "start_date": {
-            "validation": {
-              "required": "La data di inizio è obbligatoria"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Il tipo di intervallo è obbligatorio"
-            }
-          }
-        },
-        "button": {
-          "create": "Crea elemento di lavoro ricorrente",
-          "update": "Aggiorna elemento di lavoro ricorrente"
-        }
-      },
-      "create_button": {
-        "label": "Crea elemento di lavoro ricorrente",
-        "no_permission": "Contatta l'amministratore del progetto per creare elementi di lavoro ricorrenti"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Crea il tuo primo elemento di lavoro ricorrente"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Elemento di lavoro ricorrente creato",
-          "message": "{name}, l'elemento di lavoro ricorrente, è ora disponibile nel tuo workspace."
-        },
-        "error": {
-          "title": "Non siamo riusciti a creare questo elemento di lavoro ricorrente.",
-          "message": "Prova a salvare di nuovo i tuoi dati o copiali in un nuovo elemento di lavoro ricorrente, preferibilmente in un'altra scheda."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Elemento di lavoro ricorrente aggiornato",
-          "message": "{name}, l'elemento di lavoro ricorrente, è stato aggiornato."
-        },
-        "error": {
-          "title": "Non siamo riusciti a salvare le modifiche a questo elemento di lavoro ricorrente.",
-          "message": "Prova a salvare di nuovo i tuoi dati o torna più tardi su questo elemento di lavoro ricorrente. Se il problema persiste, contattaci."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Elemento di lavoro ricorrente eliminato",
-          "message": "{name}, l'elemento di lavoro ricorrente, è stato eliminato dal tuo workspace."
-        },
-        "error": {
-          "title": "Non siamo riusciti a eliminare questo elemento di lavoro ricorrente.",
-          "message": "Prova a eliminarlo di nuovo o torna più tardi. Se non riesci ancora a eliminarlo, contattaci."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Elimina elemento di lavoro ricorrente",
-      "description": {
-        "prefix": "Sei sicuro di voler eliminare l'elemento di lavoro ricorrente-",
-        "suffix": "? Tutti i dati relativi all'elemento di lavoro ricorrente saranno rimossi definitivamente. Questa azione non può essere annullata."
-      }
     }
   }
 }

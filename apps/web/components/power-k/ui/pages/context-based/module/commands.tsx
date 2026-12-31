@@ -47,7 +47,7 @@ export const usePowerKModuleContextBasedActions = (): TPowerKCommandConfig[] => 
           setToast({
             type: "error",
             title: "Error!",
-            message: "Module could not be updated. Please try again.",
+            message: t("project_module.update.toast.error.message"),
           });
         }
       );

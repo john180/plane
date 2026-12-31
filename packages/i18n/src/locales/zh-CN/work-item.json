@@ -14,7 +14,8 @@
       "press_enter": "按'Enter'添加另一个工作项",
       "label": "添加工作项",
       "cycle": {
-        "failed": "无法将工作项添加到周期。请重试。"
+        "failed": "无法将工作项添加到周期。请重试。",
+        "success": "{count, plural, one {工作项} other {工作项}}已成功添加到周期。"
       },
       "assignee": "添加负责人",
       "parent": "添加父工作项",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "显示子工作项",
         "show_empty_groups": "显示空组"
-      }
+      },
+      "sub_group_by": "子分组方式"
     },
     "layouts": {
       "ordered_by_label": "此布局按以下方式排序",
@@ -172,7 +174,8 @@
       "relates_to": "关联到",
       "duplicate": "重复于",
       "blocked_by": "被阻止于",
-      "blocking": "阻止"
+      "blocking": "阻止",
+      "select_at_least_one": "请至少选择一个工作项。"
     },
     "copy_link": "复制工作项链接",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "点击复制",
       "copy_success": "工作项 ID 已复制到剪贴板"
     },
-    "peek": {
-      "close_tooltip": "关闭预览视图"
-    },
     "links": {
       "label": "链接",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "此工作项已删除"
+    },
+    "bulk_delete": {
+      "select_title": "选择要删除的工作项"
+    },
+    "draft": {
+      "save_title": "保存此草稿？",
+      "save_description": "您可以将此工作项保存到草稿，以便稍后继续编辑。"
+    },
+    "kanban": {
+      "drop_to_delete": "拖放到此处以删除工作项。"
+    },
+    "editor": {
+      "still_processing": "编辑器仍在处理更改，请稍后再试。"
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "史诗标题",
       "required": "史诗标题为必填项"
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "重复工作项",
-      "description": "设置一次重复工作，我们将处理重复。当需要时，您将在这里看到所有内容。",
-      "new_recurring_work_item": "创建新的重复工作项",
-      "update_recurring_work_item": "更新重复工作项",
-      "form": {
-        "interval": {
-          "title": "计划",
-          "start_date": {
-            "validation": {
-              "required": "开始日期为必填项"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "间隔类型为必填项"
-            }
-          }
-        },
-        "button": {
-          "create": "创建重复工作项",
-          "update": "更新重复工作项"
-        }
-      },
-      "create_button": {
-        "label": "创建重复工作项",
-        "no_permission": "请联系您的项目管理员以创建重复工作项"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "创建您的第一个重复工作项"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "重复工作项已创建",
-          "message": "{name}，该重复工作项，现已在您的工作区中可用。"
-        },
-        "error": {
-          "title": "本次无法创建该重复工作项。",
-          "message": "请重试保存您的信息，或将其复制到新的重复工作项中，建议在其他标签页操作。"
-        }
-      },
-      "update": {
-        "success": {
-          "title": "重复工作项已更改",
-          "message": "{name}，该重复工作项，已被更改。"
-        },
-        "error": {
-          "title": "无法保存该重复工作项的更改。",
-          "message": "请重试保存您的信息，或稍后再回来更改该重复工作项。如果仍有问题，请联系我们。"
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "重复工作项已删除",
-          "message": "{name}，该重复工作项，已从您的工作区中删除。"
-        },
-        "error": {
-          "title": "无法删除该重复工作项。",
-          "message": "请重试删除，或稍后再试。如果仍无法删除，请联系我们。"
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "删除重复工作项",
-      "description": {
-        "prefix": "您确定要删除重复工作项-",
-        "suffix": "吗？与该重复工作项相关的所有数据将被永久删除。此操作无法撤销。"
-      }
     }
   }
 }

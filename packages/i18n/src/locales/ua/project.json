@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Ви впевнені, що хочете видалити це подання?",
-      "content": "Якщо ви підтвердите, всі параметри сортування, фільтрації та відображення + макет, який ви обрали для цього подання, будуть безповоротно видалені без можливості відновлення."
-    },
+    "delete_view": "Видалити подання",
     "empty_state": {
-      "general": {
-        "title": "Зберігайте фільтри як подання.",
-        "description": "Подання — це збережені фільтри для швидкого доступу. Діліться ними з командою.",
-        "primary_button": {
-          "text": "Створити перше подання",
-          "comic": {
-            "title": "Подання працюють з властивостями одиниць.",
-            "description": "Створіть подання з потрібними фільтрами."
-          }
-        },
-        "filter": {
-          "title": "Немає відповідних подань",
-          "description": "Жодне подання не відповідає критеріям пошуку.\n Натомість створіть нове подання."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Поки що немає заархівованих робочих одиниць",
-        "description": "Вручну або через автоматизацію ви можете архівувати робочі одиниці, які завершено або скасовано. Знайдіть їх тут після архівування.",
-        "primary_button": {
-          "text": "Налаштувати автоматизацію"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Не знайдено робочих одиниць за застосованими фільтрами",
-        "secondary_button": {
-          "text": "Очистити всі фільтри"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Поки що немає публічних сторінок",
-        "description": "Переглядайте сторінки, якими поділилися з усіма у вашому проєкті, просто тут.",
-        "primary_button": {
-          "text": "Створити першу сторінку"
-        }
-      },
-      "archived": {
-        "title": "Поки що немає заархівованих сторінок",
-        "description": "Архівуйте сторінки, які не у вас на контролі. Отримайте доступ до них тут, коли знадобиться."
-      },
-      "shared": {
-        "title": "Поки що немає спільних сторінок",
-        "description": "Сторінки, якими з вами поділилися, з'являться тут."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Редагувати подання"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Роль"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} із {total} проєктів відповідають застосованим фільтрам."
+    },
+    "join_modal": {
+      "title": "Приєднатися до проєкту?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Проєктів ще немає",
+      "start_first_project": "Розпочніть свій перший проєкт"
     }
   }
 }

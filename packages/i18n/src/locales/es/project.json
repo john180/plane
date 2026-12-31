@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "¿Estás seguro de que quieres eliminar esta vista?",
-      "content": "Si confirmas, todas las opciones de ordenación, filtro y visualización + el diseño que has elegido para esta vista se eliminarán permanentemente sin posibilidad de restaurarlas."
-    },
+    "delete_view": "Eliminar vista",
     "empty_state": {
-      "general": {
-        "title": "Guarda vistas filtradas para tu proyecto. Crea tantas como necesites",
-        "description": "Las vistas son un conjunto de filtros guardados que usas frecuentemente o a los que quieres tener fácil acceso. Todos tus colegas en un proyecto pueden ver las vistas de todos y elegir la que mejor se adapte a sus necesidades.",
-        "primary_button": {
-          "text": "Crea tu primera vista",
-          "comic": {
-            "title": "Las vistas funcionan sobre las propiedades de los Elementos de trabajo.",
-            "description": "Puedes crear una vista desde aquí con tantas propiedades como filtros como consideres apropiado."
-          }
-        },
-        "filter": {
-          "title": "No hay vistas coincidentes",
-          "description": "Ninguna vista coincide con los criterios de búsqueda.\n Crea una nueva vista en su lugar."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Aún no hay elementos de trabajo archivados",
-        "description": "Manualmente o mediante automatización, puedes archivar elementos de trabajo que estén completados o cancelados. Encuéntralos aquí una vez archivados.",
-        "primary_button": {
-          "text": "Configurar automatización"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "No se encontraron elementos de trabajo que coincidan con los filtros aplicados",
-        "secondary_button": {
-          "text": "Limpiar todos los filtros"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Aún no hay páginas públicas",
-        "description": "Ve las páginas compartidas con todos en tu proyecto aquí mismo.",
-        "primary_button": {
-          "text": "Crea tu primera página"
-        }
-      },
-      "archived": {
-        "title": "Aún no hay páginas archivadas",
-        "description": "Archiva las páginas que no estén en tu radar. Accede a ellas aquí cuando las necesites."
-      },
-      "shared": {
-        "title": "Aún no hay páginas compartidas",
-        "description": "Las páginas que otros han compartido contigo aparecerán aquí."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Editar vista"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Rol"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} de {total} proyectos coinciden con los filtros aplicados."
+    },
+    "join_modal": {
+      "title": "¿Unirse al proyecto?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Aún no hay proyectos",
+      "start_first_project": "Comienza tu primer proyecto"
     }
   }
 }

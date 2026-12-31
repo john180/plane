@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type React from "react";
 import { useEffect, useEffectEvent, useState, useRef } from "react";
 import { Controller, useForm } from "react-hook-form"; // services
@@ -44,6 +45,7 @@ type FormData = {
 };
 
 export function GptAssistantPopover(props: Props) {
+  const { t } = useTranslation();
   const {
     isOpen,
     handleClose,
@@ -174,7 +176,7 @@ export function GptAssistantPopover(props: Props) {
       variant="primary"
       size="sm"
       stretch="auto"
-      label="Use this response"
+      label={t("common.gpt.use_response")}
       onClick={() => {
         onResponse(response);
         onClose();
@@ -245,10 +247,7 @@ export function GptAssistantPopover(props: Props) {
                   </div>
                 )}
                 {invalidResponse && (
-                  <div className="text-body-xs-regular text-danger-primary">
-                    No response could be generated. This may be due to insufficient content or task information. Please
-                    try again.
-                  </div>
+                  <div className="text-body-xs-regular text-danger-primary">{t("common.gpt.no_response")}</div>
                 )}
               </div>
             </PopoverBody>
@@ -282,7 +281,7 @@ export function GptAssistantPopover(props: Props) {
                 <>
                   <div className="flex items-center justify-center gap-2 text-body-xs-regular text-tertiary">
                     <WarningCircleOutline className="h-4 w-4" />
-                    <p>By using this feature, you consent to sharing the message with a 3rd party service. </p>
+                    <p>{t("common.gpt.third_party_consent")} </p>
                   </div>
                 </>
               )}

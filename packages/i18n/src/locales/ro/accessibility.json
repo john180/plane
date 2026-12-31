@@ -47,6 +47,31 @@
       "previous_page": "Mergeți la pagina anterioară",
       "next_page": "Mergeți la pagina următoare",
       "go_to_page": "Mergeți la pagina {page}"
+    },
+    "admin": {
+      "account_menu": "Meniu cont",
+      "admin_user": "Utilizator administrator",
+      "allow_signup_without_invite": "Permite oricui să se înregistreze chiar și fără invitație",
+      "enable_email_code_login": "Activează autentificarea cu coduri pe e-mail",
+      "enable_password_login": "Activează autentificarea cu parolă",
+      "enable_provider": "Activează {provider}",
+      "enable_provider_auth": "Activează autentificarea {provider}",
+      "enable_smtp_email": "Activează e-mailul SMTP",
+      "instance_admin": "Administrator de instanță",
+      "instance_admin_menu": "Meniul administratorului de instanță",
+      "instance_settings": "Setările instanței",
+      "oauth_configured_message": "Autentificarea {provider} este configurată. Ar trebui să o testezi acum.",
+      "plane_provided_details": "Detalii furnizate de Plane pentru {provider}",
+      "prevent_workspace_creation": "Împiedică alte persoane să creeze un spațiu de lucru",
+      "provider_provided_details": "Detalii furnizate de {provider} pentru Plane",
+      "receiver_email": "E-mail destinatar",
+      "redirect_to_plane": "Redirecționează către Plane",
+      "select_email_security": "Selectează securitatea e-mailului"
+    },
+    "theme": {
+      "switch_to_dark": "Comută la tema întunecată",
+      "switch_to_light": "Comută la tema luminoasă",
+      "switch_to_mode": "Comută la modul {mode}"
     }
   }
 }

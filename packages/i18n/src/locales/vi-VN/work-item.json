@@ -14,7 +14,8 @@
       "press_enter": "Nhấn 'Enter' để thêm mục công việc khác",
       "label": "Thêm mục công việc",
       "cycle": {
-        "failed": "Không thể thêm mục công việc vào chu kỳ. Vui lòng thử lại."
+        "failed": "Không thể thêm mục công việc vào chu kỳ. Vui lòng thử lại.",
+        "success": "Đã thêm {count, plural, one {mục công việc} other {các mục công việc}} vào chu kỳ thành công."
       },
       "assignee": "Thêm người phụ trách",
       "parent": "Thêm mục công việc cha",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Hiển thị mục công việc con",
         "show_empty_groups": "Hiển thị nhóm trống"
-      }
+      },
+      "sub_group_by": "Nhóm phụ theo"
     },
     "layouts": {
       "ordered_by_label": "Bố cục này được sắp xếp theo",
@@ -172,7 +174,8 @@
       "relates_to": "Liên quan đến",
       "duplicate": "Trùng lặp với",
       "blocked_by": "Bị chặn bởi",
-      "blocking": "Đang chặn"
+      "blocking": "Đang chặn",
+      "select_at_least_one": "Vui lòng chọn ít nhất một mục công việc."
     },
     "copy_link": "Sao chép liên kết mục công việc",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Chọn các mục công việc để xóa"
+    },
+    "draft": {
+      "save_description": "Bạn có thể lưu mục công việc này vào Bản nháp để quay lại sau.",
+      "save_title": "Lưu bản nháp này?"
+    },
+    "editor": {
+      "still_processing": "Trình soạn thảo vẫn đang xử lý thay đổi. Vui lòng đợi trước khi tiếp tục."
+    },
+    "kanban": {
+      "drop_to_delete": "Thả vào đây để xóa mục công việc."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Tiêu đề sử thi",
       "required": "Tiêu đề sử thi là bắt buộc"
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Công việc lặp lại",
-      "description": "Thiết lập công việc lặp lại một lần, và chúng tôi sẽ chăm sóc các lặp lại. Bạn sẽ thấy tất cả ở đây khi đến lúc.",
-      "new_recurring_work_item": "Tạo mục công việc lặp lại mới",
-      "update_recurring_work_item": "Cập nhật mục công việc lặp lại",
-      "form": {
-        "interval": {
-          "title": "Lịch trình",
-          "start_date": {
-            "validation": {
-              "required": "Ngày bắt đầu là bắt buộc"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Loại khoảng thời gian là bắt buộc"
-            }
-          }
-        },
-        "button": {
-          "create": "Tạo mục công việc lặp lại",
-          "update": "Cập nhật mục công việc lặp lại"
-        }
-      },
-      "create_button": {
-        "label": "Tạo mục công việc lặp lại",
-        "no_permission": "Liên hệ quản trị viên dự án của bạn để tạo mục công việc lặp lại"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Tạo mục công việc lặp lại đầu tiên của bạn"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Đã tạo mục công việc lặp lại",
-          "message": "{name}, mục công việc lặp lại, hiện đã có trong không gian làm việc của bạn."
-        },
-        "error": {
-          "title": "Không thể tạo mục công việc lặp lại lần này.",
-          "message": "Hãy thử lưu lại thông tin của bạn hoặc sao chép sang một mục công việc lặp lại mới, tốt nhất ở tab khác."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Đã thay đổi mục công việc lặp lại",
-          "message": "{name}, mục công việc lặp lại, đã được thay đổi."
-        },
-        "error": {
-          "title": "Không thể lưu thay đổi cho mục công việc lặp lại này.",
-          "message": "Hãy thử lưu lại thông tin hoặc quay lại mục công việc lặp lại này sau. Nếu vẫn gặp sự cố, hãy liên hệ với chúng tôi."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Đã xóa mục công việc lặp lại",
-          "message": "{name}, mục công việc lặp lại, đã bị xóa khỏi không gian làm việc của bạn."
-        },
-        "error": {
-          "title": "Không thể xóa mục công việc lặp lại này.",
-          "message": "Hãy thử xóa lại hoặc quay lại sau. Nếu vẫn không thể xóa, hãy liên hệ với chúng tôi."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Xóa mục công việc lặp lại",
-      "description": {
-        "prefix": "Bạn có chắc chắn muốn xóa mục công việc lặp lại-",
-        "suffix": "? Tất cả dữ liệu liên quan đến mục công việc lặp lại này sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
-      }
     }
   }
 }

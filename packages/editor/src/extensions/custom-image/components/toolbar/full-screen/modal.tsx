@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { FloatingFocusManager, FloatingOverlay, useFloating } from "@floating-ui/react";
 import type { KeyboardEvent as ReactKeyboardEvent, RefObject } from "react";
 import { AddOutline, CloseOutline, DownloadOutline, MinusOutline, NewTabOutline } from "@makeplane/propel/icons";
@@ -34,6 +35,7 @@ type Props = {
 };
 
 function ImageFullScreenModalWithoutPortal(props: Props) {
+  const { t } = useTranslation();
   const { aspectRatio, isFullScreenEnabled, isTouchDevice, downloadSrc, src, toggleFullScreenMode, width, openerRef } =
     props;
   const {
@@ -264,7 +266,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
           <img
             ref={setImageRef}
             src={src}
-            alt="Preview"
+            alt={t("editor.image.preview")}
             className="read-only-image rounded-lg"
             style={{
               width: `${widthInNumber * initialMagnification}px`,
@@ -279,8 +281,8 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
             onMouseDown={handleMouseDown}
           />
           <div className="fixed bottom-10 left-1/2 z-10 -translate-x-1/2">
-            <Toolbar size="md" elevation="raised" role="group" aria-label="Image viewer controls">
-              <ToolbarGroup role="group" aria-label="Image zoom">
+            <Toolbar size="md" elevation="raised" role="group" aria-label={t("editor.image.viewer_controls")}>
+              <ToolbarGroup role="group" aria-label={t("editor.image.zoom")}>
                 <ToolbarButton
                   type="button"
                   size="md"

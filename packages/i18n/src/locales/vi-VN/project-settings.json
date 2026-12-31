@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Mời thành viên",
         "sub_heading": "Mời thành viên tham gia dự án của bạn."
-      }
+      },
+      "guest_access": "Quyền truy cập khách"
     },
     "states": {
       "heading": "Trạng thái",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Không có trạng thái trong nhóm {groupKey}",
         "description": "Vui lòng tạo một trạng thái mới"
-      }
+      },
+      "delete_title": "Xóa trạng thái",
+      "describe_placeholder": "Mô tả trạng thái này cho các thành viên của bạn."
     },
     "labels": {
       "heading": "Nhãn",
@@ -123,7 +126,9 @@
           "label": "Thời gian",
           "hours": "Giờ"
         }
-      }
+      },
+      "delete_system_title": "Xóa hệ thống ước lượng",
+      "toggle": "Bật/tắt ước lượng"
     },
     "automations": {
       "label": "Tự động hóa",
@@ -181,7 +186,28 @@
         "description": "Cho phép những người không phải thành viên chia sẻ lỗi, phản hồi và đề xuất; mà không làm gián đoạn quy trình làm việc của bạn.",
         "toggle_title": "Bật tiếp nhận",
         "toggle_description": "Cho phép thành viên dự án tạo yêu cầu tiếp nhận trong ứng dụng."
-      }
+      },
+      "toggle": "Bật/tắt tính năng dự án"
+    },
+    "mobile": {
+      "toggle_menu": "Bật/tắt menu cài đặt"
+    },
+    "publish": {
+      "allow_comments": "Cho phép bình luận",
+      "allow_reactions": "Cho phép bày tỏ cảm xúc",
+      "allow_voting": "Cho phép bình chọn",
+      "anyone_with_link": "Bất kỳ ai có liên kết đều có thể truy cập",
+      "live_on_web": "Dự án này hiện đã công khai trên web",
+      "title": "Xuất bản dự án"
+    },
+    "sidebar": {
+      "back_to_project": "Quay lại dự án",
+      "title": "Cài đặt dự án"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Cài đặt không gian làm việc"
     }
   }
 }

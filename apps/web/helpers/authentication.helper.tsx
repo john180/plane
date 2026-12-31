@@ -213,6 +213,7 @@ const errorCodeMessages: {
   },
   [EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
     title: "",
+    // i18n-ignore: fallback when t is unavailable; translated via auth.errors.<code_id>
     message: `Too many incorrect password attempts. Please try again later.`,
   },
   [EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN]: {

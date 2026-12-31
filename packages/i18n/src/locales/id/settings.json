@@ -125,6 +125,20 @@
         "title": "Belum ada item kerja",
         "description": "Langganan item kerja yang Anda minati, lacak semuanya di sini."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Masukkan nama tampilan Anda",
+      "email_placeholder": "Masukkan email Anda",
+      "first_name_placeholder": "Masukkan nama depan Anda",
+      "last_name_placeholder": "Masukkan nama belakang Anda",
+      "upload_image": "Unggah foto profil"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Silakan coba lagi nanti.",
+        "error_title": "Pembaruan gagal",
+        "success": "Hari pertama dalam seminggu berhasil diperbarui"
+      }
     }
   }
 }

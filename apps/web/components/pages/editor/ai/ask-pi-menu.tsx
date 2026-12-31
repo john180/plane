@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { AiStar1Outline, CornerRightDownOutline, RefreshOutline, UpgradeOutline } from "@makeplane/propel/icons";
 // ui
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export function AskPiMenu(props: Props) {
+  const { t } = useTranslation();
   const { handleInsertText, handleRegenerate, isRegenerating, response, workspaceSlug } = props;
   // states
   const [query, setQuery] = useState("");
@@ -64,7 +66,7 @@ export function AskPiMenu(props: Props) {
               >
                 Replace selection
               </button>
-              <Tooltip label="Add to next line">
+              <Tooltip label={t("editor.ai.add_to_next_line")}>
                 <button
                   type="button"
                   className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -73,7 +75,7 @@ export function AskPiMenu(props: Props) {
                   <CornerRightDownOutline className="size-4 text-tertiary" />
                 </button>
               </Tooltip>
-              <Tooltip label="Re-generate response">
+              <Tooltip label={t("editor.ai.regenerate_response")}>
                 <button
                   type="button"
                   className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -94,7 +96,7 @@ export function AskPiMenu(props: Props) {
             </div>
           </div>
         ) : (
-          <p className="text-body-xs-regular text-secondary">AI is answering...</p>
+          <p className="text-body-xs-regular text-secondary">{t("editor.ai.answering")}</p>
         )}
       </div>
       <div className="px-4 py-3">

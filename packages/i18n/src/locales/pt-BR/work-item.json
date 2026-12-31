@@ -14,7 +14,8 @@
       "press_enter": "Pressione 'Enter' para adicionar outro item de trabalho",
       "label": "Adicionar item de trabalho",
       "cycle": {
-        "failed": "Não foi possível adicionar o item de trabalho ao ciclo. Por favor, tente novamente."
+        "failed": "Não foi possível adicionar o item de trabalho ao ciclo. Por favor, tente novamente.",
+        "success": "{count, plural, one {Item de trabalho adicionado} other {Itens de trabalho adicionados}} ao ciclo com sucesso."
       },
       "assignee": "Adicionar responsáveis",
       "parent": "Adicionar item de trabalho pai",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Mostrar sub-itens de trabalho",
         "show_empty_groups": "Mostrar grupos vazios"
-      }
+      },
+      "sub_group_by": "Subagrupar por"
     },
     "layouts": {
       "ordered_by_label": "Este layout é ordenado por",
@@ -172,7 +174,8 @@
       "relates_to": "Relacionado a",
       "duplicate": "Duplicado de",
       "blocked_by": "Bloqueado por",
-      "blocking": "Bloqueando"
+      "blocking": "Bloqueando",
+      "select_at_least_one": "Selecione pelo menos um item de trabalho."
     },
     "copy_link": "Copiar link do item de trabalho",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Selecionar itens de trabalho para excluir"
+    },
+    "draft": {
+      "save_description": "Você pode salvar este item de trabalho em Rascunhos para voltar a ele mais tarde.",
+      "save_title": "Salvar este rascunho?"
+    },
+    "editor": {
+      "still_processing": "O editor ainda está processando alterações. Aguarde antes de continuar."
+    },
+    "kanban": {
+      "drop_to_delete": "Solte aqui para excluir o item de trabalho."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Título do Épico",
       "required": "O título do épico é obrigatório."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Itens de trabalho recorrentes",
-      "description": "Configure seu trabalho recorrente uma vez e nós cuidaremos das repetições. Você verá tudo aqui quando for necessário.",
-      "new_recurring_work_item": "Novo item de trabalho recorrente",
-      "update_recurring_work_item": "Atualizar item de trabalho recorrente",
-      "form": {
-        "interval": {
-          "title": "Agendamento",
-          "start_date": {
-            "validation": {
-              "required": "A data de início é obrigatória"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "O tipo de intervalo é obrigatório"
-            }
-          }
-        },
-        "button": {
-          "create": "Criar item de trabalho recorrente",
-          "update": "Atualizar item de trabalho recorrente"
-        }
-      },
-      "create_button": {
-        "label": "Criar item de trabalho recorrente",
-        "no_permission": "Entre em contato com o administrador do projeto para criar itens de trabalho recorrentes"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Crie seu primeiro item de trabalho recorrente"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Item de trabalho recorrente criado",
-          "message": "{name}, o item de trabalho recorrente, agora está disponível no seu espaço de trabalho."
-        },
-        "error": {
-          "title": "Não foi possível criar o item de trabalho recorrente desta vez.",
-          "message": "Tente salvar seus dados novamente ou copie-os para um novo item de trabalho recorrente, de preferência em outra aba."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Item de trabalho recorrente alterado",
-          "message": "{name}, o item de trabalho recorrente, foi alterado."
-        },
-        "error": {
-          "title": "Não foi possível salvar as alterações neste item de trabalho recorrente.",
-          "message": "Tente salvar seus dados novamente ou volte a este item de trabalho recorrente mais tarde. Se o problema persistir, entre em contato conosco."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Item de trabalho recorrente excluído",
-          "message": "{name}, o item de trabalho recorrente, foi excluído do seu espaço de trabalho."
-        },
-        "error": {
-          "title": "Não foi possível excluir o item de trabalho recorrente.",
-          "message": "Tente excluir novamente ou volte mais tarde. Se não conseguir excluir, entre em contato conosco."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Excluir item de trabalho recorrente",
-      "description": {
-        "prefix": "Tem certeza que deseja excluir o item de trabalho recorrente-",
-        "suffix": "? Todos os dados relacionados ao item de trabalho recorrente serão removidos permanentemente. Esta ação não pode ser desfeita."
-      }
     }
   }
 }

@@ -153,5 +153,27 @@
         "not_used_yet": "Henüz kullanılmadı"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Belirteç ekle",
+      "title": "API belirteci yok"
+    },
+    "modal": {
+      "copy_secret_key": "Gizli anahtarı kopyala",
+      "set_expiration_date": "Son kullanma tarihi belirle"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Webhook ekle",
+      "title": "Webhook yok"
+    },
+    "form": {
+      "danger_zone": "Tehlikeli bölge",
+      "delete_button": "Webhook'u sil",
+      "delete_warning": "Bir webhook silindikten sonra geri yüklenemez. Gelecekteki etkinlikler artık bu webhook'a gönderilmeyecektir.",
+      "enable": "Webhook'u etkinleştir"
+    }
   }
 }

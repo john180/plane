@@ -47,6 +47,31 @@
       "previous_page": "Gå till föregående sida",
       "next_page": "Gå till nästa sida",
       "go_to_page": "Gå till sida {page}"
+    },
+    "admin": {
+      "account_menu": "Kontomeny",
+      "admin_user": "Administratör",
+      "allow_signup_without_invite": "Tillåt vem som helst att registrera sig även utan inbjudan",
+      "enable_email_code_login": "Aktivera inloggning med e-postkoder",
+      "enable_password_login": "Aktivera inloggning med lösenord",
+      "enable_provider": "Aktivera {provider}",
+      "enable_provider_auth": "Aktivera {provider}-autentisering",
+      "enable_smtp_email": "Aktivera SMTP-e-post",
+      "instance_admin": "Instansadministratör",
+      "instance_admin_menu": "Meny för instansadministratör",
+      "instance_settings": "Instansinställningar",
+      "oauth_configured_message": "Din {provider}-autentisering är konfigurerad. Du bör testa den nu.",
+      "plane_provided_details": "Uppgifter från Plane för {provider}",
+      "prevent_workspace_creation": "Förhindra att någon annan skapar en arbetsyta",
+      "provider_provided_details": "Uppgifter från {provider} för Plane",
+      "receiver_email": "Mottagarens e-postadress",
+      "redirect_to_plane": "Omdirigera till Plane",
+      "select_email_security": "Välj e-postsäkerhet"
+    },
+    "theme": {
+      "switch_to_dark": "Byt till mörkt tema",
+      "switch_to_light": "Byt till ljust tema",
+      "switch_to_mode": "Byt till {mode}-läge"
     }
   }
 }

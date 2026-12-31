@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Inviter des membres",
         "sub_heading": "Invitez des membres à travailler sur votre projet."
-      }
+      },
+      "guest_access": "Accès invité"
     },
     "states": {
       "heading": "États",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Aucun état disponible pour le groupe {groupKey}",
         "description": "Veuillez créer un nouvel état"
-      }
+      },
+      "delete_title": "Supprimer le statut",
+      "describe_placeholder": "Décrivez ce statut pour vos membres."
     },
     "labels": {
       "heading": "Étiquettes",
@@ -123,7 +126,9 @@
           "label": "Temps",
           "hours": "Heures"
         }
-      }
+      },
+      "delete_system_title": "Supprimer le système d'estimation",
+      "toggle": "Activer/désactiver les estimations"
     },
     "automations": {
       "label": "Automatisations",
@@ -181,7 +186,28 @@
         "description": "Permettez aux non-membres de partager des bugs, des commentaires et des suggestions ; sans perturber votre flux de travail.",
         "toggle_title": "Activer la réception",
         "toggle_description": "Permettre aux membres du projet de créer des demandes de réception dans l'application."
-      }
+      },
+      "toggle": "Activer/désactiver la fonctionnalité du projet"
+    },
+    "mobile": {
+      "toggle_menu": "Afficher/masquer le menu des paramètres"
+    },
+    "publish": {
+      "allow_comments": "Autoriser les commentaires",
+      "allow_reactions": "Autoriser les réactions",
+      "allow_voting": "Autoriser les votes",
+      "anyone_with_link": "Toute personne disposant du lien peut accéder",
+      "live_on_web": "Ce projet est maintenant publié sur le web",
+      "title": "Publier le projet"
+    },
+    "sidebar": {
+      "back_to_project": "Retour au projet",
+      "title": "Paramètres du projet"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Paramètres de l'espace de travail"
     }
   }
 }

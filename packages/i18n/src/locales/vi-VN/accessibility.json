@@ -47,6 +47,31 @@
       "previous_page": "Đi đến trang trước",
       "next_page": "Đi đến trang tiếp theo",
       "go_to_page": "Đi đến trang {page}"
+    },
+    "admin": {
+      "account_menu": "Menu tài khoản",
+      "admin_user": "Quản trị viên",
+      "allow_signup_without_invite": "Cho phép mọi người đăng ký ngay cả khi không có lời mời",
+      "enable_email_code_login": "Bật đăng nhập bằng mã email",
+      "enable_password_login": "Bật đăng nhập bằng mật khẩu",
+      "enable_provider": "Bật {provider}",
+      "enable_provider_auth": "Bật xác thực {provider}",
+      "enable_smtp_email": "Bật email SMTP",
+      "instance_admin": "Quản trị viên phiên bản",
+      "instance_admin_menu": "Menu quản trị viên phiên bản",
+      "instance_settings": "Cài đặt phiên bản",
+      "oauth_configured_message": "Xác thực {provider} của bạn đã được cấu hình. Bạn nên kiểm tra ngay bây giờ.",
+      "plane_provided_details": "Thông tin Plane cung cấp cho {provider}",
+      "prevent_workspace_creation": "Ngăn người khác tạo không gian làm việc",
+      "provider_provided_details": "Thông tin {provider} cung cấp cho Plane",
+      "receiver_email": "Email người nhận",
+      "redirect_to_plane": "Chuyển hướng đến Plane",
+      "select_email_security": "Chọn bảo mật email"
+    },
+    "theme": {
+      "switch_to_dark": "Chuyển sang giao diện tối",
+      "switch_to_light": "Chuyển sang giao diện sáng",
+      "switch_to_mode": "Chuyển sang chế độ {mode}"
     }
   }
 }

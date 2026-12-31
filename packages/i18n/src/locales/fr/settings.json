@@ -125,6 +125,20 @@
         "title": "Aucun élément de travail pour le moment",
         "description": "Abonnez-vous aux éléments de travail qui vous intéressent, suivez-les tous ici."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Saisissez votre nom d'affichage",
+      "email_placeholder": "Saisissez votre adresse e-mail",
+      "first_name_placeholder": "Saisissez votre prénom",
+      "last_name_placeholder": "Saisissez votre nom",
+      "upload_image": "Téléverser une photo de profil"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Veuillez réessayer plus tard.",
+        "error_title": "Échec de la mise à jour",
+        "success": "Premier jour de la semaine mis à jour avec succès"
+      }
     }
   }
 }

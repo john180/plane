@@ -125,6 +125,20 @@
         "title": "Nessun elemento di lavoro ancora",
         "description": "Iscriviti agli elementi di lavoro che ti interessano, tracciali tutti qui."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Inserisci il nome visualizzato",
+      "email_placeholder": "Inserisci la tua e-mail",
+      "first_name_placeholder": "Inserisci il tuo nome",
+      "last_name_placeholder": "Inserisci il tuo cognome",
+      "upload_image": "Carica immagine profilo"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Riprova più tardi.",
+        "error_title": "Aggiornamento non riuscito",
+        "success": "Primo giorno della settimana aggiornato con successo"
+      }
     }
   }
 }

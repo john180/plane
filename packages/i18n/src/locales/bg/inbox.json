@@ -25,7 +25,7 @@
     "modals": {
       "decline": {
         "title": "Отхвърляне на работен елемент",
-        "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
+        "content_full": "Сигурни ли сте, че искате да отхвърлите работен елемент {value}? Това действие е необратимо."
       },
       "delete": {
         "title": "Изтриване на работен елемент",
@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "Работният елемент ще бъде изтрит окончателно. Това действие не може да бъде отменено.",
           "removes_from_intake": "Той ще бъде премахнат от Intake, но остава в проекта. Това действие не може да бъде отменено."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Само администраторите на проекта могат да отлагат работни елементи или да отменят отлагането им",
       "accept_permission": "Само администраторите на проекта могат да приемат работни елементи",
       "decline_permission": "Само администраторите на проекта могат да отхвърлят работни елементи",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Отказан достъп"
     },
     "actions": {
       "accept": "Приеми",
@@ -56,7 +54,8 @@
       "delete": "Изтрий",
       "open": "Отвори работния елемент",
       "mark_as_duplicate": "Маркирай като дубликат",
-      "move": "Премести {value} в работните елементи на проекта"
+      "move": "Премести {value} в работните елементи на проекта",
+      "add_due_date": "Добавяне на краен срок"
     },
     "order_by": {
       "created_at": "Създаден на",
@@ -66,36 +65,36 @@
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Създаване на работен елемент в Intake",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
-      "editor_processing": "Editor is still processing changes. Please wait before proceeding."
+      "editor_processing": "Редакторът все още обработва промените. Моля, изчакайте преди да продължите."
     },
     "tabs": {
       "open": "Отворени",
       "closed": "Затворени"
     },
     "source": {
-      "in-app": "in-app",
-      "forms_user": "Intake Form user"
+      "in-app": "в приложението",
+      "forms_user": "Потребител на формуляр за прием"
     },
     "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "created_date": "Дата на създаване",
+      "updated_date": "Дата на актуализация",
+      "last_updated_date": "Дата на последна актуализация",
+      "status_title": "Статус на работния елемент",
+      "label_with_name": "{name}: Етикет",
+      "state_with_name": "{name}: Състояние"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Избор на работен елемент"
     },
     "navigation": {
-      "previous_work_item": "Previous work item",
-      "next_work_item": "Next work item"
+      "previous_work_item": "Предишен работен елемент",
+      "next_work_item": "Следващ работен елемент"
     },
     "toasts": {
-      "created": "Work item created successfully.",
-      "delete_success": "Work item deleted successfully.",
-      "delete_failed": "Work item delete failed.",
-      "update_failed": "Work item update failed."
+      "created": "Работният елемент е създаден успешно.",
+      "delete_success": "Работният елемент е изтрит успешно.",
+      "delete_failed": "Неуспешно изтриване на работния елемент.",
+      "update_failed": "Неуспешно актуализиране на работния елемент."
     }
   }
 }

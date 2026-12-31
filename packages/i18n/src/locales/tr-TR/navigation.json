@@ -16,5 +16,20 @@
     "modules": "Modüller",
     "intake": "Talep",
     "drafts": "Taslaklar"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Yalnızca simge",
+      "icon_with_name": "Adla birlikte simge"
+    },
+    "customize": {
+      "accordion_description": "Özellik sekmeleri projenin altında akordeon biçiminde iç içe öğeler olarak görünür.",
+      "horizontal_description": "Özellik sekmeleri bir proje içinde yatay sekmeler olarak görünür.",
+      "min_value_1": "Minimum değer 1'dir",
+      "selected_items_hint": "Seçilen öğeler kenar çubuğunuzda her zaman görünür kalır. Diğerlerini istediğiniz zaman Daha Fazla menüsünden bulabilirsiniz. Bu değişiklikler size özeldir ve çalışma alanınızdaki diğer kişileri etkilemez."
+    },
+    "tabs": {
+      "hide_in_more": "Daha Fazla menüsünde gizle"
+    }
   }
 }

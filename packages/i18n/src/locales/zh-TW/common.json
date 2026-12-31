@@ -335,7 +335,12 @@
     "estimate": "評估",
     "created_at": "建立於",
     "updated_at": "更新時間",
-    "layout": "版面配置",
+    "layout": {
+      "gallery": "圖庫版面",
+      "label": "版面",
+      "list": "清單版面",
+      "timeline": "時間軸版面"
+    },
     "filters": "篩選器",
     "display": "顯示",
     "load_more": "載入更多",
@@ -384,10 +389,7 @@
     "remove": "移除",
     "archiving": "封存中",
     "archive": "封存",
-    "access": {
-      "public": "公開",
-      "private": "私人"
-    },
+    "access": "存取權限",
     "done": "完成",
     "sub_work_items": "子工作事項",
     "comment": "留言",
@@ -432,7 +434,28 @@
         "title": "錯誤！",
         "message": "發生錯誤。請再試一次。"
       },
-      "required": "此欄位為必填"
+      "required": "此欄位為必填",
+      "dev": {
+        "development_mode": "開發模式",
+        "error_data": "錯誤資料",
+        "route_error": "路由錯誤回應",
+        "runtime_error": "執行階段錯誤",
+        "stack_trace": "堆疊追蹤",
+        "unknown_error": "未知錯誤"
+      },
+      "not_authorized": {
+        "page_description": "您無權存取此頁面。",
+        "page_title": "哎呀！您無權檢視此頁面",
+        "title": "未經授權！"
+      },
+      "not_found": {
+        "description": "抱歉，找不到您要瀏覽的頁面。該頁面可能已被移除、更名或暫時無法使用。",
+        "title": "哎呀！發生了一些錯誤。"
+      },
+      "prod": {
+        "description": "請查看應用程式日誌以取得詳細資訊。如果問題持續發生，請聯絡您的管理員。同時，請嘗試重新整理頁面。",
+        "title": "似乎發生了一些錯誤！"
+      }
     },
     "update_link": "更新連結",
     "attach": "附加",
@@ -462,9 +485,7 @@
       "label": "搜尋",
       "placeholder": "輸入以搜尋",
       "no_matches_found": "找不到符合的項目",
-      "no_matching_results": "沒有符合的結果",
-      "view_all": "查看全部",
-      "view_less": "收起"
+      "no_matching_results": "沒有符合的結果"
     },
     "actions": {
       "edit": "編輯",
@@ -519,7 +540,56 @@
       "priority": "優先順序：{value}"
     },
     "locked": "已鎖定",
-    "custom": "自訂"
+    "custom": "自訂",
+    "add_item": "新增 {item}",
+    "all_projects": "所有專案",
+    "completion_percentage": "完成百分比",
+    "copy_link": "複製連結",
+    "download_config": "下載設定",
+    "enter_months": "輸入月數",
+    "favorite": "最愛",
+    "favorites": "最愛",
+    "get_started": "開始使用",
+    "go_to_home": "前往首頁",
+    "gpt": {
+      "no_response": "無法產生回應。這可能是由於內容或任務資訊不足所致，請重試。",
+      "third_party_consent": "使用此功能即表示您同意將訊息分享給第三方服務。",
+      "use_response": "使用此回應"
+    },
+    "import_config": "匯入設定",
+    "label_with_name": "標籤：{name}",
+    "labels_with_names": "標籤：{names}",
+    "lead": "負責人",
+    "loading_more_rows": "正在載入更多列",
+    "loading_options": "正在載入選項",
+    "my_projects": "我的專案",
+    "no_images_found": "找不到圖片。",
+    "open_in_new_tab": "在新分頁中開啟",
+    "reload": "重新載入",
+    "reload_page": "重新載入頁面",
+    "roles": "角色",
+    "search_cycles": "搜尋週期...",
+    "search_estimates": "搜尋估算...",
+    "search_for_projects": "搜尋專案",
+    "search_labels": "搜尋標籤...",
+    "search_modules": "搜尋模組...",
+    "search_projects": "搜尋專案...",
+    "search_states": "搜尋狀態...",
+    "select_all_in_group": "全選此群組",
+    "select_cover_image": "選擇封面圖片 {index}",
+    "select_coworker": "選擇同事",
+    "select_image": "選擇圖片",
+    "select_image_with_name": "選擇圖片：{name}",
+    "select_language": "選擇語言",
+    "select_role": "選擇角色",
+    "select_timezone": "選擇時區",
+    "set_date": "設定日期",
+    "supported_image_formats": "支援的檔案格式：.jpeg、.jpg、.png、.webp",
+    "toggle_sidebar": "切換側邊欄",
+    "toggle_workspace_search": "切換工作區搜尋",
+    "upload_image": "上傳圖片",
+    "upload_progress": "上傳進度",
+    "visit_profile": "造訪個人資料"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} 刪除成功",
       "failed": "刪除 {entity} 時發生錯誤"
-    }
+    },
+    "all": "所有 {entity}"
   },
   "attachment": {
     "error": "無法附加檔案。請重新上傳。",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "早安，{name}",
   "good_afternoon_with_name": "午安，{name}",
   "good_evening_with_name": "晚安，{name}",
-  "clear_filters": "清除篩選條件"
+  "clear_filters": "清除篩選條件",
+  "copied_to_clipboard_description": "網址已成功複製到剪貼簿",
+  "not_found": {
+    "description": "請檢查您在瀏覽器網址列輸入的網址，然後重試。",
+    "title": "無法處理該請求"
+  }
 }

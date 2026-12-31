@@ -54,134 +54,70 @@
   "page_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
+        "title": "გვერდი ვერ მოიძებნა",
+        "description": "გვერდი, რომლის გახსნასაც ცდილობთ, არ არსებობს ან მისი ნახვის უფლება არ გაქვთ.",
+        "primary_button": "სხვა გვერდების ნახვა"
       }
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Move",
-        "loading": "Moving"
-      },
-      "cannot_move_to_teamspace": "Private and shared pages cannot be moved to a teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Search for projects and teamspaces",
-        "workspace_to_project": "Search for projects",
-        "project_to_all": "Search for projects and teamspaces",
-        "project_to_project": "Search for projects",
-        "project_to_all_with_wiki": "Search for wiki collections, projects, and teamspaces",
-        "project_to_project_with_wiki": "Search for wiki collections and projects"
-      },
-      "toasts": {
-        "success": {
-          "title": "Success!",
-          "message": "Page moved successfully."
-        },
-        "error": {
-          "title": "Error!",
-          "message": "Page could not be moved. Please try again later."
-        },
-        "collection_error": {
-          "title": "Moved to wiki",
-          "message": "Page was moved to wiki, but could not be added to the selected collection. It remains in General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Remove from collection",
-      "success_message": "Page removed from collection.",
-      "error_message": "Page could not be removed from the collection. Please try again."
-    },
     "menu": {
-      "lock": "Lock",
-      "unlock": "Unlock",
-      "make_private": "Make private",
-      "make_public": "Make public",
-      "move": "Move"
+      "lock": "დაბლოკვა",
+      "unlock": "განბლოკვა",
+      "make_private": "პირადად გადაქცევა",
+      "make_public": "საჯაროდ გადაქცევა",
+      "move": "გადატანა"
     }
   },
   "page_list": {
-    "search_placeholder": "Search pages"
+    "search_placeholder": "გვერდების ძებნა"
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
-      "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
-      "label": "Offline"
-    },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
+      "tooltip_content": "შეგიძლიათ გააგრძელოთ ცვლილებების შეტანა. ისინი სინქრონიზდება ონლაინ დაბრუნებისას.",
+      "label": "ოფლაინ"
     },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
-      "full_width": "Full width",
-      "sticky_toolbar": "Sticky toolbar",
-      "copy_markdown": "Copy markdown",
+      "full_width": "სრული სიგანე",
+      "sticky_toolbar": "მიმაგრებული ხელსაწყოთა პანელი",
+      "copy_markdown": "Markdown-ის კოპირება",
       "toasts": {
-        "markdown_copied": "Markdown copied to clipboard."
+        "markdown_copied": "Markdown დაკოპირდა ბუფერში."
       }
-    }
+    },
+    "archived_at": "დაარქივებულია: {date}",
+    "owned_by": "მფლობელი: {name}",
+    "unlock": "განბლოკვა"
   },
   "page_export": {
-    "title": "Export page",
+    "title": "გვერდის ექსპორტი",
     "fields": {
-      "export_format": "Export format",
-      "include_content": "Include content",
-      "page_format": "Page format"
+      "export_format": "ექსპორტის ფორმატი",
+      "include_content": "შინაარსის ჩართვა",
+      "page_format": "გვერდის ფორმატი"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
-    "exporting": "Exporting",
+    "exporting": "ექსპორტირება",
     "toasts": {
-      "success": "Page exported successfully.",
-      "error": "Page could not be exported. Please try again later."
+      "success": "გვერდი წარმატებით ექსპორტირდა.",
+      "error": "გვერდის ექსპორტი ვერ მოხერხდა. გთხოვთ სცადოთ მოგვიანებით."
     }
   },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
-  },
   "page_create_modal": {
-    "title": "Create page",
+    "title": "გვერდის შექმნა",
     "errors": {
-      "name_max_length": "Max length of the name should be less than 255 characters"
+      "name_max_length": "სახელის მაქსიმალური სიგრძე 255 სიმბოლოზე ნაკლები უნდა იყოს"
     },
-    "submit": "Create page",
+    "submit": "გვერდის შექმნა",
     "toasts": {
-      "error": "Page could not be created. Please try again."
+      "error": "გვერდის შექმნა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     }
   },
   "page_delete_modal": {
-    "title": "Delete page",
-    "content": "Are you sure you want to delete page \"{name}\"? The page will be deleted permanently. This action cannot be undone.",
+    "title": "გვერდის წაშლა",
+    "content": "დარწმუნებული ხართ, რომ გსურთ გვერდის \"{name}\" წაშლა? გვერდი სამუდამოდ წაიშლება. ეს მოქმედება შეუქცევადია.",
     "toasts": {
-      "success": "Page deleted successfully.",
-      "error": "Page could not be deleted. Please try again."
+      "success": "გვერდი წარმატებით წაიშალა.",
+      "error": "გვერდის წაშლა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     }
   }
 }

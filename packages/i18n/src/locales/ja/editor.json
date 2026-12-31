@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "書式"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "外部ファイルをアップロードするにはドラッグ&ドロップしてください"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "次の行に追加",
+      "answering": "AI が回答中...",
+      "regenerate_response": "応答を再生成"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "ファイルが大きすぎます。",
-        "description": "ファイルあたりの最大サイズは {maxFileSize} MB です"
-      },
-      "unsupported_file_type": {
-        "title": "サポートされていないファイル形式です。",
-        "description": "サポートされている形式を確認"
-      },
-      "default": {
-        "title": "アップロードに失敗しました。",
-        "description": "問題が発生しました。もう一度お試しください。"
-      }
+    "alignment": {
+      "center": "中央揃え",
+      "left": "左揃え",
+      "right": "右揃え",
+      "text": "テキストの配置"
     },
-    "aria": {
-      "click_to_upload": "クリックして添付ファイルをアップロード"
+    "code": {
+      "copied": "コードをコピーしました",
+      "copy": "コードをコピー"
+    },
+    "color": {
+      "background_color": "背景色",
+      "background_color_option": "{color} の背景色",
+      "background_colors": "背景色",
+      "clear_background_color": "背景色をクリア",
+      "clear_text_color": "テキスト色をクリア",
+      "label": "色",
+      "text_color_option": "{color} のテキスト色",
+      "text_colors": "テキスト色"
+    },
+    "image": {
+      "align": "画像を配置",
+      "align_option": "画像を{alignment}に配置",
+      "alignment": "画像の配置",
+      "choose": "画像を選択",
+      "controls": "画像コントロール",
+      "preview": "プレビュー",
+      "viewer_controls": "画像ビューアコントロール",
+      "zoom": "画像のズーム"
+    },
+    "link": {
+      "apply": "リンクを適用",
+      "edit": "リンクを編集",
+      "remove": "リンクを削除",
+      "url": "リンク URL"
+    },
+    "table": {
+      "column_options": "列オプション",
+      "row_options": "行オプション"
+    },
+    "toolbar": {
+      "formatting": "書式設定ツールバー",
+      "text_formatting": "テキストの書式設定"
     }
   }
 }

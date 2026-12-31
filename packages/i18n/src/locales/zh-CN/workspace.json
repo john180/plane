@@ -182,7 +182,6 @@
       "upload_image": "上传头像",
       "change_image": "更换头像",
       "name": {
-        "label": "姓名",
         "placeholder": "输入您的全名",
         "errors": {
           "required": "请输入姓名",
@@ -198,7 +197,8 @@
         "error": {
           "message": "个人资料设置失败。请重试！"
         }
-      }
+      },
+      "new_password_placeholder": "新密码..."
     },
     "role": {
       "title": "您的角色是什么？",
@@ -220,21 +220,11 @@
       "select_one_or_more": "选择一项或多项",
       "errors": {
         "required": "请至少选择一个选项"
-      },
-      "options": {
-        "plan_product_roadmaps": "规划和跟踪产品路线图",
-        "manage_engineering_sprints": "管理工程冲刺",
-        "coordinate_cross_functional_projects": "协调跨职能项目",
-        "replace_current_tool": "替换当前工具",
-        "just_exploring": "只是探索一下"
       }
     },
     "workspace": {
       "description": "所有工作，统一管理。",
       "name_placeholder": "输入工作区名称",
-      "organization_size": {
-        "just_myself": "只有我自己"
-      },
       "join_existing": "加入现有工作区",
       "create_new": "创建新工作区",
       "creation_restricted": "您似乎没有任何工作区邀请，并且您的实例管理员已限制创建新工作区。请先让工作区所有者或管理员邀请您加入工作区，然后返回此页面加入。",
@@ -246,7 +236,6 @@
     "team": {
       "title": "邀请您的团队成员",
       "description": "与团队一起使用 Plane 效果最佳。现在邀请他们，充分发挥 Plane 的潜力。",
-      "role": "角色",
       "add_another": "再添加一个",
       "invalid_email": "这看起来不像电子邮件地址。",
       "do_it_later": "稍后再说",
@@ -255,6 +244,15 @@
           "message": "邀请已成功发送。"
         }
       }
+    },
+    "invitations": {
+      "title": "您收到了邀请！",
+      "select_label": "选择工作区邀请",
+      "create_own_workspace": "创建您自己的工作区"
+    },
+    "switch_account": {
+      "wrong_email": "邮箱地址有误？",
+      "title": "切换账户"
     }
   },
   "workspace_invitation": {
@@ -268,5 +266,12 @@
     "continue_to_home": "继续前往首页",
     "start_empty_project": "或从空项目开始",
     "sign_in_to_continue": "登录以继续"
+  },
+  "workspace": {
+    "not_found": {
+      "title": "未找到工作区",
+      "description": "未找到该 URL 对应的工作区。它可能不存在，或者您无权查看。"
+    },
+    "check_pending_invites": "查看待处理邀请"
   }
 }

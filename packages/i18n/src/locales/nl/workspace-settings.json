@@ -153,5 +153,27 @@
         "not_used_yet": "Nog niet gebruikt"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Token toevoegen",
+      "title": "Geen API-tokens"
+    },
+    "modal": {
+      "copy_secret_key": "Geheime sleutel kopiëren",
+      "set_expiration_date": "Vervaldatum instellen"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Webhook toevoegen",
+      "title": "Geen webhooks"
+    },
+    "form": {
+      "danger_zone": "Gevarenzone",
+      "delete_button": "Webhook verwijderen",
+      "delete_warning": "Zodra een webhook is verwijderd, kan deze niet worden hersteld. Toekomstige gebeurtenissen worden niet meer aan deze webhook bezorgd.",
+      "enable": "Webhook inschakelen"
+    }
   }
 }

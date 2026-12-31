@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Formatting"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Drop files here or click to upload"
+  "editor": {
+    "link": {
+      "edit": "Edit link",
+      "remove": "Remove link",
+      "url": "Link URL",
+      "apply": "Apply link"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "File too large.",
-        "description": "Maximum size per file is {maxFileSize}MB"
-      },
-      "unsupported_file_type": {
-        "title": "Unsupported file type.",
-        "description": "See supported formats"
-      },
-      "default": {
-        "title": "Upload failed.",
-        "description": "Something went wrong. Please try again."
-      }
+    "alignment": {
+      "left": "Align left",
+      "center": "Align center",
+      "right": "Align right",
+      "text": "Text alignment"
     },
-    "aria": {
-      "click_to_upload": "Click to upload attachment"
+    "color": {
+      "text_colors": "Text colors",
+      "text_color_option": "{color} text color",
+      "clear_text_color": "Clear text color",
+      "background_colors": "Background colors",
+      "background_color_option": "{color} background color",
+      "clear_background_color": "Clear background color",
+      "label": "Color",
+      "background_color": "Background color"
+    },
+    "toolbar": {
+      "formatting": "Formatting toolbar",
+      "text_formatting": "Text formatting"
+    },
+    "code": {
+      "copied": "Copied code",
+      "copy": "Copy code"
+    },
+    "image": {
+      "align": "Align image",
+      "alignment": "Image alignment",
+      "align_option": "Align image {alignment}",
+      "preview": "Preview",
+      "viewer_controls": "Image viewer controls",
+      "zoom": "Image zoom",
+      "controls": "Image controls",
+      "choose": "Choose image"
+    },
+    "table": {
+      "column_options": "Column options",
+      "row_options": "Row options"
+    },
+    "ai": {
+      "add_to_next_line": "Add to next line",
+      "regenerate_response": "Re-generate response",
+      "answering": "AI is answering..."
     }
   }
 }

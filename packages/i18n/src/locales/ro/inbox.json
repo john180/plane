@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "Activitatea va fi ștearsă definitiv. Această acțiune nu poate fi anulată.",
           "removes_from_intake": "Va fi eliminată din Intake, dar rămâne în proiect. Această acțiune nu poate fi anulată."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Doar administratorii proiectului pot amâna/dezactiva amânarea activităților",
       "accept_permission": "Doar administratorii proiectului pot accepta activități",
       "decline_permission": "Doar administratorii proiectului pot respinge activități",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Acceptă",
@@ -56,7 +54,8 @@
       "delete": "Șterge",
       "open": "Deschide activitatea",
       "mark_as_duplicate": "Marchează ca duplicat",
-      "move": "Mută {value} în activitățile proiectului"
+      "move": "Mută {value} în activitățile proiectului",
+      "add_due_date": "Adaugă termen limită"
     },
     "order_by": {
       "created_at": "Creată la",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Cereri",
     "modal": {
       "title": "Creează o cerere în Cereri",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etichetă",
+      "state_with_name": "{name}: Stare"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

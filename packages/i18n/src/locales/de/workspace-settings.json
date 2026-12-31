@@ -153,5 +153,27 @@
         "not_used_yet": "Noch nicht verwendet"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Token hinzufügen",
+      "title": "Keine API-Tokens"
+    },
+    "modal": {
+      "copy_secret_key": "Geheimen Schlüssel kopieren",
+      "set_expiration_date": "Ablaufdatum festlegen"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Webhook hinzufügen",
+      "title": "Keine Webhooks"
+    },
+    "form": {
+      "danger_zone": "Gefahrenbereich",
+      "delete_button": "Webhook löschen",
+      "delete_warning": "Sobald ein Webhook gelöscht wurde, kann er nicht wiederhergestellt werden. Zukünftige Ereignisse werden nicht mehr an diesen Webhook gesendet.",
+      "enable": "Webhook aktivieren"
+    }
   }
 }

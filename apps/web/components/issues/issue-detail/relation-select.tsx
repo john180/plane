@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import React from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
@@ -36,6 +37,7 @@ type TIssueRelationSelect = {
 };
 
 export const IssueRelationSelect = observer(function IssueRelationSelect(props: TIssueRelationSelect) {
+  const { t } = useTranslation();
   const { className = "", workspaceSlug, projectId, issueId, relationKey, disabled = false } = props;
   // hooks
   const { getProjectById } = useProject();
@@ -56,7 +58,7 @@ export const IssueRelationSelect = observer(function IssueRelationSelect(props: 
       setToast({
         type: "error",
         title: "Error!",
-        message: "Please select at least one work item.",
+        message: t("issue.relation.select_at_least_one"),
       });
       return;
     }
@@ -119,7 +121,11 @@ export const IssueRelationSelect = observer(function IssueRelationSelect(props: 
                     key={relationIssueId}
                     className={`group flex items-center gap-1 rounded-sm px-1.5 pt-1 pb-1 leading-3 hover:bg-surface-2 ${currRelationOption?.className}`}
                   >
-                    <Tooltip label={`Title: ${currentIssue.name}`} layout="stacked" disabled={isMobile}>
+                    <Tooltip
+                      label={t("cycle_stats.title_label", { title: currentIssue.name })}
+                      layout="stacked"
+                      disabled={isMobile}
+                    >
                       <Link
                         href={generateWorkItemLink({
                           workspaceSlug,

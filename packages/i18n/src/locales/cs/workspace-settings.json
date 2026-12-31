@@ -153,5 +153,27 @@
         "not_used_yet": "Zatím nepoužito"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Přidat token",
+      "title": "Žádné API tokeny"
+    },
+    "modal": {
+      "copy_secret_key": "Kopírovat tajný klíč",
+      "set_expiration_date": "Nastavit datum vypršení"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Přidat webhook",
+      "title": "Žádné webhooky"
+    },
+    "form": {
+      "danger_zone": "Nebezpečná zóna",
+      "delete_button": "Smazat webhook",
+      "delete_warning": "Po smazání nelze webhook obnovit. Budoucí události již nebudou na tento webhook doručovány.",
+      "enable": "Povolit webhook"
+    }
   }
 }

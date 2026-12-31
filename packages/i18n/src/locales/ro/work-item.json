@@ -14,7 +14,8 @@
       "press_enter": "Apasă 'Enter' pentru a adăuga o altă activitate",
       "label": "Adaugă activitate",
       "cycle": {
-        "failed": "Activitatea nu a putut fi adăugată în ciclu. Te rugăm să încerci din nou."
+        "failed": "Activitatea nu a putut fi adăugată în ciclu. Te rugăm să încerci din nou.",
+        "success": "{count, plural, one {Element de lucru adăugat} other {Elemente de lucru adăugate}} în ciclu cu succes."
       },
       "assignee": "Adaugă responsabili",
       "parent": "Adaugă activitate părinte",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Afișează sub-activitățile",
         "show_empty_groups": "Afișează grupurile goale"
-      }
+      },
+      "sub_group_by": "Subgrupează după"
     },
     "layouts": {
       "ordered_by_label": "Această vizualizare este ordonată după",
@@ -172,7 +174,8 @@
       "relates_to": "Este legată de",
       "duplicate": "Duplicată a",
       "blocked_by": "Blocată de",
-      "blocking": "Blochează"
+      "blocking": "Blochează",
+      "select_at_least_one": "Te rugăm să selectezi cel puțin un element de lucru."
     },
     "copy_link": "Copiază link-ul activității",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Selectează elementele de lucru de șters"
+    },
+    "draft": {
+      "save_description": "Poți salva acest element de lucru în Ciorne pentru a reveni la el mai târziu.",
+      "save_title": "Salvezi această ciornă?"
+    },
+    "editor": {
+      "still_processing": "Editorul încă procesează modificările. Așteaptă înainte de a continua."
+    },
+    "kanban": {
+      "drop_to_delete": "Plasează aici pentru a șterge elementul de lucru."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Titlu sarcină majoră",
       "required": "Titlul sarcinii majore este obligatoriu."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Elemente de lucru recurente",
-      "description": "Setează munca recurentă o singură dată și noi vom face munca. Vei vedea totul aici când este momentul.",
-      "new_recurring_work_item": "Element de lucru recurent nou",
-      "update_recurring_work_item": "Actualizează elementul de lucru recurent",
-      "form": {
-        "interval": {
-          "title": "Programare",
-          "start_date": {
-            "validation": {
-              "required": "Data de început este obligatorie"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Tipul de interval este obligatoriu"
-            }
-          }
-        },
-        "button": {
-          "create": "Creează element de lucru recurent",
-          "update": "Actualizează elementul de lucru recurent"
-        }
-      },
-      "create_button": {
-        "label": "Creează element de lucru recurent",
-        "no_permission": "Contactează administratorul proiectului pentru a crea elemente de lucru recurente"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Creează primul tău element de lucru recurent"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Element de lucru recurent creat",
-          "message": "{name}, elementul de lucru recurent, este acum disponibil în spațiul tău de lucru."
-        },
-        "error": {
-          "title": "Nu am putut crea acest element de lucru recurent de data aceasta.",
-          "message": "Încearcă să salvezi din nou detaliile sau copiază-le într-un nou element de lucru recurent, de preferat într-un alt tab."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Element de lucru recurent modificat",
-          "message": "{name}, elementul de lucru recurent, a fost modificat."
-        },
-        "error": {
-          "title": "Nu am putut salva modificările la acest element de lucru recurent.",
-          "message": "Încearcă să salvezi din nou detaliile sau revino la acest element de lucru recurent mai târziu. Dacă problema persistă, contactează-ne."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Element de lucru recurent șters",
-          "message": "{name}, elementul de lucru recurent, a fost șters din spațiul tău de lucru."
-        },
-        "error": {
-          "title": "Nu am putut șterge acest element de lucru recurent.",
-          "message": "Încearcă să-l ștergi din nou sau revino mai târziu. Dacă nu poți să-l ștergi nici atunci, contactează-ne."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Șterge elementul de lucru recurent",
-      "description": {
-        "prefix": "Ești sigur că vrei să ștergi elementul de lucru recurent-",
-        "suffix": "? Toate datele legate de acest element de lucru recurent vor fi eliminate permanent. Această acțiune nu poate fi anulată."
-      }
     }
   }
 }

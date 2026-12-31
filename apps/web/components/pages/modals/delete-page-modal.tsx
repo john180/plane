@@ -66,7 +66,7 @@ export const DeletePageModal = observer(function DeletePageModal(props: TConfirm
       setToast({
         type: "error",
         title: "Error!",
-        message: "Page could not be deleted. Please try again.",
+        message: t("page_delete_modal.toasts.error"),
       });
     } finally {
       setIsDeleting(false);

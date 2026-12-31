@@ -125,6 +125,20 @@
         "title": "Nenhum item de trabalho ainda",
         "description": "Inscreva-se nos itens de trabalho nos quais você está interessado, rastreie todos eles aqui."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Digite seu nome de exibição",
+      "email_placeholder": "Digite seu e-mail",
+      "first_name_placeholder": "Digite seu nome",
+      "last_name_placeholder": "Digite seu sobrenome",
+      "upload_image": "Enviar foto de perfil"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Tente novamente mais tarde.",
+        "error_title": "Falha ao atualizar",
+        "success": "Primeiro dia da semana atualizado com sucesso"
+      }
     }
   }
 }

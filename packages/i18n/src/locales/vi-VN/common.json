@@ -335,7 +335,12 @@
     "estimate": "Ước tính",
     "created_at": "Được tạo vào",
     "updated_at": "Thời gian cập nhật",
-    "layout": "Bố cục",
+    "layout": {
+      "gallery": "Bố cục thư viện",
+      "label": "Bố cục",
+      "list": "Bố cục danh sách",
+      "timeline": "Bố cục dòng thời gian"
+    },
     "filters": "Bộ lọc",
     "display": "Hiển thị",
     "load_more": "Tải thêm",
@@ -384,10 +389,7 @@
     "remove": "Xóa",
     "archiving": "Đang lưu trữ",
     "archive": "Lưu trữ",
-    "access": {
-      "public": "Công khai",
-      "private": "Riêng tư"
-    },
+    "access": "Quyền truy cập",
     "done": "Hoàn thành",
     "sub_work_items": "Mục công việc con",
     "comment": "Bình luận",
@@ -432,7 +434,28 @@
         "title": "Lỗi!",
         "message": "Đã xảy ra lỗi. Vui lòng thử lại."
       },
-      "required": "Trường này là bắt buộc"
+      "required": "Trường này là bắt buộc",
+      "dev": {
+        "development_mode": "Chế độ phát triển",
+        "error_data": "Dữ liệu lỗi",
+        "route_error": "Phản hồi lỗi tuyến đường",
+        "runtime_error": "Lỗi thời gian chạy",
+        "stack_trace": "Dấu vết ngăn xếp",
+        "unknown_error": "Lỗi không xác định"
+      },
+      "not_authorized": {
+        "page_description": "Bạn không có quyền truy cập trang này.",
+        "page_title": "Rất tiếc! Bạn không có quyền xem trang này",
+        "title": "Không có quyền!"
+      },
+      "not_found": {
+        "description": "Rất tiếc, không thể tìm thấy trang bạn đang tìm kiếm. Trang có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.",
+        "title": "Rất tiếc! Đã xảy ra sự cố."
+      },
+      "prod": {
+        "description": "Vui lòng kiểm tra nhật ký ứng dụng để biết thêm chi tiết. Nếu sự cố vẫn tiếp diễn, hãy liên hệ quản trị viên của bạn. Trong lúc đó, hãy thử tải lại trang.",
+        "title": "Có vẻ như đã xảy ra sự cố!"
+      }
     },
     "update_link": "Cập nhật liên kết",
     "attach": "Đính kèm",
@@ -462,9 +485,7 @@
       "label": "Tìm kiếm",
       "placeholder": "Nhập nội dung tìm kiếm",
       "no_matches_found": "Không tìm thấy kết quả phù hợp",
-      "no_matching_results": "Không có kết quả phù hợp",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Không có kết quả phù hợp"
     },
     "actions": {
       "edit": "Chỉnh sửa",
@@ -519,7 +540,56 @@
       "priority": "Ưu tiên: {value}"
     },
     "locked": "Đã khóa",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Thêm {item}",
+    "all_projects": "Tất cả dự án",
+    "completion_percentage": "Tỷ lệ hoàn thành",
+    "copy_link": "Sao chép liên kết",
+    "download_config": "Tải xuống cấu hình",
+    "enter_months": "Nhập số tháng",
+    "favorite": "Yêu thích",
+    "favorites": "Yêu thích",
+    "get_started": "Bắt đầu",
+    "go_to_home": "Về trang chủ",
+    "gpt": {
+      "no_response": "Không thể tạo phản hồi. Điều này có thể do nội dung hoặc thông tin công việc chưa đủ. Vui lòng thử lại.",
+      "third_party_consent": "Khi sử dụng tính năng này, bạn đồng ý chia sẻ tin nhắn với dịch vụ bên thứ ba.",
+      "use_response": "Sử dụng phản hồi này"
+    },
+    "import_config": "Nhập cấu hình",
+    "label_with_name": "Nhãn: {name}",
+    "labels_with_names": "Nhãn: {names}",
+    "lead": "Người phụ trách",
+    "loading_more_rows": "Đang tải thêm hàng",
+    "loading_options": "Đang tải tùy chọn",
+    "my_projects": "Dự án của tôi",
+    "no_images_found": "Không tìm thấy hình ảnh nào.",
+    "open_in_new_tab": "Mở trong tab mới",
+    "reload": "Tải lại",
+    "reload_page": "Tải lại trang",
+    "roles": "Vai trò",
+    "search_cycles": "Tìm chu kỳ...",
+    "search_estimates": "Tìm ước lượng...",
+    "search_for_projects": "Tìm dự án",
+    "search_labels": "Tìm nhãn...",
+    "search_modules": "Tìm mô-đun...",
+    "search_projects": "Tìm dự án...",
+    "search_states": "Tìm trạng thái...",
+    "select_all_in_group": "Chọn tất cả trong nhóm",
+    "select_cover_image": "Chọn ảnh bìa {index}",
+    "select_coworker": "Chọn đồng nghiệp",
+    "select_image": "Chọn hình ảnh",
+    "select_image_with_name": "Chọn hình ảnh: {name}",
+    "select_language": "Chọn ngôn ngữ",
+    "select_role": "Chọn vai trò",
+    "select_timezone": "Chọn múi giờ",
+    "set_date": "Đặt ngày",
+    "supported_image_formats": "Định dạng tệp hỗ trợ: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Bật/tắt thanh bên",
+    "toggle_workspace_search": "Bật/tắt tìm kiếm không gian làm việc",
+    "upload_image": "Tải ảnh lên",
+    "upload_progress": "Tiến trình tải lên",
+    "visit_profile": "Xem hồ sơ"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "Đã xóa {entity} thành công",
       "failed": "Đã xảy ra lỗi khi xóa {entity}"
-    }
+    },
+    "all": "Tất cả {entity}"
   },
   "attachment": {
     "error": "Không thể đính kèm tệp. Vui lòng tải lên lại.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Chào buổi sáng, {name}",
   "good_afternoon_with_name": "Chào buổi chiều, {name}",
   "good_evening_with_name": "Chào buổi tối, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "Đã sao chép URL vào khay nhớ tạm thành công",
+  "not_found": {
+    "description": "Kiểm tra URL bạn đã nhập trên thanh địa chỉ trình duyệt và thử lại.",
+    "title": "Yêu cầu không thành công"
+  }
 }

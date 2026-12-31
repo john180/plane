@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Apakah Anda yakin ingin menghapus tampilan ini?",
-      "content": "Jika Anda mengonfirmasi, semua opsi pengurutan, filter, dan tampilan + tata letak yang telah Anda pilih untuk tampilan ini akan dihapus secara permanen tanpa cara untuk memulihkannya."
-    },
+    "delete_view": "Hapus Tampilan",
     "empty_state": {
-      "general": {
-        "title": "Simpan tampilan yang difilter untuk proyek Anda. Buat sebanyak yang Anda perlukan",
-        "description": "Tampilan adalah sekumpulan filter yang disimpan yang Anda gunakan secara sering atau ingin akses mudah. Semua rekan Anda dalam proyek dapat melihat tampilan semua orang dan memilih yang paling sesuai dengan kebutuhan mereka.",
-        "primary_button": {
-          "text": "Buat tampilan pertama Anda",
-          "comic": {
-            "title": "Tampilan bekerja berdasarkan properti item kerja.",
-            "description": "Anda dapat membuat tampilan dari sini dengan sebanyak mungkin properti sebagai filter yang Anda anggap sesuai."
-          }
-        },
-        "filter": {
-          "title": "Tidak ada tampilan yang cocok",
-          "description": "Tidak ada tampilan yang cocok dengan kriteria pencarian.\n Buat tampilan baru sebagai gantinya."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Belum ada item kerja yang diarsipkan",
-        "description": "Secara manual atau melalui otomatisasi, Anda dapat mengarsipkan item kerja yang selesai atau dibatalkan. Temukan di sini setelah diarsipkan.",
-        "primary_button": {
-          "text": "Atur otomatisasi"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Tidak ada item kerja yang ditemukan cocok dengan filter yang diterapkan",
-        "secondary_button": {
-          "text": "Hapus semua filter"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Belum ada halaman publik",
-        "description": "Lihat halaman yang dibagikan dengan semua orang di proyek Anda tepat di sini.",
-        "primary_button": {
-          "text": "Buat halaman pertama Anda"
-        }
-      },
-      "archived": {
-        "title": "Belum ada halaman yang diarsipkan",
-        "description": "Arsipkan halaman yang tidak ada dalam radar Anda. Akses di sini saat diperlukan."
-      },
-      "shared": {
-        "title": "Belum ada halaman yang dibagikan",
-        "description": "Halaman yang dibagikan orang lain kepada Anda akan muncul di sini."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Edit Tampilan"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Peran"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} dari {total} proyek cocok dengan filter yang diterapkan."
+    },
+    "join_modal": {
+      "title": "Gabung proyek?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Belum ada proyek",
+      "start_first_project": "Mulai proyek pertama Anda"
     }
   }
 }

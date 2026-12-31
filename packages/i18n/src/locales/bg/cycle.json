@@ -25,62 +25,55 @@
   "cycle_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Cycle does not exist",
-        "description": "The cycle you are looking for does not exist or has been deleted.",
-        "primary_button": "View other cycles"
+        "title": "Цикълът не съществува",
+        "description": "Търсеният от вас цикъл не съществува или е бил изтрит.",
+        "primary_button": "Преглед на други цикли"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this cycle} other {There are # work items in this cycle}}"
-  },
-  "archived_cycles": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching cycles",
-        "description_filters": "Remove the filters to see all cycles",
-        "description_search": "Remove the search criteria to see all cycles"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {Има # работен елемент в този цикъл} other {Има # работни елемента в този цикъл}}"
   },
   "cycle_delete_modal": {
-    "title": "Delete cycle",
-    "content": "Are you sure you want to delete cycle \"{name}\"? All of the data related to the cycle will be permanently removed. This action cannot be undone.",
+    "title": "Изтриване на цикъл",
+    "content": "Сигурни ли сте, че искате да изтриете цикъл \"{name}\"? Всички данни, свързани с цикъла, ще бъдат премахнати за постоянно. Това действие е необратимо.",
     "toasts": {
-      "success": "Cycle deleted successfully.",
-      "unexpected_error": "Something went wrong. Please try again later."
+      "success": "Цикълът е изтрит успешно.",
+      "unexpected_error": "Нещо се обърка. Моля, опитайте отново по-късно."
     }
   },
   "cycle_transfer": {
-    "title": "Transfer work items",
-    "search_placeholder": "Search for a cycle...",
-    "completed_not_editable": "Completed cycles are not editable.",
+    "title": "Прехвърляне на работни елементи",
+    "search_placeholder": "Търсене на цикъл...",
+    "completed_not_editable": "Завършените цикли не могат да се редактират.",
     "empty_state": {
-      "no_current_cycle": "You do not have any current cycle. Please create one to transfer the work items."
+      "no_current_cycle": "Нямате текущ цикъл. Моля, създайте един, за да прехвърлите работните елементи."
     },
     "toasts": {
-      "success": "Work items have been transferred successfully.",
-      "error": "Unable to transfer work items. Please try again.",
-      "fetch_error": "Unable to fetch cycle details."
+      "success": "Работните елементи бяха прехвърлени успешно.",
+      "error": "Неуспешно прехвърляне на работните елементи. Моля, опитайте отново.",
+      "fetch_error": "Неуспешно зареждане на подробностите за цикъла."
     }
   },
   "cycle_archive_modal": {
-    "title": "Archive cycle {name}",
-    "content": "Are you sure you want to archive the cycle? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "Архивиране на цикъл {name}",
+    "content": "Сигурни ли сте, че искате да архивирате цикъла? Всички архиви могат да бъдат възстановени по-късно.",
+    "archiving": "Архивиране",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "Успешно архивиране",
+        "message": "Можете да намерите архивите си в архивите на проекта."
       },
-      "error": "Cycle could not be archived. Please try again."
+      "error": "Цикълът не можа да бъде архивиран. Моля, опитайте отново."
     }
   },
   "cycle_create_update": {
     "toasts": {
-      "created": "Cycle created successfully.",
-      "create_error": "Error in creating cycle. Please try again.",
-      "updated": "Cycle updated successfully.",
-      "update_error": "Error in updating cycle. Please try again.",
-      "date_conflict": "You already have a cycle on the given dates. To create a draft cycle, remove the dates."
+      "created": "Цикълът е създаден успешно.",
+      "create_error": "Грешка при създаването на цикъла. Моля, опитайте отново."
     }
+  },
+  "cycle_stats": {
+    "target_date_label": "Целева дата: {date}",
+    "title_label": "Заглавие: {title}",
+    "work_items_axis": "работни елементи"
   }
 }

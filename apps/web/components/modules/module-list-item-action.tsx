@@ -115,7 +115,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
         setToast({
           type: "success",
           title: "Success!",
-          message: "Module updated successfully.",
+          message: t("project_module.update.toast.success.message"),
         });
       })
       .catch((err) => {
@@ -164,7 +164,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
         {moduleLeadDetails ? (
           <ButtonAvatars showTooltip={false} userIds={moduleLeadDetails?.id} />
         ) : (
-          <Tooltip label="No lead">
+          <Tooltip label={t("module.no_lead")}>
             <LeadOutline className="size-4 shrink-0 text-tertiary" />
           </Tooltip>
         )}

@@ -14,7 +14,8 @@
       "press_enter": "Presiona 'Enter' para agregar otro elemento de trabajo",
       "label": "Agregar elemento de trabajo",
       "cycle": {
-        "failed": "No se pudo agregar el elemento de trabajo al ciclo. Por favor, inténtalo de nuevo."
+        "failed": "No se pudo agregar el elemento de trabajo al ciclo. Por favor, inténtalo de nuevo.",
+        "success": "{count, plural, one {Elemento de trabajo agregado} other {Elementos de trabajo agregados}} al ciclo correctamente."
       },
       "assignee": "Agregar asignados",
       "parent": "Agregar elemento de trabajo padre",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Mostrar sub-elementos",
         "show_empty_groups": "Mostrar grupos vacíos"
-      }
+      },
+      "sub_group_by": "Subagrupar por"
     },
     "layouts": {
       "ordered_by_label": "Este diseño está ordenado por",
@@ -172,7 +174,8 @@
       "relates_to": "Se relaciona con",
       "duplicate": "Duplicado de",
       "blocked_by": "Bloqueado por",
-      "blocking": "Bloqueando"
+      "blocking": "Bloqueando",
+      "select_at_least_one": "Selecciona al menos un elemento de trabajo."
     },
     "copy_link": "Copiar enlace del elemento de trabajo",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Seleccionar elementos de trabajo para eliminar"
+    },
+    "draft": {
+      "save_description": "Puedes guardar este elemento de trabajo en Borradores para volver a él más tarde.",
+      "save_title": "¿Guardar este borrador?"
+    },
+    "editor": {
+      "still_processing": "El editor todavía está procesando los cambios. Espera antes de continuar."
+    },
+    "kanban": {
+      "drop_to_delete": "Suelta aquí para eliminar el elemento de trabajo."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Título del Epic",
       "required": "El título del epic es obligatorio."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Tareas recurrentes",
-      "description": "Configura tu trabajo repetible una vez y nosotros nos encargaremos de las repeticiones. Verás todo aquí cuando sea necesario.",
-      "new_recurring_work_item": "Nueva tarea recurrente",
-      "update_recurring_work_item": "Actualizar tarea recurrente",
-      "form": {
-        "interval": {
-          "title": "Programación",
-          "start_date": {
-            "validation": {
-              "required": "La fecha de inicio es obligatoria"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "El tipo de intervalo es obligatorio"
-            }
-          }
-        },
-        "button": {
-          "create": "Crear tarea recurrente",
-          "update": "Actualizar tarea recurrente"
-        }
-      },
-      "create_button": {
-        "label": "Crear tarea recurrente",
-        "no_permission": "Contacta a tu administrador de proyecto para crear tareas recurrentes"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Crea tu primera tarea recurrente"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Tarea recurrente creada",
-          "message": "{name}, la tarea recurrente, ya está disponible en tu espacio de trabajo."
-        },
-        "error": {
-          "title": "No pudimos crear la tarea recurrente esta vez.",
-          "message": "Intenta guardar tus datos nuevamente o cópialos en una nueva tarea recurrente, preferiblemente en otra pestaña."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Tarea recurrente modificada",
-          "message": "{name}, la tarea recurrente, ha sido modificada."
-        },
-        "error": {
-          "title": "No pudimos guardar los cambios en esta tarea recurrente.",
-          "message": "Intenta guardar tus datos nuevamente o vuelve a esta tarea recurrente más tarde. Si el problema persiste, contáctanos."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Tarea recurrente eliminada",
-          "message": "{name}, la tarea recurrente, ha sido eliminada de tu espacio de trabajo."
-        },
-        "error": {
-          "title": "No pudimos eliminar esa tarea recurrente.",
-          "message": "Intenta eliminarla de nuevo o vuelve más tarde. Si no puedes eliminarla entonces, contáctanos."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Eliminar tarea recurrente",
-      "description": {
-        "prefix": "¿Estás seguro de que quieres eliminar la tarea recurrente-",
-        "suffix": "? Todos los datos relacionados con la tarea recurrente se eliminarán permanentemente. Esta acción no se puede deshacer."
-      }
     }
   }
 }

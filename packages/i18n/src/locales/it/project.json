@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Sei sicuro di voler eliminare questa visualizzazione?",
-      "content": "Se confermi, tutte le opzioni di ordinamento, filtro e visualizzazione + il layout che hai scelto per questa visualizzazione saranno eliminate permanentemente senza possibilità di ripristinarle."
-    },
+    "delete_view": "Elimina vista",
     "empty_state": {
-      "general": {
-        "title": "Salva visualizzazioni filtrate per il tuo progetto. Crea quante ne vuoi",
-        "description": "Le visualizzazioni sono un insieme di filtri salvati che usi frequentemente o a cui vuoi avere accesso rapido. Tutti i tuoi colleghi in un progetto possono vedere tutte le visualizzazioni e scegliere quella che fa per loro.",
-        "primary_button": {
-          "text": "Crea la tua prima visualizzazione",
-          "comic": {
-            "title": "Le visualizzazioni si basano sulle proprietà degli elementi di lavoro.",
-            "description": "Puoi creare una visualizzazione da qui con quante proprietà e filtri desideri."
-          }
-        },
-        "filter": {
-          "title": "Nessuna visualizzazione corrispondente",
-          "description": "Nessuna visualizzazione corrisponde ai criteri di ricerca.\n Crea una nuova visualizzazione invece."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Nessun elemento di lavoro archiviato ancora",
-        "description": "Manualmente o tramite automazione, puoi archiviare gli elementi di lavoro completati o annullati. Trovali qui una volta archiviati.",
-        "primary_button": {
-          "text": "Imposta automazione"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Nessun elemento di lavoro trovato corrispondente ai filtri applicati",
-        "secondary_button": {
-          "text": "Cancella tutti i filtri"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Nessuna pagina pubblica ancora",
-        "description": "Visualizza qui le pagine condivise con tutti nel tuo progetto.",
-        "primary_button": {
-          "text": "Crea la tua prima pagina"
-        }
-      },
-      "archived": {
-        "title": "Nessuna pagina archiviata ancora",
-        "description": "Archivia le pagine che non sono più di tuo interesse. Potrai accedervi quando necessario."
-      },
-      "shared": {
-        "title": "Nessuna pagina condivisa ancora",
-        "description": "Le pagine che altri hanno condiviso con te appariranno qui."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Modifica vista"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Ruolo"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} su {total} progetti corrispondono ai filtri applicati."
+    },
+    "join_modal": {
+      "title": "Unirsi al progetto?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Ancora nessun progetto",
+      "start_first_project": "Avvia il tuo primo progetto"
     }
   }
 }

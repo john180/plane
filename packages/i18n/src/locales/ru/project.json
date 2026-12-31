@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Вы уверены, что хотите удалить это представление?",
-      "content": "При подтверждении все параметры сортировки, фильтрации и отображения + макет, выбранный для этого представления, будут безвозвратно удалены без возможности восстановления."
-    },
+    "delete_view": "Удалить представление",
     "empty_state": {
-      "general": {
-        "title": "Сохраняйте фильтры в виде представлений. Создавайте неограниченное количество вариантов",
-        "description": "Представления - это сохранённые наборы фильтров для быстрого доступа. Все участники проекта видят созданные представления и могут выбирать подходящие.",
-        "primary_button": {
-          "text": "Создать первое представление",
-          "comic": {
-            "title": "Представления работают на основе свойств рабочих элементов",
-            "description": "Создавайте представления с любым количеством свойств в качестве фильтров."
-          }
-        },
-        "filter": {
-          "title": "Подходящих представлений не найдено",
-          "description": "Нет представлений, соответствующих критериям поиска.\n Создайте новое представление."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Пока нет архивных рабочих элементов",
-        "description": "Вручную или автоматически вы можете архивировать рабочие элементы, которые завершены или отменены. Найдите их здесь после архивации.",
-        "primary_button": {
-          "text": "Настроить автоматизацию"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Нет рабочих элементов, соответствующих применённым фильтрам",
-        "secondary_button": {
-          "text": "Сбросить все фильтры"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Пока нет публичных страниц",
-        "description": "Смотрите страницы, которыми поделились со всеми участниками проекта, здесь.",
-        "primary_button": {
-          "text": "Создать первую страницу"
-        }
-      },
-      "archived": {
-        "title": "Пока нет архивных страниц",
-        "description": "Архивируйте неактуальные страницы. Получайте доступ к ним здесь при необходимости."
-      },
-      "shared": {
-        "title": "Пока нет общих страниц",
-        "description": "Страницы, которыми с вами поделились, будут отображаться здесь."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Редактировать представление"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Роль"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} из {total} проектов соответствуют применённым фильтрам."
+    },
+    "join_modal": {
+      "title": "Присоединиться к проекту?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Проектов пока нет",
+      "start_first_project": "Начните свой первый проект"
     }
   }
 }

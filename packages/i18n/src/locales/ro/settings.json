@@ -125,6 +125,20 @@
         "title": "Nicio activitate urmărită",
         "description": "Abonează-te la activitățile care te interesează și urmărește-le pe toate aici."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Introdu numele afișat",
+      "email_placeholder": "Introdu adresa de e-mail",
+      "first_name_placeholder": "Introdu prenumele",
+      "last_name_placeholder": "Introdu numele de familie",
+      "upload_image": "Încarcă fotografia de profil"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Te rugăm să încerci din nou mai târziu.",
+        "error_title": "Actualizare eșuată",
+        "success": "Prima zi a săptămânii a fost actualizată cu succes"
+      }
     }
   }
 }

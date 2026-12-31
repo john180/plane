@@ -10,8 +10,10 @@ import { useTheme } from "next-themes";
 import { AppearanceOutline, MoonOutline } from "@makeplane/propel/icons";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
+import { useTranslation } from "@plane/i18n";
 
 export const NavbarTheme = observer(function NavbarTheme() {
+  const { t } = useTranslation();
   // states
   const [appTheme, setAppTheme] = useState("light");
   // theme
@@ -30,7 +32,7 @@ export const NavbarTheme = observer(function NavbarTheme() {
     <IconButton
       size="md"
       variant="ghost"
-      aria-label={appTheme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+      aria-label={appTheme === "light" ? t("aria_labels.theme.switch_to_dark") : t("aria_labels.theme.switch_to_light")}
       onClick={handleTheme}
       icon={<Icon icon={appTheme === "light" ? MoonOutline : AppearanceOutline} />}
     />

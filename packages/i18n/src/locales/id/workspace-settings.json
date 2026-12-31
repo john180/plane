@@ -153,5 +153,27 @@
         "not_used_yet": "Belum digunakan"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Tambah token",
+      "title": "Tidak ada token API"
+    },
+    "modal": {
+      "copy_secret_key": "Salin kunci rahasia",
+      "set_expiration_date": "Atur tanggal kedaluwarsa"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Tambah webhook",
+      "title": "Tidak ada webhook"
+    },
+    "form": {
+      "danger_zone": "Zona bahaya",
+      "delete_button": "Hapus webhook",
+      "delete_warning": "Setelah webhook dihapus, tidak dapat dipulihkan. Peristiwa mendatang tidak lagi dikirimkan ke webhook ini.",
+      "enable": "Aktifkan webhook"
+    }
   }
 }

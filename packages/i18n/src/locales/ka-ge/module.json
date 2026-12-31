@@ -10,91 +10,83 @@
     },
     "links": {
       "modal": {
-        "add_title": "Add link",
-        "update_title": "Update link",
-        "adding": "Adding link",
-        "updating": "Updating link"
+        "add_title": "ბმულის დამატება",
+        "update_title": "ბმულის განახლება",
+        "adding": "ბმული ემატება",
+        "updating": "ბმული ახლდება"
       },
       "toasts": {
-        "created": "Module link created successfully.",
-        "updated": "Module link updated successfully.",
-        "deleted": "Module link deleted successfully."
+        "created": "მოდულის ბმული წარმატებით შეიქმნა.",
+        "updated": "მოდულის ბმული წარმატებით განახლდა.",
+        "deleted": "მოდულის ბმული წარმატებით წაიშალა."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "{name}-ის მიერ",
+      "added": "დამატებულია"
     },
     "quick_actions": {
       "toasts": {
-        "link_copied": "Module link copied to clipboard.",
+        "link_copied": "მოდულის ბმული დაკოპირდა ბუფერში.",
         "restore_success": {
-          "title": "Restore success",
-          "message": "Your module can be found in project modules."
+          "title": "აღდგენა წარმატებულია",
+          "message": "თქვენი მოდული შეგიძლიათ იხილოთ პროექტის მოდულებში."
         },
-        "restore_error": "Module could not be restored. Please try again."
+        "restore_error": "მოდულის აღდგენა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
       }
     },
-    "no_lead": "No lead",
-    "work_items_count": "{count, plural, one {# work item} other {# work items}}",
-    "completed_work_items_count": "{completed}/{total} work items",
+    "no_lead": "ხელმძღვანელი არ არის",
+    "work_items_count": "{count, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}",
+    "completed_work_items_count": "{completed}/{total} სამუშაო ელემენტი",
     "favorite": {
       "add": {
-        "loading": "Adding module to favorites...",
-        "success": "Module added to favorites.",
-        "error": "Couldn't add the module to favorites. Please try again."
+        "loading": "მოდული ემატება რჩეულებში...",
+        "success": "მოდული დაემატა რჩეულებში.",
+        "error": "მოდულის რჩეულებში დამატება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
       },
       "remove": {
-        "loading": "Removing module from favorites...",
-        "success": "Module removed from favorites.",
-        "error": "Couldn't remove the module from favorites. Please try again."
+        "loading": "მოდული იშლება რჩეულებიდან...",
+        "success": "მოდული წაიშალა რჩეულებიდან.",
+        "error": "მოდულის რჩეულებიდან წაშლა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
       }
     },
-    "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "estimate_points_count": "{count, plural, one {# ქულა} other {# ქულა}}",
+    "completed_estimate_points_count": "{completed}/{total} ქულა",
+    "zero_work_items": "0 სამუშაო ელემენტი"
   },
   "module_detail": {
     "empty_state": {
       "not_found": {
-        "title": "Module does not exist",
-        "description": "The module you are looking for does not exist or has been deleted.",
-        "primary_button": "View other modules"
+        "title": "მოდული არ არსებობს",
+        "description": "თქვენს მიერ მოძებნილი მოდული არ არსებობს ან წაშლილია.",
+        "primary_button": "სხვა მოდულების ნახვა"
       }
     },
-    "work_items_count_tooltip": "{count, plural, one {There is # work item in this module} other {There are # work items in this module}}"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
+    "work_items_count_tooltip": "{count, plural, one {ამ მოდულში არის # სამუშაო ელემენტი} other {ამ მოდულში არის # სამუშაო ელემენტი}}"
   },
   "module_create_update": {
     "toasts": {
-      "created": "Module created successfully.",
-      "create_error": "Module could not be created. Please try again.",
-      "updated": "Module updated successfully.",
-      "update_error": "Module could not be updated. Please try again."
+      "created": "მოდული წარმატებით შეიქმნა.",
+      "create_error": "მოდულის შექმნა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან.",
+      "updated": "მოდული წარმატებით განახლდა.",
+      "update_error": "მოდულის განახლება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     }
   },
   "module_delete_modal": {
-    "title": "Delete module",
-    "content": "Are you sure you want to delete module \"{name}\"? All of the data related to the module will be permanently removed. This action cannot be undone.",
+    "title": "მოდულის წაშლა",
+    "content": "დარწმუნებული ხართ, რომ გსურთ მოდულის \"{name}\" წაშლა? მასთან დაკავშირებული ყველა მონაცემი სამუდამოდ წაიშლება. ეს მოქმედება შეუქცევადია.",
     "toasts": {
-      "success": "Module deleted successfully."
+      "success": "მოდული წარმატებით წაიშალა."
     }
   },
   "module_archive_modal": {
-    "title": "Archive module {name}",
-    "content": "Are you sure you want to archive the module? All your archives can be restored later.",
-    "archiving": "Archiving",
+    "title": "მოდულის დაარქივება: {name}",
+    "content": "დარწმუნებული ხართ, რომ გსურთ მოდულის დაარქივება? ყველა არქივის აღდგენა შესაძლებელია მოგვიანებით.",
+    "archiving": "არქივაცია",
     "toasts": {
       "success": {
-        "title": "Archive success",
-        "message": "Your archives can be found in project archives."
+        "title": "დაარქივება წარმატებულია",
+        "message": "თქვენი არქივები შეგიძლიათ იხილოთ პროექტის არქივებში."
       },
-      "error": "Module could not be archived. Please try again."
+      "error": "მოდულის დაარქივება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     }
   }
 }

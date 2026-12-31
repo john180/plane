@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
+import type { TTranslationKeys } from "@plane/i18n";
 import type React from "react";
 import { observer } from "mobx-react";
 // ui
@@ -20,26 +22,27 @@ import { useProject } from "@/hooks/store/use-project";
 const CYCLE_VIEW_LAYOUTS: {
   key: TCycleLayoutOptions;
   icon: React.FC<ISvgIcons>;
-  title: string;
+  titleKey: TTranslationKeys;
 }[] = [
   {
     key: "list",
     icon: ListOutline,
-    title: "List layout",
+    titleKey: "common.layout.list",
   },
   {
     key: "board",
     icon: GridOutline,
-    title: "Gallery layout",
+    titleKey: "common.layout.gallery",
   },
   {
     key: "gantt",
     icon: TimelineOutline,
-    title: "Timeline layout",
+    titleKey: "common.layout.timeline",
   },
 ];
 
 export const CyclesListMobileHeader = observer(function CyclesListMobileHeader() {
+  const { t } = useTranslation();
   const { currentProjectDetails } = useProject();
   // hooks
   const { updateDisplayFilters } = useCycleFilter();
@@ -57,7 +60,9 @@ export const CyclesListMobileHeader = observer(function CyclesListMobileHeader()
           >
             <span className="flex items-center gap-2">
               <ListOutline className="h-4 w-4" />
-              <span className="flex flex-grow justify-center text-body-xs-regular text-secondary">Layout</span>
+              <span className="flex flex-grow justify-center text-body-xs-regular text-secondary">
+                {t("common.layout.label")}
+              </span>
             </span>
           </MenuTrigger>
         </div>
@@ -67,7 +72,7 @@ export const CyclesListMobileHeader = observer(function CyclesListMobileHeader()
             return (
               <MenuItem
                 key={layout.key}
-                label={layout.title}
+                label={t(layout.titleKey)}
                 icon={<Icon icon={<layout.icon className="size-3" />} />}
                 onClick={() => {
                   updateDisplayFilters(currentProjectDetails!.id, {

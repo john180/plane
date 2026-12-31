@@ -87,7 +87,11 @@ export function SelectDuplicateInboxIssueModal(props: Props) {
   const issueList =
     filteredIssues.length > 0 ? (
       <div>
-        {query === "" && <h2 className="mb-2 text-caption-sm-semibold text-primary">Select work item</h2>}
+        {query === "" && (
+          <h2 className="mb-2 text-caption-sm-semibold text-primary">
+            {t("inbox_issue.duplicate_modal.select_work_item")}
+          </h2>
+        )}
         <ComboboxList aria-label={t("inbox_issue.actions.mark_as_duplicate")}>
           {filteredIssues.map((issue) => (
             <ComboboxItem

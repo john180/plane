@@ -335,7 +335,12 @@
     "estimate": "추정",
     "created_at": "생성일",
     "updated_at": "업데이트일",
-    "layout": "레이아웃",
+    "layout": {
+      "gallery": "갤러리 레이아웃",
+      "label": "레이아웃",
+      "list": "목록 레이아웃",
+      "timeline": "타임라인 레이아웃"
+    },
     "filters": "필터",
     "display": "디스플레이",
     "load_more": "더 보기",
@@ -384,10 +389,7 @@
     "remove": "제거",
     "archiving": "아카이브 중",
     "archive": "아카이브",
-    "access": {
-      "public": "공개",
-      "private": "비공개"
-    },
+    "access": "접근 권한",
     "done": "완료",
     "sub_work_items": "하위 작업 항목",
     "comment": "댓글",
@@ -432,7 +434,28 @@
         "title": "오류!",
         "message": "문제가 발생했습니다. 다시 시도해주세요."
       },
-      "required": "이 필드는 필수입니다"
+      "required": "이 필드는 필수입니다",
+      "dev": {
+        "development_mode": "개발 모드",
+        "error_data": "오류 데이터",
+        "route_error": "라우트 오류 응답",
+        "runtime_error": "런타임 오류",
+        "stack_trace": "스택 추적",
+        "unknown_error": "알 수 없는 오류"
+      },
+      "not_authorized": {
+        "page_description": "이 페이지에 접근할 권한이 없습니다.",
+        "page_title": "이 페이지를 볼 수 있는 권한이 없습니다",
+        "title": "권한 없음!"
+      },
+      "not_found": {
+        "description": "죄송합니다. 찾으시는 페이지를 찾을 수 없습니다. 삭제되었거나 이름이 변경되었거나 일시적으로 사용할 수 없을 수 있습니다.",
+        "title": "문제가 발생했습니다."
+      },
+      "prod": {
+        "description": "자세한 내용은 애플리케이션 로그를 확인하세요. 문제가 계속되면 관리자에게 문의하세요. 그동안 페이지를 새로고침해 보세요.",
+        "title": "문제가 발생한 것 같습니다!"
+      }
     },
     "update_link": "링크 업데이트",
     "attach": "첨부",
@@ -462,9 +485,7 @@
       "label": "검색",
       "placeholder": "검색어 입력",
       "no_matches_found": "일치하는 항목 없음",
-      "no_matching_results": "일치하는 결과 없음",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "일치하는 결과 없음"
     },
     "actions": {
       "edit": "편집",
@@ -519,7 +540,56 @@
       "priority": "우선순위: {value}"
     },
     "locked": "잠김",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "{item} 추가",
+    "all_projects": "모든 프로젝트",
+    "completion_percentage": "완료율",
+    "copy_link": "링크 복사",
+    "download_config": "구성 다운로드",
+    "enter_months": "개월 수 입력",
+    "favorite": "즐겨찾기",
+    "favorites": "즐겨찾기",
+    "get_started": "시작하기",
+    "go_to_home": "홈으로 이동",
+    "gpt": {
+      "no_response": "응답을 생성할 수 없습니다. 내용이나 작업 정보가 부족할 수 있습니다. 다시 시도해 주세요.",
+      "third_party_consent": "이 기능을 사용하면 메시지가 타사 서비스와 공유되는 것에 동의하게 됩니다.",
+      "use_response": "이 응답 사용"
+    },
+    "import_config": "구성 가져오기",
+    "label_with_name": "라벨: {name}",
+    "labels_with_names": "라벨: {names}",
+    "lead": "담당자",
+    "loading_more_rows": "더 많은 행 불러오는 중",
+    "loading_options": "옵션 불러오는 중",
+    "my_projects": "내 프로젝트",
+    "no_images_found": "이미지를 찾을 수 없습니다.",
+    "open_in_new_tab": "새 탭에서 열기",
+    "reload": "새로고침",
+    "reload_page": "페이지 새로고침",
+    "roles": "역할",
+    "search_cycles": "사이클 검색...",
+    "search_estimates": "추정치 검색...",
+    "search_for_projects": "프로젝트 검색",
+    "search_labels": "라벨 검색...",
+    "search_modules": "모듈 검색...",
+    "search_projects": "프로젝트 검색...",
+    "search_states": "상태 검색...",
+    "select_all_in_group": "그룹 내 모두 선택",
+    "select_cover_image": "커버 이미지 {index} 선택",
+    "select_coworker": "동료 선택",
+    "select_image": "이미지 선택",
+    "select_image_with_name": "이미지 선택: {name}",
+    "select_language": "언어 선택",
+    "select_role": "역할 선택",
+    "select_timezone": "시간대 선택",
+    "set_date": "날짜 설정",
+    "supported_image_formats": "지원 파일 형식: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "사이드바 전환",
+    "toggle_workspace_search": "워크스페이스 검색 전환",
+    "upload_image": "이미지 업로드",
+    "upload_progress": "업로드 진행률",
+    "visit_profile": "프로필 보기"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity}가 성공적으로 제거되었습니다",
       "failed": "{entity} 제거 중 오류 발생"
-    }
+    },
+    "all": "모든 {entity}"
   },
   "attachment": {
     "error": "파일을 첨부할 수 없습니다. 다시 업로드하세요.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "{name}님, 좋은 아침입니다",
   "good_afternoon_with_name": "{name}님, 좋은 오후입니다",
   "good_evening_with_name": "{name}님, 좋은 저녁입니다",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL이 클립보드에 복사되었습니다",
+  "not_found": {
+    "description": "브라우저 주소 표시줄에 입력한 URL을 확인하고 다시 시도하세요.",
+    "title": "요청을 처리할 수 없습니다"
+  }
 }

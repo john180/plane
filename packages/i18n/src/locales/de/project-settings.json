@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Mitglieder einladen",
         "sub_heading": "Laden Sie Mitglieder in das Projekt ein."
-      }
+      },
+      "guest_access": "Gastzugriff"
     },
     "states": {
       "heading": "Status",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Keine Status für die Gruppe {groupKey}",
         "description": "Erstellen Sie einen neuen Status"
-      }
+      },
+      "delete_title": "Status löschen",
+      "describe_placeholder": "Beschreiben Sie diesen Status für Ihre Mitglieder."
     },
     "labels": {
       "heading": "Labels",
@@ -123,7 +126,9 @@
           "label": "Zeit",
           "hours": "Stunden"
         }
-      }
+      },
+      "delete_system_title": "Schätzungssystem löschen",
+      "toggle": "Schätzungen umschalten"
     },
     "automations": {
       "label": "Automatisierungen",
@@ -181,7 +186,28 @@
         "description": "Ermöglichen Sie Nicht-Mitgliedern, Fehler, Feedback und Vorschläge zu teilen, ohne Ihren Workflow zu unterbrechen.",
         "toggle_title": "Aufnahme aktivieren",
         "toggle_description": "Projektmitgliedern erlauben, In-App-Aufnahmeanfragen zu erstellen."
-      }
+      },
+      "toggle": "Projektfunktion umschalten"
+    },
+    "mobile": {
+      "toggle_menu": "Einstellungsmenü umschalten"
+    },
+    "publish": {
+      "allow_comments": "Kommentare erlauben",
+      "allow_reactions": "Reaktionen erlauben",
+      "allow_voting": "Abstimmungen erlauben",
+      "anyone_with_link": "Jeder mit dem Link hat Zugriff",
+      "live_on_web": "Dieses Projekt ist jetzt im Web veröffentlicht",
+      "title": "Projekt veröffentlichen"
+    },
+    "sidebar": {
+      "back_to_project": "Zurück zum Projekt",
+      "title": "Projekteinstellungen"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Workspace-Einstellungen"
     }
   }
 }

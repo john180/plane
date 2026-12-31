@@ -457,7 +457,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                       setToast({
                         type: "error",
                         title: "Error!",
-                        message: "Editor is still processing changes. Please wait before proceeding.",
+                        message: t("issue.editor.still_processing"),
                       });
                     }
                   }}

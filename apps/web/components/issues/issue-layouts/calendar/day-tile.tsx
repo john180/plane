@@ -96,7 +96,7 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
         setToast({
           type: "error",
           title: "Error!",
-          message: "Due date cannot be before the start date of the work item.",
+          message: t("issue.layouts.calendar.due_before_start"),
         });
         return false;
       }

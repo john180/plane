@@ -17,11 +17,12 @@ type Props = {
 };
 
 export const FilterEndDate = observer(function FilterEndDate(props: Props) {
+  const { t } = useTranslation();
   const { appliedFilters, handleUpdate } = props;
 
   return (
     <DateFilterSubmenu
-      label="Due date"
+      label={t("common.due_date")}
       options={DATE_AFTER_FILTER_OPTIONS}
       appliedFilters={appliedFilters}
       onToggleOption={handleUpdate}

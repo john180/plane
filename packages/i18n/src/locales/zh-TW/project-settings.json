@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "邀請成員",
         "sub_heading": "邀請成員參與您的專案。"
-      }
+      },
+      "guest_access": "訪客存取"
     },
     "states": {
       "heading": "狀態",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "{groupKey} 群組沒有可用的狀態",
         "description": "請建立新狀態"
-      }
+      },
+      "delete_title": "刪除狀態",
+      "describe_placeholder": "為您的成員描述此狀態。"
     },
     "labels": {
       "heading": "標籤",
@@ -123,7 +126,9 @@
           "label": "時間",
           "hours": "小時"
         }
-      }
+      },
+      "delete_system_title": "刪除估算系統",
+      "toggle": "切換估算功能"
     },
     "automations": {
       "label": "自動化",
@@ -181,7 +186,28 @@
         "description": "讓非成員分享錯誤、回饋和建議；而不會中斷您的工作流程。",
         "toggle_title": "啟用接收",
         "toggle_description": "允許專案成員在應用程式中建立接收請求。"
-      }
+      },
+      "toggle": "切換專案功能"
+    },
+    "mobile": {
+      "toggle_menu": "切換設定選單"
+    },
+    "publish": {
+      "allow_comments": "允許留言",
+      "allow_reactions": "允許表情回應",
+      "allow_voting": "允許投票",
+      "anyone_with_link": "知道連結的任何人皆可存取",
+      "live_on_web": "此專案現已公開發佈於網路",
+      "title": "發佈專案"
+    },
+    "sidebar": {
+      "back_to_project": "返回專案",
+      "title": "專案設定"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "工作區設定"
     }
   }
 }

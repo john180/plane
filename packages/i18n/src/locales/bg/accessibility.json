@@ -47,6 +47,31 @@
       "previous_page": "Към предишната страница",
       "next_page": "Към следващата страница",
       "go_to_page": "Към страница {page}"
+    },
+    "admin": {
+      "account_menu": "Меню на акаунта",
+      "admin_user": "Администратор",
+      "allow_signup_without_invite": "Позволяване на регистрация без покана",
+      "enable_email_code_login": "Активиране на вход с код по имейл",
+      "enable_password_login": "Активиране на вход с парола",
+      "enable_provider": "Активиране на {provider}",
+      "enable_provider_auth": "Активиране на удостоверяване чрез {provider}",
+      "enable_smtp_email": "Активиране на SMTP имейл",
+      "instance_admin": "Администратор на инстанцията",
+      "instance_admin_menu": "Меню на администратора на инстанцията",
+      "instance_settings": "Настройки на инстанцията",
+      "oauth_configured_message": "Удостоверяването чрез {provider} е конфигурирано. Препоръчително е да го тествате сега.",
+      "plane_provided_details": "Данни, предоставени от Plane за {provider}",
+      "prevent_workspace_creation": "Забрана за създаване на работно пространство от други потребители",
+      "provider_provided_details": "Данни, предоставени от {provider} за Plane",
+      "receiver_email": "Имейл на получателя",
+      "redirect_to_plane": "Пренасочване към Plane",
+      "select_email_security": "Избор на сигурност на имейла"
+    },
+    "theme": {
+      "switch_to_dark": "Превключване към тъмна тема",
+      "switch_to_light": "Превключване към светла тема",
+      "switch_to_mode": "Превключване към режим {mode}"
     }
   }
 }

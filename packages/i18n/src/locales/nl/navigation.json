@@ -16,5 +16,20 @@
     "modules": "Modules",
     "intake": "Intake",
     "drafts": "Concepten"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Alleen pictogram",
+      "icon_with_name": "Pictogram met naam"
+    },
+    "customize": {
+      "accordion_description": "Functietabbladen worden als geneste items onder het project weergegeven als een accordeon.",
+      "horizontal_description": "Functietabbladen worden als horizontale tabbladen binnen een project weergegeven.",
+      "min_value_1": "Minimale waarde is 1",
+      "selected_items_hint": "Geselecteerde items blijven altijd zichtbaar in je zijbalk. De overige items vind je altijd terug in het menu Meer. Deze wijzigingen zijn persoonlijk en hebben geen invloed op anderen in je werkruimte."
+    },
+    "tabs": {
+      "hide_in_more": "Verbergen in menu Meer"
+    }
   }
 }

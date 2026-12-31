@@ -153,5 +153,27 @@
         "not_used_yet": "未使用"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "トークンを追加",
+      "title": "API トークンはありません"
+    },
+    "modal": {
+      "copy_secret_key": "シークレットキーをコピー",
+      "set_expiration_date": "有効期限を設定"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Webhook を追加",
+      "title": "Webhook はありません"
+    },
+    "form": {
+      "danger_zone": "危険ゾーン",
+      "delete_button": "Webhook を削除",
+      "delete_warning": "Webhook を削除すると復元できません。今後のイベントはこの Webhook に配信されなくなります。",
+      "enable": "Webhook を有効化"
+    }
   }
 }

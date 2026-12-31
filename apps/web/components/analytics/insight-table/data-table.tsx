@@ -5,13 +5,8 @@
  */
 
 import * as React from "react";
-import type {
-  ColumnDef,
-  ColumnFiltersState,
-  SortingState,
-  VisibilityState,
-  Table as TanstackTable,
-} from "@tanstack/react-table";
+import type { ColumnDef, ColumnFiltersState, SortingState, VisibilityState } from "@tanstack/react-table";
+import type { Table as TanstackTable } from "@tanstack/react-table";
 import {
   flexRender,
   getCoreRowModel,

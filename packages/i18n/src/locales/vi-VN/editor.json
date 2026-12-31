@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Định dạng"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Kéo và thả để tải lên tệp bên ngoài"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Thêm vào dòng tiếp theo",
+      "answering": "AI đang trả lời...",
+      "regenerate_response": "Tạo lại phản hồi"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Tệp quá lớn.",
-        "description": "Kích thước tối đa mỗi tệp là {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Loại tệp không được hỗ trợ.",
-        "description": "Xem các định dạng được hỗ trợ"
-      },
-      "default": {
-        "title": "Tải lên thất bại.",
-        "description": "Đã xảy ra lỗi. Vui lòng thử lại."
-      }
+    "alignment": {
+      "center": "Căn giữa",
+      "left": "Căn trái",
+      "right": "Căn phải",
+      "text": "Căn chỉnh văn bản"
     },
-    "aria": {
-      "click_to_upload": "Nhấp để tải lên tệp đính kèm"
+    "code": {
+      "copied": "Đã sao chép mã",
+      "copy": "Sao chép mã"
+    },
+    "color": {
+      "background_color": "Màu nền",
+      "background_color_option": "Màu nền {color}",
+      "background_colors": "Màu nền",
+      "clear_background_color": "Xóa màu nền",
+      "clear_text_color": "Xóa màu chữ",
+      "label": "Màu sắc",
+      "text_color_option": "Màu chữ {color}",
+      "text_colors": "Màu chữ"
+    },
+    "image": {
+      "align": "Căn chỉnh hình ảnh",
+      "align_option": "Căn chỉnh hình ảnh: {alignment}",
+      "alignment": "Căn chỉnh hình ảnh",
+      "choose": "Chọn hình ảnh",
+      "controls": "Điều khiển hình ảnh",
+      "preview": "Xem trước",
+      "viewer_controls": "Điều khiển trình xem ảnh",
+      "zoom": "Thu phóng hình ảnh"
+    },
+    "link": {
+      "apply": "Áp dụng liên kết",
+      "edit": "Chỉnh sửa liên kết",
+      "remove": "Xóa liên kết",
+      "url": "URL liên kết"
+    },
+    "table": {
+      "column_options": "Tùy chọn cột",
+      "row_options": "Tùy chọn hàng"
+    },
+    "toolbar": {
+      "formatting": "Thanh công cụ định dạng",
+      "text_formatting": "Định dạng văn bản"
     }
   }
 }

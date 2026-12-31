@@ -153,5 +153,27 @@
         "not_used_yet": "아직 사용 안 함"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "토큰 추가",
+      "title": "API 토큰 없음"
+    },
+    "modal": {
+      "copy_secret_key": "비밀 키 복사",
+      "set_expiration_date": "만료일 설정"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "웹훅 추가",
+      "title": "웹훅 없음"
+    },
+    "form": {
+      "danger_zone": "위험 구역",
+      "delete_button": "웹훅 삭제",
+      "delete_warning": "웹훅을 삭제하면 복구할 수 없으며, 이후 이벤트는 이 웹훅으로 전달되지 않습니다.",
+      "enable": "웹훅 활성화"
+    }
   }
 }

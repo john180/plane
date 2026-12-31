@@ -335,7 +335,12 @@
     "estimate": "Perkiraan",
     "created_at": "Dibuat pada",
     "updated_at": "Diperbarui pada",
-    "layout": "Tata letak",
+    "layout": {
+      "gallery": "Tata letak galeri",
+      "label": "Tata letak",
+      "list": "Tata letak daftar",
+      "timeline": "Tata letak linimasa"
+    },
     "filters": "Filter",
     "display": "Tampilan",
     "load_more": "Muat lebih banyak",
@@ -384,10 +389,7 @@
     "remove": "Hapus",
     "archiving": "Mengarsipkan",
     "archive": "Arsip",
-    "access": {
-      "public": "Publik",
-      "private": "Pribadi"
-    },
+    "access": "Akses",
     "done": "Selesai",
     "sub_work_items": "Sub-item kerja",
     "comment": "Komentar",
@@ -432,7 +434,28 @@
         "title": "Kesalahan!",
         "message": "Sesuatu telah salah. Silakan coba lagi."
       },
-      "required": "Bidang ini diperlukan"
+      "required": "Bidang ini diperlukan",
+      "dev": {
+        "development_mode": "Mode Pengembangan",
+        "error_data": "Data Kesalahan",
+        "route_error": "Respons Kesalahan Rute",
+        "runtime_error": "Kesalahan Runtime",
+        "stack_trace": "Jejak Tumpukan",
+        "unknown_error": "Kesalahan Tidak Diketahui"
+      },
+      "not_authorized": {
+        "page_description": "Anda tidak memiliki izin untuk mengakses halaman ini.",
+        "page_title": "Ups! Anda tidak memiliki izin untuk melihat halaman ini",
+        "title": "Tidak Diizinkan!"
+      },
+      "not_found": {
+        "description": "Maaf, halaman yang Anda cari tidak dapat ditemukan. Halaman mungkin telah dihapus, diubah namanya, atau sementara tidak tersedia.",
+        "title": "Ups! Terjadi kesalahan."
+      },
+      "prod": {
+        "description": "Silakan periksa log aplikasi untuk detailnya. Jika masalah berlanjut, hubungi administrator Anda. Sementara itu, coba muat ulang halaman.",
+        "title": "Sepertinya terjadi kesalahan!"
+      }
     },
     "update_link": "Perbarui tautan",
     "attach": "Lampirkan",
@@ -462,9 +485,7 @@
       "label": "Pencarian",
       "placeholder": "Ketik untuk mencari",
       "no_matches_found": "Tidak ada kecocokan ditemukan",
-      "no_matching_results": "Tidak ada hasil yang cocok",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Tidak ada hasil yang cocok"
     },
     "actions": {
       "edit": "Edit",
@@ -519,7 +540,56 @@
       "priority": "Prioritas: {value}"
     },
     "locked": "Terkunci",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Tambah {item}",
+    "all_projects": "Semua proyek",
+    "completion_percentage": "Persentase penyelesaian",
+    "copy_link": "Salin tautan",
+    "download_config": "Unduh konfigurasi",
+    "enter_months": "Masukkan jumlah bulan",
+    "favorite": "Favorit",
+    "favorites": "Favorit",
+    "get_started": "Mulai",
+    "go_to_home": "Ke beranda",
+    "gpt": {
+      "no_response": "Tidak ada respons yang dapat dibuat. Hal ini mungkin karena konten atau informasi tugas kurang memadai. Silakan coba lagi.",
+      "third_party_consent": "Dengan menggunakan fitur ini, Anda setuju untuk membagikan pesan dengan layanan pihak ketiga.",
+      "use_response": "Gunakan respons ini"
+    },
+    "import_config": "Impor konfigurasi",
+    "label_with_name": "Label: {name}",
+    "labels_with_names": "Label: {names}",
+    "lead": "Penanggung jawab",
+    "loading_more_rows": "Memuat baris lainnya",
+    "loading_options": "Memuat opsi",
+    "my_projects": "Proyek saya",
+    "no_images_found": "Tidak ada gambar ditemukan.",
+    "open_in_new_tab": "Buka di tab baru",
+    "reload": "Muat ulang",
+    "reload_page": "Muat ulang halaman",
+    "roles": "Peran",
+    "search_cycles": "Cari siklus...",
+    "search_estimates": "Cari estimasi...",
+    "search_for_projects": "Cari proyek",
+    "search_labels": "Cari label...",
+    "search_modules": "Cari modul...",
+    "search_projects": "Cari proyek...",
+    "search_states": "Cari status...",
+    "select_all_in_group": "Pilih semua dalam grup",
+    "select_cover_image": "Pilih gambar sampul {index}",
+    "select_coworker": "Pilih rekan kerja",
+    "select_image": "Pilih gambar",
+    "select_image_with_name": "Pilih gambar: {name}",
+    "select_language": "Pilih bahasa",
+    "select_role": "Pilih peran",
+    "select_timezone": "Pilih zona waktu",
+    "set_date": "Atur tanggal",
+    "supported_image_formats": "Format file yang didukung: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Alihkan bilah samping",
+    "toggle_workspace_search": "Alihkan pencarian ruang kerja",
+    "upload_image": "Unggah gambar",
+    "upload_progress": "Progres unggahan",
+    "visit_profile": "Kunjungi profil"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} berhasil dihapus",
       "failed": "Terjadi kesalahan saat menghapus {entity}"
-    }
+    },
+    "all": "Semua {entity}"
   },
   "attachment": {
     "error": "File tidak dapat dilampirkan. Coba unggah lagi.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Selamat pagi, {name}",
   "good_afternoon_with_name": "Selamat siang, {name}",
   "good_evening_with_name": "Selamat malam, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL berhasil disalin ke papan klip",
+  "not_found": {
+    "description": "Periksa URL yang Anda masukkan di bilah alamat browser dan coba lagi.",
+    "title": "Itu tidak berhasil"
+  }
 }

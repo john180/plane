@@ -101,7 +101,7 @@ export function StateForm(props: TStateForm) {
               type="text"
               name="name"
               aria-label={t("name")}
-              placeholder="Name"
+              placeholder={t("common.name")}
               value={formData?.name}
               onChange={(e) => handleFormData("name", e.target.value)}
               maxLength={100}
@@ -120,7 +120,7 @@ export function StateForm(props: TStateForm) {
           id="description"
           name="description"
           aria-label={t("description")}
-          placeholder="Describe this state for your members."
+          placeholder={t("project_settings.states.describe_placeholder")}
           value={formData?.description ?? ""}
           onChange={(e) => handleFormData("description", e.target.value)}
           error={errors?.description || undefined}

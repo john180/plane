@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type { BaseSyntheticEvent } from "react";
 import { useForm } from "react-hook-form";
 import type { DefaultValues, UseFormReturn } from "react-hook-form";
@@ -20,7 +21,10 @@ import { useInstance } from "@/hooks/store";
 export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceConfiguration>>(
   providerName: string,
   defaultValues: DefaultValues<T>
-): UseFormReturn<T> & { onSave: (e?: BaseSyntheticEvent) => Promise<void> } {
+): UseFormReturn<T> & {
+  onSave: (e?: BaseSyntheticEvent) => Promise<void>;
+} {
+  const { t } = useTranslation();
   // store hooks
   const { updateInstanceConfigurations } = useInstance();
   // form data
@@ -32,7 +36,7 @@ export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceC
       setToast({
         type: "success",
         title: "Done!",
-        message: `Your ${providerName} authentication is configured. You should test it now.`,
+        message: t("aria_labels.admin.oauth_configured_message", { provider: providerName }),
       });
       const savedValues = Object.fromEntries(
         Object.keys(formData).map((key) => [key, response.find((item) => item.key === key)?.value])

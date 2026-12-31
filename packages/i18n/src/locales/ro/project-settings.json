@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Invită membri",
         "sub_heading": "Invită membri să lucreze la proiectul tău."
-      }
+      },
+      "guest_access": "Acces pentru invitați"
     },
     "states": {
       "heading": "Stări",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Nicio stare disponibilă pentru grupul {groupKey}",
         "description": "Te rog să creezi o stare nouă"
-      }
+      },
+      "delete_title": "Șterge starea",
+      "describe_placeholder": "Descrie această stare pentru membrii tăi."
     },
     "labels": {
       "heading": "Etichete",
@@ -123,7 +126,9 @@
           "label": "Timp",
           "hours": "Ore"
         }
-      }
+      },
+      "delete_system_title": "Șterge sistemul de estimare",
+      "toggle": "Comută estimările"
     },
     "automations": {
       "label": "Automatizări",
@@ -181,7 +186,28 @@
         "description": "Permiteți non-membrilor să partajeze erori, feedback și sugestii; fără a perturba fluxul de lucru.",
         "toggle_title": "Activați recepția",
         "toggle_description": "Permiteți membrilor proiectului să creeze solicitări de recepție în aplicație."
-      }
+      },
+      "toggle": "Comută funcționalitatea proiectului"
+    },
+    "mobile": {
+      "toggle_menu": "Comută meniul de setări"
+    },
+    "publish": {
+      "allow_comments": "Permite comentarii",
+      "allow_reactions": "Permite reacții",
+      "allow_voting": "Permite votarea",
+      "anyone_with_link": "Oricine are linkul poate accesa",
+      "live_on_web": "Acest proiect este acum public pe web",
+      "title": "Publică proiectul"
+    },
+    "sidebar": {
+      "back_to_project": "Înapoi la proiect",
+      "title": "Setările proiectului"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Setările spațiului de lucru"
     }
   }
 }

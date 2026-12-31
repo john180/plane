@@ -1,7 +1,7 @@
 {
   "stickies": {
     "title": "您的 Stickies",
-    "add": "添加 Sticky",
+    "add": "添加便签",
     "search_placeholder": "按标题搜索",
     "delete": "删除 Sticky",
     "delete_confirmation": "您确定要删除此 Sticky 吗？",

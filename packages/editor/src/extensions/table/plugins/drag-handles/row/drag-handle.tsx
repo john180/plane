@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import {
   autoUpdate,
   flip,
@@ -53,6 +54,7 @@ export type RowDragHandleProps = {
 };
 
 export function RowDragHandle(props: RowDragHandleProps) {
+  const { t } = useTranslation();
   const { editor, row } = props;
   // states
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -230,7 +232,7 @@ export function RowDragHandle(props: RowDragHandleProps) {
           {...getReferenceProps()}
           type="button"
           onMouseDown={handleMouseDown}
-          aria-label="Row options"
+          aria-label={t("editor.table.row_options")}
           className={cn(
             "rounded-sm border border-strong-1 bg-layer-1 py-1 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-inset",
             {

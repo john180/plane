@@ -36,16 +36,14 @@
           "suffix": " 작업 항목을 삭제하시겠습니까?",
           "deletes_work_item": "작업 항목이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.",
           "removes_from_intake": "Intake에서는 제거되지만 프로젝트에는 남아 있습니다. 이 작업은 취소할 수 없습니다."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "프로젝트 관리자만 작업 항목을 미루거나 미루기 해제할 수 있습니다",
       "accept_permission": "프로젝트 관리자만 작업 항목을 수락할 수 있습니다",
       "decline_permission": "프로젝트 관리자만 작업 항목을 거절할 수 있습니다",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "수락",
@@ -56,7 +54,8 @@
       "delete": "삭제",
       "open": "작업 항목 열기",
       "mark_as_duplicate": "중복으로 표시",
-      "move": "{value}을(를) 프로젝트 작업 항목으로 이동"
+      "move": "{value}을(를) 프로젝트 작업 항목으로 이동",
+      "add_due_date": "마감일 추가"
     },
     "order_by": {
       "created_at": "생성일",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - 접수",
     "modal": {
       "title": "접수 작업 항목 생성",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: 라벨",
+      "state_with_name": "{name}: 상태"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

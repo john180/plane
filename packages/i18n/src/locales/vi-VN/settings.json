@@ -125,6 +125,20 @@
         "title": "Chưa có mục công việc",
         "description": "Đăng ký mục công việc bạn quan tâm, theo dõi tất cả chúng tại đây."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Nhập tên hiển thị của bạn",
+      "email_placeholder": "Nhập email của bạn",
+      "first_name_placeholder": "Nhập tên của bạn",
+      "last_name_placeholder": "Nhập họ của bạn",
+      "upload_image": "Tải ảnh đại diện lên"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Vui lòng thử lại sau.",
+        "error_title": "Cập nhật thất bại",
+        "success": "Đã cập nhật ngày đầu tuần thành công"
+      }
     }
   }
 }

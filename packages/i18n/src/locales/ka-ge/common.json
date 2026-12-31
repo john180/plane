@@ -335,7 +335,12 @@
     "estimate": "შეფასება",
     "created_at": "შექმნის თარიღი",
     "updated_at": "Updated at",
-    "layout": "განლაგება",
+    "layout": {
+      "gallery": "გალერეის განლაგება",
+      "label": "განლაგება",
+      "list": "სიის განლაგება",
+      "timeline": "დროის ხაზის განლაგება"
+    },
     "filters": "ფილტრები",
     "display": "ჩვენება",
     "load_more": "მეტის ჩატვირთვა",
@@ -384,10 +389,7 @@
     "remove": "ამოღება",
     "archiving": "არქივირება",
     "archive": "არქივირება",
-    "access": {
-      "public": "საჯარო",
-      "private": "პირადი"
-    },
+    "access": "წვდომა",
     "done": "დასრულებული",
     "sub_work_items": "ქვე-სამუშაო ელემენტები",
     "comment": "კომენტარი",
@@ -432,7 +434,28 @@
         "title": "შეცდომა!",
         "message": "რაღაც შეცდომა მოხდა. გთხოვთ, სცადოთ ხელახლა."
       },
-      "required": "ეს ველი სავალდებულოა"
+      "required": "ეს ველი სავალდებულოა",
+      "dev": {
+        "development_mode": "დეველოპმენტის რეჟიმი",
+        "error_data": "შეცდომის მონაცემები",
+        "route_error": "მარშრუტის შეცდომის პასუხი",
+        "runtime_error": "შესრულების შეცდომა",
+        "stack_trace": "სტეკის კვალი",
+        "unknown_error": "უცნობი შეცდომა"
+      },
+      "not_authorized": {
+        "page_description": "თქვენ არ გაქვთ ამ გვერდზე წვდომის უფლება.",
+        "page_title": "უი! თქვენ არ გაქვთ ამ გვერდის ნახვის უფლება",
+        "title": "ავტორიზაცია აკლია!"
+      },
+      "not_found": {
+        "description": "სამწუხაროდ, თქვენს მიერ მოთხოვნილი გვერდი ვერ მოიძებნა. შესაძლოა ის წაშლილია, სახელი შეეცვალა ან დროებით მიუწვდომელია.",
+        "title": "უი! რაღაც არასწორად წარიმართა."
+      },
+      "prod": {
+        "description": "გთხოვთ შეამოწმოთ აპლიკაციის ლოგები დეტალებისთვის. თუ პრობლემა გრძელდება, დაუკავშირდით ადმინისტრატორს. მანამდე სცადეთ გვერდის განახლება.",
+        "title": "როგორც ჩანს, რაღაც არასწორად წარიმართა!"
+      }
     },
     "update_link": "ბმულის განახლება",
     "attach": "მიმაგრება",
@@ -462,9 +485,7 @@
       "label": "ძიება",
       "placeholder": "ჩაწერეთ ძიებისთვის",
       "no_matches_found": "შესაბამისი არ მოიძებნა",
-      "no_matching_results": "შესაბამისი შედეგები არ მოიძებნა",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "შესაბამისი შედეგები არ მოიძებნა"
     },
     "actions": {
       "edit": "რედაქტირება",
@@ -519,7 +540,56 @@
       "priority": "პრიორიტეტი: {value}"
     },
     "locked": "დაბლოკილი",
-    "custom": "Custom"
+    "custom": "მორგებული",
+    "add_item": "{item}-ის დამატება",
+    "all_projects": "ყველა პროექტი",
+    "completion_percentage": "შესრულების პროცენტი",
+    "copy_link": "ბმულის კოპირება",
+    "download_config": "კონფიგურაციის ჩამოტვირთვა",
+    "enter_months": "შეიყვანეთ თვეების რაოდენობა",
+    "favorite": "რჩეული",
+    "favorites": "რჩეულები",
+    "get_started": "დაწყება",
+    "go_to_home": "მთავარ გვერდზე გადასვლა",
+    "gpt": {
+      "no_response": "პასუხის გენერირება ვერ მოხერხდა. შესაძლოა შინაარსი ან დავალების ინფორმაცია არასაკმარისი იყოს. გთხოვთ სცადოთ თავიდან.",
+      "third_party_consent": "ამ ფუნქციის გამოყენებით თქვენ თანხმდებით შეტყობინების მესამე მხარის სერვისთან გაზიარებას.",
+      "use_response": "ამ პასუხის გამოყენება"
+    },
+    "import_config": "კონფიგურაციის იმპორტი",
+    "label_with_name": "ჭდე: {name}",
+    "labels_with_names": "ჭდეები: {names}",
+    "lead": "ხელმძღვანელი",
+    "loading_more_rows": "მეტი სტრიქონის ჩატვირთვა",
+    "loading_options": "პარამეტრების ჩატვირთვა",
+    "my_projects": "ჩემი პროექტები",
+    "no_images_found": "სურათები ვერ მოიძებნა.",
+    "open_in_new_tab": "ახალ ჩანართში გახსნა",
+    "reload": "ხელახლა ჩატვირთვა",
+    "reload_page": "გვერდის განახლება",
+    "roles": "როლები",
+    "search_cycles": "ციკლების ძებნა...",
+    "search_estimates": "შეფასებების ძებნა...",
+    "search_for_projects": "პროექტების ძებნა",
+    "search_labels": "ჭდეების ძებნა...",
+    "search_modules": "მოდულების ძებნა...",
+    "search_projects": "პროექტების ძებნა...",
+    "search_states": "სტატუსების ძებნა...",
+    "select_all_in_group": "ჯგუფში ყველას მონიშვნა",
+    "select_cover_image": "გარეკანის სურათის {index} არჩევა",
+    "select_coworker": "კოლეგის არჩევა",
+    "select_image": "სურათის არჩევა",
+    "select_image_with_name": "სურათის არჩევა: {name}",
+    "select_language": "აირჩიეთ ენა",
+    "select_role": "როლის არჩევა",
+    "select_timezone": "აირჩიეთ დროის სარტყელი",
+    "set_date": "თარიღის დაყენება",
+    "supported_image_formats": "მხარდაჭერილი ფაილის ფორმატები: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "გვერდითი პანელის გადართვა",
+    "toggle_workspace_search": "სამუშაო სივრცის ძიების გადართვა",
+    "upload_image": "სურათის ატვირთვა",
+    "upload_progress": "ატვირთვის პროგრესი",
+    "visit_profile": "პროფილის ნახვა"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} წარმატებით ამოიღეს",
       "failed": "{entity}-ის ამოღების შეცდომა"
-    }
+    },
+    "all": "ყველა {entity}"
   },
   "attachment": {
     "error": "ფაილის მიმაგრება ვერ მოხერხდა. სცადეთ ხელახლა ატვირთვა.",
@@ -681,10 +752,15 @@
     }
   },
   "untitled": "უსათაურო",
-  "created_date": "Created date",
-  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
-  "good_morning_with_name": "Good morning, {name}",
-  "good_afternoon_with_name": "Good afternoon, {name}",
-  "good_evening_with_name": "Good evening, {name}",
-  "clear_filters": "Clear filters"
+  "created_date": "შექმნის თარიღი",
+  "deactivate_your_account_self_managed_description": "დეაქტივაციის შემდეგ სამუშაო ელემენტები აღარ დაგენიშნებათ. ანგარიშის ხელახლა გასააქტიურებლად დაგჭირდებათ სამუშაო სივრცეში მოწვევა ამ ელფოსტის მისამართზე.",
+  "good_morning_with_name": "დილა მშვიდობისა, {name}",
+  "good_afternoon_with_name": "შუადღე მშვიდობისა, {name}",
+  "good_evening_with_name": "საღამო მშვიდობისა, {name}",
+  "clear_filters": "ფილტრების გასუფთავება",
+  "copied_to_clipboard_description": "URL წარმატებით დაკოპირდა ბუფერში",
+  "not_found": {
+    "description": "შეამოწმეთ ბრაუზერის მისამართის ველში შეყვანილი URL და სცადეთ თავიდან.",
+    "title": "ეს არ გამოვიდა"
+  }
 }

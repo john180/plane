@@ -5,9 +5,11 @@
  */
 
 // components
+import { useTranslation } from "@plane/i18n";
 import { Loader } from "@plane/blocks/skeleton";
 
 export function ProjectDetailsFormLoader() {
+  const { t } = useTranslation();
   return (
     <>
       <div className="relative mt-6 h-44 w-full">
@@ -31,7 +33,7 @@ export function ProjectDetailsFormLoader() {
       </div>
       <div className="my-8 flex flex-col gap-8">
         <div className="flex flex-col gap-1">
-          <h4 className="text-body-xs-regular">Project name</h4>
+          <h4 className="text-body-xs-regular">{t("project_name")}</h4>
           <Loader>
             <Loader.Item height="46px" width="100%" />
           </Loader>

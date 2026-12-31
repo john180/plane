@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Mise en forme"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Glissez-déposez pour télécharger des fichiers externes"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Ajouter à la ligne suivante",
+      "answering": "L'IA répond...",
+      "regenerate_response": "Régénérer la réponse"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Fichier trop volumineux.",
-        "description": "La taille maximale par fichier est de {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Type de fichier non pris en charge.",
-        "description": "Voir les formats pris en charge"
-      },
-      "default": {
-        "title": "Échec du téléchargement.",
-        "description": "Quelque chose s'est mal passé. Veuillez réessayer."
-      }
+    "alignment": {
+      "center": "Centrer",
+      "left": "Aligner à gauche",
+      "right": "Aligner à droite",
+      "text": "Alignement du texte"
     },
-    "aria": {
-      "click_to_upload": "Cliquez pour télécharger la pièce jointe"
+    "code": {
+      "copied": "Code copié",
+      "copy": "Copier le code"
+    },
+    "color": {
+      "background_color": "Couleur d'arrière-plan",
+      "background_color_option": "Couleur d'arrière-plan {color}",
+      "background_colors": "Couleurs d'arrière-plan",
+      "clear_background_color": "Effacer la couleur d'arrière-plan",
+      "clear_text_color": "Effacer la couleur du texte",
+      "label": "Couleur",
+      "text_color_option": "Couleur de texte {color}",
+      "text_colors": "Couleurs de texte"
+    },
+    "image": {
+      "align": "Aligner l'image",
+      "align_option": "Aligner l'image : {alignment}",
+      "alignment": "Alignement de l'image",
+      "choose": "Choisir une image",
+      "controls": "Contrôles de l'image",
+      "preview": "Aperçu",
+      "viewer_controls": "Contrôles de la visionneuse d'images",
+      "zoom": "Zoom de l'image"
+    },
+    "link": {
+      "apply": "Appliquer le lien",
+      "edit": "Modifier le lien",
+      "remove": "Supprimer le lien",
+      "url": "URL du lien"
+    },
+    "table": {
+      "column_options": "Options de colonne",
+      "row_options": "Options de ligne"
+    },
+    "toolbar": {
+      "formatting": "Barre de mise en forme",
+      "text_formatting": "Mise en forme du texte"
     }
   }
 }

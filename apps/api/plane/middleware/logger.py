@@ -3,8 +3,8 @@
 # See the LICENSE file for details.
 
 # Python imports
+from functools import lru_cache
 import hashlib
-import hmac
 import logging
 import time
 
@@ -26,6 +26,18 @@ api_logger = logging.getLogger("plane.api.request")
 # Longest request or response body, in characters, kept in an API activity log
 MAX_LOGGED_BODY_LENGTH = 10 * 1024
 TRUNCATION_MARKER = "... [truncated]"
+TOKEN_IDENTIFIER_ITERATIONS = 100_000
+
+
+@lru_cache(maxsize=1024)
+def _derive_token_identifier(raw_token: str, secret_key: str) -> str:
+    """Derive a stable, non-reversible correlation identifier for an API token."""
+    return hashlib.pbkdf2_hmac(
+        "sha256",
+        raw_token.encode(),
+        secret_key.encode(),
+        TOKEN_IDENTIFIER_ITERATIONS,
+    ).hex()
 
 
 class RequestLoggerMiddleware:
@@ -157,13 +169,12 @@ class APITokenLogMiddleware:
 
         try:
             log_data = {
-                # Tokenize the (high-entropy) API key into a stable, non-reversible
-                # identifier so logs can be correlated to a token without ever
-                # persisting the raw key. A keyed HMAC is used rather than a bare
-                # hash so the digest cannot be precomputed from a known key value.
-                "token_identifier": hmac.new(
-                    settings.SECRET_KEY.encode(), api_key.encode(), hashlib.sha256
-                ).hexdigest(),
+                # Tokenize the API key into a stable, non-reversible identifier
+                # so logs can be correlated to a token without ever persisting
+                # the raw key. PBKDF2-HMAC-SHA256 keyed by SECRET_KEY satisfies
+                # strong credential hashing requirements while lru_cache avoids
+                # repeating the KDF on hot requests.
+                "token_identifier": _derive_token_identifier(api_key, settings.SECRET_KEY),
                 "path": request.path,
                 "method": request.method,
                 "query_params": request.META.get("QUERY_STRING", ""),

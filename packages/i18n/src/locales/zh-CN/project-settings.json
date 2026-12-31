@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "邀请成员",
         "sub_heading": "邀请成员参与您的项目。"
-      }
+      },
+      "guest_access": "访客权限"
     },
     "states": {
       "heading": "状态",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "{groupKey} 组中没有状态",
         "description": "请创建一个新状态"
-      }
+      },
+      "describe_placeholder": "向成员描述此状态。",
+      "delete_title": "删除状态"
     },
     "labels": {
       "heading": "标签",
@@ -123,7 +126,9 @@
           "label": "时间",
           "hours": "小时"
         }
-      }
+      },
+      "delete_system_title": "删除估算体系",
+      "toggle": "切换估算功能"
     },
     "automations": {
       "label": "自动化",
@@ -181,7 +186,28 @@
         "description": "让非成员分享错误、反馈和建议；而不会中断您的工作流程。",
         "toggle_title": "启用接收",
         "toggle_description": "允许项目成员在应用中创建接收请求。"
-      }
+      },
+      "toggle": "切换项目功能"
+    },
+    "sidebar": {
+      "back_to_project": "返回项目",
+      "title": "项目设置"
+    },
+    "publish": {
+      "title": "发布项目",
+      "live_on_web": "此项目现已在网页上发布",
+      "allow_comments": "允许评论",
+      "allow_reactions": "允许表情回应",
+      "allow_voting": "允许投票",
+      "anyone_with_link": "任何持有链接的人都可以访问"
+    },
+    "mobile": {
+      "toggle_menu": "切换设置菜单"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "工作区设置"
     }
   }
 }

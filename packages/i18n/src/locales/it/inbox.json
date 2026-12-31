@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "L'elemento di lavoro verrà eliminato definitivamente. Questa azione non può essere annullata.",
           "removes_from_intake": "Verrà rimosso da Intake ma resterà nel progetto. Questa azione non può essere annullata."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Solo gli amministratori del progetto possono snoozare/non snoozare gli elementi di lavoro",
       "accept_permission": "Solo gli amministratori del progetto possono accettare gli elementi di lavoro",
       "decline_permission": "Solo gli amministratori del progetto possono rifiutare gli elementi di lavoro",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Accetta",
@@ -56,7 +54,8 @@
       "delete": "Elimina",
       "open": "Apri elemento di lavoro",
       "mark_as_duplicate": "Segna come duplicato",
-      "move": "Sposta {value} negli elementi di lavoro del progetto"
+      "move": "Sposta {value} negli elementi di lavoro del progetto",
+      "add_due_date": "Aggiungi data di scadenza"
     },
     "order_by": {
       "created_at": "Creato il",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Accoglienza",
     "modal": {
       "title": "Crea elemento di lavoro per l'accoglienza",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etichetta",
+      "state_with_name": "{name}: Stato"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

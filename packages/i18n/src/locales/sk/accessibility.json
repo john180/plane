@@ -47,6 +47,31 @@
       "previous_page": "Prejsť na predchádzajúcu stránku",
       "next_page": "Prejsť na ďalšiu stránku",
       "go_to_page": "Prejsť na stránku {page}"
+    },
+    "admin": {
+      "account_menu": "Ponuka účtu",
+      "admin_user": "Správca",
+      "allow_signup_without_invite": "Povoliť registráciu komukoľvek aj bez pozvánky",
+      "enable_email_code_login": "Povoliť prihlásenie kódmi z e-mailu",
+      "enable_password_login": "Povoliť prihlásenie heslom",
+      "enable_provider": "Povoliť {provider}",
+      "enable_provider_auth": "Povoliť overovanie {provider}",
+      "enable_smtp_email": "Povoliť SMTP e-mail",
+      "instance_admin": "Správca inštancie",
+      "instance_admin_menu": "Ponuka správcu inštancie",
+      "instance_settings": "Nastavenia inštancie",
+      "oauth_configured_message": "Overovanie {provider} je nakonfigurované. Mali by ste ho teraz otestovať.",
+      "plane_provided_details": "Údaje poskytnuté Plane pre {provider}",
+      "prevent_workspace_creation": "Zabrániť ostatným vo vytváraní pracovných priestorov",
+      "provider_provided_details": "Údaje poskytnuté {provider} pre Plane",
+      "receiver_email": "E-mail príjemcu",
+      "redirect_to_plane": "Presmerovať do Plane",
+      "select_email_security": "Vybrať zabezpečenie e-mailu"
+    },
+    "theme": {
+      "switch_to_dark": "Prepnúť na tmavý motív",
+      "switch_to_light": "Prepnúť na svetlý motív",
+      "switch_to_mode": "Prepnúť do režimu {mode}"
     }
   }
 }

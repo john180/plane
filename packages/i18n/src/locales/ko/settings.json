@@ -125,6 +125,20 @@
         "title": "작업 항목 없음",
         "description": "관심 있는 작업 항목을 구독하고 여기에서 모두 추적하세요."
       }
+    },
+    "general": {
+      "display_name_placeholder": "표시 이름을 입력하세요",
+      "email_placeholder": "이메일을 입력하세요",
+      "first_name_placeholder": "이름을 입력하세요",
+      "last_name_placeholder": "성을 입력하세요",
+      "upload_image": "프로필 이미지 업로드"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "나중에 다시 시도하세요.",
+        "error_title": "업데이트 실패",
+        "success": "주의 시작 요일이 성공적으로 업데이트되었습니다"
+      }
     }
   }
 }

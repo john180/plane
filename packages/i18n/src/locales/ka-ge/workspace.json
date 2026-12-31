@@ -142,13 +142,13 @@
     "detail": {
       "empty_state": {
         "not_found": {
-          "title": "View does not exist",
-          "description": "The view you are looking for does not exist or you don't have permission to view it.",
-          "primary_button": "Go to All work items"
+          "title": "ხედი არ არსებობს",
+          "description": "თქვენს მიერ მოძებნილი ხედი არ არსებობს ან მისი ნახვის უფლება არ გაქვთ.",
+          "primary_button": "გადასვლა ყველა სამუშაო ელემენტზე"
         }
       }
     },
-    "page_label": "{workspace} - All views"
+    "page_label": "{workspace} - ყველა ხედი"
   },
   "workspace_draft_issues": {
     "draft_an_issue": "სამუშაო ელემენტის მონახაზი",
@@ -174,99 +174,104 @@
   },
   "onboarding": {
     "common": {
-      "skip": "Skip"
+      "skip": "გამოტოვება"
     },
     "profile": {
-      "title": "Create your profile.",
-      "description": "This is how you will appear in Plane.",
-      "upload_image": "Upload image",
-      "change_image": "Change image",
+      "title": "შექმენით თქვენი პროფილი.",
+      "description": "ასე გამოჩნდებით Plane-ში.",
+      "upload_image": "სურათის ატვირთვა",
+      "change_image": "სურათის შეცვლა",
       "name": {
-        "label": "Name",
-        "placeholder": "Enter your full name",
+        "placeholder": "შეიყვანეთ თქვენი სრული სახელი",
         "errors": {
-          "required": "Name is required",
-          "max_length": "Name must be within 50 characters."
+          "required": "სახელი სავალდებულოა",
+          "max_length": "სახელი არ უნდა აღემატებოდეს 50 სიმბოლოს."
         }
       },
-      "passwords_match": "✓ Passwords match",
-      "marketing_consent": "I agree to Plane marketing communications",
+      "passwords_match": "✓ პაროლები ემთხვევა",
+      "marketing_consent": "ვეთანხმები Plane-ის მარკეტინგულ შეტყობინებებს",
       "toast": {
         "success": {
-          "message": "Profile setup completed!"
+          "message": "პროფილის დაყენება დასრულდა!"
         },
         "error": {
-          "message": "Profile setup failed. Please try again!"
+          "message": "პროფილის დაყენება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან!"
         }
-      }
+      },
+      "new_password_placeholder": "ახალი პაროლი..."
     },
     "role": {
-      "title": "What's your role?",
-      "description": "Let's set up Plane for how you work.",
-      "select_one": "Select one",
+      "title": "რა არის თქვენი როლი?",
+      "description": "მოდით მოვარგოთ Plane თქვენი მუშაობის სტილს.",
+      "select_one": "აირჩიეთ ერთი",
       "options": {
-        "product_manager": "Product Manager",
-        "engineering_manager": "Engineering Manager",
-        "designer": "Designer",
-        "developer": "Developer",
-        "founder_executive": "Founder/Executive",
-        "operations_manager": "Operations Manager",
-        "others": "Others"
+        "product_manager": "პროდუქტის მენეჯერი",
+        "engineering_manager": "ინჟინერიის მენეჯერი",
+        "designer": "დიზაინერი",
+        "developer": "დეველოპერი",
+        "founder_executive": "დამფუძნებელი / ხელმძღვანელი",
+        "operations_manager": "ოპერაციების მენეჯერი",
+        "others": "სხვა"
       }
     },
     "use_case": {
-      "title": "What brings you to Plane?",
-      "description": "Tell us your goals and team size.",
-      "select_one_or_more": "Select one or more",
+      "title": "რა მიზნით იყენებთ Plane-ს?",
+      "description": "გვითხარით თქვენი მიზნები და გუნდის ზომა.",
+      "select_one_or_more": "აირჩიეთ ერთი ან მეტი",
       "errors": {
-        "required": "Please select at least one option"
-      },
-      "options": {
-        "plan_product_roadmaps": "Plan and track product roadmaps",
-        "manage_engineering_sprints": "Manage engineering sprints",
-        "coordinate_cross_functional_projects": "Coordinate cross-functional projects",
-        "replace_current_tool": "Replace our current tool",
-        "just_exploring": "Just exploring"
+        "required": "გთხოვთ აირჩიოთ მინიმუმ ერთი ვარიანტი"
       }
     },
     "workspace": {
-      "description": "All your work — unified.",
-      "name_placeholder": "Enter workspace name",
-      "organization_size": {
-        "just_myself": "Just myself"
-      },
-      "join_existing": "Join existing workspace",
-      "create_new": "Create new workspace",
-      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
+      "description": "თქვენი ყველა სამუშაო — ერთ სივრცეში.",
+      "name_placeholder": "შეიყვანეთ სამუშაო სივრცის სახელი",
+      "join_existing": "არსებულ სამუშაო სივრცეში გაწევრიანება",
+      "create_new": "ახალი სამუშაო სივრცის შექმნა",
+      "creation_restricted": "როგორც ჩანს, სამუშაო სივრცეში მოწვევა არ გაქვთ, ხოლო ინსტანციის ადმინისტრატორმა ახალი სამუშაო სივრცეების შექმნა შეზღუდა. გთხოვთ სთხოვოთ სამუშაო სივრცის მფლობელს ან ადმინისტრატორს მოგიწვიოთ და შემდეგ დაბრუნდეთ ამ გვერდზე შესაერთებლად.",
       "join_invites": {
-        "title": "Join invites or create a workspace",
-        "empty": "No invitations found"
+        "title": "მიიღეთ მოწვევა ან შექმენით სამუშაო სივრცე",
+        "empty": "მოწვევები ვერ მოიძებნა"
       }
     },
     "team": {
-      "title": "Invite your teammates",
-      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
-      "role": "Role",
-      "add_another": "Add another",
-      "invalid_email": "That doesn't look like an email address.",
-      "do_it_later": "I’ll do it later",
+      "title": "მოიწვიეთ თქვენი გუნდელები",
+      "description": "Plane-ში მუშაობა საუკეთესოდ გუნდთან ერთად გამოდის. მოიწვიეთ ისინი ახლავე Plane-ის სრული პოტენციალის გამოსაყენებლად.",
+      "add_another": "კიდევ ერთის დამატება",
+      "invalid_email": "ეს არ ჰგავს ელფოსტის მისამართს.",
+      "do_it_later": "ამას მოგვიანებით გავაკეთებ",
       "toast": {
         "success": {
-          "message": "Invitations sent successfully."
+          "message": "მოწვევები წარმატებით გაიგზავნა."
         }
       }
+    },
+    "invitations": {
+      "create_own_workspace": "შექმენით საკუთარი სამუშაო სივრცე",
+      "select_label": "აირჩიეთ სამუშაო სივრცის მოწვევა",
+      "title": "თქვენ მოწვეული ხართ!"
+    },
+    "switch_account": {
+      "title": "ანგარიშის შეცვლა",
+      "wrong_email": "არასწორი ელფოსტის მისამართი?"
     }
   },
   "workspace_invitation": {
-    "not_found": "Invitation not found",
-    "invited_title": "You have been invited to {workspace}",
-    "already_member_title": "You are already a member of {workspace}",
-    "inactive_title": "This invitation link is not active anymore.",
-    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
-    "accept": "Accept",
-    "ignore": "Ignore",
-    "continue_to_home": "Continue to home",
-    "start_empty_project": "Or start from an empty project",
-    "sign_in_to_continue": "Sign in to continue"
+    "not_found": "მოწვევა ვერ მოიძებნა",
+    "invited_title": "თქვენ მოწვეული ხართ {workspace}-ში",
+    "already_member_title": "თქვენ უკვე ხართ {workspace}-ის წევრი",
+    "inactive_title": "ეს მოწვევის ბმული აღარ არის აქტიური.",
+    "description": "თქვენი სამუშაო სივრცეა ადგილი, სადაც ქმნით პროექტებს, თანამშრომლობთ სამუშაო ელემენტებზე და აორგანიზებთ სხვადასხვა სამუშაო ნაკადს თქვენს Plane ანგარიშში.",
+    "accept": "მიღება",
+    "ignore": "იგნორირება",
+    "continue_to_home": "მთავარ გვერდზე გაგრძელება",
+    "start_empty_project": "ან დაიწყეთ ცარიელი პროექტით",
+    "sign_in_to_continue": "გასაგრძელებლად შედით სისტემაში"
+  },
+  "workspace": {
+    "check_pending_invites": "მოლოდინში მყოფი მოწვევების ნახვა",
+    "not_found": {
+      "description": "ამ URL-ით სამუშაო სივრცე ვერ მოიძებნა. შესაძლოა ის არ არსებობს ან მისი ნახვის უფლება არ გაქვთ.",
+      "title": "სამუშაო სივრცე ვერ მოიძებნა"
+    }
   }
 }

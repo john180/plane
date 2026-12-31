@@ -153,5 +153,27 @@
         "not_used_yet": "Inte använd ännu"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "Lägg till token",
+      "title": "Inga API-tokens"
+    },
+    "modal": {
+      "copy_secret_key": "Kopiera hemlig nyckel",
+      "set_expiration_date": "Ange utgångsdatum"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "Lägg till webhook",
+      "title": "Inga webhooks"
+    },
+    "form": {
+      "danger_zone": "Riskzon",
+      "delete_button": "Ta bort webhook",
+      "delete_warning": "När en webhook har tagits bort kan den inte återställas. Framtida händelser kommer inte längre att skickas till den här webhooken.",
+      "enable": "Aktivera webhook"
+    }
   }
 }

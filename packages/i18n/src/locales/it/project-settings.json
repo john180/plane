@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Invita membri",
         "sub_heading": "Invita membri a lavorare sul tuo progetto."
-      }
+      },
+      "guest_access": "Accesso ospiti"
     },
     "states": {
       "heading": "Stati",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Nessuno stato disponibile per il gruppo {groupKey}",
         "description": "Crea un nuovo stato"
-      }
+      },
+      "delete_title": "Elimina stato",
+      "describe_placeholder": "Descrivi questo stato per i tuoi membri."
     },
     "labels": {
       "heading": "Etichette",
@@ -123,7 +126,9 @@
           "label": "Tempo",
           "hours": "Ore"
         }
-      }
+      },
+      "delete_system_title": "Elimina sistema di stima",
+      "toggle": "Attiva/disattiva stime"
     },
     "automations": {
       "label": "Automatizzazioni",
@@ -181,7 +186,28 @@
         "description": "Consenti ai non membri di condividere bug, feedback e suggerimenti; senza interrompere il tuo flusso di lavoro.",
         "toggle_title": "Abilita ricezione",
         "toggle_description": "Consenti ai membri del progetto di creare richieste di ricezione nell'app."
-      }
+      },
+      "toggle": "Attiva/disattiva funzionalità del progetto"
+    },
+    "mobile": {
+      "toggle_menu": "Attiva/disattiva menu impostazioni"
+    },
+    "publish": {
+      "allow_comments": "Consenti commenti",
+      "allow_reactions": "Consenti reazioni",
+      "allow_voting": "Consenti votazioni",
+      "anyone_with_link": "Chiunque abbia il link può accedere",
+      "live_on_web": "Questo progetto è ora pubblico sul web",
+      "title": "Pubblica progetto"
+    },
+    "sidebar": {
+      "back_to_project": "Torna al progetto",
+      "title": "Impostazioni del progetto"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Impostazioni dello spazio di lavoro"
     }
   }
 }

@@ -7,6 +7,7 @@
 import { Link } from "react-router";
 // helpers
 import { SUPPORT_EMAIL, WEB_BASE_URL } from "@plane/constants";
+import type { TTranslationKeys } from "@plane/i18n";
 import { useTranslation } from "@plane/i18n";
 
 export enum EPageTypes {
@@ -112,7 +113,11 @@ function PasswordSignInLimitedMessage() {
 }
 
 const errorCodeMessages: {
-  [key in EAuthenticationErrorCodes]: { title: string; message: (email?: string) => React.ReactNode };
+  [key in EAuthenticationErrorCodes]: {
+    title?: string;
+    titleKey?: TTranslationKeys;
+    message: (email?: string) => React.ReactNode;
+  };
 } = {
   // global
   [EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED]: {
@@ -365,12 +370,16 @@ const errorCodeMessages: {
     ),
   },
   [EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED]: {
-    title: `Too many attempts`,
+    titleKey: "auth.common.errors.too_many_attempts",
     message: () => `Rate limit exceeded. Please try again later.`,
   },
 };
 
-export const authErrorHandler = (errorCode: EAuthenticationErrorCodes, email?: string): TAuthErrorInfo | undefined => {
+export const authErrorHandler = (
+  errorCode: EAuthenticationErrorCodes,
+  email?: string,
+  t?: (key: TTranslationKeys) => string
+): TAuthErrorInfo | undefined => {
   const bannerAlertErrorCodes = [
     EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED,
     EAuthenticationErrorCodes.INVALID_EMAIL,
@@ -422,13 +431,15 @@ export const authErrorHandler = (errorCode: EAuthenticationErrorCodes, email?: s
     EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED,
   ];
 
-  if (bannerAlertErrorCodes.includes(errorCode))
+  if (bannerAlertErrorCodes.includes(errorCode)) {
+    const entry = errorCodeMessages[errorCode];
     return {
       type: EErrorAlertType.BANNER_ALERT,
       code: errorCode,
-      title: errorCodeMessages[errorCode]?.title || "Error",
-      message: errorCodeMessages[errorCode]?.message(email) || "Something went wrong. Please try again.",
+      title: (entry?.titleKey && t ? t(entry.titleKey) : entry?.title) || "Error",
+      message: entry?.message(email) || "Something went wrong. Please try again.",
     };
+  }
 
   return undefined;
 };

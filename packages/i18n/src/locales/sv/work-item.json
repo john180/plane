@@ -14,7 +14,8 @@
       "press_enter": "Tryck på 'Enter' för att lägga till en till arbetsuppgift",
       "label": "Lägg till arbetsuppgift",
       "cycle": {
-        "failed": "Det gick inte att lägga till arbetsuppgiften i cykeln. Försök igen."
+        "failed": "Det gick inte att lägga till arbetsuppgiften i cykeln. Försök igen.",
+        "success": "{count, plural, one {Arbetsobjekt} other {Arbetsobjekt}} har lagts till i cykeln."
       },
       "assignee": "Lägg till tilldelade",
       "parent": "Lägg till överordnad arbetsuppgift",
@@ -23,8 +24,8 @@
       "link": "Lägg till länk",
       "existing": "Lägg till befintlig arbetsuppgift",
       "module": {
-        "success": "{count, plural, one {Work item} other {Work items}} added to the module successfully.",
-        "failed": "Selected work items could not be added to the module. Please try again."
+        "success": "{count, plural, one {Arbetsobjekt} other {Arbetsobjekt}} har lagts till i modulen.",
+        "failed": "Valda arbetsobjekt kunde inte läggas till i modulen. Försök igen."
       }
     },
     "remove": {
@@ -47,7 +48,7 @@
     "adding": "Lägger till arbetsuppgift",
     "create": {
       "success": "Arbetsuppgiften har skapats",
-      "label": "Create work item"
+      "label": "Skapa arbetsobjekt"
     },
     "priority": {
       "urgent": "Brådskande",
@@ -67,19 +68,20 @@
       "extra": {
         "show_sub_issues": "Visa underuppgifter",
         "show_empty_groups": "Visa tomma grupper"
-      }
+      },
+      "sub_group_by": "Undergruppera efter"
     },
     "layouts": {
       "ordered_by_label": "Den här layouten är sorterad efter",
       "list": "Lista",
       "kanban": "Tavla",
       "calendar": {
-        "action_failed": "Failed to perform this action",
-        "due_before_start": "Due date cannot be before the start date of the work item."
+        "action_failed": "Kunde inte utföra åtgärden",
+        "due_before_start": "Förfallodatum kan inte vara före arbetsobjektets startdatum."
       },
       "spreadsheet": "Tabell",
       "gantt": {
-        "update_dates_error": "Error while updating work item dates. Please try again later."
+        "update_dates_error": "Fel vid uppdatering av arbetsobjektets datum. Försök igen senare."
       },
       "title": {
         "list": "Listlayout",
@@ -89,10 +91,10 @@
         "gantt": "Tidslinjelayout"
       },
       "move": {
-        "cannot_move_title": "Cannot move work item",
-        "not_allowed": "You are not allowed to move this work item",
-        "grouping_disabled": "Drag and drop is disabled for the current grouping",
-        "completed_cycle": "Work item cannot be moved to completed cycles"
+        "cannot_move_title": "Kan inte flytta arbetsobjekt",
+        "not_allowed": "Du har inte behörighet att flytta det här arbetsobjektet",
+        "grouping_disabled": "Dra och släpp är inaktiverat för den aktuella grupperingen",
+        "completed_cycle": "Arbetsobjekt kan inte flyttas till avslutade cykler"
       }
     },
     "comments": {
@@ -121,7 +123,7 @@
         "error": "Det gick inte att kopiera kommentarslänken. Försök igen senare."
       },
       "duplicate": {
-        "error": "Asset duplication failed. Please try again later."
+        "error": "Kunde inte duplicera tillgången. Försök igen senare."
       }
     },
     "empty_state": {
@@ -139,7 +141,7 @@
     },
     "sibling": {
       "label": "Syskonuppgifter",
-      "empty": "No sibling work items"
+      "empty": "Inga syskonarbetsobjekt"
     },
     "archive": {
       "description": "Endast slutförda eller avbrutna arbetsuppgifter kan arkiveras",
@@ -172,7 +174,8 @@
       "relates_to": "Relaterad till",
       "duplicate": "Dubblett av",
       "blocked_by": "Blockerad av",
-      "blocking": "Blockerar"
+      "blocking": "Blockerar",
+      "select_at_least_one": "Välj minst ett arbetsobjekt."
     },
     "copy_link": "Kopiera länk till arbetsuppgift",
     "delete": {
@@ -202,7 +205,7 @@
       "add_selected": "Lägg till valda arbetsuppgifter",
       "select_all": "Markera alla",
       "deselect_all": "Avmarkera alla",
-      "current_project_only": "Only work items within the current project can be selected."
+      "current_project_only": "Endast arbetsobjekt inom det aktuella projektet kan väljas."
     },
     "open_in_full_screen": "Öppna arbetsuppgift i helskärm",
     "vote": {
@@ -217,82 +220,92 @@
       "no_downvotes": "Inga nedröster ännu"
     },
     "layout": {
-      "link_copied_to_clipboard": "{entity} link copied to clipboard."
+      "link_copied_to_clipboard": "Länk till {entity} kopierad till urklipp."
     },
     "attachment": {
       "toasts": {
         "upload": {
-          "loading": "Uploading attachment...",
-          "success_title": "Attachment uploaded",
-          "success_message": "The attachment has been successfully uploaded",
-          "error_title": "Attachment not uploaded",
-          "error_message": "The attachment could not be uploaded"
+          "loading": "Laddar upp bilaga...",
+          "success_title": "Bilaga uppladdad",
+          "success_message": "Bilagan har laddats upp",
+          "error_title": "Bilagan laddades inte upp",
+          "error_message": "Bilagan kunde inte laddas upp"
         },
         "remove": {
-          "success_title": "Attachment removed",
-          "success_message": "The attachment has been successfully removed",
-          "error_title": "Attachment not removed",
-          "error_message": "The attachment could not be removed"
+          "success_title": "Bilaga borttagen",
+          "success_message": "Bilagan har tagits bort",
+          "error_title": "Bilagan togs inte bort",
+          "error_message": "Bilagan kunde inte tas bort"
         },
         "attach": {
-          "error_message": "File could not be attached. Try uploading again.",
-          "single_file_only": "Only one file can be uploaded at a time.",
-          "size_limit": "File must be {size}MB or less in size."
+          "error_message": "Filen kunde inte bifogas. Försök ladda upp igen.",
+          "single_file_only": "Endast en fil kan laddas upp åt gången.",
+          "size_limit": "Filen får vara högst {size}MB stor."
         }
       }
     },
     "identifier": {
-      "copy_tooltip": "Click to copy",
-      "copy_success": "Work item ID copied to clipboard"
-    },
-    "peek": {
-      "close_tooltip": "Close the peek view"
+      "copy_tooltip": "Klicka för att kopiera",
+      "copy_success": "Arbetsobjektets ID kopierat till urklipp"
     },
     "links": {
-      "label": "Links",
+      "label": "Länkar",
       "toasts": {
         "create": {
-          "success_title": "Link created",
-          "success_message": "The link has been successfully created",
-          "error_title": "Link not created",
-          "error_message": "The link could not be created"
+          "success_title": "Länk skapad",
+          "success_message": "Länken har skapats",
+          "error_title": "Länk inte skapad",
+          "error_message": "Länken kunde inte skapas"
         },
         "update": {
-          "success_title": "Link updated",
-          "success_message": "The link has been successfully updated",
-          "error_title": "Link not updated",
-          "error_message": "The link could not be updated"
+          "success_title": "Länk uppdaterad",
+          "success_message": "Länken har uppdaterats",
+          "error_title": "Länk inte uppdaterad",
+          "error_message": "Länken kunde inte uppdateras"
         },
         "remove": {
-          "success_title": "Link removed",
-          "success_message": "The link has been successfully removed",
-          "error_title": "Link not removed",
-          "error_message": "The link could not be removed"
+          "success_title": "Länk borttagen",
+          "success_message": "Länken har tagits bort",
+          "error_title": "Länk inte borttagen",
+          "error_message": "Länken kunde inte tas bort"
         }
       }
     },
     "reactions": {
       "create": {
-        "success": "Reaction created successfully",
-        "failed": "Reaction creation failed"
+        "success": "Reaktion tillagd",
+        "failed": "Kunde inte lägga till reaktion"
       },
       "remove": {
-        "success": "Reaction removed successfully",
-        "failed": "Reaction remove failed"
+        "success": "Reaktion borttagen",
+        "failed": "Kunde inte ta bort reaktion"
       }
     },
     "modal": {
-      "editor_processing": "Editor is still processing changes. Please wait before proceeding.",
-      "move_to_project_failed": "Failed to move work item to project. Please try again."
+      "editor_processing": "Redigeraren bearbetar fortfarande ändringar. Vänta innan du fortsätter.",
+      "move_to_project_failed": "Kunde inte flytta arbetsobjektet till projektet. Försök igen."
     },
     "description": {
       "generate": {
-        "empty_title": "Work item title isn't informative enough to generate the description. Please try with a different title.",
-        "rate_limit": "You have reached the maximum number of requests of 50 requests per month per user."
+        "empty_title": "Arbetsobjektets titel är inte tillräckligt informativ för att generera en beskrivning. Försök med en annan titel.",
+        "rate_limit": "Du har nått maxgränsen på 50 förfrågningar per månad och användare."
       }
     },
     "activity": {
-      "deleted_work_item": "This work item has been deleted"
+      "deleted_work_item": "Det här arbetsobjektet har tagits bort"
+    },
+    "bulk_delete": {
+      "select_title": "Välj arbetsobjekt att ta bort"
+    },
+    "draft": {
+      "save_description": "Du kan spara det här arbetsobjektet i Utkast så att du kan återkomma till det senare.",
+      "save_title": "Spara det här utkastet?"
+    },
+    "editor": {
+      "still_processing": "Redigeraren bearbetar fortfarande ändringar. Vänta innan du fortsätter."
+    },
+    "kanban": {
+      "drop_to_delete": "Släpp här för att ta bort arbetsobjektet."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Titel på epic",
       "required": "Titel på epic krävs."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Recurring work items",
-      "description": "Set your repeatable work once, and we’ll take care of the repeats. You’ll see everything right here when it’s time.",
-      "new_recurring_work_item": "New recurring work item",
-      "update_recurring_work_item": "Update recurring work item",
-      "form": {
-        "interval": {
-          "title": "Schedule",
-          "start_date": {
-            "validation": {
-              "required": "Start date is required"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Interval type is required"
-            }
-          }
-        },
-        "button": {
-          "create": "Create recurring work item",
-          "update": "Update recurring work item"
-        }
-      },
-      "create_button": {
-        "label": "Create recurring work item",
-        "no_permission": "Contact your project admin to create recurring work items"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Create your first recurring work item"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Recurring work item created",
-          "message": "{name}, the recurring work item, is now available for your workspace."
-        },
-        "error": {
-          "title": "We couldn't create that recurring work item this time.",
-          "message": "Try saving your details again or copy them over to a new recurring work item, preferably in another tab."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Recurring work item changed",
-          "message": "{name}, the recurring work item, was changed."
-        },
-        "error": {
-          "title": "We couldn't save changes to this recurring work item.",
-          "message": "Try saving your details again or come back to this recurring work item later. If there's trouble still, reach out to us."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Recurring work item deleted",
-          "message": "{name}, the recurring work item, has now been deleted from your workspace."
-        },
-        "error": {
-          "title": "We couldn't delete that recurring work item this.",
-          "message": "Try deleting it again or come back to it later. If you can't delete it then, reach out to us."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Delete recurring work item",
-      "description": {
-        "prefix": "Are you sure you want to delete recurring work item-",
-        "suffix": "? All of the data related to the recurring work item will be permanently removed. This action cannot be undone."
-      }
     }
   }
 }

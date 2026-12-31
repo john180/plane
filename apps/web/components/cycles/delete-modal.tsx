@@ -70,7 +70,7 @@ export const CycleDeleteModal = observer(function CycleDeleteModal(props: ICycle
     } catch {
       setToast({
         type: "error",
-        title: t("warning"),
+        title: t("common.warning"),
         message: t("cycle_delete_modal.toasts.unexpected_error"),
       });
     }

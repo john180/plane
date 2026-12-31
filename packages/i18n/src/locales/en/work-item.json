@@ -14,14 +14,15 @@
       "press_enter": "Press 'Enter' to add another work item",
       "label": "Add work item",
       "cycle": {
-        "failed": "Work item could not be added to the cycle. Please try again."
+        "failed": "Work item could not be added to the cycle. Please try again.",
+        "success": "{count, plural, one {Work item} other {Work items}} added to the cycle successfully."
       },
       "assignee": "Add assignees",
       "parent": "Add parent work item",
       "sub_issue": "Add sub-work item",
       "relation": "Add relation",
       "link": "Add link",
-      "existing": "Add existing work item",
+      "existing": "Add an existing work item",
       "module": {
         "success": "{count, plural, one {Work item} other {Work items}} added to the module successfully.",
         "failed": "Selected work items could not be added to the module. Please try again."
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Show sub-work items",
         "show_empty_groups": "Show empty groups"
-      }
+      },
+      "sub_group_by": "Sub-group by"
     },
     "layouts": {
       "ordered_by_label": "This layout is ordered by",
@@ -172,7 +174,8 @@
       "relates_to": "Relates to",
       "duplicate": "Duplicate of",
       "blocked_by": "Blocked by",
-      "blocking": "Blocking"
+      "blocking": "Blocking",
+      "select_at_least_one": "Please select at least one work item."
     },
     "copy_link": "Copy work item link",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Select work items to delete"
+    },
+    "draft": {
+      "save_title": "Save this draft?",
+      "save_description": "You can save this work item to Drafts so you can come back to it later."
+    },
+    "kanban": {
+      "drop_to_delete": "Drop here to delete the work item."
+    },
+    "editor": {
+      "still_processing": "Editor is still processing changes. Please wait before proceeding."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Epic Title",
       "required": "Epic title is required."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Recurring work items",
-      "description": "Set your repeatable work once, and we’ll take care of the repeats. You’ll see everything right here when it’s time.",
-      "new_recurring_work_item": "New recurring work item",
-      "update_recurring_work_item": "Update recurring work item",
-      "form": {
-        "interval": {
-          "title": "Schedule",
-          "start_date": {
-            "validation": {
-              "required": "Start date is required"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Interval type is required"
-            }
-          }
-        },
-        "button": {
-          "create": "Create recurring work item",
-          "update": "Update recurring work item"
-        }
-      },
-      "create_button": {
-        "label": "Create recurring work item",
-        "no_permission": "Contact your project admin to create recurring work items"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Create your first recurring work item"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Recurring work item created",
-          "message": "{name}, the recurring work item, is now available for your workspace."
-        },
-        "error": {
-          "title": "We couldn't create that recurring work item this time.",
-          "message": "Try saving your details again or copy them over to a new recurring work item, preferably in another tab."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Recurring work item changed",
-          "message": "{name}, the recurring work item, was changed."
-        },
-        "error": {
-          "title": "We couldn't save changes to this recurring work item.",
-          "message": "Try saving your details again or come back to this recurring work item later. If there's trouble still, reach out to us."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Recurring work item deleted",
-          "message": "{name}, the recurring work item, has now been deleted from your workspace."
-        },
-        "error": {
-          "title": "We couldn't delete that recurring work item this.",
-          "message": "Try deleting it again or come back to it later. If you can't delete it then, reach out to us."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Delete recurring work item",
-      "description": {
-        "prefix": "Are you sure you want to delete recurring work item-",
-        "suffix": "? All of the data related to the recurring work item will be permanently removed. This action cannot be undone."
-      }
     }
   }
 }

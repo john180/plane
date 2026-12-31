@@ -36,16 +36,14 @@
           "suffix": "?",
           "deletes_work_item": "El elemento de trabajo se eliminará de forma permanente. Esta acción no se puede deshacer.",
           "removes_from_intake": "Se quitará de Intake, pero permanecerá en el proyecto. Esta acción no se puede deshacer."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Solo los administradores del proyecto pueden posponer/desposponer elementos de trabajo",
       "accept_permission": "Solo los administradores del proyecto pueden aceptar elementos de trabajo",
       "decline_permission": "Solo los administradores del proyecto pueden rechazar elementos de trabajo",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Aceptar",
@@ -56,7 +54,8 @@
       "delete": "Eliminar",
       "open": "Abrir elemento de trabajo",
       "mark_as_duplicate": "Marcar como duplicado",
-      "move": "Mover {value} a elementos de trabajo del proyecto"
+      "move": "Mover {value} a elementos de trabajo del proyecto",
+      "add_due_date": "Agregar fecha de vencimiento"
     },
     "order_by": {
       "created_at": "Creado el",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Crear elemento de trabajo de intake",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etiqueta",
+      "state_with_name": "{name}: Estado"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

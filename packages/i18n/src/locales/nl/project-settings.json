@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Leden uitnodigen",
         "sub_heading": "Nodig leden uit om aan je project te werken."
-      }
+      },
+      "guest_access": "Gasttoegang"
     },
     "states": {
       "heading": "Statussen",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Geen statussen beschikbaar voor de groep {groupKey}",
         "description": "Maak een nieuwe status aan"
-      }
+      },
+      "delete_title": "Status verwijderen",
+      "describe_placeholder": "Beschrijf deze status voor je teamleden."
     },
     "labels": {
       "heading": "Labels",
@@ -123,7 +126,9 @@
           "label": "Tijd",
           "hours": "Uren"
         }
-      }
+      },
+      "delete_system_title": "Schattingssysteem verwijderen",
+      "toggle": "Schattingen in-/uitschakelen"
     },
     "automations": {
       "label": "Automatiseringen",
@@ -181,7 +186,28 @@
         "description": "Laat niet-leden bugs, feedback en suggesties delen zonder je workflow te verstoren.",
         "toggle_title": "Intake inschakelen",
         "toggle_description": "Laat projectleden in-app intakeverzoeken aanmaken."
-      }
+      },
+      "toggle": "Projectfunctie in-/uitschakelen"
+    },
+    "mobile": {
+      "toggle_menu": "Instellingenmenu in-/uitschakelen"
+    },
+    "publish": {
+      "allow_comments": "Opmerkingen toestaan",
+      "allow_reactions": "Reacties toestaan",
+      "allow_voting": "Stemmen toestaan",
+      "anyone_with_link": "Iedereen met de link heeft toegang",
+      "live_on_web": "Dit project is nu live op het web",
+      "title": "Project publiceren"
+    },
+    "sidebar": {
+      "back_to_project": "Terug naar project",
+      "title": "Projectinstellingen"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Werkruimte-instellingen"
     }
   }
 }

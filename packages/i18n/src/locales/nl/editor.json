@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Opmaak"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Drop files here or click to upload"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Toevoegen op volgende regel",
+      "answering": "AI antwoordt...",
+      "regenerate_response": "Antwoord opnieuw genereren"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "File too large.",
-        "description": "Maximum size per file is {maxFileSize}MB"
-      },
-      "unsupported_file_type": {
-        "title": "Unsupported file type.",
-        "description": "See supported formats"
-      },
-      "default": {
-        "title": "Upload failed.",
-        "description": "Something went wrong. Please try again."
-      }
+    "alignment": {
+      "center": "Centreren",
+      "left": "Links uitlijnen",
+      "right": "Rechts uitlijnen",
+      "text": "Tekstuitlijning"
     },
-    "aria": {
-      "click_to_upload": "Click to upload attachment"
+    "code": {
+      "copied": "Code gekopieerd",
+      "copy": "Code kopiëren"
+    },
+    "color": {
+      "background_color": "Achtergrondkleur",
+      "background_color_option": "Achtergrondkleur {color}",
+      "background_colors": "Achtergrondkleuren",
+      "clear_background_color": "Achtergrondkleur wissen",
+      "clear_text_color": "Tekstkleur wissen",
+      "label": "Kleur",
+      "text_color_option": "Tekstkleur {color}",
+      "text_colors": "Tekstkleuren"
+    },
+    "image": {
+      "align": "Afbeelding uitlijnen",
+      "align_option": "Afbeelding {alignment} uitlijnen",
+      "alignment": "Afbeeldingsuitlijning",
+      "choose": "Afbeelding kiezen",
+      "controls": "Afbeeldingsbediening",
+      "preview": "Voorbeeld",
+      "viewer_controls": "Bediening afbeeldingsweergave",
+      "zoom": "In-/uitzoomen afbeelding"
+    },
+    "link": {
+      "apply": "Link toepassen",
+      "edit": "Link bewerken",
+      "remove": "Link verwijderen",
+      "url": "Link-URL"
+    },
+    "table": {
+      "column_options": "Kolomopties",
+      "row_options": "Rijopties"
+    },
+    "toolbar": {
+      "formatting": "Opmaakwerkbalk",
+      "text_formatting": "Tekstopmaak"
     }
   }
 }

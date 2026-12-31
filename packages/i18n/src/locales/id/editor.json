@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Pemformatan"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Seret dan lepas untuk mengunggah file eksternal"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Tambahkan ke baris berikutnya",
+      "answering": "AI sedang menjawab...",
+      "regenerate_response": "Buat ulang respons"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "File terlalu besar.",
-        "description": "Ukuran maksimum per file adalah {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Jenis file tidak didukung.",
-        "description": "Lihat format yang didukung"
-      },
-      "default": {
-        "title": "Upload gagal.",
-        "description": "Terjadi kesalahan. Silakan coba lagi."
-      }
+    "alignment": {
+      "center": "Rata tengah",
+      "left": "Rata kiri",
+      "right": "Rata kanan",
+      "text": "Perataan teks"
     },
-    "aria": {
-      "click_to_upload": "Klik untuk mengunggah lampiran"
+    "code": {
+      "copied": "Kode disalin",
+      "copy": "Salin kode"
+    },
+    "color": {
+      "background_color": "Warna latar belakang",
+      "background_color_option": "Warna latar belakang {color}",
+      "background_colors": "Warna latar belakang",
+      "clear_background_color": "Hapus warna latar belakang",
+      "clear_text_color": "Hapus warna teks",
+      "label": "Warna",
+      "text_color_option": "Warna teks {color}",
+      "text_colors": "Warna teks"
+    },
+    "image": {
+      "align": "Ratakan gambar",
+      "align_option": "Ratakan gambar: {alignment}",
+      "alignment": "Perataan gambar",
+      "choose": "Pilih gambar",
+      "controls": "Kontrol gambar",
+      "preview": "Pratinjau",
+      "viewer_controls": "Kontrol penampil gambar",
+      "zoom": "Perbesaran gambar"
+    },
+    "link": {
+      "apply": "Terapkan tautan",
+      "edit": "Edit tautan",
+      "remove": "Hapus tautan",
+      "url": "URL tautan"
+    },
+    "table": {
+      "column_options": "Opsi kolom",
+      "row_options": "Opsi baris"
+    },
+    "toolbar": {
+      "formatting": "Bilah alat pemformatan",
+      "text_formatting": "Pemformatan teks"
     }
   }
 }

@@ -47,6 +47,31 @@
       "previous_page": "转到上一页",
       "next_page": "转到下一页",
       "go_to_page": "转到第 {page} 页"
+    },
+    "theme": {
+      "switch_to_dark": "切换到深色主题",
+      "switch_to_light": "切换到浅色主题",
+      "switch_to_mode": "切换到{mode}模式"
+    },
+    "admin": {
+      "instance_admin": "实例管理",
+      "instance_admin_menu": "实例管理菜单",
+      "account_menu": "账户菜单",
+      "admin_user": "管理员用户",
+      "instance_settings": "实例设置",
+      "redirect_to_plane": "跳转到 Plane",
+      "enable_provider_auth": "启用 {provider} 认证",
+      "enable_provider": "启用 {provider}",
+      "allow_signup_without_invite": "允许任何人无需邀请即可注册",
+      "select_email_security": "选择邮件安全协议",
+      "enable_smtp_email": "启用 SMTP 邮件",
+      "receiver_email": "收件人邮箱",
+      "prevent_workspace_creation": "禁止其他人创建工作区",
+      "enable_email_code_login": "启用邮箱验证码登录",
+      "enable_password_login": "启用密码登录",
+      "provider_provided_details": "{provider} 提供给 Plane 的配置详情",
+      "plane_provided_details": "Plane 提供给 {provider} 的配置详情",
+      "oauth_configured_message": "您的 {provider} 认证已配置完成，建议立即测试。"
     }
   }
 }

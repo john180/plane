@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "Bjud in medlemmar",
         "sub_heading": "Bjud in medlemmar att arbeta i ditt projekt."
-      }
+      },
+      "guest_access": "Gäståtkomst"
     },
     "states": {
       "heading": "Statusar",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "Inga statusar tillgängliga för gruppen {groupKey}",
         "description": "Skapa en ny status"
-      }
+      },
+      "delete_title": "Ta bort status",
+      "describe_placeholder": "Beskriv den här statusen för dina medlemmar."
     },
     "labels": {
       "heading": "Etiketter",
@@ -123,7 +126,9 @@
           "label": "Tid",
           "hours": "Timmar"
         }
-      }
+      },
+      "delete_system_title": "Ta bort uppskattningssystem",
+      "toggle": "Växla uppskattningar"
     },
     "automations": {
       "label": "Automatiseringar",
@@ -181,7 +186,28 @@
         "description": "Låt personer utanför projektet skicka in buggar, feedback och förslag utan att störa ditt arbetsflöde.",
         "toggle_title": "Aktivera Intake",
         "toggle_description": "Låt projektmedlemmar skapa Intake-förfrågningar i appen."
-      }
+      },
+      "toggle": "Växla projektfunktion"
+    },
+    "mobile": {
+      "toggle_menu": "Växla inställningsmeny"
+    },
+    "publish": {
+      "allow_comments": "Tillåt kommentarer",
+      "allow_reactions": "Tillåt reaktioner",
+      "allow_voting": "Tillåt röstning",
+      "anyone_with_link": "Alla med länken har åtkomst",
+      "live_on_web": "Det här projektet är nu publicerat på webben",
+      "title": "Publicera projekt"
+    },
+    "sidebar": {
+      "back_to_project": "Tillbaka till projekt",
+      "title": "Projektinställningar"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "Inställningar för arbetsyta"
     }
   }
 }

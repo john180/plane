@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Mută",
-        "loading": "Se mută"
-      },
-      "cannot_move_to_teamspace": "Paginile private și partajate nu pot fi mutate într-un spațiu de echipă.",
-      "placeholders": {
-        "workspace_to_all": "Caută proiecte și spații de echipă",
-        "workspace_to_project": "Caută proiecte",
-        "project_to_all": "Caută proiecte și spații de echipă",
-        "project_to_project": "Caută proiecte",
-        "project_to_all_with_wiki": "Caută colecții wiki, proiecte și spații de echipă",
-        "project_to_project_with_wiki": "Caută colecții wiki și proiecte"
-      },
-      "toasts": {
-        "success": {
-          "title": "Succes!",
-          "message": "Pagină mutată cu succes."
-        },
-        "error": {
-          "title": "Eroare!",
-          "message": "Pagina nu a putut fi mutată. Te rugăm să încerci din nou mai târziu."
-        },
-        "collection_error": {
-          "title": "Mutată în wiki",
-          "message": "Pagina a fost mutată în wiki, dar nu a putut fi adăugată la colecția selectată. Rămâne în General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Elimină din colecție",
-      "success_message": "Pagina a fost eliminată din colecție.",
-      "error_message": "Pagina nu a putut fi eliminată din colecție. Te rugăm să încerci din nou."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Arhivat la {date}",
+    "owned_by": "Deținut de: {name}",
+    "unlock": "Deblochează"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

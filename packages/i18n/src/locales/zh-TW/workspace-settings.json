@@ -153,5 +153,27 @@
         "not_used_yet": "尚未使用"
       }
     }
+  },
+  "api_token": {
+    "empty_state": {
+      "add_token": "新增權杖",
+      "title": "尚無 API 權杖"
+    },
+    "modal": {
+      "copy_secret_key": "複製密鑰",
+      "set_expiration_date": "設定到期日"
+    }
+  },
+  "webhook": {
+    "empty_state": {
+      "add": "新增 Webhook",
+      "title": "尚無 Webhook"
+    },
+    "form": {
+      "danger_zone": "危險區域",
+      "delete_button": "刪除 Webhook",
+      "delete_warning": "刪除 Webhook 後將無法復原，未來事件也不會再傳送至此 Webhook。",
+      "enable": "啟用 Webhook"
+    }
   }
 }

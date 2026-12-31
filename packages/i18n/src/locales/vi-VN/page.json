@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Di chuyển",
-        "loading": "Đang di chuyển"
-      },
-      "cannot_move_to_teamspace": "Không thể di chuyển trang riêng tư và trang đã chia sẻ đến không gian nhóm.",
-      "placeholders": {
-        "workspace_to_all": "Tìm dự án và không gian nhóm",
-        "workspace_to_project": "Tìm dự án",
-        "project_to_all": "Tìm dự án và không gian nhóm",
-        "project_to_project": "Tìm dự án",
-        "project_to_all_with_wiki": "Tìm bộ sưu tập wiki, dự án và không gian nhóm",
-        "project_to_project_with_wiki": "Tìm bộ sưu tập wiki và dự án"
-      },
-      "toasts": {
-        "success": {
-          "title": "Thành công!",
-          "message": "Đã di chuyển trang thành công."
-        },
-        "error": {
-          "title": "Lỗi!",
-          "message": "Không thể di chuyển trang. Vui lòng thử lại sau."
-        },
-        "collection_error": {
-          "title": "Đã chuyển vào wiki",
-          "message": "Trang đã được chuyển vào wiki, nhưng không thể thêm vào bộ sưu tập đã chọn. Trang vẫn nằm trong General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Xóa khỏi bộ sưu tập",
-      "success_message": "Đã xóa trang khỏi bộ sưu tập.",
-      "error_message": "Không thể xóa trang khỏi bộ sưu tập. Vui lòng thử lại."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Đã lưu trữ vào {date}",
+    "owned_by": "Chủ sở hữu: {name}",
+    "unlock": "Mở khóa"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

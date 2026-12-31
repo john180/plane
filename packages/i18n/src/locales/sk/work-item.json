@@ -14,7 +14,8 @@
       "press_enter": "Stlačte 'Enter' pre pridanie ďalšej pracovnej položky",
       "label": "Pridať pracovnú položku",
       "cycle": {
-        "failed": "Pridanie pracovnej položky do cyklu zlyhalo. Skúste to prosím znova."
+        "failed": "Pridanie pracovnej položky do cyklu zlyhalo. Skúste to prosím znova.",
+        "success": "{count, plural, one {Pracovná položka bola pridaná} other {Pracovné položky boli pridané}} do cyklu."
       },
       "assignee": "Pridať priradených",
       "parent": "Pridať nadradenú pracovnú položku",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Zobraziť podriadené položky",
         "show_empty_groups": "Zobraziť prázdne skupiny"
-      }
+      },
+      "sub_group_by": "Podskupiť podľa"
     },
     "layouts": {
       "ordered_by_label": "Toto rozloženie je triedené podľa",
@@ -172,7 +174,8 @@
       "relates_to": "Súvisiace s",
       "duplicate": "Duplikát",
       "blocked_by": "Blokované",
-      "blocking": "Blokujúce"
+      "blocking": "Blokujúce",
+      "select_at_least_one": "Vyberte prosím aspoň jednu pracovnú položku."
     },
     "copy_link": "Kopírovať odkaz na pracovnú položku",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Vyberte pracovné položky na odstránenie"
+    },
+    "draft": {
+      "save_description": "Túto pracovnú položku môžete uložiť do konceptov a vrátiť sa k nej neskôr.",
+      "save_title": "Uložiť tento koncept?"
+    },
+    "editor": {
+      "still_processing": "Editor stále spracováva zmeny. Pred pokračovaním chvíľu počkajte."
+    },
+    "kanban": {
+      "drop_to_delete": "Presuňte sem na odstránenie pracovnej položky."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Názov epiky",
       "required": "Názov epiky je povinný."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Opakujúce sa pracovné položky",
-      "description": "Nastavte opakujúce sa pracovné položky raz a my sa postaráme o opakovanie. Všetko sa tu zobrazí, keď bude čas.",
-      "new_recurring_work_item": "Nová opakujúca sa úloha",
-      "update_recurring_work_item": "Upraviť opakujúcu sa úlohu",
-      "form": {
-        "interval": {
-          "title": "Plán",
-          "start_date": {
-            "validation": {
-              "required": "Dátum začiatku je povinný"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Typ intervalu je povinný"
-            }
-          }
-        },
-        "button": {
-          "create": "Vytvoriť opakujúcu sa úlohu",
-          "update": "Upraviť opakujúcu sa úlohu"
-        }
-      },
-      "create_button": {
-        "label": "Vytvoriť opakujúcu sa úlohu",
-        "no_permission": "Kontaktujte správcu projektu pre vytvorenie opakujúcich sa úloh"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Vytvorte svoju prvú opakujúcu sa úlohu"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Opakujúca sa úloha vytvorená",
-          "message": "{name}, opakujúca sa úloha, je teraz dostupná vo vašom pracovnom priestore."
-        },
-        "error": {
-          "title": "Túto opakujúcu sa úlohu sa tentokrát nepodarilo vytvoriť.",
-          "message": "Skúste znova uložiť detaily alebo ich skopírujte do novej opakujúcej sa úlohy, ideálne v inom okne."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Opakujúca sa úloha upravená",
-          "message": "{name}, opakujúca sa úloha, bola upravená."
-        },
-        "error": {
-          "title": "Zmeny tejto opakujúcej sa úlohy sa nepodarilo uložiť.",
-          "message": "Skúste znova uložiť detaily alebo sa k tejto úlohe vráťte neskôr. Ak problém pretrváva, kontaktujte nás."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Opakujúca sa úloha odstránená",
-          "message": "{name}, opakujúca sa úloha, bola odstránená z vášho pracovného priestoru."
-        },
-        "error": {
-          "title": "Túto opakujúcu sa úlohu sa nepodarilo odstrániť.",
-          "message": "Skúste ju odstrániť znova alebo sa k nej vráťte neskôr. Ak sa vám ju stále nedarí odstrániť, kontaktujte nás."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Odstrániť opakujúcu sa úlohu",
-      "description": {
-        "prefix": "Naozaj chcete odstrániť opakujúcu sa úlohu-",
-        "suffix": "? Všetky údaje súvisiace s touto opakujúcou sa úlohou budú natrvalo odstránené. Táto akcia je nevratná."
-      }
     }
   }
 }

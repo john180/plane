@@ -335,7 +335,12 @@
     "estimate": "Estimat",
     "created_at": "Skapad",
     "updated_at": "Uppdaterad",
-    "layout": "Layout",
+    "layout": {
+      "gallery": "Gallerilayout",
+      "label": "Layout",
+      "list": "Listlayout",
+      "timeline": "Tidslinjelayout"
+    },
     "filters": "Filter",
     "display": "Visning",
     "load_more": "Ladda fler",
@@ -384,10 +389,7 @@
     "remove": "Ta bort",
     "archiving": "Arkiverar",
     "archive": "Arkivera",
-    "access": {
-      "public": "Offentlig",
-      "private": "Privat"
-    },
+    "access": "Åtkomst",
     "done": "Klar",
     "sub_work_items": "Underuppgifter",
     "comment": "Kommentar",
@@ -432,7 +434,28 @@
         "title": "Fel",
         "message": "Något gick fel. Försök igen."
       },
-      "required": "Det här fältet är obligatoriskt"
+      "required": "Det här fältet är obligatoriskt",
+      "dev": {
+        "development_mode": "Utvecklingsläge",
+        "error_data": "Feldata",
+        "route_error": "Svar vid ruttfel",
+        "runtime_error": "Körningsfel",
+        "stack_trace": "Stackspårning",
+        "unknown_error": "Okänt fel"
+      },
+      "not_authorized": {
+        "page_description": "Du har inte behörighet att komma åt den här sidan.",
+        "page_title": "Hoppsan! Du har inte behörighet att visa den här sidan",
+        "title": "Ej behörig!"
+      },
+      "not_found": {
+        "description": "Sidan du letar efter kan tyvärr inte hittas. Den kan ha tagits bort, bytt namn eller vara tillfälligt otillgänglig.",
+        "title": "Hoppsan! Något gick fel."
+      },
+      "prod": {
+        "description": "Kontrollera applikationsloggarna för mer information. Kontakta din administratör om problemet kvarstår. Försök under tiden att ladda om sidan.",
+        "title": "Det verkar som att något gick fel!"
+      }
     },
     "update_link": "Uppdatera länk",
     "attach": "Bifoga",
@@ -462,9 +485,7 @@
       "label": "Sök",
       "placeholder": "Skriv för att söka",
       "no_matches_found": "Inga träffar hittades",
-      "no_matching_results": "Inga matchande resultat",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Inga matchande resultat"
     },
     "actions": {
       "edit": "Redigera",
@@ -519,7 +540,56 @@
       "priority": "Prioritet: {value}"
     },
     "locked": "Låst",
-    "custom": "Custom"
+    "custom": "Anpassad",
+    "add_item": "Lägg till {item}",
+    "all_projects": "Alla projekt",
+    "completion_percentage": "Slutförandegrad",
+    "copy_link": "Kopiera länk",
+    "download_config": "Ladda ned konfiguration",
+    "enter_months": "Ange antal månader",
+    "favorite": "Favorit",
+    "favorites": "Favoriter",
+    "get_started": "Kom igång",
+    "go_to_home": "Gå till startsidan",
+    "gpt": {
+      "no_response": "Inget svar kunde genereras. Det kan bero på otillräckligt innehåll eller uppgiftsinformation. Försök igen.",
+      "third_party_consent": "Genom att använda den här funktionen samtycker du till att meddelandet delas med en tredjepartstjänst.",
+      "use_response": "Använd det här svaret"
+    },
+    "import_config": "Importera konfiguration",
+    "label_with_name": "Etikett: {name}",
+    "labels_with_names": "Etiketter: {names}",
+    "lead": "Ansvarig",
+    "loading_more_rows": "Läser in fler rader",
+    "loading_options": "Läser in alternativ",
+    "my_projects": "Mina projekt",
+    "no_images_found": "Inga bilder hittades.",
+    "open_in_new_tab": "Öppna i ny flik",
+    "reload": "Ladda om",
+    "reload_page": "Ladda om sidan",
+    "roles": "Roller",
+    "search_cycles": "Sök cykler...",
+    "search_estimates": "Sök uppskattningar...",
+    "search_for_projects": "Sök efter projekt",
+    "search_labels": "Sök etiketter...",
+    "search_modules": "Sök moduler...",
+    "search_projects": "Sök projekt...",
+    "search_states": "Sök statusar...",
+    "select_all_in_group": "Välj alla i gruppen",
+    "select_cover_image": "Välj omslagsbild {index}",
+    "select_coworker": "Välj kollega",
+    "select_image": "Välj bild",
+    "select_image_with_name": "Välj bild: {name}",
+    "select_language": "Välj språk",
+    "select_role": "Välj roll",
+    "select_timezone": "Välj tidszon",
+    "set_date": "Ange datum",
+    "supported_image_formats": "Filformat som stöds: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Växla sidofält",
+    "toggle_workspace_search": "Växla sökning i arbetsytan",
+    "upload_image": "Ladda upp bild",
+    "upload_progress": "Uppladdningsstatus",
+    "visit_profile": "Visa profil"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} har tagits bort",
       "failed": "Det gick inte att ta bort {entity}"
-    }
+    },
+    "all": "Alla {entity}"
   },
   "attachment": {
     "error": "Filen kunde inte bifogas. Försök ladda upp igen.",
@@ -681,10 +752,15 @@
     }
   },
   "untitled": "Namnlös",
-  "created_date": "Created date",
-  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
-  "good_morning_with_name": "Good morning, {name}",
-  "good_afternoon_with_name": "Good afternoon, {name}",
-  "good_evening_with_name": "Good evening, {name}",
-  "clear_filters": "Clear filters"
+  "created_date": "Skapandedatum",
+  "deactivate_your_account_self_managed_description": "När ditt konto är inaktiverat kan du inte tilldelas arbetsobjekt. För att återaktivera ditt konto behöver du en inbjudan till en arbetsyta på den här e-postadressen.",
+  "good_morning_with_name": "God morgon, {name}",
+  "good_afternoon_with_name": "God eftermiddag, {name}",
+  "good_evening_with_name": "God kväll, {name}",
+  "clear_filters": "Rensa filter",
+  "copied_to_clipboard_description": "URL:en har kopierats till urklipp",
+  "not_found": {
+    "description": "Kontrollera URL:en du angav i webbläsarens adressfält och försök igen.",
+    "title": "Det där fungerade inte"
+  }
 }

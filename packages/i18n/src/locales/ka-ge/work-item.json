@@ -14,7 +14,8 @@
       "press_enter": "დააჭირეთ 'Enter'-ს სხვა სამუშაო ელემენტის დასამატებლად",
       "label": "სამუშაო ელემენტის დამატება",
       "cycle": {
-        "failed": "სამუშაო ელემენტის ციკლში დამატება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა."
+        "failed": "სამუშაო ელემენტის ციკლში დამატება ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+        "success": "{count, plural, one {სამუშაო ელემენტი} other {სამუშაო ელემენტები}} წარმატებით დაემატა ციკლს."
       },
       "assignee": "მინიჭებულის დამატება",
       "parent": "მშობელი სამუშაო ელემენტის დამატება",
@@ -23,8 +24,8 @@
       "link": "ბმულის დამატება",
       "existing": "არსებული სამუშაო ელემენტის დამატება",
       "module": {
-        "success": "{count, plural, one {Work item} other {Work items}} added to the module successfully.",
-        "failed": "Selected work items could not be added to the module. Please try again."
+        "success": "{count, plural, one {სამუშაო ელემენტი} other {სამუშაო ელემენტები}} წარმატებით დაემატა მოდულს.",
+        "failed": "არჩეული სამუშაო ელემენტების მოდულში დამატება ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
       }
     },
     "remove": {
@@ -47,7 +48,7 @@
     "adding": "სამუშაო ელემენტის დამატება",
     "create": {
       "success": "სამუშაო ელემენტი წარმატებით შეიქმნა",
-      "label": "Create work item"
+      "label": "სამუშაო ელემენტის შექმნა"
     },
     "priority": {
       "urgent": "გადაუდებელი",
@@ -67,19 +68,20 @@
       "extra": {
         "show_sub_issues": "ქვე-სამუშაო ელემენტების ჩვენება",
         "show_empty_groups": "ცარიელი ჯგუფების ჩვენება"
-      }
+      },
+      "sub_group_by": "ქვეჯგუფირება"
     },
     "layouts": {
       "ordered_by_label": "ეს განლაგება დალაგებულია",
       "list": "სია",
       "kanban": "დაფა",
       "calendar": {
-        "action_failed": "Failed to perform this action",
-        "due_before_start": "Due date cannot be before the start date of the work item."
+        "action_failed": "ამ მოქმედების შესრულება ვერ მოხერხდა",
+        "due_before_start": "ვადის თარიღი არ შეიძლება უსწრებდეს სამუშაო ელემენტის დაწყების თარიღს."
       },
       "spreadsheet": "ცხრილი",
       "gantt": {
-        "update_dates_error": "Error while updating work item dates. Please try again later."
+        "update_dates_error": "სამუშაო ელემენტის თარიღების განახლების შეცდომა. გთხოვთ სცადოთ მოგვიანებით."
       },
       "title": {
         "list": "სიის განლაგება",
@@ -89,10 +91,10 @@
         "gantt": "დროის ხაზის განლაგება"
       },
       "move": {
-        "cannot_move_title": "Cannot move work item",
-        "not_allowed": "You are not allowed to move this work item",
-        "grouping_disabled": "Drag and drop is disabled for the current grouping",
-        "completed_cycle": "Work item cannot be moved to completed cycles"
+        "cannot_move_title": "სამუშაო ელემენტის გადატანა შეუძლებელია",
+        "not_allowed": "თქვენ არ გაქვთ ამ სამუშაო ელემენტის გადატანის უფლება",
+        "grouping_disabled": "მიმდინარე დაჯგუფებისთვის გადათრევა გამორთულია",
+        "completed_cycle": "სამუშაო ელემენტის გადატანა დასრულებულ ციკლში შეუძლებელია"
       }
     },
     "comments": {
@@ -121,7 +123,7 @@
         "error": "კომენტარის ბმულის კოპირების შეცდომა. გთხოვთ, სცადოთ მოგვიანებით."
       },
       "duplicate": {
-        "error": "Asset duplication failed. Please try again later."
+        "error": "ფაილის დუბლირება ვერ მოხერხდა. გთხოვთ სცადოთ მოგვიანებით."
       }
     },
     "empty_state": {
@@ -139,7 +141,7 @@
     },
     "sibling": {
       "label": "და-ძმა სამუშაო ელემენტები",
-      "empty": "No sibling work items"
+      "empty": "მონათესავე სამუშაო ელემენტები არ არის"
     },
     "archive": {
       "description": "მხოლოდ დასრულებული ან გაუქმებული\nსამუშაო ელემენტები შეიძლება დაარქივდეს",
@@ -172,7 +174,8 @@
       "relates_to": "დაკავშირებულია",
       "duplicate": "დუბლიკატია",
       "blocked_by": "დაბლოკილია",
-      "blocking": "ბლოკავს"
+      "blocking": "ბლოკავს",
+      "select_at_least_one": "გთხოვთ აირჩიოთ მინიმუმ ერთი სამუშაო ელემენტი."
     },
     "copy_link": "სამუშაო ელემენტის ბმულის კოპირება",
     "delete": {
@@ -202,7 +205,7 @@
       "add_selected": "არჩეული სამუშაო ელემენტების დამატება",
       "select_all": "ყველას არჩევა",
       "deselect_all": "ყველას გაუქმება",
-      "current_project_only": "Only work items within the current project can be selected."
+      "current_project_only": "არჩევა შესაძლებელია მხოლოდ მიმდინარე პროექტის სამუშაო ელემენტებიდან."
     },
     "open_in_full_screen": "სამუშაო ელემენტის სრულ ეკრანზე გახსნა",
     "vote": {
@@ -217,82 +220,92 @@
       "no_downvotes": "უარყოფითი ხმები ჯერ არ არის"
     },
     "layout": {
-      "link_copied_to_clipboard": "{entity} link copied to clipboard."
+      "link_copied_to_clipboard": "{entity}-ის ბმული დაკოპირდა ბუფერში."
     },
     "attachment": {
       "toasts": {
         "upload": {
-          "loading": "Uploading attachment...",
-          "success_title": "Attachment uploaded",
-          "success_message": "The attachment has been successfully uploaded",
-          "error_title": "Attachment not uploaded",
-          "error_message": "The attachment could not be uploaded"
+          "loading": "დანართი იტვირთება...",
+          "success_title": "დანართი აიტვირთა",
+          "success_message": "დანართი წარმატებით აიტვირთა",
+          "error_title": "დანართი არ აიტვირთა",
+          "error_message": "დანართის ატვირთვა ვერ მოხერხდა"
         },
         "remove": {
-          "success_title": "Attachment removed",
-          "success_message": "The attachment has been successfully removed",
-          "error_title": "Attachment not removed",
-          "error_message": "The attachment could not be removed"
+          "success_title": "დანართი წაიშალა",
+          "success_message": "დანართი წარმატებით წაიშალა",
+          "error_title": "დანართი არ წაიშალა",
+          "error_message": "დანართის წაშლა ვერ მოხერხდა"
         },
         "attach": {
-          "error_message": "File could not be attached. Try uploading again.",
-          "single_file_only": "Only one file can be uploaded at a time.",
-          "size_limit": "File must be {size}MB or less in size."
+          "error_message": "ფაილის მიმაგრება ვერ მოხერხდა. სცადეთ ხელახლა ატვირთვა.",
+          "single_file_only": "ერთდროულად მხოლოდ ერთი ფაილის ატვირთვაა შესაძლებელი.",
+          "size_limit": "ფაილის ზომა არ უნდა აღემატებოდეს {size}MB-ს."
         }
       }
     },
     "identifier": {
-      "copy_tooltip": "Click to copy",
-      "copy_success": "Work item ID copied to clipboard"
-    },
-    "peek": {
-      "close_tooltip": "Close the peek view"
+      "copy_tooltip": "დააწკაპუნეთ კოპირებისთვის",
+      "copy_success": "სამუშაო ელემენტის ID დაკოპირდა ბუფერში"
     },
     "links": {
-      "label": "Links",
+      "label": "ბმულები",
       "toasts": {
         "create": {
-          "success_title": "Link created",
-          "success_message": "The link has been successfully created",
-          "error_title": "Link not created",
-          "error_message": "The link could not be created"
+          "success_title": "ბმული შეიქმნა",
+          "success_message": "ბმული წარმატებით შეიქმნა",
+          "error_title": "ბმული არ შეიქმნა",
+          "error_message": "ბმულის შექმნა ვერ მოხერხდა"
         },
         "update": {
-          "success_title": "Link updated",
-          "success_message": "The link has been successfully updated",
-          "error_title": "Link not updated",
-          "error_message": "The link could not be updated"
+          "success_title": "ბმული განახლდა",
+          "success_message": "ბმული წარმატებით განახლდა",
+          "error_title": "ბმული არ განახლდა",
+          "error_message": "ბმულის განახლება ვერ მოხერხდა"
         },
         "remove": {
-          "success_title": "Link removed",
-          "success_message": "The link has been successfully removed",
-          "error_title": "Link not removed",
-          "error_message": "The link could not be removed"
+          "success_title": "ბმული წაიშალა",
+          "success_message": "ბმული წარმატებით წაიშალა",
+          "error_title": "ბმული არ წაიშალა",
+          "error_message": "ბმულის წაშლა ვერ მოხერხდა"
         }
       }
     },
     "reactions": {
       "create": {
-        "success": "Reaction created successfully",
-        "failed": "Reaction creation failed"
+        "success": "რეაქცია წარმატებით დაემატა",
+        "failed": "რეაქციის დამატება ვერ მოხერხდა"
       },
       "remove": {
-        "success": "Reaction removed successfully",
-        "failed": "Reaction remove failed"
+        "success": "რეაქცია წარმატებით წაიშალა",
+        "failed": "რეაქციის წაშლა ვერ მოხერხდა"
       }
     },
     "modal": {
-      "editor_processing": "Editor is still processing changes. Please wait before proceeding.",
-      "move_to_project_failed": "Failed to move work item to project. Please try again."
+      "editor_processing": "რედაქტორი ჯერ კიდევ ამუშავებს ცვლილებებს. გთხოვთ მოიცადოთ გაგრძელებამდე.",
+      "move_to_project_failed": "სამუშაო ელემენტის პროექტში გადატანა ვერ მოხერხდა. გთხოვთ სცადოთ თავიდან."
     },
     "description": {
       "generate": {
-        "empty_title": "Work item title isn't informative enough to generate the description. Please try with a different title.",
-        "rate_limit": "You have reached the maximum number of requests of 50 requests per month per user."
+        "empty_title": "სამუშაო ელემენტის სათაური არ არის საკმარისად ინფორმაციული აღწერის გენერირებისთვის. გთხოვთ სცადოთ სხვა სათაური.",
+        "rate_limit": "თქვენ მიაღწიეთ თვეში ერთ მომხმარებელზე 50 მოთხოვნის მაქსიმალურ ლიმიტს."
       }
     },
     "activity": {
-      "deleted_work_item": "This work item has been deleted"
+      "deleted_work_item": "ეს სამუშაო ელემენტი წაშლილია"
+    },
+    "bulk_delete": {
+      "select_title": "აირჩიეთ წასაშლელი სამუშაო ელემენტები"
+    },
+    "draft": {
+      "save_description": "შეგიძლიათ ეს სამუშაო ელემენტი შეინახოთ მონახაზებში, რათა მოგვიანებით დაუბრუნდეთ.",
+      "save_title": "შეინახოთ ეს მონახაზი?"
+    },
+    "editor": {
+      "still_processing": "რედაქტორი ჯერ კიდევ ამუშავებს ცვლილებებს. გთხოვთ მოიცადოთ გაგრძელებამდე."
+    },
+    "kanban": {
+      "drop_to_delete": "ჩააგდეთ აქ სამუშაო ელემენტის წასაშლელად."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "ეპიკის სათაური",
       "required": "ეპიკის სათაური სავალდებულოა."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Recurring work items",
-      "description": "Set your repeatable work once, and we’ll take care of the repeats. You’ll see everything right here when it’s time.",
-      "new_recurring_work_item": "New recurring work item",
-      "update_recurring_work_item": "Update recurring work item",
-      "form": {
-        "interval": {
-          "title": "Schedule",
-          "start_date": {
-            "validation": {
-              "required": "Start date is required"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Interval type is required"
-            }
-          }
-        },
-        "button": {
-          "create": "Create recurring work item",
-          "update": "Update recurring work item"
-        }
-      },
-      "create_button": {
-        "label": "Create recurring work item",
-        "no_permission": "Contact your project admin to create recurring work items"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Create your first recurring work item"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Recurring work item created",
-          "message": "{name}, the recurring work item, is now available for your workspace."
-        },
-        "error": {
-          "title": "We couldn't create that recurring work item this time.",
-          "message": "Try saving your details again or copy them over to a new recurring work item, preferably in another tab."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Recurring work item changed",
-          "message": "{name}, the recurring work item, was changed."
-        },
-        "error": {
-          "title": "We couldn't save changes to this recurring work item.",
-          "message": "Try saving your details again or come back to this recurring work item later. If there's trouble still, reach out to us."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Recurring work item deleted",
-          "message": "{name}, the recurring work item, has now been deleted from your workspace."
-        },
-        "error": {
-          "title": "We couldn't delete that recurring work item this.",
-          "message": "Try deleting it again or come back to it later. If you can't delete it then, reach out to us."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Delete recurring work item",
-      "description": {
-        "prefix": "Are you sure you want to delete recurring work item-",
-        "suffix": "? All of the data related to the recurring work item will be permanently removed. This action cannot be undone."
-      }
     }
   }
 }

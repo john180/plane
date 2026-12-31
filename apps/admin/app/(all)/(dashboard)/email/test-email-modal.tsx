@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
@@ -34,6 +35,7 @@ enum ESendEmailSteps {
 const instanceService = new InstanceService();
 
 export function SendTestEmailModal(props: Props) {
+  const { t } = useTranslation();
   const { isOpen, handleClose } = props;
 
   // state
@@ -104,7 +106,7 @@ export function SendTestEmailModal(props: Props) {
                 label="Receiver email"
                 value={receiverEmail}
                 onChange={(e) => setReceiverEmail(e.target.value)}
-                placeholder="Receiver email"
+                placeholder={t("aria_labels.admin.receiver_email")}
                 autoComplete="email"
                 tabIndex={0}
               />

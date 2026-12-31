@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useId, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 // types
@@ -34,6 +35,7 @@ const EMAIL_SECURITY_OPTIONS: { [key in TEmailSecurityKeys]: string } = {
 };
 
 export function InstanceEmailForm(props: IInstanceEmailForm) {
+  const { t } = useTranslation();
   const { config } = props;
   const emailSecurityLabelId = useId();
   // states
@@ -178,7 +180,7 @@ export function InstanceEmailForm(props: IInstanceEmailForm) {
               <SelectTrigger
                 variant="secondary"
                 size="lg"
-                placeholder="Select email security"
+                placeholder={t("aria_labels.admin.select_email_security")}
                 aria-labelledby={emailSecurityLabelId}
               />
               <SelectContent>

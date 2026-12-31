@@ -20,8 +20,8 @@
         "updated": "Module link updated successfully.",
         "deleted": "Module link deleted successfully."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "by {name}",
+      "added": "追加済み"
     },
     "quick_actions": {
       "toasts": {
@@ -49,7 +49,8 @@
       }
     },
     "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "completed_estimate_points_count": "{completed}/{total} points",
+    "zero_work_items": "0 件の作業項目"
   },
   "module_detail": {
     "empty_state": {
@@ -60,15 +61,6 @@
       }
     },
     "work_items_count_tooltip": "There are {count} work items in this module"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
   },
   "module_create_update": {
     "toasts": {

@@ -335,7 +335,12 @@
     "estimate": "估算",
     "created_at": "创建于",
     "updated_at": "更新时间",
-    "layout": "布局",
+    "layout": {
+      "label": "布局",
+      "list": "列表布局",
+      "gallery": "画廊布局",
+      "timeline": "时间线布局"
+    },
     "filters": "筛选",
     "display": "显示",
     "load_more": "加载更多",
@@ -384,10 +389,7 @@
     "remove": "移除",
     "archiving": "归档中",
     "archive": "归档",
-    "access": {
-      "public": "公开",
-      "private": "私有"
-    },
+    "access": "访问权限",
     "done": "完成",
     "sub_work_items": "子工作项",
     "comment": "评论",
@@ -432,7 +434,28 @@
         "title": "错误！",
         "message": "发生错误。请重试。"
       },
-      "required": "此字段为必填项"
+      "required": "此字段为必填项",
+      "prod": {
+        "title": "似乎出错了！",
+        "description": "请查看应用日志了解详情。如果问题持续存在，请联系管理员。同时，您也可以尝试刷新页面。"
+      },
+      "dev": {
+        "route_error": "路由错误响应",
+        "error_data": "错误数据",
+        "runtime_error": "运行时错误",
+        "stack_trace": "堆栈跟踪",
+        "development_mode": "开发模式",
+        "unknown_error": "未知错误"
+      },
+      "not_found": {
+        "title": "哎呀！出错了。",
+        "description": "抱歉，找不到您要访问的页面。该页面可能已被删除、更名或暂时不可用。"
+      },
+      "not_authorized": {
+        "title": "无权访问！",
+        "page_title": "哎呀！您无权查看此页面",
+        "page_description": "您无权访问此页面。"
+      }
     },
     "update_link": "更新链接",
     "attach": "附加",
@@ -462,9 +485,7 @@
       "label": "搜索",
       "placeholder": "输入搜索内容",
       "no_matches_found": "未找到匹配项",
-      "no_matching_results": "没有匹配的结果",
-      "view_all": "查看全部",
-      "view_less": "收起"
+      "no_matching_results": "没有匹配的结果"
     },
     "actions": {
       "edit": "编辑",
@@ -519,7 +540,56 @@
       "priority": "优先级：{value}"
     },
     "locked": "已锁定",
-    "custom": "自定义"
+    "custom": "自定义",
+    "loading_options": "正在加载选项",
+    "loading_more_rows": "正在加载更多行",
+    "search_cycles": "搜索周期...",
+    "search_estimates": "搜索估算...",
+    "search_labels": "搜索标签...",
+    "search_modules": "搜索模块...",
+    "search_projects": "搜索项目...",
+    "search_states": "搜索状态...",
+    "toggle_sidebar": "切换侧边栏",
+    "reload": "重新加载",
+    "reload_page": "重新加载页面",
+    "go_to_home": "返回首页",
+    "visit_profile": "访问个人资料",
+    "get_started": "开始使用",
+    "favorite": "收藏",
+    "favorites": "收藏夹",
+    "lead": "负责人",
+    "select_image": "选择图片",
+    "select_image_with_name": "选择图片：{name}",
+    "select_cover_image": "选择封面图片 {index}",
+    "no_images_found": "未找到图片。",
+    "supported_image_formats": "支持的文件格式：.jpeg、.jpg、.png、.webp",
+    "upload_image": "上传图片",
+    "select_all_in_group": "全选当前分组",
+    "download_config": "下载配置",
+    "import_config": "导入配置",
+    "all_projects": "所有项目",
+    "select_timezone": "选择时区",
+    "select_language": "选择语言",
+    "upload_progress": "上传进度",
+    "roles": "角色",
+    "my_projects": "我的项目",
+    "open_in_new_tab": "在新标签页中打开",
+    "copy_link": "复制链接",
+    "select_role": "选择角色",
+    "select_coworker": "选择协作者",
+    "search_for_projects": "搜索项目",
+    "label_with_name": "标签：{name}",
+    "labels_with_names": "标签：{names}",
+    "add_item": "添加{item}",
+    "toggle_workspace_search": "切换工作区级别搜索",
+    "gpt": {
+      "use_response": "使用此回复",
+      "no_response": "无法生成回复，可能是由于内容或任务信息不足，请重试。",
+      "third_party_consent": "使用此功能即表示您同意将消息共享给第三方服务。"
+    },
+    "completion_percentage": "完成百分比",
+    "set_date": "设置日期",
+    "enter_months": "输入月数"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity}删除成功",
       "failed": "删除{entity}时出错"
-    }
+    },
+    "all": "所有{entity}"
   },
   "attachment": {
     "error": "无法附加文件。请重新上传。",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "早上好，{name}",
   "good_afternoon_with_name": "下午好，{name}",
   "good_evening_with_name": "晚上好，{name}",
-  "clear_filters": "清除筛选条件"
+  "clear_filters": "清除筛选条件",
+  "copied_to_clipboard_description": "链接已成功复制到剪贴板",
+  "not_found": {
+    "title": "出错了",
+    "description": "请检查浏览器地址栏中输入的 URL 并重试。"
+  }
 }

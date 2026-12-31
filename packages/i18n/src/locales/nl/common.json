@@ -335,7 +335,12 @@
     "estimate": "Inschatting",
     "created_at": "Aangemaakt op",
     "updated_at": "Bijgewerkt op",
-    "layout": "Indeling",
+    "layout": {
+      "gallery": "Galerijweergave",
+      "label": "Indeling",
+      "list": "Lijstweergave",
+      "timeline": "Tijdlijnweergave"
+    },
     "filters": "Filters",
     "display": "Weergave",
     "load_more": "Meer laden",
@@ -384,10 +389,7 @@
     "remove": "Verwijderen",
     "archiving": "Archiveren",
     "archive": "Archiveren",
-    "access": {
-      "public": "Openbaar",
-      "private": "Privé"
-    },
+    "access": "Toegang",
     "done": "Klaar",
     "sub_work_items": "Subwerkitems",
     "comment": "Reactie",
@@ -432,7 +434,28 @@
         "title": "Fout!",
         "message": "Er is iets misgegaan. Probeer het opnieuw."
       },
-      "required": "Dit veld is verplicht"
+      "required": "Dit veld is verplicht",
+      "dev": {
+        "development_mode": "Ontwikkelmodus",
+        "error_data": "Foutgegevens",
+        "route_error": "Routefout-antwoord",
+        "runtime_error": "Runtimefout",
+        "stack_trace": "Stacktrace",
+        "unknown_error": "Onbekende fout"
+      },
+      "not_authorized": {
+        "page_description": "Je bent niet gemachtigd om deze pagina te openen.",
+        "page_title": "Oeps! Je bent niet gemachtigd om deze pagina te bekijken",
+        "title": "Niet gemachtigd!"
+      },
+      "not_found": {
+        "description": "Sorry, de pagina die je zoekt kan niet worden gevonden. Deze is mogelijk verwijderd, hernoemd of tijdelijk niet beschikbaar.",
+        "title": "Oeps! Er is iets misgegaan."
+      },
+      "prod": {
+        "description": "Controleer de applicatielogs voor meer informatie. Neem contact op met je beheerder als het probleem aanhoudt. Probeer ondertussen de pagina te vernieuwen.",
+        "title": "Het lijkt erop dat er iets is misgegaan!"
+      }
     },
     "update_link": "Koppeling bijwerken",
     "attach": "Bijvoegen",
@@ -462,9 +485,7 @@
       "label": "Zoeken",
       "placeholder": "Typ om te zoeken",
       "no_matches_found": "Geen overeenkomsten gevonden",
-      "no_matching_results": "Geen overeenkomende resultaten",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Geen overeenkomende resultaten"
     },
     "actions": {
       "edit": "Bewerken",
@@ -519,7 +540,56 @@
       "priority": "Prioriteit: {value}"
     },
     "locked": "Vergrendeld",
-    "custom": "Custom"
+    "custom": "Aangepast",
+    "add_item": "{item} toevoegen",
+    "all_projects": "Alle projecten",
+    "completion_percentage": "Voltooiingspercentage",
+    "copy_link": "Link kopiëren",
+    "download_config": "Configuratie downloaden",
+    "enter_months": "Voer aantal maanden in",
+    "favorite": "Favoriet",
+    "favorites": "Favorieten",
+    "get_started": "Aan de slag",
+    "go_to_home": "Naar startpagina",
+    "gpt": {
+      "no_response": "Er kon geen antwoord worden gegenereerd. Dit kan komen door onvoldoende inhoud of taakinformatie. Probeer het opnieuw.",
+      "third_party_consent": "Door deze functie te gebruiken ga je ermee akkoord dat het bericht wordt gedeeld met een externe dienst.",
+      "use_response": "Dit antwoord gebruiken"
+    },
+    "import_config": "Configuratie importeren",
+    "label_with_name": "Label: {name}",
+    "labels_with_names": "Labels: {names}",
+    "lead": "Verantwoordelijke",
+    "loading_more_rows": "Meer rijen laden",
+    "loading_options": "Opties laden",
+    "my_projects": "Mijn projecten",
+    "no_images_found": "Geen afbeeldingen gevonden.",
+    "open_in_new_tab": "Openen in nieuw tabblad",
+    "reload": "Opnieuw laden",
+    "reload_page": "Pagina opnieuw laden",
+    "roles": "Rollen",
+    "search_cycles": "Cycli zoeken...",
+    "search_estimates": "Schattingen zoeken...",
+    "search_for_projects": "Projecten zoeken",
+    "search_labels": "Labels zoeken...",
+    "search_modules": "Modules zoeken...",
+    "search_projects": "Projecten zoeken...",
+    "search_states": "Statussen zoeken...",
+    "select_all_in_group": "Alles in groep selecteren",
+    "select_cover_image": "Omslagafbeelding {index} selecteren",
+    "select_coworker": "Collega selecteren",
+    "select_image": "Afbeelding selecteren",
+    "select_image_with_name": "Afbeelding selecteren: {name}",
+    "select_language": "Selecteer een taal",
+    "select_role": "Rol selecteren",
+    "select_timezone": "Selecteer een tijdzone",
+    "set_date": "Datum instellen",
+    "supported_image_formats": "Ondersteunde bestandsindelingen: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Zijbalk in-/uitschakelen",
+    "toggle_workspace_search": "Zoeken op werkruimteniveau in-/uitschakelen",
+    "upload_image": "Afbeelding uploaden",
+    "upload_progress": "Uploadvoortgang",
+    "visit_profile": "Profiel bekijken"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} is verwijderd",
       "failed": "Fout bij het verwijderen van {entity}"
-    }
+    },
+    "all": "Alle {entity}"
   },
   "attachment": {
     "error": "Bestand kon niet worden bijgevoegd. Probeer opnieuw te uploaden.",
@@ -681,10 +752,15 @@
     }
   },
   "untitled": "Naamloos",
-  "created_date": "Created date",
-  "deactivate_your_account_self_managed_description": "Once deactivated, you can't be assigned work items. To reactivate your account, you will need an invite to a workspace at this email address.",
-  "good_morning_with_name": "Good morning, {name}",
-  "good_afternoon_with_name": "Good afternoon, {name}",
-  "good_evening_with_name": "Good evening, {name}",
-  "clear_filters": "Clear filters"
+  "created_date": "Aanmaakdatum",
+  "deactivate_your_account_self_managed_description": "Zodra je account is gedeactiveerd, kun je geen werkitems meer toegewezen krijgen. Om je account opnieuw te activeren heb je een uitnodiging voor een werkruimte op dit e-mailadres nodig.",
+  "good_morning_with_name": "Goedemorgen, {name}",
+  "good_afternoon_with_name": "Goedemiddag, {name}",
+  "good_evening_with_name": "Goedenavond, {name}",
+  "clear_filters": "Filters wissen",
+  "copied_to_clipboard_description": "De URL is naar je klembord gekopieerd",
+  "not_found": {
+    "description": "Controleer de URL die je in de adresbalk van je browser hebt ingevoerd en probeer het opnieuw.",
+    "title": "Dat werkte niet"
+  }
 }

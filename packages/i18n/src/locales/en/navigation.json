@@ -16,5 +16,20 @@
     "modules": "Modules",
     "intake": "Intake",
     "drafts": "Drafts"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Icon only",
+      "icon_with_name": "Icon with name"
+    },
+    "customize": {
+      "selected_items_hint": "Selected items will always stay visible in your sidebar. You can still find the others anytime from the More menu. These changes are personal to you and won't affect anyone else on your workspace.",
+      "accordion_description": "Feature tabs will appear as nested items under project and acts as accordion.",
+      "horizontal_description": "Feature tabs will appear as horizontal tabs inside a project.",
+      "min_value_1": "Minimum value is 1"
+    },
+    "tabs": {
+      "hide_in_more": "Hide in more menu"
+    }
   }
 }

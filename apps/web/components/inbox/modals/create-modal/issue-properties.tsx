@@ -105,7 +105,7 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
           value={getDate(data?.start_date) ?? null}
           onChange={(date) => handleData("start_date", date ? renderFormattedPayloadDate(date) : "")}
           minDate={minDate ?? undefined}
-          placeholder="Start date"
+          placeholder={t("common.start_date")}
           icon={<CalendarOutline />}
           weekStartsOn={userProfile?.start_of_the_week}
           clearable
@@ -120,7 +120,7 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
         value={getDate(data?.target_date) ?? null}
         onChange={(date) => handleData("target_date", date ? renderFormattedPayloadDate(date) : "")}
         minDate={minDate ?? undefined}
-        placeholder="Due date"
+        placeholder={t("common.due_date")}
         icon={<CalendarOutline />}
         weekStartsOn={userProfile?.start_of_the_week}
         clearable
@@ -187,9 +187,9 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
                   }
                 />
                 <MenuContent side="bottom" align="start">
-                  <MenuItem label="Change parent work item" onClick={() => setParentIssueModalOpen(true)} />
+                  <MenuItem label={t("issue.select.change_parent")} onClick={() => setParentIssueModalOpen(true)} />
                   <MenuItem
-                    label="Remove parent work item"
+                    label={t("issue.select.remove_parent")}
                     onClick={() => {
                       handleData("parent_id", "");
                       setSelectedParentIssue(undefined);
@@ -205,7 +205,7 @@ export const InboxIssueProperties = observer(function InboxIssueProperties(props
               onClick={() => setParentIssueModalOpen(true)}
             >
               <ParentOutline className="h-3 w-3 flex-shrink-0" />
-              <span className="whitespace-nowrap">Add parent</span>
+              <span className="whitespace-nowrap">{t("issue.add.parent")}</span>
             </button>
           )}
 

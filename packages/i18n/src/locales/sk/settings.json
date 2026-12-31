@@ -125,6 +125,20 @@
         "title": "Žiadne odoberané pracovné položky",
         "description": "Odobierajte pracovné položky, ktoré vás zaujímajú, a sledujte ich tu."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Zadajte zobrazované meno",
+      "email_placeholder": "Zadajte svoj e-mail",
+      "first_name_placeholder": "Zadajte krstné meno",
+      "last_name_placeholder": "Zadajte priezvisko",
+      "upload_image": "Nahrať profilový obrázok"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Skúste to prosím neskôr.",
+        "error_title": "Aktualizácia zlyhala",
+        "success": "Prvý deň týždňa bol úspešne aktualizovaný"
+      }
     }
   }
 }

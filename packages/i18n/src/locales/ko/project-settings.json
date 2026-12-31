@@ -20,7 +20,8 @@
       "invite_members": {
         "title": "멤버 초대",
         "sub_heading": "프로젝트에서 작업할 멤버를 초대하세요."
-      }
+      },
+      "guest_access": "게스트 접근"
     },
     "states": {
       "heading": "상태",
@@ -28,7 +29,9 @@
       "empty_state": {
         "title": "{groupKey} 그룹에 사용할 수 있는 상태 없음",
         "description": "새 상태를 생성하세요"
-      }
+      },
+      "delete_title": "상태 삭제",
+      "describe_placeholder": "멤버를 위해 이 상태를 설명하세요."
     },
     "labels": {
       "heading": "레이블",
@@ -123,7 +126,9 @@
           "label": "시간",
           "hours": "시간"
         }
-      }
+      },
+      "delete_system_title": "추정 시스템 삭제",
+      "toggle": "추정 기능 전환"
     },
     "automations": {
       "label": "자동화",
@@ -181,7 +186,28 @@
         "description": "워크플로를 방해하지 않고 비회원이 버그, 피드백 및 제안을 공유할 수 있도록 합니다.",
         "toggle_title": "접수 활성화",
         "toggle_description": "프로젝트 멤버가 앱 내에서 접수 요청을 생성할 수 있도록 허용합니다."
-      }
+      },
+      "toggle": "프로젝트 기능 전환"
+    },
+    "mobile": {
+      "toggle_menu": "설정 메뉴 전환"
+    },
+    "publish": {
+      "allow_comments": "댓글 허용",
+      "allow_reactions": "반응 허용",
+      "allow_voting": "투표 허용",
+      "anyone_with_link": "링크가 있는 모든 사용자 접근 가능",
+      "live_on_web": "이 프로젝트가 웹에 공개되었습니다",
+      "title": "프로젝트 공개"
+    },
+    "sidebar": {
+      "back_to_project": "프로젝트로 돌아가기",
+      "title": "프로젝트 설정"
+    }
+  },
+  "workspace_settings": {
+    "sidebar": {
+      "title": "워크스페이스 설정"
     }
   }
 }

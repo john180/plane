@@ -36,16 +36,14 @@
           "suffix": " không?",
           "deletes_work_item": "Mục công việc sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
           "removes_from_intake": "Mục này sẽ bị gỡ khỏi Intake nhưng vẫn còn trong dự án. Hành động này không thể hoàn tác."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Chỉ quản trị viên dự án mới có thể tạm hoãn/hủy tạm hoãn mục công việc",
       "accept_permission": "Chỉ quản trị viên dự án mới có thể chấp nhận mục công việc",
       "decline_permission": "Chỉ quản trị viên dự án mới có thể từ chối mục công việc",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Chấp nhận",
@@ -56,7 +54,8 @@
       "delete": "Xóa",
       "open": "Mở mục công việc",
       "mark_as_duplicate": "Đánh dấu là trùng lặp",
-      "move": "Di chuyển {value} đến mục công việc dự án"
+      "move": "Di chuyển {value} đến mục công việc dự án",
+      "add_due_date": "Thêm ngày đến hạn"
     },
     "order_by": {
       "created_at": "Thời gian tạo",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Thu thập",
     "modal": {
       "title": "Tạo mục công việc thu thập",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Nhãn",
+      "state_with_name": "{name}: Trạng thái"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

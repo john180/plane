@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type { Editor } from "@tiptap/core";
 // plane imports
 import { Collapsible } from "@makeplane/propel/components/collapsible";
@@ -43,6 +44,7 @@ const handleBackgroundColorChange = (editor: Editor, color: string | null) => {
 // };
 
 export function TableDragHandleDropdownColorSelector(props: Props) {
+  const { t } = useTranslation();
   const { editor, onSelect } = props;
 
   return (
@@ -71,16 +73,16 @@ export function TableDragHandleDropdownColorSelector(props: Props) {
             </button>
           </div>
         </div> */}
-        <div role="group" aria-label="Background colors">
+        <div role="group" aria-label={t("editor.color.background_colors")}>
           <MenuLabel>
-            <MenuLabelTitle>Background colors</MenuLabelTitle>
+            <MenuLabelTitle>{t("editor.color.background_colors")}</MenuLabelTitle>
           </MenuLabel>
           <div className="flex flex-wrap items-center gap-2 px-2 pt-1">
             {COLORS_LIST.map((color) => (
               <button
                 key={color.key}
                 type="button"
-                aria-label={`${color.label} background color`}
+                aria-label={t("editor.color.background_color_option", { color: color.label })}
                 className="size-6 shrink-0 cursor-pointer rounded-sm border-xs border-subtle transition-opacity outline-none hover:opacity-60 focus-visible:ring-2 focus-visible:ring-accent-strong focus-visible:ring-offset-1"
                 style={{
                   backgroundColor: color.backgroundColor,
@@ -95,7 +97,7 @@ export function TableDragHandleDropdownColorSelector(props: Props) {
               type="button"
               variant="secondary"
               size="sm"
-              aria-label="Clear background color"
+              aria-label={t("editor.color.clear_background_color")}
               onClick={() => {
                 handleBackgroundColorChange(editor, null);
                 onSelect(null);

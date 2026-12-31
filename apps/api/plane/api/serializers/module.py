@@ -322,6 +322,7 @@ class ModuleLiteSerializer(BaseSerializer):
 
     # Declared so the automatic many-to-many field is never built: it would read
     # ``module.members`` (removed members included) with a query for every module.
+    id = serializers.UUIDField(read_only=True)
     members = serializers.SerializerMethodField()
 
     class Meta:

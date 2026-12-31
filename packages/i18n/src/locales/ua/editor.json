@@ -2,26 +2,55 @@
   "formatting_toolbar": {
     "label": "Форматування"
   },
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Перетягніть для завантаження зовнішніх файлів"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Додати на наступний рядок",
+      "answering": "ШІ відповідає...",
+      "regenerate_response": "Згенерувати відповідь повторно"
     },
-    "errors": {
-      "file_too_large": {
-        "title": "Файл занадто великий.",
-        "description": "Максимальний розмір файлу {maxFileSize} МБ"
-      },
-      "unsupported_file_type": {
-        "title": "Непідтримуваний тип файлу.",
-        "description": "Переглянути підтримувані формати"
-      },
-      "default": {
-        "title": "Завантаження не вдалося.",
-        "description": "Щось пішло не так. Спробуйте ще раз."
-      }
+    "alignment": {
+      "center": "По центру",
+      "left": "По лівому краю",
+      "right": "По правому краю",
+      "text": "Вирівнювання тексту"
     },
-    "aria": {
-      "click_to_upload": "Натисніть для завантаження вкладення"
+    "code": {
+      "copied": "Код скопійовано",
+      "copy": "Копіювати код"
+    },
+    "color": {
+      "background_color": "Колір фону",
+      "background_color_option": "Колір фону: {color}",
+      "background_colors": "Кольори фону",
+      "clear_background_color": "Очистити колір фону",
+      "clear_text_color": "Очистити колір тексту",
+      "label": "Колір",
+      "text_color_option": "Колір тексту: {color}",
+      "text_colors": "Кольори тексту"
+    },
+    "image": {
+      "align": "Вирівняти зображення",
+      "align_option": "Вирівнювання зображення: {alignment}",
+      "alignment": "Вирівнювання зображення",
+      "choose": "Вибрати зображення",
+      "controls": "Керування зображенням",
+      "preview": "Попередній перегляд",
+      "viewer_controls": "Керування переглядачем зображень",
+      "zoom": "Масштаб зображення"
+    },
+    "link": {
+      "apply": "Застосувати посилання",
+      "edit": "Редагувати посилання",
+      "remove": "Видалити посилання",
+      "url": "URL посилання"
+    },
+    "table": {
+      "column_options": "Параметри стовпця",
+      "row_options": "Параметри рядка"
+    },
+    "toolbar": {
+      "formatting": "Панель форматування",
+      "text_formatting": "Форматування тексту"
     }
   }
 }

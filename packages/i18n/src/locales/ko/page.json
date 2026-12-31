@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "이동",
-        "loading": "이동 중"
-      },
-      "cannot_move_to_teamspace": "비공개 및 공유 페이지는 팀스페이스로 이동할 수 없습니다.",
-      "placeholders": {
-        "workspace_to_all": "프로젝트 및 팀스페이스 검색",
-        "workspace_to_project": "프로젝트 검색",
-        "project_to_all": "프로젝트 및 팀스페이스 검색",
-        "project_to_project": "프로젝트 검색",
-        "project_to_all_with_wiki": "위키 컬렉션, 프로젝트 및 팀스페이스 검색",
-        "project_to_project_with_wiki": "위키 컬렉션 및 프로젝트 검색"
-      },
-      "toasts": {
-        "success": {
-          "title": "성공!",
-          "message": "페이지가 성공적으로 이동되었습니다."
-        },
-        "error": {
-          "title": "오류!",
-          "message": "페이지를 이동할 수 없습니다. 나중에 다시 시도해 주세요."
-        },
-        "collection_error": {
-          "title": "위키로 이동됨",
-          "message": "페이지가 위키로 이동되었지만 선택한 컬렉션에 추가할 수 없었습니다. 페이지는 General에 그대로 유지됩니다."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "컬렉션에서 제거",
-      "success_message": "페이지가 컬렉션에서 제거되었습니다.",
-      "error_message": "페이지를 컬렉션에서 제거할 수 없습니다. 다시 시도해 주세요."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "{date}에 보관됨",
+    "owned_by": "소유자: {name}",
+    "unlock": "잠금 해제"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

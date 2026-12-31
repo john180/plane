@@ -125,6 +125,20 @@
         "title": "Henüz iş öğesi yok",
         "description": "İlgilendiğiniz iş öğelerine abone olun, hepsini buradan takip edin."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Görünen adınızı girin",
+      "email_placeholder": "E-postanızı girin",
+      "first_name_placeholder": "Adınızı girin",
+      "last_name_placeholder": "Soyadınızı girin",
+      "upload_image": "Profil görseli yükle"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Lütfen daha sonra tekrar deneyin.",
+        "error_title": "Güncelleme başarısız",
+        "success": "Haftanın ilk günü başarıyla güncellendi"
+      }
     }
   }
 }

@@ -125,6 +125,20 @@
         "title": "Inga arbetsuppgifter ännu",
         "description": "Prenumerera på arbetsuppgifter du är intresserad av och följ alla här."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Ange ditt visningsnamn",
+      "email_placeholder": "Ange din e-postadress",
+      "first_name_placeholder": "Ange ditt förnamn",
+      "last_name_placeholder": "Ange ditt efternamn",
+      "upload_image": "Ladda upp profilbild"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Försök igen senare.",
+        "error_title": "Uppdateringen misslyckades",
+        "success": "Veckans första dag uppdaterades"
+      }
     }
   }
 }

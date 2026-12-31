@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import type { Editor } from "@tiptap/core";
 
 import { useCallback, useId, useRef, useState } from "react";
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export function BubbleMenuLinkSelector(props: Props) {
+  const { t } = useTranslation();
   const { editor } = props;
   const errorId = useId();
   // states
@@ -77,7 +79,7 @@ export function BubbleMenuLinkSelector(props: Props) {
             size="md"
             ref={inputRef}
             type="url"
-            aria-label="Link URL"
+            aria-label={t("editor.link.url")}
             aria-invalid={error || undefined}
             aria-describedby={error ? errorId : undefined}
             data-invalid={error ? "" : undefined}
@@ -99,7 +101,7 @@ export function BubbleMenuLinkSelector(props: Props) {
               type="button"
               variant="ghost"
               size="sm"
-              aria-label="Remove link"
+              aria-label={t("editor.link.remove")}
               showTooltip={false}
               icon={<Icon icon={DeleteOutline} tint="danger" />}
               onClick={(e) => {
@@ -113,7 +115,7 @@ export function BubbleMenuLinkSelector(props: Props) {
               type="button"
               variant="ghost"
               size="sm"
-              aria-label="Apply link"
+              aria-label={t("editor.link.apply")}
               showTooltip={false}
               icon={<Icon icon={TickOutline} />}
               onClick={(e) => {

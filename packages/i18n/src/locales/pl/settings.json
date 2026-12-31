@@ -125,6 +125,20 @@
         "title": "Brak subskrybowanych elementów pracy",
         "description": "Subskrybuj interesujące Cię elementy pracy, a pojawią się tutaj."
       }
+    },
+    "general": {
+      "display_name_placeholder": "Wpisz nazwę wyświetlaną",
+      "email_placeholder": "Wpisz swój adres e-mail",
+      "first_name_placeholder": "Wpisz imię",
+      "last_name_placeholder": "Wpisz nazwisko",
+      "upload_image": "Prześlij zdjęcie profilowe"
+    },
+    "preferences": {
+      "start_of_week": {
+        "error_message": "Spróbuj ponownie później.",
+        "error_title": "Aktualizacja nie powiodła się",
+        "success": "Pierwszy dzień tygodnia został zaktualizowany"
+      }
     }
   }
 }

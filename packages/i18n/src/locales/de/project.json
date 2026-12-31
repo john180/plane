@@ -99,57 +99,11 @@
     }
   },
   "project_views": {
-    "delete_view": {
-      "title": "Sind Sie sicher, dass Sie diese Ansicht löschen möchten?",
-      "content": "Wenn Sie bestätigen, werden alle Sortier-, Filter- und Anzeigeoptionen + das Layout, das Sie für diese Ansicht gewählt haben, dauerhaft gelöscht und können nicht wiederhergestellt werden."
-    },
+    "delete_view": "Ansicht löschen",
     "empty_state": {
-      "general": {
-        "title": "Speichern Sie Filter als Ansichten.",
-        "description": "Ansichten sind gespeicherte Filter, auf die Sie schnell zugreifen und die Sie im Team teilen können.",
-        "primary_button": {
-          "text": "Erste Ansicht erstellen",
-          "comic": {
-            "title": "Ansichten funktionieren mit den Eigenschaften der Arbeitselemente.",
-            "description": "Erstellen Sie eine Ansicht mit den gewünschten Filtern."
-          }
-        },
-        "filter": {
-          "title": "Keine passenden Ansichten",
-          "description": "Keine Ansichten entsprechen den Suchkriterien.\n Erstellen Sie stattdessen eine neue Ansicht."
-        }
-      },
-      "no_archived_issues": {
-        "title": "Noch keine archivierten Arbeitselemente",
-        "description": "Manuell oder durch Automatisierung können Sie abgeschlossene oder abgebrochene Arbeitselemente archivieren. Finden Sie sie hier, sobald sie archiviert sind.",
-        "primary_button": {
-          "text": "Automatisierung einrichten"
-        }
-      },
-      "issues_empty_filter": {
-        "title": "Keine Arbeitselemente gefunden, die den angewendeten Filtern entsprechen",
-        "secondary_button": {
-          "text": "Alle Filter löschen"
-        }
-      },
       "project_view": {
         "title": "View work items will appear here",
         "description": "Work items help you track individual pieces of work. With work items, keep track of what's going on, who is working on it, and what's done."
-      },
-      "public": {
-        "title": "Noch keine öffentlichen Seiten",
-        "description": "Sehen Sie hier Seiten, die mit allen in Ihrem Projekt geteilt wurden.",
-        "primary_button": {
-          "text": "Ihre erste Seite erstellen"
-        }
-      },
-      "archived": {
-        "title": "Noch keine archivierten Seiten",
-        "description": "Archivieren Sie Seiten, die nicht auf Ihrem Radar sind. Greifen Sie hier bei Bedarf darauf zu."
-      },
-      "shared": {
-        "title": "Noch keine geteilten Seiten",
-        "description": "Seiten, die andere mit Ihnen geteilt haben, werden hier angezeigt."
       }
     },
     "detail": {
@@ -163,7 +117,8 @@
     },
     "actions": {
       "add_view": "Add view"
-    }
+    },
+    "edit_view": "Ansicht bearbeiten"
   },
   "project_issues": {
     "empty_state": {
@@ -255,10 +210,20 @@
     "role": "Rolle"
   },
   "project_archives": {
-    "work_items_count_tooltip": "There are {count} work items in project archives",
-    "archived_issue_banner": {
-      "title": "This work item has been archived. Visit the Archives section to restore it.",
-      "action": "Go to archives"
+    "work_items_count_tooltip": "There are {count} work items in project archives"
+  },
+  "project": {
+    "applied_filters": {
+      "match_count": "{matched} von {total} Projekten entsprechen den angewendeten Filtern."
+    },
+    "join_modal": {
+      "title": "Projekt beitreten?"
+    }
+  },
+  "project_settings": {
+    "empty_state": {
+      "no_projects": "Noch keine Projekte",
+      "start_first_project": "Starten Sie Ihr erstes Projekt"
     }
   }
 }

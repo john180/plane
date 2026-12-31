@@ -47,6 +47,31 @@
       "previous_page": "Перейти на попередню сторінку",
       "next_page": "Перейти на наступну сторінку",
       "go_to_page": "Перейти на сторінку {page}"
+    },
+    "admin": {
+      "account_menu": "Меню облікового запису",
+      "admin_user": "Адміністратор",
+      "allow_signup_without_invite": "Дозволити реєстрацію будь-кому навіть без запрошення",
+      "enable_email_code_login": "Увімкнути вхід за кодом із листа",
+      "enable_password_login": "Увімкнути вхід за паролем",
+      "enable_provider": "Увімкнути {provider}",
+      "enable_provider_auth": "Увімкнути автентифікацію через {provider}",
+      "enable_smtp_email": "Увімкнути SMTP-пошту",
+      "instance_admin": "Адміністратор інстансу",
+      "instance_admin_menu": "Меню адміністратора інстансу",
+      "instance_settings": "Налаштування інстансу",
+      "oauth_configured_message": "Автентифікацію через {provider} налаштовано. Рекомендуємо перевірити її зараз.",
+      "plane_provided_details": "Дані Plane для {provider}",
+      "prevent_workspace_creation": "Заборонити іншим створювати робочі простори",
+      "provider_provided_details": "Дані {provider} для Plane",
+      "receiver_email": "Ел. пошта отримувача",
+      "redirect_to_plane": "Перенаправити до Plane",
+      "select_email_security": "Вибрати захист ел. пошти"
+    },
+    "theme": {
+      "switch_to_dark": "Перемкнути на темну тему",
+      "switch_to_light": "Перемкнути на світлу тему",
+      "switch_to_mode": "Перемкнути в режим {mode}"
     }
   }
 }

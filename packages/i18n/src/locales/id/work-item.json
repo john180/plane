@@ -14,7 +14,8 @@
       "press_enter": "Tekan 'Enter' untuk menambahkan item kerja lainnya",
       "label": "Tambah item kerja",
       "cycle": {
-        "failed": "Item kerja tidak dapat ditambahkan ke siklus. Silakan coba lagi."
+        "failed": "Item kerja tidak dapat ditambahkan ke siklus. Silakan coba lagi.",
+        "success": "{count, plural, one {Item kerja} other {Item kerja}} berhasil ditambahkan ke siklus."
       },
       "assignee": "Tambah penugasan",
       "parent": "Tambah item kerja induk",
@@ -67,7 +68,8 @@
       "extra": {
         "show_sub_issues": "Tampilkan sub-item kerja",
         "show_empty_groups": "Tampilkan grup kosong"
-      }
+      },
+      "sub_group_by": "Sub-kelompokkan menurut"
     },
     "layouts": {
       "ordered_by_label": "Tata letak ini diurutkan berdasarkan",
@@ -172,7 +174,8 @@
       "relates_to": "Berhubungan dengan",
       "duplicate": "Duplikat dari",
       "blocked_by": "Diblokir oleh",
-      "blocking": "Memblokir"
+      "blocking": "Memblokir",
+      "select_at_least_one": "Pilih setidaknya satu item kerja."
     },
     "copy_link": "Salin tautan item kerja",
     "delete": {
@@ -245,9 +248,6 @@
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
     },
-    "peek": {
-      "close_tooltip": "Close the peek view"
-    },
     "links": {
       "label": "Links",
       "toasts": {
@@ -293,6 +293,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Pilih item kerja untuk dihapus"
+    },
+    "draft": {
+      "save_description": "Anda dapat menyimpan item kerja ini ke Draf agar dapat kembali melanjutkannya nanti.",
+      "save_title": "Simpan draf ini?"
+    },
+    "editor": {
+      "still_processing": "Editor masih memproses perubahan. Harap tunggu sebelum melanjutkan."
+    },
+    "kanban": {
+      "drop_to_delete": "Lepaskan di sini untuk menghapus item kerja."
     }
   },
   "sub_work_item": {
@@ -342,81 +355,6 @@
     "title": {
       "label": "Judul Epik",
       "required": "Judul epik wajib diisi."
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Item kerja berulang",
-      "description": "Atur pekerjaan berulang sekali, dan kami akan mengurus ulangannya. Anda akan melihat semuanya di sini ketika waktunya tiba.",
-      "new_recurring_work_item": "Item kerja berulang baru",
-      "update_recurring_work_item": "Perbarui item kerja berulang",
-      "form": {
-        "interval": {
-          "title": "Jadwal",
-          "start_date": {
-            "validation": {
-              "required": "Tanggal mulai wajib diisi"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Jenis interval wajib diisi"
-            }
-          }
-        },
-        "button": {
-          "create": "Buat item kerja berulang",
-          "update": "Perbarui item kerja berulang"
-        }
-      },
-      "create_button": {
-        "label": "Buat item kerja berulang",
-        "no_permission": "Hubungi admin proyek Anda untuk membuat item kerja berulang"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Buat item kerja berulang pertama Anda"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Item kerja berulang berhasil dibuat",
-          "message": "{name}, item kerja berulang, sekarang tersedia di ruang kerja Anda."
-        },
-        "error": {
-          "title": "Kami tidak dapat membuat item kerja berulang kali ini.",
-          "message": "Coba simpan detail Anda lagi atau salin ke item kerja berulang baru, sebaiknya di tab lain."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Item kerja berulang berhasil diubah",
-          "message": "{name}, item kerja berulang, telah diubah."
-        },
-        "error": {
-          "title": "Kami tidak dapat menyimpan perubahan pada item kerja berulang ini.",
-          "message": "Coba simpan detail Anda lagi atau kembali ke item kerja berulang ini nanti. Jika masih ada masalah, hubungi kami."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Item kerja berulang berhasil dihapus",
-          "message": "{name}, item kerja berulang, telah dihapus dari ruang kerja Anda."
-        },
-        "error": {
-          "title": "Kami tidak dapat menghapus item kerja berulang ini.",
-          "message": "Coba hapus lagi atau kembali nanti. Jika Anda masih tidak bisa menghapusnya, hubungi kami."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Hapus item kerja berulang",
-      "description": {
-        "prefix": "Apakah Anda yakin ingin menghapus item kerja berulang-",
-        "suffix": "? Semua data terkait item kerja berulang akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
-      }
     }
   }
 }

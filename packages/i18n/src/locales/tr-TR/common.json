@@ -335,7 +335,12 @@
     "estimate": "Tahmin",
     "created_at": "Oluşturulma tarihi",
     "updated_at": "Güncelleme tarihi",
-    "layout": "Düzen",
+    "layout": {
+      "gallery": "Galeri düzeni",
+      "label": "Düzen",
+      "list": "Liste düzeni",
+      "timeline": "Zaman çizelgesi düzeni"
+    },
     "filters": "Filtreler",
     "display": "Görüntüle",
     "load_more": "Daha fazla yükle",
@@ -384,10 +389,7 @@
     "remove": "Kaldır",
     "archiving": "Arşivleniyor",
     "archive": "Arşivle",
-    "access": {
-      "public": "Herkese Açık",
-      "private": "Özel"
-    },
+    "access": "Erişim",
     "done": "Tamamlandı",
     "sub_work_items": "Alt iş öğeleri",
     "comment": "Yorum",
@@ -432,7 +434,28 @@
         "title": "Hata!",
         "message": "Bir hata oluştu. Lütfen tekrar deneyin."
       },
-      "required": "Bu alan gereklidir"
+      "required": "Bu alan gereklidir",
+      "dev": {
+        "development_mode": "Geliştirme Modu",
+        "error_data": "Hata Verisi",
+        "route_error": "Rota Hata Yanıtı",
+        "runtime_error": "Çalışma Zamanı Hatası",
+        "stack_trace": "Yığın İzleme",
+        "unknown_error": "Bilinmeyen Hata"
+      },
+      "not_authorized": {
+        "page_description": "Bu sayfaya erişim yetkiniz yok.",
+        "page_title": "Hay aksi! Bu sayfayı görüntüleme yetkiniz yok",
+        "title": "Yetkisiz!"
+      },
+      "not_found": {
+        "description": "Üzgünüz, aradığınız sayfa bulunamadı. Kaldırılmış, adı değiştirilmiş veya geçici olarak kullanılamıyor olabilir.",
+        "title": "Hay aksi! Bir şeyler ters gitti."
+      },
+      "prod": {
+        "description": "Ayrıntılar için lütfen uygulama günlüklerini kontrol edin. Sorun devam ederse yöneticinizle iletişime geçin. Bu sırada sayfayı yenilemeyi deneyin.",
+        "title": "Görünüşe göre bir şeyler ters gitti!"
+      }
     },
     "update_link": "Bağlantıyı güncelle",
     "attach": "Ekle",
@@ -462,9 +485,7 @@
       "label": "Ara",
       "placeholder": "Aramak için yazın",
       "no_matches_found": "Eşleşme bulunamadı",
-      "no_matching_results": "Eşleşen sonuç yok",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Eşleşen sonuç yok"
     },
     "actions": {
       "edit": "Düzenle",
@@ -519,7 +540,56 @@
       "priority": "Öncelik: {value}"
     },
     "locked": "Kilitli",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "{item} ekle",
+    "all_projects": "Tüm projeler",
+    "completion_percentage": "Tamamlanma yüzdesi",
+    "copy_link": "Bağlantıyı kopyala",
+    "download_config": "Yapılandırmayı indir",
+    "enter_months": "Ay sayısını girin",
+    "favorite": "Favori",
+    "favorites": "Favoriler",
+    "get_started": "Başlayın",
+    "go_to_home": "Ana sayfaya git",
+    "gpt": {
+      "no_response": "Yanıt oluşturulamadı. Bu durum yetersiz içerik veya görev bilgisinden kaynaklanıyor olabilir. Lütfen tekrar deneyin.",
+      "third_party_consent": "Bu özelliği kullanarak mesajın üçüncü taraf bir hizmetle paylaşılmasını kabul etmiş olursunuz.",
+      "use_response": "Bu yanıtı kullan"
+    },
+    "import_config": "Yapılandırmayı içe aktar",
+    "label_with_name": "Etiket: {name}",
+    "labels_with_names": "Etiketler: {names}",
+    "lead": "Lider",
+    "loading_more_rows": "Daha fazla satır yükleniyor",
+    "loading_options": "Seçenekler yükleniyor",
+    "my_projects": "Projelerim",
+    "no_images_found": "Görsel bulunamadı.",
+    "open_in_new_tab": "Yeni sekmede aç",
+    "reload": "Yeniden yükle",
+    "reload_page": "Sayfayı yeniden yükle",
+    "roles": "Roller",
+    "search_cycles": "Döngü ara...",
+    "search_estimates": "Tahmin ara...",
+    "search_for_projects": "Proje ara",
+    "search_labels": "Etiket ara...",
+    "search_modules": "Modül ara...",
+    "search_projects": "Proje ara...",
+    "search_states": "Durum ara...",
+    "select_all_in_group": "Gruptaki tümünü seç",
+    "select_cover_image": "Kapak görseli {index} seç",
+    "select_coworker": "Ekip arkadaşı seç",
+    "select_image": "Görsel seç",
+    "select_image_with_name": "Görsel seç: {name}",
+    "select_language": "Bir dil seçin",
+    "select_role": "Rol seç",
+    "select_timezone": "Bir saat dilimi seçin",
+    "set_date": "Tarih belirle",
+    "supported_image_formats": "Desteklenen dosya biçimleri: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Kenar çubuğunu aç/kapat",
+    "toggle_workspace_search": "Çalışma alanı aramasını aç/kapat",
+    "upload_image": "Görsel yükle",
+    "upload_progress": "Yükleme ilerlemesi",
+    "visit_profile": "Profili ziyaret et"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} başarıyla kaldırıldı",
       "failed": "{entity} kaldırılırken hata oluştu"
-    }
+    },
+    "all": "Tüm {entity}"
   },
   "attachment": {
     "error": "Dosya eklenemedi. Tekrar yüklemeyi deneyin.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Günaydın, {name}",
   "good_afternoon_with_name": "İyi günler, {name}",
   "good_evening_with_name": "İyi akşamlar, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL başarıyla panoya kopyalandı",
+  "not_found": {
+    "description": "Tarayıcınızın adres çubuğuna girdiğiniz URL'yi kontrol edip tekrar deneyin.",
+    "title": "Bu işe yaramadı"
+  }
 }

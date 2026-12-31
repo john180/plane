@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Verschieben",
-        "loading": "Wird verschoben"
-      },
-      "cannot_move_to_teamspace": "Private und geteilte Seiten können nicht in einen Teamspace verschoben werden.",
-      "placeholders": {
-        "workspace_to_all": "Nach Projekten und Teamspaces suchen",
-        "workspace_to_project": "Nach Projekten suchen",
-        "project_to_all": "Nach Projekten und Teamspaces suchen",
-        "project_to_project": "Nach Projekten suchen",
-        "project_to_all_with_wiki": "Nach Wiki-Sammlungen, Projekten und Teamspaces suchen",
-        "project_to_project_with_wiki": "Nach Wiki-Sammlungen und Projekten suchen"
-      },
-      "toasts": {
-        "success": {
-          "title": "Erfolg!",
-          "message": "Seite erfolgreich verschoben."
-        },
-        "error": {
-          "title": "Fehler!",
-          "message": "Seite konnte nicht verschoben werden. Bitte versuchen Sie es später erneut."
-        },
-        "collection_error": {
-          "title": "In Wiki verschoben",
-          "message": "Die Seite wurde ins Wiki verschoben, konnte aber nicht zur ausgewählten Sammlung hinzugefügt werden. Sie bleibt in General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Aus Sammlung entfernen",
-      "success_message": "Seite aus Sammlung entfernt.",
-      "error_message": "Die Seite konnte nicht aus der Sammlung entfernt werden. Bitte versuchen Sie es erneut."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Archiviert am {date}",
+    "owned_by": "Eigentümer: {name}",
+    "unlock": "Entsperren"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

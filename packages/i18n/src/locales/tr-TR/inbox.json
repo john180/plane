@@ -36,16 +36,14 @@
           "suffix": " silinsin mi?",
           "deletes_work_item": "İş öğesi kalıcı olarak silinecek. Bu işlem geri alınamaz.",
           "removes_from_intake": "Intake'ten kaldırılacak ancak projede kalacak. Bu işlem geri alınamaz."
-        },
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Yalnızca proje yöneticileri iş öğelerini erteleyebilir/ertelemeyi kaldırabilir",
       "accept_permission": "Yalnızca proje yöneticileri iş öğelerini kabul edebilir",
       "decline_permission": "Yalnızca proje yöneticileri iş öğelerini reddedebilir",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Kabul Et",
@@ -56,7 +54,8 @@
       "delete": "Sil",
       "open": "İş öğesini aç",
       "mark_as_duplicate": "Kopya olarak işaretle",
-      "move": "{value} proje iş öğelerine taşı"
+      "move": "{value} proje iş öğelerine taşı",
+      "add_due_date": "Bitiş tarihi ekle"
     },
     "order_by": {
       "created_at": "Oluşturulma tarihi",
@@ -66,7 +65,6 @@
     "page_label": "{workspace} - Talep",
     "modal": {
       "title": "Talep iş öğesi oluştur",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
@@ -81,11 +79,12 @@
       "created_date": "Created date",
       "updated_date": "Updated date",
       "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etiket",
+      "state_with_name": "{name}: Durum"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",

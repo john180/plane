@@ -335,7 +335,12 @@
     "estimate": "Оценка",
     "created_at": "Создано в",
     "updated_at": "Дата обновления",
-    "layout": "Макет",
+    "layout": {
+      "gallery": "Галерея",
+      "label": "Макет",
+      "list": "Список",
+      "timeline": "Временная шкала"
+    },
     "filters": "Фильтры",
     "display": "Отображение",
     "load_more": "Загрузить еще",
@@ -384,10 +389,7 @@
     "remove": "Удалить",
     "archiving": "Архивация",
     "archive": "Архивировать",
-    "access": {
-      "public": "Публичный",
-      "private": "Приватный"
-    },
+    "access": "Доступ",
     "done": "Готово",
     "sub_work_items": "Подэлементы",
     "comment": "Комментарий",
@@ -432,7 +434,28 @@
         "title": "Ошибка!",
         "message": "Что-то пошло не так. Попробуйте позже."
       },
-      "required": "Это поле обязательно"
+      "required": "Это поле обязательно",
+      "dev": {
+        "development_mode": "Режим разработки",
+        "error_data": "Данные об ошибке",
+        "route_error": "Ответ об ошибке маршрута",
+        "runtime_error": "Ошибка выполнения",
+        "stack_trace": "Трассировка стека",
+        "unknown_error": "Неизвестная ошибка"
+      },
+      "not_authorized": {
+        "page_description": "У вас нет прав доступа к этой странице.",
+        "page_title": "Упс! У вас нет прав на просмотр этой страницы",
+        "title": "Нет доступа!"
+      },
+      "not_found": {
+        "description": "К сожалению, запрашиваемая страница не найдена. Возможно, она была удалена, переименована или временно недоступна.",
+        "title": "Упс! Что-то пошло не так."
+      },
+      "prod": {
+        "description": "Подробности смотрите в журналах приложения. Если проблема сохраняется, обратитесь к администратору. А пока попробуйте обновить страницу.",
+        "title": "Похоже, что-то пошло не так!"
+      }
     },
     "update_link": "обновить ссылку",
     "attach": "Прикрепить",
@@ -462,9 +485,7 @@
       "label": "Поиск",
       "placeholder": "Введите для поиска",
       "no_matches_found": "Совпадений не найдено",
-      "no_matching_results": "Нет подходящих результатов",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Нет подходящих результатов"
     },
     "actions": {
       "edit": "Редактировать",
@@ -519,7 +540,56 @@
       "priority": "Приоритет: {value}"
     },
     "locked": "Заблокировано",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Добавить {item}",
+    "all_projects": "Все проекты",
+    "completion_percentage": "Процент выполнения",
+    "copy_link": "Копировать ссылку",
+    "download_config": "Скачать конфигурацию",
+    "enter_months": "Введите месяцы",
+    "favorite": "Избранное",
+    "favorites": "Избранное",
+    "get_started": "Начать работу",
+    "go_to_home": "На главную",
+    "gpt": {
+      "no_response": "Не удалось сгенерировать ответ. Возможно, недостаточно контекста или информации о задаче. Пожалуйста, попробуйте снова.",
+      "third_party_consent": "Используя эту функцию, вы соглашаетесь на передачу сообщения стороннему сервису.",
+      "use_response": "Использовать этот ответ"
+    },
+    "import_config": "Импортировать конфигурацию",
+    "label_with_name": "Метка: {name}",
+    "labels_with_names": "Метки: {names}",
+    "lead": "Руководитель",
+    "loading_more_rows": "Загрузка дополнительных строк",
+    "loading_options": "Загрузка параметров",
+    "my_projects": "Мои проекты",
+    "no_images_found": "Изображения не найдены.",
+    "open_in_new_tab": "Открыть в новой вкладке",
+    "reload": "Перезагрузить",
+    "reload_page": "Перезагрузить страницу",
+    "roles": "Роли",
+    "search_cycles": "Поиск циклов...",
+    "search_estimates": "Поиск оценок...",
+    "search_for_projects": "Поиск проектов",
+    "search_labels": "Поиск меток...",
+    "search_modules": "Поиск модулей...",
+    "search_projects": "Поиск проектов...",
+    "search_states": "Поиск статусов...",
+    "select_all_in_group": "Выбрать все в группе",
+    "select_cover_image": "Выбрать обложку {index}",
+    "select_coworker": "Выбрать коллегу",
+    "select_image": "Выбрать изображение",
+    "select_image_with_name": "Выбрать изображение: {name}",
+    "select_language": "Выберите язык",
+    "select_role": "Выбрать роль",
+    "select_timezone": "Выберите часовой пояс",
+    "set_date": "Установить дату",
+    "supported_image_formats": "Поддерживаемые форматы файлов: .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Переключить боковую панель",
+    "toggle_workspace_search": "Переключить поиск по рабочему пространству",
+    "upload_image": "Загрузить изображение",
+    "upload_progress": "Прогресс загрузки",
+    "visit_profile": "Открыть профиль"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} успешно удален",
       "failed": "Ошибка удаления {entity}"
-    }
+    },
+    "all": "Все {entity}"
   },
   "attachment": {
     "error": "Ошибка прикрепления файла",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Доброе утро, {name}",
   "good_afternoon_with_name": "Добрый день, {name}",
   "good_evening_with_name": "Добрый вечер, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "URL успешно скопирован в буфер обмена",
+  "not_found": {
+    "description": "Проверьте URL-адрес в адресной строке браузера и попробуйте снова.",
+    "title": "Не сработало"
+  }
 }

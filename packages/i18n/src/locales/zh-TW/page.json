@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "移動",
-        "loading": "移動中"
-      },
-      "cannot_move_to_teamspace": "私人和共享頁面無法移至團隊空間。",
-      "placeholders": {
-        "workspace_to_all": "搜尋專案與團隊空間",
-        "workspace_to_project": "搜尋專案",
-        "project_to_all": "搜尋專案與團隊空間",
-        "project_to_project": "搜尋專案",
-        "project_to_all_with_wiki": "搜尋 Wiki 集合、專案和團隊空間",
-        "project_to_project_with_wiki": "搜尋 Wiki 集合和專案"
-      },
-      "toasts": {
-        "success": {
-          "title": "成功！",
-          "message": "頁面移動成功。"
-        },
-        "error": {
-          "title": "錯誤！",
-          "message": "無法移動頁面，請稍後再試。"
-        },
-        "collection_error": {
-          "title": "已移至 Wiki",
-          "message": "頁面已移至 Wiki，但無法加入所選集合。它會保留在 General 中。"
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "從集合中移除",
-      "success_message": "頁面已從集合中移除。",
-      "error_message": "無法將頁面從集合中移除。請再試一次。"
-    },
     "menu": {
       "lock": "鎖定",
       "unlock": "解鎖",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "您已離線。",
       "tooltip_content": "您可以繼續修改。重新連線後，這些變更會自動同步。",
       "label": "離線"
     },
-    "title": {
-      "placeholder": "未命名"
-    },
-    "content_limit": {
-      "message": "已達到內容限制，已關閉即時同步。請建立新頁面或使用巢狀頁面繼續同步。",
-      "dismiss_label": "關閉內容限制警告"
-    },
     "toolbar": {
-      "color": "色彩",
-      "text_colors": "文字顏色",
-      "background_colors": "背景顏色",
       "full_width": "全寬",
       "sticky_toolbar": "固定工具列",
       "copy_markdown": "複製 Markdown",
       "toasts": {
         "markdown_copied": "Markdown 已複製到剪貼簿。"
       }
-    }
+    },
+    "archived_at": "封存於 {date}",
+    "owned_by": "擁有者：{name}",
+    "unlock": "解除鎖定"
   },
   "page_export": {
     "title": "匯出頁面",
@@ -138,33 +96,11 @@
       "include_content": "包含內容",
       "page_format": "頁面格式"
     },
-    "content": {
-      "everything": "全部內容",
-      "no_images": "不包含圖片"
-    },
-    "page_formats": {
-      "letter": "信紙",
-      "legal": "法律紙",
-      "tabloid": "小報"
-    },
     "exporting": "正在匯出",
     "toasts": {
       "success": "頁面匯出成功。",
       "error": "無法匯出頁面。請稍後再試。"
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "頁面版本已還原。",
-      "restore_failed": "頁面版本還原失敗。"
-    },
-    "errors": {
-      "load_failed": "無法載入此版本，請重試。"
-    },
-    "try_again": "重試",
-    "loading_details": "正在載入版本詳細資料",
-    "view_only": "僅查看",
-    "restoring": "正在還原"
   },
   "page_create_modal": {
     "title": "建立頁面",

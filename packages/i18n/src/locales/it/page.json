@@ -61,40 +61,6 @@
     }
   },
   "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Sposta",
-        "loading": "Spostamento"
-      },
-      "cannot_move_to_teamspace": "Le pagine private e condivise non possono essere spostate in un teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Cerca progetti e teamspace",
-        "workspace_to_project": "Cerca progetti",
-        "project_to_all": "Cerca progetti e teamspace",
-        "project_to_project": "Cerca progetti",
-        "project_to_all_with_wiki": "Cerca raccolte wiki, progetti e teamspace",
-        "project_to_project_with_wiki": "Cerca raccolte wiki e progetti"
-      },
-      "toasts": {
-        "success": {
-          "title": "Successo!",
-          "message": "Pagina spostata con successo."
-        },
-        "error": {
-          "title": "Errore!",
-          "message": "Impossibile spostare la pagina. Riprova più tardi."
-        },
-        "collection_error": {
-          "title": "Spostata nel wiki",
-          "message": "La pagina è stata spostata nel wiki, ma non è stato possibile aggiungerla alla raccolta selezionata. Rimane in General."
-        }
-      }
-    },
-    "remove_from_collection": {
-      "label": "Rimuovi dalla raccolta",
-      "success_message": "Pagina rimossa dalla raccolta.",
-      "error_message": "Non è stato possibile rimuovere la pagina dalla raccolta. Riprova."
-    },
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -108,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Archiviato il {date}",
+    "owned_by": "Proprietario: {name}",
+    "unlock": "Sblocca"
   },
   "page_export": {
     "title": "Export page",
@@ -138,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

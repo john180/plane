@@ -5,6 +5,7 @@
  */
 
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 // layouts
@@ -17,6 +18,7 @@ interface ProdErrorComponentProps {
 }
 
 export function ProdErrorComponent({ onGoHome, onReload }: ProdErrorComponentProps) {
+  const { t } = useTranslation();
   return (
     <DefaultLayout>
       {/* The blocks illustration is themed through CSS tokens, so no theme lookup is needed here. */}
@@ -25,13 +27,19 @@ export function ProdErrorComponent({ onGoHome, onReload }: ProdErrorComponentPro
           align="center"
           assetKey="server-error"
           assetClassName="size-40"
-          title="🚧 Looks like something went wrong!"
-          description="Please check your application logs for details. If the problem persists, contact your administrator. In the meantime, try refreshing."
+          title={t("common.errors.prod.title")}
+          description={t("common.errors.prod.description")}
           customButton={
             <div className="flex flex-col items-center gap-4">
               <div className="flex flex-col gap-4 sm:flex-row">
-                <Button variant="primary" size="lg" stretch="auto" label="Reload" onClick={onReload} />
-                <Button variant="secondary" size="lg" stretch="auto" label="Go to home" onClick={onGoHome} />
+                <Button variant="primary" size="lg" stretch="auto" label={t("common.reload")} onClick={onReload} />
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  stretch="auto"
+                  label={t("common.go_to_home")}
+                  onClick={onGoHome}
+                />
               </div>
             </div>
           }

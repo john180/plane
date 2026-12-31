@@ -108,7 +108,7 @@ export function WorkspaceJoinInvitesStep(props: Props) {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col items-start">
                   <span id={`workspace-invitation-${invitation.id}-name`} className="sr-only">
-                    {invitedWorkspace?.name ?? "Select workspace invitation"}
+                    {invitedWorkspace?.name ?? t("onboarding.invitations.select_label")}
                   </span>
                   <span aria-hidden="true" className="w-full truncate text-body-sm-medium text-primary">
                     {truncateText(invitedWorkspace?.name, 30)}
@@ -133,7 +133,7 @@ export function WorkspaceJoinInvitesStep(props: Props) {
           variant="ghost"
           size="lg"
           stretch="full"
-          label="Create new workspace"
+          label={t("onboarding.workspace.create_new")}
           onClick={handleCurrentViewChange}
           disabled={isJoiningWorkspaces}
         />

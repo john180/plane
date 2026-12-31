@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import Link from "next/link";
 // ui
 import { Button } from "@makeplane/propel/components/button";
@@ -11,12 +12,13 @@ import { Button } from "@makeplane/propel/components/button";
 import DefaultLayout from "@/layouts/default-layout";
 
 export function NotAWorkspaceMember() {
+  const { t } = useTranslation();
   return (
     <DefaultLayout>
       <div className="grid h-full place-items-center p-4">
         <div className="space-y-8 text-center">
           <div className="space-y-2">
-            <h3 className="text-h6-semibold">Not Authorized!</h3>
+            <h3 className="text-h6-semibold">{t("common.errors.not_authorized.title")}</h3>
             <p className="mx-auto w-1/2 text-body-xs-regular text-secondary">
               You{"'"}re not a member of this workspace. Please contact the workspace admin to get an invitation or
               check your pending invitations.
@@ -27,7 +29,7 @@ export function NotAWorkspaceMember() {
               variant="secondary"
               size="sm"
               stretch="auto"
-              label="Check pending invites"
+              label={t("workspace.check_pending_invites")}
               nativeButton={false}
               render={<Link href="/invitations" />}
             />
@@ -35,7 +37,7 @@ export function NotAWorkspaceMember() {
               variant="primary"
               size="sm"
               stretch="auto"
-              label="Create new workspace"
+              label={t("onboarding.workspace.create_new")}
               nativeButton={false}
               render={<Link href="/create-workspace" />}
             />

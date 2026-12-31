@@ -306,7 +306,7 @@ export function InviteMembers(props: Props) {
       <div className="h-full w-full overflow-auto px-6 py-10 sm:px-7 sm:py-14 md:px-14 lg:px-28">
         <div className="mx-auto mt-6 flex w-full flex-col items-center justify-center p-8 md:w-4/5">
           <div className="mx-auto w-4/5 space-y-1 py-4 text-center">
-            <h3 className="text-h3-bold text-primary">Invite your teammates</h3>
+            <h3 className="text-h3-bold text-primary">{t("onboarding.team.title")}</h3>
             <p className="font-medium text-placeholder">
               Work in plane happens best with your team. Invite them now to use Plane to its potential.
             </p>
@@ -360,7 +360,13 @@ export function InviteMembers(props: Props) {
               >
                 {isSubmitting ? <Spinner height="20px" width="20px" /> : "Continue"}
               </ButtonElement>
-              <Button variant="ghost" size="lg" stretch="full" onClick={nextStep} label="I’ll do it later" />
+              <Button
+                variant="ghost"
+                size="lg"
+                stretch="full"
+                onClick={nextStep}
+                label={t("onboarding.team.do_it_later")}
+              />
             </div>
           </form>
         </div>

@@ -335,7 +335,12 @@
     "estimate": "Estimation",
     "created_at": "Créé le",
     "updated_at": "Mis à jour le",
-    "layout": "Disposition",
+    "layout": {
+      "gallery": "Disposition galerie",
+      "label": "Disposition",
+      "list": "Disposition liste",
+      "timeline": "Disposition chronologique"
+    },
     "filters": "Filtres",
     "display": "Affichage",
     "load_more": "Charger plus",
@@ -384,10 +389,7 @@
     "remove": "Supprimer",
     "archiving": "Archivage",
     "archive": "Archiver",
-    "access": {
-      "public": "Public",
-      "private": "Privé"
-    },
+    "access": "Accès",
     "done": "Terminé",
     "sub_work_items": "Sous-éléments de travail",
     "comment": "Commentaire",
@@ -432,7 +434,28 @@
         "title": "Erreur !",
         "message": "Quelque chose s’est mal passé. Veuillez réessayer."
       },
-      "required": "Ce champ est obligatoire"
+      "required": "Ce champ est obligatoire",
+      "dev": {
+        "development_mode": "Mode développement",
+        "error_data": "Données d'erreur",
+        "route_error": "Réponse d'erreur de route",
+        "runtime_error": "Erreur d'exécution",
+        "stack_trace": "Trace de la pile",
+        "unknown_error": "Erreur inconnue"
+      },
+      "not_authorized": {
+        "page_description": "Vous n'êtes pas autorisé à accéder à cette page.",
+        "page_title": "Oups ! Vous n'êtes pas autorisé à consulter cette page",
+        "title": "Non autorisé !"
+      },
+      "not_found": {
+        "description": "Désolé, la page que vous recherchez est introuvable. Elle a peut-être été supprimée, renommée ou est temporairement indisponible.",
+        "title": "Oups ! Une erreur est survenue."
+      },
+      "prod": {
+        "description": "Veuillez consulter les journaux de l'application pour plus de détails. Si le problème persiste, contactez votre administrateur. En attendant, essayez d'actualiser la page.",
+        "title": "Il semble qu'une erreur soit survenue !"
+      }
     },
     "update_link": "Mettre à jour le lien",
     "attach": "Joindre",
@@ -462,9 +485,7 @@
       "label": "Rechercher",
       "placeholder": "Tapez pour rechercher",
       "no_matches_found": "Aucune correspondance trouvée",
-      "no_matching_results": "Aucun résultat correspondant",
-      "view_all": "View all",
-      "view_less": "View less"
+      "no_matching_results": "Aucun résultat correspondant"
     },
     "actions": {
       "edit": "Modifier",
@@ -519,7 +540,56 @@
       "priority": "Priorité : {value}"
     },
     "locked": "Verrouillé",
-    "custom": "Custom"
+    "custom": "Custom",
+    "add_item": "Ajouter {item}",
+    "all_projects": "Tous les projets",
+    "completion_percentage": "Pourcentage d'achèvement",
+    "copy_link": "Copier le lien",
+    "download_config": "Télécharger la configuration",
+    "enter_months": "Saisir les mois",
+    "favorite": "Favori",
+    "favorites": "Favoris",
+    "get_started": "Commencer",
+    "go_to_home": "Aller à l'accueil",
+    "gpt": {
+      "no_response": "Aucune réponse n'a pu être générée. Cela peut être dû à un manque de contenu ou d'informations sur la tâche. Veuillez réessayer.",
+      "third_party_consent": "En utilisant cette fonctionnalité, vous consentez à partager le message avec un service tiers.",
+      "use_response": "Utiliser cette réponse"
+    },
+    "import_config": "Importer la configuration",
+    "label_with_name": "Étiquette : {name}",
+    "labels_with_names": "Étiquettes : {names}",
+    "lead": "Responsable",
+    "loading_more_rows": "Chargement de lignes supplémentaires",
+    "loading_options": "Chargement des options",
+    "my_projects": "Mes projets",
+    "no_images_found": "Aucune image trouvée.",
+    "open_in_new_tab": "Ouvrir dans un nouvel onglet",
+    "reload": "Recharger",
+    "reload_page": "Recharger la page",
+    "roles": "Rôles",
+    "search_cycles": "Rechercher des cycles...",
+    "search_estimates": "Rechercher des estimations...",
+    "search_for_projects": "Rechercher des projets",
+    "search_labels": "Rechercher des étiquettes...",
+    "search_modules": "Rechercher des modules...",
+    "search_projects": "Rechercher des projets...",
+    "search_states": "Rechercher des statuts...",
+    "select_all_in_group": "Tout sélectionner dans le groupe",
+    "select_cover_image": "Sélectionner l'image de couverture {index}",
+    "select_coworker": "Sélectionner un collègue",
+    "select_image": "Sélectionner une image",
+    "select_image_with_name": "Sélectionner l'image : {name}",
+    "select_language": "Sélectionner une langue",
+    "select_role": "Sélectionner un rôle",
+    "select_timezone": "Sélectionner un fuseau horaire",
+    "set_date": "Définir la date",
+    "supported_image_formats": "Formats de fichiers pris en charge : .jpeg, .jpg, .png, .webp",
+    "toggle_sidebar": "Afficher/masquer la barre latérale",
+    "toggle_workspace_search": "Afficher/masquer la recherche dans l'espace de travail",
+    "upload_image": "Téléverser une image",
+    "upload_progress": "Progression du téléversement",
+    "visit_profile": "Voir le profil"
   },
   "form": {
     "title": {
@@ -549,7 +619,8 @@
     "remove": {
       "success": "{entity} supprimé avec succès",
       "failed": "Erreur lors de la suppression de {entity}"
-    }
+    },
+    "all": "Tous les {entity}"
   },
   "attachment": {
     "error": "Le fichier n’a pas pu être joint. Essayez de le télécharger à nouveau.",
@@ -686,5 +757,10 @@
   "good_morning_with_name": "Bonjour, {name}",
   "good_afternoon_with_name": "Bonjour, {name}",
   "good_evening_with_name": "Bonsoir, {name}",
-  "clear_filters": "Clear filters"
+  "clear_filters": "Clear filters",
+  "copied_to_clipboard_description": "L'URL a été copiée dans le presse-papiers",
+  "not_found": {
+    "description": "Vérifiez l'URL saisie dans la barre d'adresse de votre navigateur et réessayez.",
+    "title": "Cela n'a pas fonctionné"
+  }
 }
