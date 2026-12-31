@@ -29,6 +29,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
   const helpOptionsRef = useRef<HTMLDivElement | null>(null);
 
   const redirectionLink = encodeURI(WEB_BASE_URL + "/");
+  const hasHelpOptions = helpOptions.length > 0;
 
   return (
     <div
@@ -86,40 +87,48 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
           leaveTo="transform opacity-0 scale-95"
         >
           <div
-            className={`absolute bottom-2 z-[15] min-w-[10rem] ${
-              isSidebarCollapsed ? "left-full" : "-left-[75px]"
-            } divide-y divide-subtle-1 rounded-sm bg-surface-1 p-1 whitespace-nowrap shadow-raised-100`}
+            className={cn(
+              "absolute bottom-2 z-[15] min-w-[10rem] rounded-sm bg-surface-1 p-1 whitespace-nowrap shadow-raised-100",
+              isSidebarCollapsed ? "left-full" : "-left-[75px]",
+              {
+                "divide-y divide-subtle-1": hasHelpOptions,
+              }
+            )}
             ref={helpOptionsRef}
           >
-            <div className="space-y-1 pb-2">
-              {helpOptions.map(({ name, Icon, href }) => {
-                if (href)
-                  return (
-                    <a href={href} key={name} target="_blank" rel="noopener noreferrer">
-                      <div className="flex items-center gap-x-2 rounded-sm px-2 py-1 text-11 hover:bg-layer-1-hover">
+            {hasHelpOptions && (
+              <div className="space-y-1 pb-2">
+                {helpOptions.map(({ name, Icon, href }) => {
+                  if (href)
+                    return (
+                      <a href={href} key={name} target="_blank" rel="noopener noreferrer">
+                        <div className="flex items-center gap-x-2 rounded-sm px-2 py-1 text-11 hover:bg-layer-1-hover">
+                          <div className="grid flex-shrink-0 place-items-center">
+                            <Icon className="h-3.5 w-3.5 text-secondary" />
+                          </div>
+                          <span className="text-11">{name}</span>
+                        </div>
+                      </a>
+                    );
+                  else
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        className="flex w-full items-center gap-x-2 rounded-sm px-2 py-1 text-11 hover:bg-layer-1"
+                      >
                         <div className="grid flex-shrink-0 place-items-center">
                           <Icon className="h-3.5 w-3.5 text-secondary" />
                         </div>
                         <span className="text-11">{name}</span>
-                      </div>
-                    </a>
-                  );
-                else
-                  return (
-                    <button
-                      key={name}
-                      type="button"
-                      className="flex w-full items-center gap-x-2 rounded-sm px-2 py-1 text-11 hover:bg-layer-1"
-                    >
-                      <div className="grid flex-shrink-0 place-items-center">
-                        <Icon className="h-3.5 w-3.5 text-secondary" />
-                      </div>
-                      <span className="text-11">{name}</span>
-                    </button>
-                  );
-              })}
+                      </button>
+                    );
+                })}
+              </div>
+            )}
+            <div className={cn("px-2 text-10", hasHelpOptions ? "pt-2 pb-1" : "py-1")}>
+              Version: v{instance?.current_version}
             </div>
-            <div className="px-2 pt-2 pb-1 text-10">Version: v{instance?.current_version}</div>
           </div>
         </Transition>
       </div>
