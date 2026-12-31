@@ -260,6 +260,7 @@
   "workspace_name": "nom-espace-de-travail",
   "deactivate_your_account": "Désactiver votre compte",
   "deactivate_your_account_description": "Une fois votre compte désactivé, vous ne pourrez plus être associé à des éléments de travail ni être facturé pour votre espace de travail. Pour réactiver votre compte, vous aurez besoin d'une invitation à un espace de travail avec cette adresse e-mail.",
+  "deactivate_your_account_self_managed_description": "Une fois votre compte désactivé, vous ne pourrez plus être associé à des éléments de travail. Pour réactiver votre compte, vous aurez besoin d'une invitation à un espace de travail avec cette adresse e-mail.",
   "deactivating": "Désactivation",
   "confirm": "Confirmer",
   "confirming": "Confirmation",

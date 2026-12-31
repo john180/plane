@@ -260,6 +260,7 @@
   "workspace_name": "arbeitsbereich-name",
   "deactivate_your_account": "Ihr Konto deaktivieren",
   "deactivate_your_account_description": "Nach der Deaktivierung können Ihnen keine Arbeitselemente mehr zugewiesen werden, und es fallen keine Gebühren für den Arbeitsbereich an. Um Ihr Konto wieder zu aktivieren, benötigen Sie eine Einladung zu einem Arbeitsbereich an diese E-Mail-Adresse.",
+  "deactivate_your_account_self_managed_description": "Nach der Deaktivierung können Ihnen keine Arbeitselemente mehr zugewiesen werden. Um Ihr Konto wieder zu aktivieren, benötigen Sie eine Einladung zu einem Arbeitsbereich an diese E-Mail-Adresse.",
   "deactivating": "Wird deaktiviert",
   "confirm": "Bestätigen",
   "confirming": "Wird bestätigt",

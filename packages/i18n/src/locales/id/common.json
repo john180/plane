@@ -260,6 +260,7 @@
   "workspace_name": "nama-ruang-kerja",
   "deactivate_your_account": "Nonaktifkan akun Anda",
   "deactivate_your_account_description": "Setelah dinonaktifkan, Anda tidak akan dapat ditugaskan item kerja dan ditagih untuk ruang kerja Anda. Untuk mengaktifkan kembali akun Anda, Anda akan memerlukan undangan ke ruang kerja di alamat email ini.",
+  "deactivate_your_account_self_managed_description": "Setelah dinonaktifkan, Anda tidak akan dapat ditugaskan item kerja. Untuk mengaktifkan kembali akun Anda, Anda akan memerlukan undangan ke ruang kerja di alamat email ini.",
   "deactivating": "Menonaktifkan",
   "confirm": "Konfirmasi",
   "confirming": "Mengonfirmasi",
