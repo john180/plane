@@ -16,6 +16,7 @@ import {
   ComboboxList,
   ComboboxSearch,
 } from "@makeplane/propel/components/combobox";
+import { COMBOBOX_A11Y_POPUP_ATTR, ComboboxDismissA11y } from "@plane/blocks/select";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { IFilterInstance } from "@plane/shared-state";
@@ -77,6 +78,7 @@ export const AddFilterDropdown = observer(function AddFilterDropdown<
 
   const content = (
     <ComboboxContent
+      {...{ [COMBOBOX_A11Y_POPUP_ATTR]: "" }}
       sizing="auto"
       aria-label={t("common.filters")}
       search={
@@ -88,6 +90,7 @@ export const AddFilterDropdown = observer(function AddFilterDropdown<
         />
       }
     >
+      <ComboboxDismissA11y label={t("close")} />
       <ComboboxList aria-label={t("common.filters")}>
         {visibleConfigs.map((config) => (
           <ComboboxItem

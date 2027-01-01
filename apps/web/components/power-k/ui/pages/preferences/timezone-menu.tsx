@@ -26,8 +26,19 @@ export const PowerKPreferencesTimezonesMenu = observer(function PowerKPreference
       {timezones.map((timezone) => (
         <PowerKModalCommandItem
           key={timezone.value}
+          value={timezone.value}
+          keywords={timezone.keywords}
           onSelect={() => onSelect(timezone.value)}
-          label={timezone.content}
+          label={
+            timezone.utcOffset ? (
+              <div className="flex gap-1.5">
+                <span className="text-placeholder">{timezone.utcOffset}</span>
+                <span className="text-secondary">{timezone.label}</span>
+              </div>
+            ) : (
+              timezone.label
+            )
+          }
         />
       ))}
     </Command.Group>

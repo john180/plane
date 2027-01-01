@@ -30,7 +30,7 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
   const { workspaceSlug, notificationId } = props;
   // hooks
   const { currentSelectedNotificationId, setCurrentSelectedNotificationId } = useWorkspaceNotifications();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const { asJson: notification, markNotificationAsRead } = useNotification(notificationId);
   const { getIsIssuePeeked, setPeekIssue } = useIssueDetail();
   const { getWorkspaceBySlug } = useWorkspace();
@@ -136,7 +136,7 @@ export const NotificationItem = observer(function NotificationItem(props: TNotif
                   <ClockOutline className="h-4 w-4" />
                   <span>
                     {t("work_item_activity.date_range.till_datetime", {
-                      date: renderFormattedDate(notification.snoozed_till),
+                      date: renderFormattedDate(notification.snoozed_till, undefined, currentLocale),
                       time: renderFormattedTime(notification.snoozed_till, "12-hour"),
                     })}
                   </span>
