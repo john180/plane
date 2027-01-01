@@ -162,9 +162,9 @@
       "state_set_with_issue": "将 {issue} 的状态设置为 {value}。",
       "relation": {
         "blocking_added": "将 {issue} 标记为正在阻塞 {target}。",
-        "blocking_removed": "移除了被阻塞的工作项 {target}。",
+        "blocking_removed": "解除了 {issue} 对 {target} 的阻塞关系。",
         "blocked_by_added": "将 {issue} 标记为被 {target} 阻塞。",
-        "blocked_by_removed": "移除了 {issue} 被 {target} 阻塞的关系。",
+        "blocked_by_removed": "解除了 {issue} 被 {target} 阻塞的关系。",
         "duplicate_added": "将 {issue} 标记为 {target} 的重复项。",
         "duplicate_removed": "移除了 {issue} 与 {target} 的重复关系。",
         "relates_to_added": "将 {issue} 标记为与 {target} 关联。",
@@ -272,6 +272,86 @@
         "inbox": "Intake"
       },
       "fallback_action": "{verb}了{field}"
+    },
+    "calendar": {
+      "months": {
+        "long": {
+          "1": "1月",
+          "2": "2月",
+          "3": "3月",
+          "4": "4月",
+          "5": "5月",
+          "6": "6月",
+          "7": "7月",
+          "8": "8月",
+          "9": "9月",
+          "10": "10月",
+          "11": "11月",
+          "12": "12月"
+        },
+        "short": {
+          "1": "1月",
+          "2": "2月",
+          "3": "3月",
+          "4": "4月",
+          "5": "5月",
+          "6": "6月",
+          "7": "7月",
+          "8": "8月",
+          "9": "9月",
+          "10": "10月",
+          "11": "11月",
+          "12": "12月"
+        }
+      },
+      "days": {
+        "short": {
+          "0": "周日",
+          "1": "周一",
+          "2": "周二",
+          "3": "周三",
+          "4": "周四",
+          "5": "周五",
+          "6": "周六"
+        }
+      },
+      "layouts": {
+        "month": "月视图",
+        "week": "周视图"
+      },
+      "formats": {
+        "month_year": "{year}年{month}",
+        "full_date": "{year}年{month}{day}日",
+        "week_range_same_year": "{year}年{startMonth} - {endMonth}",
+        "week_range_cross_year": "{startYear}年{startMonth} - {endYear}年{endMonth}",
+        "year_label": "{year}年",
+        "prev_year_aria": "上一年 {year}年",
+        "next_year_aria": "下一年 {year}年",
+        "select_date_aria": "选择 {date}"
+      }
+    },
+    "filters": {
+      "date_options": {
+        "1_weeks_after": "1 周后",
+        "2_weeks_after": "2 周后",
+        "1_months_after": "1 个月后",
+        "2_months_after": "2 个月后",
+        "1_weeks_before": "1 周前",
+        "2_weeks_before": "2 周前",
+        "1_months_before": "1 个月前",
+        "today": "今天",
+        "yesterday": "昨天",
+        "last_7_days": "过去 7 天",
+        "last_30_days": "过去 30 天",
+        "custom": "自定义",
+        "after_date": "{date} 之后",
+        "before_date": "{date} 之前"
+      }
+    },
+    "errors": {
+      "invalid_url": "链接地址格式无效。",
+      "duplicate_url": "此工作项中已存在该链接。",
+      "permission_denied": "您没有权限执行此操作。"
     }
   }
 }

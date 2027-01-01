@@ -32,6 +32,7 @@ import type { ICycleIssuesFilter } from "@/store/issue/cycle";
 import type { IModuleIssuesFilter } from "@/store/issue/module";
 import type { IProjectIssuesFilter } from "@/store/issue/project";
 import type { IProjectViewIssuesFilter } from "@/store/issue/project-views";
+import { getLocalizedCalendarLayoutTitle } from "../utils";
 
 interface ICalendarHeader {
   issuesFilterStore: IProjectIssuesFilter | IModuleIssuesFilter | ICycleIssuesFilter | IProjectViewIssuesFilter;
@@ -123,8 +124,13 @@ export const CalendarOptionsDropdown = observer(function CalendarOptionsDropdown
           value={calendarLayout}
           onValueChange={(value) => handleLayoutChange(value as TCalendarLayouts)}
         >
-          {Object.entries(CALENDAR_LAYOUTS).map(([layout, layoutDetails]) => (
-            <MenuRadioItem key={layout} value={layout} label={layoutDetails.title} closeOnClick={isMobile} />
+          {Object.entries(CALENDAR_LAYOUTS).map(([layout]) => (
+            <MenuRadioItem
+              key={layout}
+              value={layout}
+              label={getLocalizedCalendarLayoutTitle(t, layout as TCalendarLayouts)}
+              closeOnClick={isMobile}
+            />
           ))}
         </MenuRadioGroup>
         <MenuSeparator />

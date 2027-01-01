@@ -21,6 +21,7 @@ import type { IModuleIssuesFilter } from "@/store/issue/module";
 import type { IProjectIssuesFilter } from "@/store/issue/project";
 import type { IProjectViewIssuesFilter } from "@/store/issue/project-views";
 // helpers
+import { formatCalendarMonthYear, formatCalendarWeekRangeHeader, getLocalizedCalendarMonth } from "../utils";
 
 interface Props {
   issuesFilterStore: IProjectIssuesFilter | IModuleIssuesFilter | ICycleIssuesFilter | IProjectViewIssuesFilter;
@@ -47,17 +48,7 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
 
     if (!firstDay || !lastDay) return t("work_item_activity.common.week_view");
 
-    if (firstDay.getMonth() === lastDay.getMonth() && firstDay.getFullYear() === lastDay.getFullYear())
-      return `${MONTHS_LIST[firstDay.getMonth() + 1].title} ${firstDay.getFullYear()}`;
-
-    if (firstDay.getFullYear() !== lastDay.getFullYear()) {
-      return `${MONTHS_LIST[firstDay.getMonth() + 1].shortTitle} ${firstDay.getFullYear()} - ${
-        MONTHS_LIST[lastDay.getMonth() + 1].shortTitle
-      } ${lastDay.getFullYear()}`;
-    } else
-      return `${MONTHS_LIST[firstDay.getMonth() + 1].shortTitle} - ${
-        MONTHS_LIST[lastDay.getMonth() + 1].shortTitle
-      } ${lastDay.getFullYear()}`;
+    return formatCalendarWeekRangeHeader(t, firstDay, lastDay);
   };
 
   const handleDateChange = (date: Date) => {
@@ -75,9 +66,7 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
             type="button"
             className="rounded-xs text-h5-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
           >
-            {calendarLayout === "month"
-              ? `${MONTHS_LIST[activeMonthDate.getMonth() + 1].title} ${activeMonthDate.getFullYear()}`
-              : getWeekLayoutHeader()}
+            {calendarLayout === "month" ? formatCalendarMonthYear(t, activeMonthDate) : getWeekLayoutHeader()}
           </button>
         }
       />
@@ -87,18 +76,24 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`${t("prev")} ${activeMonthDate.getFullYear() - 1}`}
+              aria-label={t("work_item_activity.calendar.formats.prev_year_aria", {
+                year: activeMonthDate.getFullYear() - 1,
+              })}
               icon={<ChevronLeftOutline height={14} width={14} />}
               onClick={() => {
                 const previousYear = new Date(activeMonthDate.getFullYear() - 1, activeMonthDate.getMonth(), 1);
                 handleDateChange(previousYear);
               }}
             />
-            <span className="text-caption-sm-regular">{activeMonthDate.getFullYear()}</span>
+            <span className="text-caption-sm-regular">
+              {t("work_item_activity.calendar.formats.year_label", { year: activeMonthDate.getFullYear() })}
+            </span>
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`${t("next")} ${activeMonthDate.getFullYear() + 1}`}
+              aria-label={t("work_item_activity.calendar.formats.next_year_aria", {
+                year: activeMonthDate.getFullYear() + 1,
+              })}
               icon={<ChevronRightOutline height={14} width={14} />}
               onClick={() => {
                 const nextYear = new Date(activeMonthDate.getFullYear() + 1, activeMonthDate.getMonth(), 1);
@@ -107,19 +102,27 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
             />
           </div>
           <div className="grid grid-cols-4 items-stretch justify-items-stretch gap-4 pt-3">
-            {Object.values(MONTHS_LIST).map((month, index) => (
-              <Toggle
-                key={month.shortTitle}
-                size="xs"
-                label={month.shortTitle}
-                aria-label={`${month.title} ${activeMonthDate.getFullYear()}`}
-                pressed={activeMonthDate.getMonth() === index}
-                onClick={() => {
-                  const newDate = new Date(activeMonthDate.getFullYear(), index, 1);
-                  handleDateChange(newDate);
-                }}
-              />
-            ))}
+            {Object.values(MONTHS_LIST).map((month, index) => {
+              const monthNumber = index + 1;
+              const shortLabel = getLocalizedCalendarMonth(t, monthNumber, "short");
+              const longLabel = getLocalizedCalendarMonth(t, monthNumber, "long");
+              return (
+                <Toggle
+                  key={month.shortTitle}
+                  size="xs"
+                  label={shortLabel}
+                  aria-label={t("work_item_activity.calendar.formats.month_year", {
+                    month: longLabel,
+                    year: activeMonthDate.getFullYear(),
+                  })}
+                  pressed={activeMonthDate.getMonth() === index}
+                  onClick={() => {
+                    const newDate = new Date(activeMonthDate.getFullYear(), index, 1);
+                    handleDateChange(newDate);
+                  }}
+                />
+              );
+            })}
           </div>
         </div>
       </PopoverContent>

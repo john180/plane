@@ -107,11 +107,16 @@ describe("Batch E work-item-activity i18n regression", () => {
     expect(blockedByAdded).toContain("{target}");
     expect(blockedByAdded).toContain("被");
     expect(blockedByAdded).toContain("阻塞");
+    expect(blockingRemoved).toContain("{issue}");
     expect(blockingRemoved).toContain("{target}");
-    expect(blockingRemoved).toContain("阻塞");
+    expect(blockingRemoved).toContain("解除");
+    expect(blockingRemoved).toContain("阻塞关系");
+    expect(blockingRemoved).not.toContain("被阻塞的工作项");
     expect(blockedByRemoved).toContain("{issue}");
     expect(blockedByRemoved).toContain("{target}");
+    expect(blockedByRemoved).toContain("解除");
     expect(blockedByRemoved).toContain("被");
+    expect(blockedByRemoved).toContain("阻塞的关系");
     expect(duplicateAdded).toContain("重复项");
     expect(relatesToAdded).toContain("关联");
     expect(fallbackAdded).toContain("{target}");
@@ -272,5 +277,71 @@ describe("Batch E work-item-activity i18n regression", () => {
 
     await assertLocaleRendering("en");
     await assertLocaleRendering("zh-CN");
+  });
+
+  it("localizes calendar months, weekdays, layouts, cross-month/cross-year headers, and aria labels in zh-CN and en", async () => {
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("work_item_activity.calendar.months.long.1")).toBe("1月");
+    expect(i18nInstance.t("work_item_activity.calendar.months.short.12")).toBe("12月");
+    expect(i18nInstance.t("work_item_activity.calendar.days.short.0")).toBe("周日");
+    expect(i18nInstance.t("work_item_activity.calendar.days.short.1")).toBe("周一");
+    expect(i18nInstance.t("work_item_activity.calendar.layouts.month")).toBe("月视图");
+    expect(i18nInstance.t("work_item_activity.calendar.layouts.week")).toBe("周视图");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.month_year", {
+        month: i18nInstance.t("work_item_activity.calendar.months.long.3"),
+        year: 2026,
+      })
+    ).toBe("2026年3月");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.week_range_same_year", {
+        startMonth: i18nInstance.t("work_item_activity.calendar.months.short.3"),
+        endMonth: i18nInstance.t("work_item_activity.calendar.months.short.4"),
+        year: 2026,
+      })
+    ).toBe("2026年3月 - 4月");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.week_range_cross_year", {
+        startMonth: i18nInstance.t("work_item_activity.calendar.months.short.12"),
+        startYear: 2025,
+        endMonth: i18nInstance.t("work_item_activity.calendar.months.short.1"),
+        endYear: 2026,
+      })
+    ).toBe("2025年12月 - 2026年1月");
+    expect(i18nInstance.t("work_item_activity.calendar.formats.prev_year_aria", { year: 2025 })).toBe("上一年 2025年");
+    expect(i18nInstance.t("work_item_activity.calendar.formats.next_year_aria", { year: 2027 })).toBe("下一年 2027年");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("work_item_activity.calendar.months.long.1")).toBe("January");
+    expect(i18nInstance.t("work_item_activity.calendar.days.short.0")).toBe("Sun");
+    expect(i18nInstance.t("work_item_activity.calendar.layouts.month")).toBe("Month layout");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.week_range_cross_year", {
+        startMonth: i18nInstance.t("work_item_activity.calendar.months.short.12"),
+        startYear: 2025,
+        endMonth: i18nInstance.t("work_item_activity.calendar.months.short.1"),
+        endYear: 2026,
+      })
+    ).toBe("Dec 2025 - Jan 2026");
+  });
+
+  it("localizes system priority, state-group, date filter presets, custom date chips, and API error fallbacks in zh-CN", async () => {
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("work_item_activity.priority.urgent")).toBe("紧急");
+    expect(i18nInstance.t("work_item_activity.priority.none")).toBe("无");
+    expect(i18nInstance.t("workspace_projects.state.backlog")).toBe("待办");
+    expect(i18nInstance.t("workspace_projects.state.cancelled")).toBe("已取消");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.1_weeks_after")).toBe("1 周后");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.last_7_days")).toBe("过去 7 天");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.custom")).toBe("自定义");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.after_date", { date: "2026-01-01" })).toBe(
+      "2026-01-01 之后"
+    );
+    expect(i18nInstance.t("work_item_activity.filters.date_options.before_date", { date: "2026-01-31" })).toBe(
+      "2026-01-31 之前"
+    );
+    expect(i18nInstance.t("work_item_activity.errors.invalid_url")).toBe("链接地址格式无效。");
+    expect(i18nInstance.t("work_item_activity.errors.duplicate_url")).toBe("此工作项中已存在该链接。");
+    expect(i18nInstance.t("work_item_activity.errors.permission_denied")).toBe("您没有权限执行此操作。");
   });
 });

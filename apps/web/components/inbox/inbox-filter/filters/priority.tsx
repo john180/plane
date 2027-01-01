@@ -12,14 +12,9 @@ import { PriorityIcon } from "@plane/blocks/icons";
 import type { TIssuePriorities } from "@plane/types";
 // components
 import { FilterSubmenu } from "@/components/common/filters/filter-submenu";
+import { getLocalizedPriorityLabel } from "@/components/issues/issue-layouts/filters/i18n-helpers";
 // hooks
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
-
-const PRIORITY_OPTIONS = ISSUE_PRIORITIES.map((priority) => ({
-  value: priority.key,
-  label: priority.title,
-  icon: <PriorityIcon priority={priority.key} className="h-3.5 w-3.5" />,
-}));
 
 export const FilterPriority = observer(function FilterPriority() {
   // hooks
@@ -27,6 +22,11 @@ export const FilterPriority = observer(function FilterPriority() {
   const { inboxFilters, handleInboxIssueFilters } = useProjectInbox();
   // derived values
   const filterValue = inboxFilters?.priority || [];
+  const options = ISSUE_PRIORITIES.map((priority) => ({
+    value: priority.key,
+    label: getLocalizedPriorityLabel(t, priority.key, priority.title),
+    icon: <PriorityIcon priority={priority.key} className="h-3.5 w-3.5" />,
+  }));
 
   const handleToggle = (value: TIssuePriorities) =>
     handleInboxIssueFilters(
@@ -37,7 +37,7 @@ export const FilterPriority = observer(function FilterPriority() {
   return (
     <FilterSubmenu
       label={t("common.priority")}
-      options={PRIORITY_OPTIONS}
+      options={options}
       appliedFilters={filterValue}
       onToggle={handleToggle}
     />

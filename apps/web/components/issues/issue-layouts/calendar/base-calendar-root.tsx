@@ -20,6 +20,7 @@ import { useUserPermissions } from "@/hooks/store/user";
 import { useIssueStoreType } from "@/hooks/use-issue-layout-store";
 import { useIssuesActions } from "@/hooks/use-issues-actions";
 // types
+import { getLocalizedWorkItemErrorMessage } from "../filters/i18n-helpers";
 import type { IQuickActionProps } from "../list/list-view-types";
 import { CalendarChart } from "./calendar";
 import { handleDragDrop } from "./utils";
@@ -125,7 +126,7 @@ export const BaseCalendarRoot = observer(function BaseCalendarRoot(props: IBaseC
       setToast({
         title: t("common.error.label"),
         type: "error",
-        message: err?.detail ?? t("issue.layouts.calendar.action_failed"),
+        message: getLocalizedWorkItemErrorMessage(t, err, t("issue.layouts.calendar.action_failed"), "calendar"),
       });
     });
   };

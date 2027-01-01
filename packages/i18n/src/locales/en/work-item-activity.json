@@ -162,9 +162,9 @@
       "state_set_with_issue": "set the state to {value} for {issue}.",
       "relation": {
         "blocking_added": "marked {issue} as blocking {target}.",
-        "blocking_removed": "removed the blocking work item {target}.",
+        "blocking_removed": "unmarked {issue} as blocking {target}.",
         "blocked_by_added": "marked {issue} as blocked by {target}.",
-        "blocked_by_removed": "removed {issue} being blocked by {target}.",
+        "blocked_by_removed": "unmarked {issue} as blocked by {target}.",
         "duplicate_added": "marked {issue} as a duplicate of {target}.",
         "duplicate_removed": "removed {issue} as a duplicate of {target}.",
         "relates_to_added": "marked {issue} as related to {target}.",
@@ -272,6 +272,86 @@
         "inbox": "Intake"
       },
       "fallback_action": "{verb} {field}"
+    },
+    "calendar": {
+      "months": {
+        "long": {
+          "1": "January",
+          "2": "February",
+          "3": "March",
+          "4": "April",
+          "5": "May",
+          "6": "June",
+          "7": "July",
+          "8": "August",
+          "9": "September",
+          "10": "October",
+          "11": "November",
+          "12": "December"
+        },
+        "short": {
+          "1": "Jan",
+          "2": "Feb",
+          "3": "Mar",
+          "4": "Apr",
+          "5": "May",
+          "6": "Jun",
+          "7": "Jul",
+          "8": "Aug",
+          "9": "Sep",
+          "10": "Oct",
+          "11": "Nov",
+          "12": "Dec"
+        }
+      },
+      "days": {
+        "short": {
+          "0": "Sun",
+          "1": "Mon",
+          "2": "Tue",
+          "3": "Wed",
+          "4": "Thu",
+          "5": "Fri",
+          "6": "Sat"
+        }
+      },
+      "layouts": {
+        "month": "Month layout",
+        "week": "Week layout"
+      },
+      "formats": {
+        "month_year": "{month} {year}",
+        "full_date": "{day} {month}, {year}",
+        "week_range_same_year": "{startMonth} - {endMonth} {year}",
+        "week_range_cross_year": "{startMonth} {startYear} - {endMonth} {endYear}",
+        "year_label": "{year}",
+        "prev_year_aria": "Previous year {year}",
+        "next_year_aria": "Next year {year}",
+        "select_date_aria": "Select {date}"
+      }
+    },
+    "filters": {
+      "date_options": {
+        "1_weeks_after": "1 week from now",
+        "2_weeks_after": "2 weeks from now",
+        "1_months_after": "1 month from now",
+        "2_months_after": "2 months from now",
+        "1_weeks_before": "1 week ago",
+        "2_weeks_before": "2 weeks ago",
+        "1_months_before": "1 month ago",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "last_7_days": "Last 7 days",
+        "last_30_days": "Last 30 days",
+        "custom": "Custom",
+        "after_date": "After {date}",
+        "before_date": "Before {date}"
+      }
+    },
+    "errors": {
+      "invalid_url": "Invalid URL format.",
+      "duplicate_url": "This URL already exists for this work item.",
+      "permission_denied": "You do not have permission to perform this action."
     }
   }
 }
