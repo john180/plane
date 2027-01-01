@@ -130,9 +130,9 @@
       "description": "您目前没有任何导出记录。导出数据后，所有记录将显示在此处。"
     },
     "tokens": {
-      "title": "暂无个人令牌",
+      "title": "暂无个人 API 令牌",
       "description": "生成安全的 API 令牌以将工作区与外部系统和应用程序连接。",
-      "cta_primary": "添加访问令牌"
+      "cta_primary": "添加 API 令牌"
     },
     "webhooks": {
       "title": "尚未添加 Webhook",

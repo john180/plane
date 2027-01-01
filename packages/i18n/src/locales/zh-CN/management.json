@@ -13,7 +13,7 @@
         "error": "创建 API 令牌失败，请重试。"
       },
       "empty_state": {
-        "description": "创建 API Token，以便与外部应用安全便捷地共享数据，同时保持权限可控与安全。"
+        "description": "创建 API 令牌，以便与外部应用安全便捷地共享数据，同时保持权限可控与安全。"
       },
       "expiry": {
         "custom": "自定义",

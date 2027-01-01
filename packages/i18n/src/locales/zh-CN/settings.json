@@ -64,7 +64,7 @@
       "description": "及时了解您订阅的工作项。启用此功能以接收通知。"
     },
     "api_tokens": {
-      "title": "个人访问令牌",
+      "title": "个人 API 令牌",
       "description": "生成安全的 API 令牌，将您的数据与外部系统和应用程序集成。"
     }
   },
@@ -99,7 +99,7 @@
       "security": "安全",
       "preferences": "偏好设置",
       "notifications": "通知",
-      "api-tokens": "个人访问令牌"
+      "api-tokens": "个人 API 令牌"
     },
     "tabs": {
       "summary": "摘要",

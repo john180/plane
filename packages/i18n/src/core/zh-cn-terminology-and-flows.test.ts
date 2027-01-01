@@ -282,6 +282,78 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     for (const [key, val] of flattenEntries(zhResources["settings"])) {
       expect(val, `settings:${key} should use 您的 instead of 你的`).not.toContain("你的");
     }
+
+    // Personal/Workspace API Tokens copy must consistently use "API 令牌" (aligned with #33)
+    // without mixing "访问令牌" or untranslated "API Token", while keeping password tokens and
+    // webhook signing secrets semantically distinct.
+    for (const ns of NAMESPACES) {
+      for (const [key, val] of flattenEntries(zhResources[ns])) {
+        expect(val, `${ns}:${key} should use API 令牌 instead of 访问令牌`).not.toContain("访问令牌");
+        expect(val, `${ns}:${key} should use API 令牌 instead of API Token`).not.toContain("API Token");
+      }
+    }
+    const zhWsSettings = (zhResources["workspace-settings"]["workspace_settings"] as Record<string, unknown>)[
+      "settings"
+    ] as Record<string, unknown>;
+    const zhWsApiTokens = zhWsSettings["api_tokens"] as Record<string, unknown>;
+    const zhWsApiTokenDelete = zhWsApiTokens["delete"] as Record<string, unknown>;
+    expect(zhWsApiTokens["title"]).toBe("API 令牌");
+    expect(zhWsApiTokens["add_token"]).toBe("添加 API 令牌");
+    expect(zhWsApiTokens["create_token"]).toBe("创建 API 令牌");
+    expect(zhWsApiTokens["generate_token"]).toBe("生成 API 令牌");
+    expect(zhWsApiTokenDelete["title"]).toBe("删除 API 令牌");
+    expect((zhWsApiTokenDelete["success"] as Record<string, string>)["message"]).toBe("API 令牌已成功删除");
+    expect((zhWsApiTokenDelete["error"] as Record<string, string>)["message"]).toBe("无法删除 API 令牌");
+    expect(
+      (
+        (zhResources["workspace-settings"]["api_token"] as Record<string, unknown>)["empty_state"] as Record<
+          string,
+          string
+        >
+      )["title"]
+    ).toBe("暂无 API 令牌");
+    expect(
+      (
+        (zhResources["workspace-settings"]["api_token"] as Record<string, unknown>)["empty_state"] as Record<
+          string,
+          string
+        >
+      )["add_token"]
+    ).toBe("添加 API 令牌");
+    const zhEmptyTokens = (zhResources["empty-state"]["settings_empty_state"] as Record<string, unknown>)[
+      "tokens"
+    ] as Record<string, string>;
+    expect(zhEmptyTokens["title"]).toBe("暂无个人 API 令牌");
+    expect(zhEmptyTokens["description"]).toContain("API 令牌");
+    expect(zhEmptyTokens["cta_primary"]).toBe("添加 API 令牌");
+    const zhAccountApiTokens = (zhResources["settings"]["account_settings"] as Record<string, unknown>)[
+      "api_tokens"
+    ] as Record<string, string>;
+    expect(zhAccountApiTokens["title"]).toBe("个人 API 令牌");
+    expect(zhAccountApiTokens["description"]).toContain("API 令牌");
+    expect(
+      (zhResources["settings"]["profile"] as Record<string, Record<string, string>>)["actions"]["api-tokens"]
+    ).toBe("个人 API 令牌");
+    expect(
+      (
+        (zhResources["management"]["management"] as Record<string, Record<string, Record<string, string>>>)[
+          "api_tokens"
+        ]["empty_state"] as Record<string, string>
+      )["description"]
+    ).toContain("API 令牌");
+
+    // Auth password tokens and Webhook signing secrets remain distinct concepts
+    const zhAuthErrors = (zhResources["auth"]["auth"] as Record<string, unknown>)["errors"] as Record<
+      string,
+      Record<string, string>
+    >;
+    expect(zhAuthErrors["5125"]["title"]).toBe("密码令牌无效");
+    expect(zhAuthErrors["5130"]["title"]).toBe("密码令牌已过期");
+    const zhWebhookSecret = (zhResources["ui-copy"]["ui_copy"] as Record<string, Record<string, unknown>>)[
+      "webhook_secret_key"
+    ];
+    expect(zhWebhookSecret["label"]).toBe("Webhook 密钥");
+    expect(zhWebhookSecret["copy_action"]).toBe("复制 Webhook 密钥");
   });
 
   it("avoids half-width punctuation adjacent to Chinese characters", () => {
