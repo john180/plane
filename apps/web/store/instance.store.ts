@@ -5,6 +5,8 @@
  */
 
 import { observable, action, makeObservable, runInAction } from "mobx";
+// plane imports
+import { createLocalizedErrorState } from "@plane/i18n";
 // types
 import type { IInstance, IInstanceConfig } from "@plane/types";
 // services
@@ -67,10 +69,7 @@ export class InstanceStore implements IInstanceStore {
     } catch (error) {
       runInAction(() => {
         this.isLoading = false;
-        this.error = {
-          status: "error",
-          message: "Failed to fetch instance info",
-        };
+        this.error = createLocalizedErrorState("error", "shared_errors.store.instance_fetch_failed");
       });
       throw error;
     }
