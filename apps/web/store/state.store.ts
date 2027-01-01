@@ -15,6 +15,13 @@ import { sortStates } from "@plane/utils";
 // plane web
 import { ProjectStateService } from "@/services/project/project-state.service";
 import type { RootStore } from "@/store/root.store";
+import { OptimisticPatchTracker } from "@/store/state-mutation-tracker";
+
+function stripReadOnlyDefaultStateKey(data: Partial<IState>): Partial<IState> {
+  if (!Object.prototype.hasOwnProperty.call(data, "default_state_key")) return data;
+  const { default_state_key: _defaultStateKey, ...writableData } = data;
+  return writableData;
+}
 
 export interface IStateStore {
   //Loaders
@@ -68,8 +75,7 @@ export class StateStore implements IStateStore {
   rootStore: RootStore;
   router;
   stateService: ProjectStateService;
-  private stateUpdateRequestSeq = new Map<string, number>();
-  private stateUpdateRollbackMap = new Map<string, IState | undefined>();
+  private statePatchTracker = new OptimisticPatchTracker<IState>();
 
   constructor(_rootStore: RootStore) {
     makeObservable(this, {
@@ -268,12 +274,82 @@ export class StateStore implements IStateStore {
    * @returns
    */
   createState = async (workspaceSlug: string, projectId: string, data: Partial<IState>) =>
-    await this.stateService.createState(workspaceSlug, projectId, data).then((response) => {
-      runInAction(() => {
-        set(this.stateMap, [response?.id], response);
+    await this.stateService
+      .createState(workspaceSlug, projectId, stripReadOnlyDefaultStateKey(data))
+      .then((response) => {
+        runInAction(() => {
+          set(this.stateMap, [response?.id], response);
+        });
+        return response;
       });
-      return response;
+
+  private applyTrackedState = (stateId: string, nextState: IState | undefined) => {
+    runInAction(() => {
+      if (nextState === undefined) {
+        delete this.stateMap[stateId];
+      } else {
+        set(this.stateMap, [stateId], nextState);
+      }
     });
+  };
+
+  private patchStateOptimistically = async (
+    workspaceSlug: string,
+    projectId: string,
+    stateId: string,
+    data: Partial<IState>,
+    options: { clearDefaultStateKeyOptimistically: boolean; rethrowOnError: boolean }
+  ): Promise<IState | undefined> => {
+    const currentState = this.stateMap[stateId];
+    const patchPayload = stripReadOnlyDefaultStateKey(data);
+    const { seq, optimisticState } = this.statePatchTracker.begin(
+      stateId,
+      currentState ? { ...currentState } : undefined,
+      (base) => {
+        const shouldClearDefaultKey =
+          options.clearDefaultStateKeyOptimistically ||
+          patchPayload.name !== undefined ||
+          (patchPayload.group !== undefined && patchPayload.group !== base?.group);
+        return {
+          ...base,
+          ...patchPayload,
+          ...(shouldClearDefaultKey ? { default_state_key: null } : {}),
+        } as IState;
+      }
+    );
+
+    this.applyTrackedState(stateId, optimisticState);
+
+    try {
+      const response = await this.stateService.patchState(workspaceSlug, projectId, stateId, patchPayload);
+      const transition = this.statePatchTracker.resolve(stateId, seq, (confirmedBase, settledOptimistic) => {
+        if (response && typeof response === "object") {
+          const resolvedDefaultStateKey = Object.prototype.hasOwnProperty.call(response, "default_state_key")
+            ? (response.default_state_key ?? null)
+            : null;
+          return {
+            ...confirmedBase,
+            ...response,
+            default_state_key: resolvedDefaultStateKey,
+          } as IState;
+        }
+        return (settledOptimistic ?? confirmedBase) as IState;
+      });
+
+      if (transition.shouldApply) {
+        this.applyTrackedState(stateId, transition.nextState);
+      }
+
+      return response;
+    } catch (error) {
+      const transition = this.statePatchTracker.reject(stateId, seq);
+      if (transition.shouldApply) {
+        this.applyTrackedState(stateId, transition.nextState);
+      }
+      if (options.rethrowOnError) throw error;
+      return undefined;
+    }
+  };
 
   /**
    * Updates the state details in the store, in case of failure reverts back to original state
@@ -283,74 +359,11 @@ export class StateStore implements IStateStore {
    * @param data
    * @returns
    */
-  updateState = async (workspaceSlug: string, projectId: string, stateId: string, data: Partial<IState>) => {
-    const currentState = this.stateMap[stateId];
-    if (!this.stateUpdateRollbackMap.has(stateId)) {
-      this.stateUpdateRollbackMap.set(stateId, currentState ? { ...currentState } : undefined);
-    }
-    const requestId = (this.stateUpdateRequestSeq.get(stateId) ?? 0) + 1;
-    this.stateUpdateRequestSeq.set(stateId, requestId);
-
-    const optimisticDefaultStateKey = Object.prototype.hasOwnProperty.call(data, "default_state_key")
-      ? (data.default_state_key ?? null)
-      : null;
-
-    try {
-      runInAction(() => {
-        set(this.stateMap, [stateId], {
-          ...currentState,
-          ...data,
-          default_state_key: optimisticDefaultStateKey,
-        });
-      });
-      const response = await this.stateService.patchState(workspaceSlug, projectId, stateId, data);
-      const isLatestRequest = this.stateUpdateRequestSeq.get(stateId) === requestId;
-
-      if (response && typeof response === "object") {
-        const resolvedDefaultStateKey = Object.prototype.hasOwnProperty.call(response, "default_state_key")
-          ? (response.default_state_key ?? null)
-          : null;
-        const confirmedBase = isLatestRequest
-          ? this.stateMap[stateId]
-          : (this.stateUpdateRollbackMap.get(stateId) ?? currentState);
-        const confirmedState: IState = {
-          ...confirmedBase,
-          ...response,
-          default_state_key: resolvedDefaultStateKey,
-        };
-
-        if (isLatestRequest) {
-          this.stateUpdateRollbackMap.delete(stateId);
-          runInAction(() => {
-            set(this.stateMap, [stateId], confirmedState);
-          });
-        } else if (this.stateUpdateRollbackMap.has(stateId)) {
-          // A newer request is still in-flight; advance the rollback baseline to this confirmed server state.
-          this.stateUpdateRollbackMap.set(stateId, confirmedState);
-        }
-      } else if (isLatestRequest) {
-        this.stateUpdateRollbackMap.delete(stateId);
-      }
-
-      return response;
-    } catch (error) {
-      if (this.stateUpdateRequestSeq.get(stateId) === requestId) {
-        const rollbackState = this.stateUpdateRollbackMap.get(stateId);
-        this.stateUpdateRollbackMap.delete(stateId);
-        runInAction(() => {
-          if (rollbackState === undefined) {
-            delete this.stateMap[stateId];
-          } else {
-            this.stateMap = {
-              ...this.stateMap,
-              [stateId]: rollbackState,
-            };
-          }
-        });
-      }
-      throw error;
-    }
-  };
+  updateState = async (workspaceSlug: string, projectId: string, stateId: string, data: Partial<IState>) =>
+    this.patchStateOptimistically(workspaceSlug, projectId, stateId, data, {
+      clearDefaultStateKeyOptimistically: true,
+      rethrowOnError: true,
+    });
 
   /**
    * deletes the state from the store, in case of failure reverts back to original state
@@ -362,8 +375,7 @@ export class StateStore implements IStateStore {
     if (!this.stateMap?.[stateId]) return;
     // oxlint-disable-next-line promise/always-return
     await this.stateService.deleteState(workspaceSlug, projectId, stateId).then(() => {
-      this.stateUpdateRequestSeq.set(stateId, (this.stateUpdateRequestSeq.get(stateId) ?? 0) + 1);
-      this.stateUpdateRollbackMap.delete(stateId);
+      this.statePatchTracker.markDeleted(stateId);
       runInAction(() => {
         delete this.stateMap[stateId];
       });
@@ -405,65 +417,10 @@ export class StateStore implements IStateStore {
    * @param groupIndex
    */
   moveStatePosition = async (workspaceSlug: string, projectId: string, stateId: string, payload: Partial<IState>) => {
-    const currentState = this.stateMap[stateId];
-    if (!this.stateUpdateRollbackMap.has(stateId)) {
-      this.stateUpdateRollbackMap.set(stateId, currentState ? { ...currentState } : undefined);
-    }
-    const requestId = (this.stateUpdateRequestSeq.get(stateId) ?? 0) + 1;
-    this.stateUpdateRequestSeq.set(stateId, requestId);
-
-    try {
-      runInAction(() => {
-        set(this.stateMap, [stateId], {
-          ...currentState,
-          ...payload,
-        });
-      });
-      // updating using api
-      const response = await this.stateService.patchState(workspaceSlug, projectId, stateId, payload);
-      const isLatestRequest = this.stateUpdateRequestSeq.get(stateId) === requestId;
-
-      if (response && typeof response === "object") {
-        const resolvedDefaultStateKey = Object.prototype.hasOwnProperty.call(response, "default_state_key")
-          ? (response.default_state_key ?? null)
-          : null;
-        const confirmedBase = isLatestRequest
-          ? this.stateMap[stateId]
-          : (this.stateUpdateRollbackMap.get(stateId) ?? currentState);
-        const confirmedState: IState = {
-          ...confirmedBase,
-          ...response,
-          default_state_key: resolvedDefaultStateKey,
-        };
-
-        if (isLatestRequest) {
-          this.stateUpdateRollbackMap.delete(stateId);
-          runInAction(() => {
-            set(this.stateMap, [stateId], confirmedState);
-          });
-        } else if (this.stateUpdateRollbackMap.has(stateId)) {
-          this.stateUpdateRollbackMap.set(stateId, confirmedState);
-        }
-      } else if (isLatestRequest) {
-        this.stateUpdateRollbackMap.delete(stateId);
-      }
-    } catch {
-      // reverting back to old state if api fails
-      if (this.stateUpdateRequestSeq.get(stateId) === requestId) {
-        const rollbackState = this.stateUpdateRollbackMap.get(stateId);
-        this.stateUpdateRollbackMap.delete(stateId);
-        runInAction(() => {
-          if (rollbackState === undefined) {
-            delete this.stateMap[stateId];
-          } else {
-            this.stateMap = {
-              ...this.stateMap,
-              [stateId]: rollbackState,
-            };
-          }
-        });
-      }
-    }
+    await this.patchStateOptimistically(workspaceSlug, projectId, stateId, payload, {
+      clearDefaultStateKeyOptimistically: false,
+      rethrowOnError: false,
+    });
   };
 
   /**

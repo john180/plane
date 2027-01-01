@@ -27,8 +27,11 @@ export type TReadonlyStateProps = {
 export const ReadonlyState = observer(function ReadonlyState(props: TReadonlyStateProps) {
   const { className, iconSize = "size-4", hideIcon = false, value, placeholder, projectId, workspaceSlug } = props;
   // states
-  const [stateLoader, setStateLoader] = useState(false);
+  const fetchKey = projectId && workspaceSlug ? `${workspaceSlug}:${projectId}` : null;
+  const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const fetchedKeyRef = useRef<string | null>(null);
+  const activeFetchKeyRef = useRef<string | null>(null);
+  const isMountedRef = useRef(true);
   const { t } = useTranslation();
   const { getStateById, getProjectStateIds, fetchProjectStates } = useProjectState();
   // derived values
@@ -37,28 +40,43 @@ export const ReadonlyState = observer(function ReadonlyState(props: TReadonlySta
   const state = getStateById(value);
 
   useEffect(() => {
-    if (hasLoadedProjectStates || !projectId || !workspaceSlug) return;
-    const fetchKey = `${workspaceSlug}:${projectId}`;
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    activeFetchKeyRef.current = fetchKey;
+
+    if (!projectId || !workspaceSlug || !fetchKey || hasLoadedProjectStates) {
+      fetchedKeyRef.current = null;
+      setLoadingKey(null);
+      return;
+    }
+
     if (fetchedKeyRef.current === fetchKey) return;
     fetchedKeyRef.current = fetchKey;
+    setLoadingKey(fetchKey);
 
-    let isCancelled = false;
     const fetchStates = async () => {
-      setStateLoader(true);
       try {
         await fetchProjectStates(workspaceSlug, projectId);
+      } catch {
+        // Ensure loader exits cleanly on fetch failure without triggering infinite retries.
       } finally {
-        if (!isCancelled) setStateLoader(false);
+        if (isMountedRef.current && activeFetchKeyRef.current === fetchKey) {
+          setLoadingKey((current) => (current === fetchKey ? null : current));
+        }
       }
     };
 
     void fetchStates();
-    return () => {
-      isCancelled = true;
-    };
-  }, [fetchProjectStates, hasLoadedProjectStates, projectId, workspaceSlug]);
+  }, [fetchKey, fetchProjectStates, hasLoadedProjectStates, projectId, workspaceSlug]);
 
-  if (stateLoader) {
+  const isLoading = !hasLoadedProjectStates && loadingKey !== null && loadingKey === fetchKey;
+
+  if (isLoading) {
     return (
       <Loader className={cn("flex items-center gap-1 text-body-xs-regular", className)}>
         <Loader.Item height="16px" width="16px" className="rounded-full" />
