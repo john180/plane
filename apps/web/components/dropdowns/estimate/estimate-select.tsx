@@ -12,8 +12,9 @@ import type { EstimateOption } from "@plane/blocks/property-select";
 import { EstimateSelect as EstimateSelectBlock } from "@plane/blocks/property-select";
 import type { SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
-import { EEstimateSystem } from "@plane/types";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+// helpers
+import type { TDisplayFormatTranslator } from "@/helpers/display-format-i18n.helper";
+import { formatEstimateDisplayValue } from "@/helpers/display-format-i18n.helper";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -35,25 +36,37 @@ type Props = {
   tabIndex?: number;
 };
 
-/** Formats a raw estimate point value for display — minutes-to-"1h 30m" for time-based systems, verbatim otherwise. */
-function formatEstimatePointValue(estimate: IEstimate | undefined, rawValue: string): string {
-  return estimate?.type === EEstimateSystem.TIME ? convertMinutesToHoursMinutesString(Number(rawValue)) : rawValue;
+/** Formats a raw estimate point value for display — localized duration for time-based systems, verbatim otherwise. */
+function formatEstimatePointValue(
+  estimate: IEstimate | undefined,
+  rawValue: string,
+  t?: TDisplayFormatTranslator
+): string {
+  return formatEstimateDisplayValue(estimate?.type, rawValue, t);
 }
 
 /** Display value of one of an estimate's points, or `undefined` when the point isn't loaded. */
-export function getEstimatePointDisplayValue(estimate: IEstimate | undefined, pointId: string): string | undefined {
+export function getEstimatePointDisplayValue(
+  estimate: IEstimate | undefined,
+  pointId: string,
+  t?: TDisplayFormatTranslator
+): string | undefined {
   // CE's `useEstimate` returns an empty object while no estimate is active, so the lookup is optional-called.
   const point = estimate?.estimatePointById?.(pointId);
-  return point ? formatEstimatePointValue(estimate, point.value ?? "") : undefined;
+  return point ? formatEstimatePointValue(estimate, point.value ?? "", t) : undefined;
 }
 
 /** Maps an estimate's points to dropdown options, optionally filtered by a case-insensitive search term. */
-function toEstimateOptions(estimate: IEstimate | undefined, search: string | undefined): EstimateOption[] {
+function toEstimateOptions(
+  estimate: IEstimate | undefined,
+  search: string | undefined,
+  t?: TDisplayFormatTranslator
+): EstimateOption[] {
   const points = estimate?.estimatePointIds ?? [];
   return points.flatMap((id) => {
     const point = estimate?.estimatePointById(id);
     if (!point) return [];
-    const displayValue = formatEstimatePointValue(estimate, point.value ?? "");
+    const displayValue = formatEstimatePointValue(estimate, point.value ?? "", t);
     if (search && !displayValue.toLowerCase().includes(search.toLowerCase())) return [];
     return [{ id, displayValue }];
   });
@@ -99,12 +112,12 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
       if (!projectId || !areEstimateEnabledByProjectId(projectId)) return { results: [] };
 
       const activeEstimate = await resolveActiveEstimate();
-      return { results: toEstimateOptions(activeEstimate, search) };
+      return { results: toEstimateOptions(activeEstimate, search, t) };
     },
-    [projectId, areEstimateEnabledByProjectId, resolveActiveEstimate]
+    [projectId, areEstimateEnabledByProjectId, resolveActiveEstimate, t]
   );
 
-  const displayValue = value ? getEstimatePointDisplayValue(estimate, value) : undefined;
+  const displayValue = value ? getEstimatePointDisplayValue(estimate, value, t) : undefined;
   const selected: EstimateOption | null = value && displayValue !== undefined ? { id: value, displayValue } : null;
 
   return (

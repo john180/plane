@@ -1,0 +1,15 @@
+{
+  "display_format": {
+    "read_time": {
+      "minutes": "{minutes}m",
+      "seconds": "{seconds}s"
+    },
+    "reaction_users": {
+      "multiple": "{leading}, and {last}",
+      "overflow": "{leading}, and +{count} more",
+      "separator": ", ",
+      "two": "{first} and {second}"
+    },
+    "work_item_copy_name": "{name} (copy)"
+  }
+}
