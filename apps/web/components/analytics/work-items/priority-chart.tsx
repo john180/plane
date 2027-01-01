@@ -160,7 +160,7 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
         header: () => xAxisLabel,
         meta: {
           export: {
-            key: xAxisLabel,
+            key: props.x_axis,
             value: (row) => row.original.name,
             label: xAxisLabel,
           },
@@ -172,14 +172,14 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
         cell: ({ row }) => <div className="text-right">{row.original.count}</div>,
         meta: {
           export: {
-            key: countLabel,
+            key: "Count",
             value: (row) => row.original.count,
             label: countLabel,
           },
         },
       },
     ];
-  }, [t, xAxisLabel]);
+  }, [props.x_axis, t, xAxisLabel]);
 
   const columns: ColumnDef<TChartDatum>[] = useMemo(
     () =>
