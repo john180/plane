@@ -32,6 +32,16 @@ function openTrigger(trigger: HTMLElement) {
   fireEvent.click(trigger);
 }
 
+function createInternalDismissButton() {
+  const el = document.createElement("span");
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-label", "Dismiss");
+  el.style.width = "1px";
+  el.style.height = "1px";
+  el.style.overflow = "hidden";
+  return el;
+}
+
 function ModalComboboxHarness({ onOpenChange }: { onOpenChange?: (open: boolean) => void }) {
   const { t } = useTranslation();
   return (
@@ -215,5 +225,112 @@ describe("ComboboxDismissA11y & SelectRoot open-state bilingual accessibility", 
       expect(positioner.querySelector('[aria-label="Dismiss"]')).toBeNull();
       expect(screen.getByRole("listbox", { name: "优先级" })).toBeTruthy();
     });
+  });
+
+  it("drops detached dismiss buttons and immediately localizes & observes remounted buttons while the popup stays open", async () => {
+    await setLanguage("zh-CN");
+
+    const observeSpy = vi.spyOn(MutationObserver.prototype, "observe");
+    const disconnectSpy = vi.spyOn(MutationObserver.prototype, "disconnect");
+
+    try {
+      const { unmount } = render(
+        <TranslationProvider>
+          <ModalComboboxHarness />
+        </TranslationProvider>
+      );
+
+      openTrigger(screen.getByRole("combobox", { name: "选择时区" }));
+
+      let popup!: HTMLElement;
+      let oldStartDismiss!: HTMLElement;
+      let oldEndDismiss!: HTMLElement;
+      let searchInput!: HTMLElement;
+
+      await waitFor(() => {
+        const foundPopup = document.querySelector<HTMLElement>(`[${COMBOBOX_A11Y_POPUP_ATTR}]`);
+        expect(foundPopup).not.toBeNull();
+        popup = foundPopup!;
+        searchInput = popup.querySelector<HTMLElement>('input[role="combobox"]')!;
+        expect(searchInput).not.toBeNull();
+        oldStartDismiss = searchInput.previousElementSibling as HTMLElement;
+        oldEndDismiss = popup.nextElementSibling as HTMLElement;
+        expect(oldStartDismiss.getAttribute("aria-label")).toBe("关闭");
+        expect(oldEndDismiss.getAttribute("aria-label")).toBe("关闭");
+      });
+
+      // Simulate Base UI remounting both internal dismiss buttons while the popup stays open.
+      observeSpy.mockClear();
+      disconnectSpy.mockClear();
+
+      const newStartDismiss = createInternalDismissButton();
+      const newEndDismiss = createInternalDismissButton();
+      oldStartDismiss.replaceWith(newStartDismiss);
+      oldEndDismiss.replaceWith(newEndDismiss);
+
+      await waitFor(() => {
+        expect(newStartDismiss.getAttribute("aria-label")).toBe("关闭");
+        expect(newEndDismiss.getAttribute("aria-label")).toBe("关闭");
+      });
+
+      // Observer disconnected old targets and re-bound only live targets (never the detached buttons).
+      expect(disconnectSpy).toHaveBeenCalled();
+      const observedTargetsAfterRemount = observeSpy.mock.calls.map(([target]) => target);
+      expect(observedTargetsAfterRemount).toContain(newStartDismiss);
+      expect(observedTargetsAfterRemount).toContain(newEndDismiss);
+      expect(observedTargetsAfterRemount).not.toContain(oldStartDismiss);
+      expect(observedTargetsAfterRemount).not.toContain(oldEndDismiss);
+
+      // Mutating detached old buttons must NOT be intercepted or overwritten.
+      oldStartDismiss.setAttribute("aria-label", "Dismiss");
+      oldEndDismiss.setAttribute("aria-label", "Dismiss");
+
+      // Mutating newly remounted live buttons MUST immediately re-sync to localized label.
+      newStartDismiss.setAttribute("aria-label", "Dismiss");
+      newEndDismiss.setAttribute("aria-label", "Dismiss");
+
+      await waitFor(() => {
+        expect(newStartDismiss.getAttribute("aria-label")).toBe("关闭");
+        expect(newEndDismiss.getAttribute("aria-label")).toBe("关闭");
+      });
+      expect(oldStartDismiss.getAttribute("aria-label")).toBe("Dismiss");
+      expect(oldEndDismiss.getAttribute("aria-label")).toBe("Dismiss");
+
+      // Removing a button without immediate replacement also disconnects & drops it; later remount re-localizes.
+      observeSpy.mockClear();
+      disconnectSpy.mockClear();
+      newEndDismiss.remove();
+
+      await waitFor(() => {
+        expect(disconnectSpy).toHaveBeenCalled();
+      });
+
+      newEndDismiss.setAttribute("aria-label", "Dismiss");
+      const readdedEndDismiss = createInternalDismissButton();
+      popup.after(readdedEndDismiss);
+
+      await waitFor(() => {
+        expect(readdedEndDismiss.getAttribute("aria-label")).toBe("关闭");
+      });
+      expect(newEndDismiss.getAttribute("aria-label")).toBe("Dismiss");
+
+      // Switching language updates only live buttons, leaving detached nodes untouched.
+      await act(async () => {
+        await setLanguage("en");
+      });
+
+      await waitFor(() => {
+        expect(newStartDismiss.getAttribute("aria-label")).toBe("Close");
+        expect(readdedEndDismiss.getAttribute("aria-label")).toBe("Close");
+      });
+      expect(oldStartDismiss.getAttribute("aria-label")).toBe("Dismiss");
+      expect(oldEndDismiss.getAttribute("aria-label")).toBe("Dismiss");
+      expect(newEndDismiss.getAttribute("aria-label")).toBe("Dismiss");
+
+      unmount();
+    } finally {
+      observeSpy.mockRestore();
+      disconnectSpy.mockRestore();
+    }
   });
 });

@@ -42,12 +42,48 @@ function collectScopedDismissButtons(popup: HTMLElement): HTMLElement[] {
   return buttons;
 }
 
+function hasSameElements(current: readonly HTMLElement[], tracked: ReadonlySet<HTMLElement>): boolean {
+  if (current.length !== tracked.size) return false;
+  for (const el of current) {
+    if (!tracked.has(el)) return false;
+  }
+  return true;
+}
+
 function observeScopedDismissButtons(popup: HTMLElement, label: string): () => void {
   const observedButtons = new Set<HTMLElement>();
+  let observedPopupParent: HTMLElement | null = null;
+  let observedInputParent: HTMLElement | null = null;
+  let isBound = false;
 
   const observer = new MutationObserver(() => {
     syncDismissLabels();
   });
+
+  const rebindSubscriptions = (
+    buttons: readonly HTMLElement[],
+    popupParent: HTMLElement | null,
+    inputParent: HTMLElement | null
+  ) => {
+    observer.disconnect();
+    observedButtons.clear();
+    observedPopupParent = popupParent;
+    observedInputParent = inputParent;
+    isBound = true;
+
+    // Watch only this popup's immediate positioner and the search input's immediate parent in case
+    // Base UI mounts or remounts either internal dismiss button after this sentinel commits.
+    if (popupParent) {
+      observer.observe(popupParent, { childList: true });
+    }
+    if (inputParent && inputParent !== popupParent) {
+      observer.observe(inputParent, { childList: true });
+    }
+    for (const button of buttons) {
+      observedButtons.add(button);
+      observer.observe(button, { attributes: true, attributeFilter: ["aria-label"] });
+    }
+  };
 
   const syncDismissLabels = () => {
     const buttons = collectScopedDismissButtons(popup);
@@ -55,28 +91,29 @@ function observeScopedDismissButtons(popup: HTMLElement, label: string): () => v
       if (button.getAttribute("aria-label") !== label) {
         button.setAttribute("aria-label", label);
       }
-      if (!observedButtons.has(button)) {
-        observedButtons.add(button);
-        observer.observe(button, { attributes: true, attributeFilter: ["aria-label"] });
-      }
+    }
+
+    const popupParent = popup.parentElement;
+    const inputParent = popup.querySelector('input[role="combobox"]')?.parentElement ?? null;
+    const targetsChanged =
+      !isBound ||
+      !hasSameElements(buttons, observedButtons) ||
+      popupParent !== observedPopupParent ||
+      inputParent !== observedInputParent;
+
+    if (targetsChanged) {
+      rebindSubscriptions(buttons, popupParent, inputParent);
     }
   };
 
   syncDismissLabels();
 
-  // Watch only this popup's immediate positioner and the search input's immediate parent in case
-  // Base UI mounts or remounts either internal dismiss button after this sentinel commits.
-  if (popup.parentElement) {
-    observer.observe(popup.parentElement, { childList: true });
-  }
-  const comboboxInput = popup.querySelector('input[role="combobox"]');
-  if (comboboxInput?.parentElement) {
-    observer.observe(comboboxInput.parentElement, { childList: true });
-  }
-
   return () => {
     observer.disconnect();
     observedButtons.clear();
+    observedPopupParent = null;
+    observedInputParent = null;
+    isBound = false;
   };
 }
 
