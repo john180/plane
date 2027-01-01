@@ -31,6 +31,7 @@ export const NAMESPACES = [
   "shared-errors",
   "space",
   "stickies",
+  "stickies-links-errors",
   "web-shell",
   "work-item",
   "work-item-activity",

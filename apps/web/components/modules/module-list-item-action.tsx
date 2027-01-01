@@ -21,6 +21,8 @@ import { renderFormattedPayloadDate, getDate } from "@plane/utils";
 // components
 import { ModuleQuickActions } from "@/components/modules";
 import { ModuleStatusDropdown } from "@/components/modules/module-status-dropdown";
+// helpers
+import { resolveModuleErrorMessage } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useModule } from "@/hooks/store/use-module";
@@ -43,7 +45,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
   const { getUserDetails } = useMember();
   const { data: userProfile } = useUserProfile();
 
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
 
   // local storage
   const { setValue: toggleFavoriteMenu, storedValue } = useLocalStorage<boolean>(IS_FAVORITE_MENU_OPEN, false);
@@ -122,7 +124,7 @@ export const ModuleListItemAction = observer(function ModuleListItemAction(props
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.detail ?? t("module_create_update.toasts.update_error"),
+          message: resolveModuleErrorMessage(err, t, currentLocale, t("module_create_update.toasts.update_error")),
         });
       });
   };
