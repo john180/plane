@@ -55,7 +55,7 @@
       "upload_and_save": "上传并保存"
     },
     "gpt_assistant": {
-      "rate_limit_error": "您已达到每位用户每月 50 次请求的上限。",
+      "rate_limit_error": "请求过于频繁，请稍后重试。",
       "generic_error": "发生错误，请重试。",
       "empty_task_error": "请输入任务描述以获取 AI 协助。",
       "generating_response": "正在生成回复...",
@@ -94,12 +94,12 @@
         "users": "用户"
       },
       "toolbar_items": {
-        "h1": "标题 1",
-        "h2": "标题 2",
-        "h3": "标题 3",
-        "h4": "标题 4",
-        "h5": "标题 5",
-        "h6": "标题 6",
+        "h1": "一级标题",
+        "h2": "二级标题",
+        "h3": "三级标题",
+        "h4": "四级标题",
+        "h5": "五级标题",
+        "h6": "六级标题",
         "bold": "粗体",
         "italic": "斜体",
         "underline": "下划线",
@@ -243,7 +243,7 @@
         "save_failed": "保存页面失败",
         "page_locked_error": "此页面已锁定，无法编辑。",
         "page_archived_error": "此页面已归档，无法编辑。",
-        "content_too_large_error": "页面内容超出最大大小限制，请精简内容后重试。"
+        "content_too_large_error": "页面内容超出大小限制，请精简内容后重试。"
       },
       "store": {
         "failed_title": "操作失败",

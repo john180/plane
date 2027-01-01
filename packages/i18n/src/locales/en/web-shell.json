@@ -55,7 +55,7 @@
       "upload_and_save": "Upload & save"
     },
     "gpt_assistant": {
-      "rate_limit_error": "You have reached the maximum number of requests of 50 requests per month per user.",
+      "rate_limit_error": "Too many requests. Please try again later.",
       "generic_error": "Some error occurred. Please try again.",
       "empty_task_error": "Please enter a task to get AI assistance.",
       "generating_response": "Generating response...",

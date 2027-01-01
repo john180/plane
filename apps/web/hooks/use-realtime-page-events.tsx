@@ -14,7 +14,7 @@ import type { IUserLite } from "@plane/types";
 // components
 import type { TEditorBodyHandlers } from "@/components/pages/editor/editor-body";
 // helpers
-import { getRealtimePageErrorMessage } from "@/helpers/localized-error.helper";
+import { getRealtimePageErrorMessage } from "@/helpers/web-shell-error.helper";
 // hooks
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";

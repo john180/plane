@@ -99,7 +99,7 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
       "apps/web/components/power-k/ui/renderer/bilingual-search.ts"
     );
     appMetadata = await importRepoModule<TAppMetadataModule>("apps/web/helpers/app-metadata.helper.ts");
-    localizedError = await importRepoModule<TLocalizedErrorModule>("apps/web/helpers/localized-error.helper.ts");
+    localizedError = await importRepoModule<TLocalizedErrorModule>("apps/web/helpers/web-shell-error.helper.ts");
   });
 
   const enWebShell = flattenObject(
@@ -260,7 +260,12 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
     expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "to-do-list", name: "To-do list" }, tZh)).toBe(
       "待办列表"
     );
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h1", name: "Heading 1" }, tZh)).toBe("标题 1");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h1", name: "Heading 1" }, tZh)).toBe("一级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h2", name: "Heading 2" }, tZh)).toBe("二级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h3", name: "Heading 3" }, tZh)).toBe("三级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h4", name: "Heading 4" }, tZh)).toBe("四级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h5", name: "Heading 5" }, tZh)).toBe("五级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h6", name: "Heading 6" }, tZh)).toBe("六级标题");
     expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "table", name: "Table" }, tZh)).toBe("表格");
     expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "image", name: "Image" }, tZh)).toBe("图片");
     expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "future-action", name: "Future action" }, tZh)).toBe(
@@ -294,16 +299,16 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
     expect(localizedError.getRealtimePageErrorMessage("page_locked", tZh)).toBe("此页面已锁定，无法编辑。");
     expect(localizedError.getRealtimePageErrorMessage("page_archived", tZh)).toBe("此页面已归档，无法编辑。");
     expect(localizedError.getRealtimePageErrorMessage("content_too_large", tZh)).toBe(
-      "页面内容超出最大大小限制，请精简内容后重试。"
+      "页面内容超出大小限制，请精简内容后重试。"
     );
     expect(localizedError.getRealtimePageErrorMessage("unexpected_code", tZh)).toBe("发生错误");
     expect(localizedError.getRealtimePageErrorMessage(undefined, tZh)).toBe("发生错误");
 
     expect(
       localizedError.getGptAssistantErrorMessage({ status: 429, data: { error: "Rate limit exceeded" } }, tZh)
-    ).toBe("您已达到每位用户每月 50 次请求的上限。");
+    ).toBe("请求过于频繁，请稍后重试。");
     expect(localizedError.getGptAssistantErrorMessage({ response: { status: 429 } }, tZh)).toBe(
-      "您已达到每位用户每月 50 次请求的上限。"
+      "请求过于频繁，请稍后重试。"
     );
     expect(
       localizedError.getGptAssistantErrorMessage({ status: 500, data: { error: "Raw backend English error" } }, tZh)
@@ -318,7 +323,9 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
       "This page is archived and cannot be edited."
     );
     expect(localizedError.getRealtimePageErrorMessage("content_too_large", tEn)).toContain("maximum size limit");
-    expect(localizedError.getGptAssistantErrorMessage({ status: 429 }, tEn)).toContain("50 requests");
+    expect(localizedError.getGptAssistantErrorMessage({ status: 429 }, tEn)).toBe(
+      "Too many requests. Please try again later."
+    );
 
     const checkedFiles = [
       "apps/web/components/home/widgets/links/use-links.tsx",

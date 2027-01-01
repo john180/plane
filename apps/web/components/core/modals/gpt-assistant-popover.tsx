@@ -22,7 +22,7 @@ import { cn } from "@plane/utils";
 // components
 import { RichTextEditor } from "@/components/editor/rich-text";
 // helpers
-import { getGptAssistantErrorMessage } from "@/helpers/localized-error.helper";
+import { getGptAssistantErrorMessage } from "@/helpers/web-shell-error.helper";
 // services
 import { AIService } from "@/services/ai.service";
 const aiService = new AIService();
