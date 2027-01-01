@@ -9,9 +9,10 @@ import { observer } from "mobx-react";
 import { StateOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
+import { useProjectState } from "@/hooks/store/use-project-state";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
-import { makeSlotToken, renderLocalizedTemplate } from "./helpers/activity";
+import { getLocalizedActivityStateValue, makeSlotToken, renderLocalizedTemplate } from "./helpers/activity";
 // icons
 
 type TIssueStateActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
@@ -23,12 +24,22 @@ export const IssueStateActivity = observer(function IssueStateActivity(props: TI
   const {
     activity: { getActivityById },
   } = useIssueDetail();
+  const { getStateById, getIntakeStateById } = useProjectState();
 
   const activity = getActivityById(activityId);
 
   if (!activity) return <></>;
 
-  const valueNode = <span className="font-medium text-primary">{activity.new_value || t("none")}</span>;
+  const stateValue = getLocalizedActivityStateValue({
+    field: activity.field,
+    projectId: activity.project,
+    stateId: activity.new_identifier,
+    rawValue: activity.new_value,
+    getStateById: (stateId) => getStateById(stateId) ?? getIntakeStateById(stateId),
+    t,
+  });
+
+  const valueNode = <span className="font-medium text-primary">{stateValue || t("none")}</span>;
   const template = showIssue
     ? t("work_item_activity.issue_activity.state_set_with_issue", {
         value: makeSlotToken("value"),

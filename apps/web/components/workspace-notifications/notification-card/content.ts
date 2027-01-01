@@ -6,7 +6,7 @@
 
 import type { TTranslationStore } from "@plane/i18n";
 import { getLocalizedActivityVerb } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
-import type { TNotificationContentMap } from "@/components/workspace-notifications/sidebar/notification-card/content";
+import type { TNotificationContentMap } from "@/components/workspace-notifications/sidebar/notification-card/content.helper";
 
 // Additional notification content map for CE (empty - EE extends this)
 export const ADDITIONAL_NOTIFICATION_CONTENT_MAP: TNotificationContentMap = {};

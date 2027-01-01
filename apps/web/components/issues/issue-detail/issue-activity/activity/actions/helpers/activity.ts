@@ -6,10 +6,62 @@
 
 import { createElement, Fragment } from "react";
 import type { ReactNode } from "react";
+import { DEFAULT_STATE_TRANSLATION_KEYS, getLocalizedStateName } from "@plane/i18n";
 import type { TTranslationStore } from "@plane/i18n";
-import type { TIssueActivity } from "@plane/types";
 
 export type TActivityTranslate = TTranslationStore["t"];
+
+export type TActivityStateRecord = {
+  id?: string;
+  name: string;
+  project_id?: string | null;
+  default_state_key?: string | null;
+};
+
+export type TLocalizedActivityStateParams = {
+  field: string | null | undefined;
+  projectId: string | null | undefined;
+  stateId: string | null | undefined;
+  rawValue: string | null | undefined;
+  getStateById: (stateId: string) => TActivityStateRecord | undefined;
+  t: TActivityTranslate;
+};
+
+export const getLocalizedActivityStateValue = ({
+  field,
+  projectId,
+  stateId,
+  rawValue,
+  getStateById,
+  t,
+}: TLocalizedActivityStateParams): string | undefined => {
+  if (rawValue === null || rawValue === undefined) return undefined;
+  if (field !== "state" || rawValue.length === 0 || !projectId || !stateId) {
+    return rawValue;
+  }
+
+  const cachedState = getStateById(stateId);
+  if (!cachedState || (cachedState.id !== undefined && cachedState.id !== stateId)) {
+    return rawValue;
+  }
+  if (cachedState.project_id !== projectId) {
+    return rawValue;
+  }
+
+  const defaultStateKey = cachedState.default_state_key;
+  if (
+    typeof defaultStateKey !== "string" ||
+    !Object.prototype.hasOwnProperty.call(DEFAULT_STATE_TRANSLATION_KEYS, defaultStateKey)
+  ) {
+    return rawValue;
+  }
+
+  if (cachedState.name !== rawValue) {
+    return rawValue;
+  }
+
+  return getLocalizedStateName(t, cachedState);
+};
 
 const SLOT_PREFIX = "[[SLOT:";
 const SLOT_SUFFIX = "]]";
