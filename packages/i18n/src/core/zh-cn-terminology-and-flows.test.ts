@@ -191,7 +191,10 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
         expect(val, `${ns}:${key} should use 可见性 instead of 选择网络`).not.toContain("选择网络");
         expect(val, `${ns}:${key} should use 退出登录 instead of 登出`).not.toContain("登出");
         expect(val, `${ns}:${key} should use 工作区 instead of 工作空间`).not.toContain("工作空间");
-        expect(val, `${ns}:${key} should use 首页 instead of 主页`).not.toContain("主页");
+        // icon_picker.aliases.* stores search-only synonym keywords (e.g. "主页" for the "首页" icon), not visible UI copy.
+        if (!(ns === "icon-picker" && key.startsWith("icon_picker.aliases."))) {
+          expect(val, `${ns}:${key} should use 首页 instead of 主页`).not.toContain("主页");
+        }
         expect(val, `${ns}:${key} should use 邮箱验证码/验证码 instead of 唯一码`).not.toContain("唯一码");
         expect(val, `${ns}:${key} should keep half-width spaces around URL/ID next to CJK`).not.toMatch(
           /[\u4e00-\u9fff](?:URL|ID)\b|\b(?:URL|ID)[\u4e00-\u9fff]/
@@ -270,7 +273,10 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     for (const ns of NAMESPACES) {
       for (const [key, val] of flattenEntries(zhResources[ns])) {
         const cleaned = stripIcuBraces(val).replace(/https?:\/\/\S+/g, "");
-        expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
+        // icon_picker.aliases.* is split on ASCII "," by packages/blocks/src/emoji-icon-picker/icon/icon-i18n.ts.
+        if (!(ns === "icon-picker" && key.startsWith("icon_picker.aliases."))) {
+          expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
+        }
         expect(cleaned, `${ns}:${key} has half-width exclamation next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff]!/);
         expect(cleaned, `${ns}:${key} has half-width parentheses next to CJK: ${val}`).not.toMatch(
           /[\u4e00-\u9fff]\s*[()]|[()]\s*[\u4e00-\u9fff]/
