@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
@@ -13,7 +13,7 @@ import { Button } from "@makeplane/propel/components/button";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { ChevronLeftOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
-import type { IEstimateFormData, TEstimateSystemKeys, TEstimatePointsObject, TEstimateTypeError } from "@plane/types";
+import type { IEstimateFormData, TEstimateSystemKeys } from "@plane/types";
 import {
   Dialog,
   DialogActions,
@@ -33,11 +33,14 @@ import { EstimateCreateStageOne } from "./stage-one";
 import {
   addStageTwoEstimateDraft,
   createStageTwoEstimateDrafts,
+  findDuplicateStageTwoEstimateDraftIds,
+  getEstimatePointIdentity,
   removeStageTwoEstimateDraft,
   reorderStageTwoEstimateDrafts,
   syncStageTwoEstimateDraftsForLocale,
   toEstimatePointsSubmissionPayload,
   updateStageTwoEstimateDraft,
+  type TEstimateDraftErrorMap,
   type TEstimateDraftPoint,
 } from "./stage-two-defaults.helper";
 
@@ -48,9 +51,11 @@ type TCreateEstimateModal = {
   handleClose: () => void;
 };
 
-export const CreateEstimateModal = observer(function CreateEstimateModal(props: TCreateEstimateModal) {
+type TCreateEstimateModalContent = Omit<TCreateEstimateModal, "isOpen">;
+
+const CreateEstimateModalContent = observer(function CreateEstimateModalContent(props: TCreateEstimateModalContent) {
   // props
-  const { workspaceSlug, projectId, isOpen, handleClose } = props;
+  const { workspaceSlug, projectId, handleClose } = props;
   // hooks
   const { createEstimate } = useProjectEstimates();
   const { t, currentLocale } = useTranslation();
@@ -58,7 +63,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   const [estimateSystem, setEstimateSystem] = useState<TEstimateSystemKeys>(EEstimateSystem.POINTS);
   const [selectedTemplate, setSelectedTemplate] = useState<string | undefined>(undefined);
   const [estimatePoints, setEstimatePoints] = useState<TEstimateDraftPoint[] | undefined>(undefined);
-  const [estimatePointError, setEstimatePointError] = useState<TEstimateTypeError>(undefined);
+  const [estimatePointError, setEstimatePointError] = useState<TEstimateDraftErrorMap>(undefined);
   const [buttonLoader, setButtonLoader] = useState(false);
 
   const handleUpdatePoints = (newPoints: TEstimateDraftPoint[] | undefined) => setEstimatePoints(newPoints);
@@ -67,6 +72,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
     const templateValues = ESTIMATE_SYSTEMS[estimateSystem]?.templates[templateType]?.values;
     if (!templateValues) return;
     setSelectedTemplate(templateType);
+    setEstimatePointError(undefined);
     handleUpdatePoints(
       createStageTwoEstimateDrafts({
         estimateSystem,
@@ -89,8 +95,39 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
       : undefined;
   }, [currentLocale, estimatePoints, estimateSystem, selectedTemplate, t]);
 
+  const duplicateDraftIds = useMemo(
+    () =>
+      localizedEstimatePoints
+        ? findDuplicateStageTwoEstimateDraftIds(localizedEstimatePoints, estimateSystem)
+        : new Set<string>(),
+    [estimateSystem, localizedEstimatePoints]
+  );
+
+  const effectiveEstimatePointError = useMemo<TEstimateDraftErrorMap>(() => {
+    if (!estimatePointError && duplicateDraftIds.size === 0) return undefined;
+    const merged: Record<string, NonNullable<TEstimateDraftErrorMap>[string]> = { ...estimatePointError };
+
+    if (localizedEstimatePoints && duplicateDraftIds.size > 0) {
+      const duplicateMessage = t("project_settings.estimates.validation.already_exists");
+      localizedEstimatePoints.forEach((point) => {
+        const identity = getEstimatePointIdentity(point);
+        if (!duplicateDraftIds.has(identity)) return;
+        const existing = merged[identity];
+        if (!existing?.message) {
+          merged[identity] = {
+            oldValue: existing?.oldValue ?? point.value,
+            newValue: existing?.newValue ?? point.value,
+            message: duplicateMessage,
+          };
+        }
+      });
+    }
+
+    return Object.keys(merged).length > 0 ? merged : undefined;
+  }, [duplicateDraftIds, estimatePointError, localizedEstimatePoints, t]);
+
   const handleEstimatePointError = (
-    key: number,
+    errorKey: string,
     oldValue: string,
     newValue: string,
     message: string | undefined,
@@ -98,35 +135,24 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   ) => {
     setEstimatePointError((prev) => {
       if (mode === "add") {
-        return { ...prev, [key]: { oldValue, newValue, message } };
+        return { ...prev, [errorKey]: { oldValue, newValue, message } };
       } else {
+        if (!prev || !(errorKey in prev)) return prev;
         const newError = { ...prev };
-        delete newError[key];
+        delete newError[errorKey];
         return newError;
       }
     });
   };
 
-  useEffect(() => {
-    if (isOpen) {
-      setEstimateSystem(EEstimateSystem.POINTS);
-      setSelectedTemplate(undefined);
-      setEstimatePoints(undefined);
-      setEstimatePointError([]);
-    }
-  }, [isOpen]);
-
   const validateEstimatePointError = () => {
+    if (duplicateDraftIds.size > 0) return true;
     let estimateError = false;
     if (!estimatePointError) return estimateError;
 
-    Object.keys(estimatePointError || {}).forEach((key) => {
-      const currentKey = key as unknown as number;
-      if (
-        estimatePointError[currentKey]?.oldValue != estimatePointError[currentKey]?.newValue ||
-        estimatePointError[currentKey]?.newValue === "" ||
-        estimatePointError[currentKey]?.message
-      ) {
+    Object.keys(estimatePointError).forEach((errorKey) => {
+      const entry = estimatePointError[errorKey];
+      if (entry?.oldValue != entry?.newValue || entry?.newValue === "" || entry?.message) {
         estimateError = true;
       }
     });
@@ -165,17 +191,21 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
       }
     } else {
       setEstimatePointError((prev) => {
+        if (!prev) return prev;
         const newError = { ...prev };
-        Object.keys(newError || {}).forEach((key) => {
-          const currentKey = key as unknown as number;
-          if (
-            newError[currentKey]?.newValue != "" &&
-            newError[currentKey]?.oldValue === newError[currentKey]?.newValue
-          ) {
-            delete newError[currentKey];
-          } else {
-            newError[currentKey].message =
-              newError[currentKey].message || t("project_settings.estimates.validation.remove_empty");
+        Object.keys(newError).forEach((errorKey) => {
+          const entry = newError[errorKey];
+          if (entry?.newValue != "" && entry?.oldValue === entry?.newValue && !entry?.message) {
+            delete newError[errorKey];
+          } else if (entry) {
+            newError[errorKey] = {
+              ...entry,
+              message:
+                entry.message ||
+                (entry.newValue === ""
+                  ? t("project_settings.estimates.validation.remove_empty")
+                  : t("project_settings.estimates.validation.unsaved_changes")),
+            };
           }
         });
         return newError;
@@ -185,10 +215,105 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
 
   // derived values
   const renderEstimateStepsCount = useMemo(() => (estimatePoints ? "2" : "1"), [estimatePoints]);
-  // const isEstimatePointError = useMemo(() => {
-  //   if (!estimatePointError) return false;
-  //   return Object.keys(estimatePointError).length > 0;
-  // }, [estimatePointError]);
+
+  return (
+    <DialogContent size="md">
+      <DialogMain>
+        {/* heading */}
+        <DialogHeader>
+          <DialogProgression>
+            {estimatePoints && (
+              <IconButton
+                variant="ghost"
+                size="xs"
+                aria-label={t("common.go_back")}
+                icon={<ChevronLeftOutline />}
+                onClick={() => {
+                  setEstimateSystem(EEstimateSystem.POINTS);
+                  setSelectedTemplate(undefined);
+                  setEstimatePointError(undefined);
+                  handleUpdatePoints(undefined);
+                }}
+              />
+            )}
+            {t("project_settings.estimates.create.step", {
+              step: renderEstimateStepsCount,
+              total: 2,
+            })}
+          </DialogProgression>
+          <DialogHeading>
+            <DialogTitle>{t("project_settings.estimates.new")}</DialogTitle>
+          </DialogHeading>
+        </DialogHeader>
+
+        {/* estimate steps */}
+        <DialogBody tabIndex={0}>
+          {!estimatePoints && (
+            <EstimateCreateStageOne
+              estimateSystem={estimateSystem}
+              handleEstimateSystem={setEstimateSystem}
+              handleEstimatePoints={handleSelectTemplate}
+            />
+          )}
+          {localizedEstimatePoints && (
+            <EstimatePointCreateRoot
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              estimateId={undefined}
+              estimateType={estimateSystem}
+              estimatePoints={localizedEstimatePoints}
+              setEstimatePoints={setEstimatePoints}
+              onAddEstimatePoint={(point: TEstimateDraftPoint) =>
+                setEstimatePoints((prev) => addStageTwoEstimateDraft(prev ?? [], point))
+              }
+              onUpdateEstimatePoint={(identity: string, value: string) =>
+                setEstimatePoints((prev) => updateStageTwoEstimateDraft(prev ?? [], identity, value))
+              }
+              onRemoveEstimatePoint={(identity: string) => {
+                setEstimatePoints((prev) => removeStageTwoEstimateDraft(prev ?? [], identity));
+                setEstimatePointError((prev) => {
+                  if (!prev || !(identity in prev)) return prev;
+                  const nextError = { ...prev };
+                  delete nextError[identity];
+                  return nextError;
+                });
+              }}
+              onReorderEstimatePoints={(points: TEstimateDraftPoint[]) =>
+                setEstimatePoints(reorderStageTwoEstimateDrafts(points))
+              }
+              estimatePointError={effectiveEstimatePointError}
+              handleEstimatePointError={handleEstimatePointError}
+            />
+          )}
+        </DialogBody>
+      </DialogMain>
+
+      <DialogActions>
+        <Button
+          variant="secondary"
+          size="md"
+          onClick={handleClose}
+          disabled={buttonLoader}
+          stretch="auto"
+          label={t("common.cancel")}
+        />
+        {estimatePoints && (
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleCreateEstimate}
+            disabled={buttonLoader}
+            stretch="auto"
+            label={buttonLoader ? t("common.creating") : t("project_settings.estimates.create.label")}
+          />
+        )}
+      </DialogActions>
+    </DialogContent>
+  );
+});
+
+export const CreateEstimateModal = observer(function CreateEstimateModal(props: TCreateEstimateModal) {
+  const { workspaceSlug, projectId, isOpen, handleClose } = props;
 
   return (
     <Dialog
@@ -201,97 +326,9 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
         handleClose();
       }}
     >
-      <DialogContent size="md">
-        <DialogMain>
-          {/* heading */}
-          <DialogHeader>
-            <DialogProgression>
-              {estimatePoints && (
-                <IconButton
-                  variant="ghost"
-                  size="xs"
-                  aria-label={t("common.go_back")}
-                  icon={<ChevronLeftOutline />}
-                  onClick={() => {
-                    setEstimateSystem(EEstimateSystem.POINTS);
-                    setSelectedTemplate(undefined);
-                    handleUpdatePoints(undefined);
-                  }}
-                />
-              )}
-              {t("project_settings.estimates.create.step", {
-                step: renderEstimateStepsCount,
-                total: 2,
-              })}
-            </DialogProgression>
-            <DialogHeading>
-              <DialogTitle>{t("project_settings.estimates.new")}</DialogTitle>
-            </DialogHeading>
-          </DialogHeader>
-
-          {/* estimate steps */}
-          <DialogBody tabIndex={0}>
-            {!estimatePoints && (
-              <EstimateCreateStageOne
-                estimateSystem={estimateSystem}
-                handleEstimateSystem={setEstimateSystem}
-                handleEstimatePoints={handleSelectTemplate}
-              />
-            )}
-            {localizedEstimatePoints && (
-              <EstimatePointCreateRoot
-                workspaceSlug={workspaceSlug}
-                projectId={projectId}
-                estimateId={undefined}
-                estimateType={estimateSystem}
-                estimatePoints={localizedEstimatePoints}
-                setEstimatePoints={setEstimatePoints}
-                onAddEstimatePoint={(point: TEstimatePointsObject) =>
-                  setEstimatePoints((prev) => addStageTwoEstimateDraft(prev ?? [], point))
-                }
-                onUpdateEstimatePoint={(key: number, value: string) =>
-                  setEstimatePoints((prev) => updateStageTwoEstimateDraft(prev ?? [], key, value))
-                }
-                onRemoveEstimatePoint={(key: number) =>
-                  setEstimatePoints((prev) => removeStageTwoEstimateDraft(prev ?? [], key))
-                }
-                onReorderEstimatePoints={(points: TEstimatePointsObject[]) =>
-                  setEstimatePoints(reorderStageTwoEstimateDrafts(points as TEstimateDraftPoint[]))
-                }
-                estimatePointError={estimatePointError}
-                handleEstimatePointError={handleEstimatePointError}
-              />
-            )}
-            {/* {isEstimatePointError && (
-            <div className="pt-5 text-body-xs-regular text-danger-primary">
-              Estimate points can&apos;t be empty. Enter a value in each field or remove those you don&apos;t have
-              values for.
-            </div>
-          )} */}
-          </DialogBody>
-        </DialogMain>
-
-        <DialogActions>
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={handleClose}
-            disabled={buttonLoader}
-            stretch="auto"
-            label={t("common.cancel")}
-          />
-          {estimatePoints && (
-            <Button
-              variant="primary"
-              size="md"
-              onClick={handleCreateEstimate}
-              disabled={buttonLoader}
-              stretch="auto"
-              label={buttonLoader ? t("common.creating") : t("project_settings.estimates.create.label")}
-            />
-          )}
-        </DialogActions>
-      </DialogContent>
+      {isOpen ? (
+        <CreateEstimateModalContent workspaceSlug={workspaceSlug} projectId={projectId} handleClose={handleClose} />
+      ) : null}
     </Dialog>
   );
 });

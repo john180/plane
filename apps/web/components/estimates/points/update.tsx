@@ -17,6 +17,7 @@ import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObje
 import { cn, isEstimatePointValuesRepeated } from "@plane/utils";
 import { EstimateInputRoot } from "@/components/estimates/inputs/root";
 // helpers
+import { getEstimatePointIdentity, type TEstimateDraftPoint } from "../create/stage-two-defaults.helper";
 // hooks
 import { useEstimatePoint } from "@/hooks/store/estimates/use-estimate-point";
 // plane web constants
@@ -64,6 +65,7 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
   };
 
   const handleClose = () => {
+    handleEstimatePointError?.(estimatePoint?.value || "", undefined, "delete");
     setEstimateInputValue("");
     closeCallBack();
   };
@@ -86,8 +88,11 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
       const currentEstimateType: EEstimateSystem | undefined = estimateType;
       let isEstimateValid = false;
 
+      const currentPointIdentity = getEstimatePointIdentity(estimatePoint as TEstimateDraftPoint);
       const currentEstimatePointValues = estimatePoints
-        .map((point) => (point?.key != estimatePoint?.key ? point?.value : undefined))
+        .map((point) =>
+          getEstimatePointIdentity(point as TEstimateDraftPoint) !== currentPointIdentity ? point?.value : undefined
+        )
         .filter((value) => value != undefined);
       const isRepeated =
         (estimateType && isEstimatePointValuesRepeated(currentEstimatePointValues, estimateType, estimateInputValue)) ||
@@ -167,58 +172,55 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
   };
 
   return (
-    <form
-      onSubmit={handleUpdate}
-      className="my-1 flex w-full scroll-m-8 items-center gap-2 rounded-lg border border-subtle-1 bg-layer-2 px-3 py-2 text-primary"
-    >
-      <div
-        className={cn("relative flex min-w-0 flex-1 items-center gap-2 rounded-md", {
-          "border border-danger-strong": estimatePointError?.message,
-        })}
+    <div>
+      <form
+        onSubmit={handleUpdate}
+        className="my-1 flex w-full scroll-m-8 items-center gap-2 rounded-lg border border-subtle-1 bg-layer-2 px-3 py-2 text-primary"
       >
-        <EstimateInputRoot
-          size="lg"
-          estimateType={estimateType}
-          handleEstimateInputValue={handleEstimateInputValue}
-          value={estimateInputValue}
-        />
-        {estimatePointError?.message && (
-          <>
-            <Tooltip
-              label={
-                (estimateInputValue || "")?.length >= 1
-                  ? t("project_settings.estimates.validation.unsaved_changes")
-                  : estimatePointError?.message
-              }
-              layout="stacked"
-              side="bottom"
-            >
+        <div
+          className={cn("relative flex min-w-0 flex-1 items-center gap-2 rounded-md", {
+            "border border-danger-strong": estimatePointError?.message,
+          })}
+        >
+          <EstimateInputRoot
+            size="lg"
+            estimateType={estimateType}
+            handleEstimateInputValue={handleEstimateInputValue}
+            value={estimateInputValue}
+          />
+          {estimatePointError?.message && (
+            <Tooltip label={estimatePointError.message} layout="stacked" side="bottom">
               <div className="relative mr-3 flex size-3.5 shrink-0 items-center justify-center overflow-hidden text-danger-primary">
                 <InfoOutline width={14} height={14} />
               </div>
             </Tooltip>
-          </>
-        )}
-      </div>
+          )}
+        </div>
 
-      <Button
-        type="button"
-        variant="ghost"
-        size="lg"
-        stretch="auto"
-        onClick={handleClose}
-        disabled={loader}
-        label={t("cancel")}
-      />
-      <Button
-        type="submit"
-        variant="secondary"
-        size="lg"
-        stretch="auto"
-        loading={loader}
-        disabled={!estimateInputValue}
-        label={loader ? t("updating") : t("update")}
-      />
-    </form>
+        <Button
+          type="button"
+          variant="ghost"
+          size="lg"
+          stretch="auto"
+          onClick={handleClose}
+          disabled={loader}
+          label={t("cancel")}
+        />
+        <Button
+          type="submit"
+          variant="secondary"
+          size="lg"
+          stretch="auto"
+          loading={loader}
+          disabled={!estimateInputValue}
+          label={loader ? t("updating") : t("update")}
+        />
+      </form>
+      {estimatePointError?.message && (
+        <p role="alert" className="px-1 text-caption-sm-regular text-danger-primary">
+          {estimatePointError.message}
+        </p>
+      )}
+    </div>
   );
 });

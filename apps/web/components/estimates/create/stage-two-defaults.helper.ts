@@ -4,7 +4,8 @@
  * See the LICENSE file for details.
  */
 
-import type { TEstimatePointsObject, TEstimateSystemKeys } from "@plane/types";
+import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObject } from "@plane/types";
+import { isEstimatePointValuesRepeated } from "@plane/utils";
 
 export type TStageTwoCategoryTranslationKey =
   | "management.estimates.create.templates.easy_to_hard.easy"
@@ -15,11 +16,44 @@ export type TStageTwoCategoryTranslationKey =
 export type TStageTwoCategoryTranslator = (key: TStageTwoCategoryTranslationKey) => string;
 
 export type TEstimateDraftPoint = TEstimatePointsObject & {
+  /** Stable unique identity for draft items in step 2; independent of locale, value, and order. */
+  draftId?: string;
   /** Stable original item key from the built-in template; undefined for user-added items. */
   sourceTemplateKey?: number;
   /** True once the user explicitly edits or adds this item; prevents auto-localization overwrites. */
   isUserEdited?: boolean;
 };
+
+export type TEstimateDraftErrorMap = Record<string, TEstimateTypeErrorObject> | undefined;
+
+let nextDraftIdSequence = 1;
+
+export function createEstimateDraftId(prefix = "estimate-draft"): string {
+  const id = `${prefix}-${nextDraftIdSequence}`;
+  nextDraftIdSequence += 1;
+  return id;
+}
+
+/**
+ * Returns a stable identity key for React keys, Sortable drag-and-drop matching, and error maps.
+ * Never derives identity from the mutable display `value`.
+ */
+export function getEstimatePointIdentity(point: TEstimateDraftPoint): string {
+  if (point.draftId) return point.draftId;
+  if (point.id) return point.id;
+  return `key-${point.key}`;
+}
+
+function normalizeStageTwoEstimateDraftKeys(drafts: ReadonlyArray<TEstimateDraftPoint>): TEstimateDraftPoint[] {
+  return drafts.map((item, index) => ({
+    ...item,
+    key: index + 1,
+  }));
+}
+
+function matchesDraftTarget(item: TEstimateDraftPoint, target: string | number): boolean {
+  return typeof target === "string" ? getEstimatePointIdentity(item) === target : item.key === target;
+}
 
 const CATEGORY_TEMPLATE_DEFAULT_KEYS = new Map<string, Map<number, TStageTwoCategoryTranslationKey>>([
   [
@@ -74,9 +108,9 @@ export function createStageTwoEstimateDrafts(params: {
 }): TEstimateDraftPoint[] {
   const { estimateSystem, templateType, templateValues, t } = params;
 
-  return templateValues.map((item) => ({
+  return templateValues.map((item, index) => ({
     id: item.id,
-    key: item.key,
+    key: index + 1,
     value: resolveStageTwoCategoryDefaultValue({
       estimateSystem,
       templateType,
@@ -84,6 +118,7 @@ export function createStageTwoEstimateDrafts(params: {
       fallbackValue: item.value,
       t,
     }),
+    draftId: createEstimateDraftId(),
     sourceTemplateKey: item.key,
     isUserEdited: false,
   }));
@@ -91,7 +126,8 @@ export function createStageTwoEstimateDrafts(params: {
 
 /**
  * Updates unedited system-default draft items when the active locale changes,
- * while preserving user-edited or user-added items verbatim (including English inputs).
+ * while preserving user-edited or user-added items verbatim (including English inputs)
+ * and keeping every item's stable `draftId` untouched.
  */
 export function syncStageTwoEstimateDraftsForLocale(params: {
   drafts: ReadonlyArray<TEstimateDraftPoint>;
@@ -116,6 +152,7 @@ export function syncStageTwoEstimateDraftsForLocale(params: {
       id: item.id,
       key: item.key,
       value: nextValue,
+      draftId: item.draftId,
       sourceTemplateKey: item.sourceTemplateKey,
       isUserEdited: item.isUserEdited,
     };
@@ -124,52 +161,80 @@ export function syncStageTwoEstimateDraftsForLocale(params: {
 
 export function updateStageTwoEstimateDraft(
   drafts: ReadonlyArray<TEstimateDraftPoint>,
-  key: number,
+  target: string | number,
   nextValue: string
 ): TEstimateDraftPoint[] {
-  return drafts.map((item) => (item.key === key ? { ...item, value: nextValue, isUserEdited: true } : item));
+  return drafts.map((item) =>
+    matchesDraftTarget(item, target) ? { ...item, value: nextValue, isUserEdited: true } : item
+  );
 }
 
 export function addStageTwoEstimateDraft(
   drafts: ReadonlyArray<TEstimateDraftPoint>,
-  newPoint: TEstimatePointsObject
+  newPoint: TEstimateDraftPoint
 ): TEstimateDraftPoint[] {
-  return [
+  return normalizeStageTwoEstimateDraftKeys([
     ...drafts,
     {
       id: newPoint.id,
-      key: newPoint.key,
+      key: drafts.length + 1,
       value: newPoint.value,
+      draftId: newPoint.draftId ?? createEstimateDraftId(),
       sourceTemplateKey: undefined,
       isUserEdited: true,
     },
-  ];
+  ]);
 }
 
 export function removeStageTwoEstimateDraft(
   drafts: ReadonlyArray<TEstimateDraftPoint>,
-  key: number
+  target: string | number
 ): TEstimateDraftPoint[] {
-  return drafts.filter((item) => item.key !== key);
+  return normalizeStageTwoEstimateDraftKeys(drafts.filter((item) => !matchesDraftTarget(item, target)));
 }
 
 export function reorderStageTwoEstimateDrafts(
   reorderedDrafts: ReadonlyArray<TEstimateDraftPoint>
 ): TEstimateDraftPoint[] {
-  return reorderedDrafts.map((item, index) => ({
-    ...item,
-    key: index + 1,
-  }));
+  return normalizeStageTwoEstimateDraftKeys(reorderedDrafts);
+}
+
+/**
+ * Finds all draft item identities whose current display value collides with another item
+ * under Plane's existing `isEstimatePointValuesRepeated` rules (e.g. after switching locale
+ * causes an unedited template default to match a user-edited value).
+ */
+export function findDuplicateStageTwoEstimateDraftIds(
+  drafts: ReadonlyArray<TEstimateDraftPoint>,
+  estimateType: TEstimateSystemKeys
+): Set<string> {
+  const duplicateIds = new Set<string>();
+
+  drafts.forEach((item, index) => {
+    const trimmedValue = item.value.trim();
+    if (!trimmedValue) return;
+
+    const otherValues = drafts
+      .filter((_, otherIndex) => otherIndex !== index)
+      .map((other) => other.value)
+      .filter((value) => value.trim().length > 0);
+
+    if (isEstimatePointValuesRepeated(otherValues, estimateType, item.value)) {
+      duplicateIds.add(getEstimatePointIdentity(item));
+    }
+  });
+
+  return duplicateIds;
 }
 
 /**
  * Strips internal draft tracking fields before submitting to the estimate creation API,
- * preserving the exact `{ id, key, value }` contract.
+ * preserving the exact `{ id, key, value }` contract with contiguous `1..N` keys.
  */
 export function toEstimatePointsSubmissionPayload(drafts: ReadonlyArray<TEstimateDraftPoint>): TEstimatePointsObject[] {
-  return drafts.map(({ id, key, value }) => ({
+  return drafts.map(({ id, value }, index) => ({
     id,
-    key,
+    key: index + 1,
     value,
   }));
 }

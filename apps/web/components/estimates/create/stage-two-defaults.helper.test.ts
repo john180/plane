@@ -13,6 +13,8 @@ import zhCnManagement from "../../../../../packages/i18n/src/locales/zh-CN/manag
 import {
   addStageTwoEstimateDraft,
   createStageTwoEstimateDrafts,
+  findDuplicateStageTwoEstimateDraftIds,
+  getEstimatePointIdentity,
   removeStageTwoEstimateDraft,
   reorderStageTwoEstimateDrafts,
   syncStageTwoEstimateDraftsForLocale,
@@ -161,12 +163,16 @@ describe("Batch U runtime regression: category estimate step-two defaults", () =
       ]
     );
 
-    // 6. Remove key 4 ("困难")
-    drafts = removeStageTwoEstimateDraft(drafts, 4);
+    // 6. Remove key 4 ("困难") -> remaining keys are normalized contiguously without holes
+    drafts = removeStageTwoEstimateDraft(drafts, getEstimatePointIdentity(drafts[3]));
     assert.equal(drafts.length, 4);
+    assert.deepEqual(
+      drafts.map((d) => d.key),
+      [1, 2, 3, 4]
+    );
 
     // 7. Switch locale to en: unedited items update by original sourceTemplateKey (even after drag reorder!),
-    // while user-edited/added items ("Easy", "Very Hard") remain untouched
+    // while user-edited/added items ("Easy", "Very Hard") remain untouched and collisions are flagged
     const syncedEn = syncStageTwoEstimateDraftsForLocale({
       drafts,
       estimateSystem: EEstimateSystem.CATEGORIES,
@@ -179,11 +185,17 @@ describe("Batch U runtime regression: category estimate step-two defaults", () =
         { key: 1, value: "Very Hard" },
         { key: 2, value: "Easy" },
         { key: 3, value: "Medium" },
-        { key: 5, value: "Very Hard" },
+        { key: 4, value: "Very Hard" },
       ]
     );
+    const enCollisionIds = findDuplicateStageTwoEstimateDraftIds(syncedEn, EEstimateSystem.CATEGORIES);
+    assert.deepEqual(
+      [...enCollisionIds],
+      [getEstimatePointIdentity(syncedEn[0]), getEstimatePointIdentity(syncedEn[3])]
+    );
 
-    // 8. Switch back to zh-CN: unedited items revert to zh-CN, user-edited English "Easy" and "Very Hard" stay English!
+    // 8. Switch back to zh-CN: unedited items revert to zh-CN, user-edited English "Easy" and "Very Hard" stay English,
+    // and the duplicate collision clears automatically
     const syncedBackZh = syncStageTwoEstimateDraftsForLocale({
       drafts: syncedEn,
       estimateSystem: EEstimateSystem.CATEGORIES,
@@ -196,19 +208,163 @@ describe("Batch U runtime regression: category estimate step-two defaults", () =
         { key: 1, value: "非常困难" },
         { key: 2, value: "Easy" },
         { key: 3, value: "中等" },
-        { key: 5, value: "Very Hard" },
+        { key: 4, value: "Very Hard" },
       ]
     );
+    assert.equal(findDuplicateStageTwoEstimateDraftIds(syncedBackZh, EEstimateSystem.CATEGORIES).size, 0);
 
-    // 9. Submission payload strips internal metadata and preserves exact { id, key, value } shape
+    // 9. Submission payload strips internal metadata and preserves exact { id, key, value } shape with contiguous keys
     const submissionPayload = toEstimatePointsSubmissionPayload(syncedBackZh);
     assert.deepEqual(submissionPayload, [
       { id: undefined, key: 1, value: "非常困难" },
       { id: undefined, key: 2, value: "Easy" },
       { id: undefined, key: 3, value: "中等" },
-      { id: undefined, key: 5, value: "Very Hard" },
+      { id: undefined, key: 4, value: "Very Hard" },
     ]);
+    assert.equal("draftId" in submissionPayload[0], false);
     assert.equal("sourceTemplateKey" in submissionPayload[0], false);
     assert.equal("isUserEdited" in submissionPayload[0], false);
+  });
+
+  it("prevents key holes/duplicates and cross-item corruption when deleting item 2, adding a new item, and editing the last item", () => {
+    let drafts = createStageTwoEstimateDrafts({
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      templateValues: ESTIMATE_SYSTEMS.categories.templates.easy_to_hard.values,
+      t: tZh,
+    });
+
+    const originalIds = drafts.map(getEstimatePointIdentity);
+    assert.equal(new Set(originalIds).size, 4);
+
+    // Delete item 2 ("中等")
+    drafts = removeStageTwoEstimateDraft(drafts, originalIds[1]);
+    assert.deepEqual(
+      drafts.map((d) => ({ key: d.key, value: d.value })),
+      [
+        { key: 1, value: "简单" },
+        { key: 2, value: "困难" },
+        { key: 3, value: "非常困难" },
+      ]
+    );
+
+    // Add a new item using length + 1 (same as create-root.tsx)
+    drafts = addStageTwoEstimateDraft(drafts, { id: undefined, key: drafts.length + 1, value: "史诗" });
+    assert.deepEqual(
+      drafts.map((d) => ({ key: d.key, value: d.value })),
+      [
+        { key: 1, value: "简单" },
+        { key: 2, value: "困难" },
+        { key: 3, value: "非常困难" },
+        { key: 4, value: "史诗" },
+      ]
+    );
+
+    const addedIdentity = getEstimatePointIdentity(drafts[3]);
+    assert.notEqual(addedIdentity, originalIds[3]);
+
+    // Update the newly added last item -> must ONLY update the last item, leaving "非常困难" intact
+    drafts = updateStageTwoEstimateDraft(drafts, addedIdentity, "超大");
+    assert.deepEqual(
+      drafts.map((d) => ({ key: d.key, value: d.value })),
+      [
+        { key: 1, value: "简单" },
+        { key: 2, value: "困难" },
+        { key: 3, value: "非常困难" },
+        { key: 4, value: "超大" },
+      ]
+    );
+
+    // Switching locale still updates remaining unedited defaults while keeping user-added "超大"
+    const syncedEn = syncStageTwoEstimateDraftsForLocale({
+      drafts,
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      t: tEn,
+    });
+    assert.deepEqual(
+      syncedEn.map((d) => ({ key: d.key, value: d.value })),
+      [
+        { key: 1, value: "Easy" },
+        { key: 2, value: "Hard" },
+        { key: 3, value: "Very Hard" },
+        { key: 4, value: "超大" },
+      ]
+    );
+    // Stable draftId identities are preserved across locale switches
+    assert.deepEqual(syncedEn.map(getEstimatePointIdentity), drafts.map(getEstimatePointIdentity));
+
+    const payload = toEstimatePointsSubmissionPayload(syncedEn);
+    assert.deepEqual(payload, [
+      { id: undefined, key: 1, value: "Easy" },
+      { id: undefined, key: 2, value: "Hard" },
+      { id: undefined, key: 3, value: "Very Hard" },
+      { id: undefined, key: 4, value: "超大" },
+    ]);
+    for (const item of payload) {
+      assert.deepEqual(new Set(Object.keys(item)), new Set(["id", "key", "value"]));
+    }
+  });
+
+  it("flags duplicate collision without overwriting user input when locale switch matches a user-typed value, and keeps distinct drag identities", () => {
+    let drafts = createStageTwoEstimateDrafts({
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      templateValues: ESTIMATE_SYSTEMS.categories.templates.easy_to_hard.values,
+      t: tZh,
+    });
+
+    const item1Id = getEstimatePointIdentity(drafts[0]);
+    const item2Id = getEstimatePointIdentity(drafts[1]);
+
+    // User edits item 2 ("中等") to literal English "Easy" while in zh-CN
+    drafts = updateStageTwoEstimateDraft(drafts, item2Id, "Easy");
+    assert.equal(findDuplicateStageTwoEstimateDraftIds(drafts, EEstimateSystem.CATEGORIES).size, 0);
+
+    // Switch locale from zh-CN to en -> item 1 translates to "Easy", colliding with user's "Easy" on item 2
+    const syncedEn = syncStageTwoEstimateDraftsForLocale({
+      drafts,
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      t: tEn,
+    });
+    assert.deepEqual(
+      syncedEn.map((d) => d.value),
+      ["Easy", "Easy", "Hard", "Very Hard"]
+    );
+    // User input is preserved (not silently overwritten) and both colliding items are flagged
+    assert.equal(syncedEn[1].isUserEdited, true);
+    assert.equal(syncedEn[1].value, "Easy");
+    const duplicateIds = findDuplicateStageTwoEstimateDraftIds(syncedEn, EEstimateSystem.CATEGORIES);
+    assert.equal(duplicateIds.has(item1Id), true);
+    assert.equal(duplicateIds.has(item2Id), true);
+    assert.equal(duplicateIds.size, 2);
+
+    // Even while colliding, both "Easy" items retain distinct stable identities for Sortable drag-and-drop
+    assert.notEqual(getEstimatePointIdentity(syncedEn[0]), getEstimatePointIdentity(syncedEn[1]));
+
+    // Dragging the second "Easy" (user-edited) to the end moves the exact item and preserves its metadata
+    const reordered = reorderStageTwoEstimateDrafts([syncedEn[0], syncedEn[2], syncedEn[3], syncedEn[1]]);
+    assert.equal(getEstimatePointIdentity(reordered[3]), item2Id);
+    assert.equal(reordered[3].isUserEdited, true);
+    assert.equal(reordered[0].isUserEdited, false);
+
+    // Switching back to zh-CN resolves the collision cleanly: item 1 returns to "简单", item 2 stays "Easy"
+    const syncedBackZh = syncStageTwoEstimateDraftsForLocale({
+      drafts: reordered,
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      t: tZh,
+    });
+    assert.deepEqual(
+      syncedBackZh.map((d) => ({ key: d.key, value: d.value })),
+      [
+        { key: 1, value: "简单" },
+        { key: 2, value: "困难" },
+        { key: 3, value: "非常困难" },
+        { key: 4, value: "Easy" },
+      ]
+    );
+    assert.equal(findDuplicateStageTwoEstimateDraftIds(syncedBackZh, EEstimateSystem.CATEGORIES).size, 0);
   });
 });
