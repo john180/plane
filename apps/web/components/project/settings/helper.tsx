@@ -29,7 +29,7 @@ export function ProjectFeatureToggle(props: Props) {
         <Badge
           variant={value ? "brand" : "neutral"}
           size="xs"
-          label={value ? t("common.enabled") : t("common.disabled")}
+          label={value ? t("management.common.enabled") : t("common.disabled")}
         />
         <ChevronRightOutline className="h-4 w-4 text-tertiary" />
       </div>

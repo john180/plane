@@ -31,6 +31,14 @@ type Props = {
 const MEMBERS_FILTERS = new Set(["lead", "members"]);
 const DATE_FILTERS = new Set(["start_date", "target_date"]);
 
+const MODULE_FILTER_KEY_I18N: Partial<Record<keyof TModuleFilters, string>> = {
+  status: "common.status",
+  lead: "common.lead",
+  members: "common.members",
+  start_date: "common.start_date",
+  target_date: "common.target_date",
+};
+
 export function ModuleAppliedFiltersList(props: Props) {
   const {
     appliedFilters,
@@ -57,12 +65,13 @@ export function ModuleAppliedFiltersList(props: Props) {
           if (!value) return;
           if (Array.isArray(value) && value.length === 0) return;
 
+          const filterLabelKey = MODULE_FILTER_KEY_I18N[filterKey];
+          const filterLabel = filterLabelKey ? t(filterLabelKey) : replaceUnderscoreIfSnakeCase(filterKey);
+
           return (
             <div key={filterKey} className={APPLIED_FILTER_GROUP_CLASSNAME}>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-caption-sm-regular text-tertiary capitalize">
-                  {replaceUnderscoreIfSnakeCase(filterKey)}
-                </span>
+                <span className="text-caption-sm-regular text-tertiary">{filterLabel}</span>
                 {filterKey === "status" && (
                   <AppliedStatusFilters
                     editable={isEditingAllowed}
@@ -89,7 +98,7 @@ export function ModuleAppliedFiltersList(props: Props) {
                     type="button"
                     variant="ghost"
                     size="xs"
-                    aria-label={`${t("aria_labels.common.remove")}: ${replaceUnderscoreIfSnakeCase(filterKey)}`}
+                    aria-label={`${t("aria_labels.common.remove")}: ${filterLabel}`}
                     onClick={() => handleRemoveFilter(filterKey, null)}
                     icon={<Icon icon={CloseOutline} />}
                   />

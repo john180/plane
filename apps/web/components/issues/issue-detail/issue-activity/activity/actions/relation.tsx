@@ -5,6 +5,8 @@
  */
 
 import { observer } from "mobx-react";
+// plane imports
+import { useTranslation } from "@plane/i18n";
 // types
 import type { TIssueRelationTypes } from "@plane/types";
 // hooks
@@ -20,15 +22,24 @@ type TIssueRelationActivity = { activityId: string; ends: "top" | "bottom" | und
 export const IssueRelationActivity = observer(function IssueRelationActivity(props: TIssueRelationActivity) {
   const { activityId, ends } = props;
   // hooks
+  const { t } = useTranslation();
   const {
     activity: { getActivityById },
   } = useIssueDetail();
 
   const activity = getActivityById(activityId);
   const ISSUE_RELATION_OPTIONS = useTimeLineRelationOptions();
-  const activityContent = getRelationActivityContent(activity);
 
   if (!activity) return <></>;
+  const targetValue = activity.old_value === "" ? activity.new_value : activity.old_value;
+  const activityContent = getRelationActivityContent(activity, t, {
+    targetNode: targetValue ? (
+      <span className="font-medium text-primary">{targetValue}</span>
+    ) : (
+      t("work_item_activity.common.a_work_item")
+    ),
+  });
+
   return (
     <IssueActivityBlockComponent
       icon={activity.field ? ISSUE_RELATION_OPTIONS[activity.field as TIssueRelationTypes]?.icon(14) : <></>}
@@ -36,11 +47,6 @@ export const IssueRelationActivity = observer(function IssueRelationActivity(pro
       ends={ends}
     >
       {activityContent}
-      {activity.old_value === "" ? (
-        <span className="font-medium text-primary">{activity.new_value}.</span>
-      ) : (
-        <span className="font-medium text-primary">{activity.old_value}.</span>
-      )}
     </IssueActivityBlockComponent>
   );
 });

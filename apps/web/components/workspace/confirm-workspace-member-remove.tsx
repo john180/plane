@@ -80,14 +80,8 @@ export const ConfirmWorkspaceMemberRemove = observer(function ConfirmWorkspaceMe
       handleClose={handleClose}
       handleSubmit={handleDeletion}
       isSubmitting={isRemoving}
-      title={`Remove ${userDetails?.display_name}?`}
-      content={
-        <>
-          {/* TODO: Add translation here */}
-          Are you sure you want to remove member- <span className="font-bold">{userDetails?.display_name}</span>? They
-          will no longer have access to this workspace. This action cannot be undone.
-        </>
-      }
+      title={t("management.workspace.members.remove.title", { name: userDetails?.display_name ?? "" })}
+      content={<>{t("management.workspace.members.remove.description", { name: userDetails?.display_name ?? "" })}</>}
       primaryButtonText={{ loading: t("removing"), default: t("remove") }}
       secondaryButtonText={t("cancel")}
     />

@@ -40,30 +40,24 @@ type Props = {
 const EXPIRY_DATE_OPTIONS = [
   {
     key: "1_week",
-    label: "1 week",
+    i18n_label: "management.api_tokens.expiry.one_week",
     value: { weeks: 1 },
   },
   {
     key: "1_month",
-    label: "1 month",
+    i18n_label: "management.api_tokens.expiry.one_month",
     value: { months: 1 },
   },
   {
     key: "3_months",
-    label: "3 months",
+    i18n_label: "management.api_tokens.expiry.three_months",
     value: { months: 3 },
   },
   {
     key: "1_year",
-    label: "1 year",
+    i18n_label: "management.api_tokens.expiry.one_year",
     value: { years: 1 },
   },
-];
-
-/** The expiry picker's rows: the presets plus the "Custom" row that reveals the date picker. */
-const EXPIRY_SELECT_OPTIONS = [
-  ...EXPIRY_DATE_OPTIONS.map(({ key, label }) => ({ value: key, label })),
-  { value: "custom", label: "Custom" },
 ];
 
 const defaultValues: Partial<IApiToken> = {
@@ -104,13 +98,18 @@ export function CreateApiTokenForm(props: Props) {
   // store hooks
   const { data: userProfile } = useUserProfile();
 
+  const expirySelectOptions = [
+    ...EXPIRY_DATE_OPTIONS.map(({ key, i18n_label }) => ({ value: key, label: t(i18n_label) })),
+    { value: "custom", label: t("management.api_tokens.expiry.custom") },
+  ];
+
   const handleFormSubmit = async (data: IApiToken) => {
     // if never expires is toggled off, and the user has not selected a custom date or a predefined date, show an error
     if (!neverExpires && (!data.expired_at || (data.expired_at === "custom" && !customDate)))
       return setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select an expiration date.",
+        title: t("error"),
+        message: t("management.api_tokens.expiry.select_error"),
       });
 
     const payload: Partial<IApiToken> = {
@@ -209,11 +208,11 @@ export function CreateApiTokenForm(props: Props) {
                       onValueChange={(expiry) => {
                         if (expiry) onChange(expiry);
                       }}
-                      options={EXPIRY_SELECT_OPTIONS}
+                      options={expirySelectOptions}
                       itemToStringLabel={(expiry) =>
                         expiry === "custom"
-                          ? "Custom date"
-                          : (EXPIRY_SELECT_OPTIONS.find((option) => option.value === expiry)?.label ?? expiry)
+                          ? t("management.api_tokens.expiry.custom_date")
+                          : (expirySelectOptions.find((option) => option.value === expiry)?.label ?? expiry)
                       }
                       icon={<CalendarOutline className="size-3.5 shrink-0" />}
                       placeholder={t("api_token.modal.set_expiration_date")}
@@ -239,10 +238,16 @@ export function CreateApiTokenForm(props: Props) {
                 <span className="text-caption-sm-regular text-placeholder">
                   {expiredAt === "custom"
                     ? customDate
-                      ? `Expires ${renderFormattedDate(customDateFormatted ?? "")} at ${renderFormattedTime(customDateFormatted ?? "")}`
+                      ? t("management.api_tokens.expiry.expires_at", {
+                          date: renderFormattedDate(customDateFormatted ?? ""),
+                          time: renderFormattedTime(customDateFormatted ?? ""),
+                        })
                       : null
                     : expiredAt
-                      ? `Expires ${renderFormattedDate(expiryDate ?? "")} at ${renderFormattedTime(expiryDate ?? "")}`
+                      ? t("management.api_tokens.expiry.expires_at", {
+                          date: renderFormattedDate(expiryDate ?? ""),
+                          time: renderFormattedTime(expiryDate ?? ""),
+                        })
                       : null}
                 </span>
               )}

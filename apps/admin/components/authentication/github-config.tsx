@@ -36,7 +36,12 @@ export const GithubConfiguration = observer(function GithubConfiguration(props: 
     <>
       {isGithubConfigured ? (
         <div className="flex items-center gap-4">
-          <AnchorButton variant="primary" size="sm" render={<Link href="/authentication/github" />} label="Edit" />
+          <AnchorButton
+            variant="primary"
+            size="sm"
+            render={<Link href="/authentication/github" />}
+            label={t("admin.common.edit")}
+          />
           <Switch
             checked={Boolean(parseInt(enableGithubConfig))}
             onCheckedChange={() => {
@@ -56,7 +61,7 @@ export const GithubConfiguration = observer(function GithubConfiguration(props: 
           nativeButton={false}
           render={<Link href="/authentication/github" />}
           icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
-          label="Configure"
+          label={t("admin.common.configure")}
         />
       )}
     </>

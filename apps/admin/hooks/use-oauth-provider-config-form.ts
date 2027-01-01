@@ -35,7 +35,7 @@ export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceC
       const response = await updateInstanceConfigurations(formData);
       setToast({
         type: "success",
-        title: "Done!",
+        title: t("admin.common.done"),
         message: t("aria_labels.admin.oauth_configured_message", { provider: providerName }),
       });
       const savedValues = Object.fromEntries(

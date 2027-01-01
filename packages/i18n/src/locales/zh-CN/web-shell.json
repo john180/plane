@@ -1,0 +1,286 @@
+{
+  "web_shell": {
+    "app": {
+      "default_title": "Plane | 简洁、可扩展的开源项目管理工具。",
+      "default_description": "开源项目管理工具，轻松管理工作项、周期与产品路线图",
+      "default_image_alt": "Plane - 现代项目管理平台",
+      "error_title": "出错了 - Plane",
+      "not_found_title": "404 - 页面未找到",
+      "project_pages_title": "{project} - 页面",
+      "dev_error": {
+        "error_heading": "错误",
+        "message_heading": "错误信息",
+        "dev_mode_description": "此详细错误视图仅在开发环境下可见。在生产环境中，用户将看到友好的错误提示页。",
+        "unknown_error_description": "发生未知错误。请尝试刷新页面，如问题持续存在请联系支持团队。"
+      }
+    },
+    "base_layouts": {
+      "list": "列表布局",
+      "kanban": "看板布局",
+      "gantt": "甘特图布局",
+      "gantt_default_title": "工作项",
+      "gantt_default_loader_title": "工作项"
+    },
+    "common": {
+      "close": "关闭",
+      "settings": "设置",
+      "views": "视图",
+      "workspaces": "工作区",
+      "cover_image": "封面图片",
+      "loading_logo": "加载中",
+      "latest_feature": {
+        "pages_facelift": "页面全新升级。自由撰写内容，借助 Galileo 快速开始。",
+        "plane_work_items_alt": "Plane 工作项"
+      },
+      "quick_actions": {
+        "only_completed_cycles_archive": "仅已完成的周期可以归档",
+        "only_completed_or_cancelled_modules_archive": "仅已完成或已取消的模块可以归档"
+      }
+    },
+    "image_picker": {
+      "tabs": {
+        "unsplash": "Unsplash",
+        "images": "图片",
+        "upload": "上传"
+      },
+      "upload_error_title": "图片上传失败",
+      "upload_error_message": "无法上传图片",
+      "cover_image_indexed": "封面图片 {index}",
+      "uploaded_image_preview": "已上传图片预览",
+      "drop_image": "松开鼠标上传图片",
+      "drag_and_drop_image": "拖拽图片到此处上传",
+      "file_too_large": "图片大小不能超过 5 MB。",
+      "invalid_file_format": "请上传有效格式的文件。",
+      "uploading": "上传中",
+      "upload_and_save": "上传并保存"
+    },
+    "gpt_assistant": {
+      "rate_limit_error": "请求过于频繁，请稍后重试。",
+      "generic_error": "发生错误，请重试。",
+      "empty_task_error": "请输入任务描述以获取 AI 协助。",
+      "generating_response": "正在生成回复...",
+      "generate_response": "生成回复",
+      "generate_again": "重新生成",
+      "content_label": "内容：",
+      "response_label": "回复：",
+      "prompt_with_content_placeholder": "告诉 AI 要对此内容执行什么操作...",
+      "prompt_empty_placeholder": "向 AI 提问任何内容..."
+    },
+    "sidebar": {
+      "progress_chart": {
+        "default_plot_title": "工作项",
+        "current_series": "当前{plotTitle}",
+        "ideal_series": "理想{plotTitle}",
+        "date_axis": "日期",
+        "completion_axis": "完成进度"
+      }
+    },
+    "editor": {
+      "access": {
+        "private": "私密",
+        "public": "公开"
+      },
+      "sticky_colors": {
+        "gray": "灰色",
+        "peach": "蜜桃色",
+        "pink": "粉色",
+        "orange": "橙色",
+        "green": "绿色",
+        "light_blue": "浅蓝色",
+        "dark_blue": "深蓝色",
+        "purple": "紫色"
+      },
+      "mentions": {
+        "users": "用户"
+      },
+      "toolbar_items": {
+        "h1": "一级标题",
+        "h2": "二级标题",
+        "h3": "三级标题",
+        "h4": "四级标题",
+        "h5": "五级标题",
+        "h6": "六级标题",
+        "bold": "粗体",
+        "italic": "斜体",
+        "underline": "下划线",
+        "strikethrough": "删除线",
+        "bulleted_list": "无序列表",
+        "numbered_list": "有序列表",
+        "to_do_list": "待办列表",
+        "quote": "引用",
+        "code": "代码",
+        "table": "表格",
+        "image": "图片"
+      }
+    },
+    "global": {
+      "product_updates": {
+        "changelog_available": "可在已配置的更新日志中查看产品更新。",
+        "not_bundled": "此实例未内置产品更新。",
+        "open_changelog": "打开更新日志"
+      }
+    },
+    "icons": {
+      "locked": "已锁定"
+    },
+    "instance": {
+      "maintenance": {
+        "title": "Plane 似乎未能正常启动。",
+        "description": "部分服务可能未能成功启动。请检查容器日志以定位并解决此问题。如需进一步帮助，请联系您的管理员。"
+      },
+      "not_ready": {
+        "logo_alt": "Plane 徽标",
+        "title": "欢迎使用 Plane",
+        "description": "完成实例设置并创建您的首个工作区，即可开始管理项目和工作。"
+      }
+    },
+    "navigation": {
+      "app_rail": {
+        "dock": "固定应用栏",
+        "undock": "取消固定应用栏"
+      },
+      "tabs": {
+        "show": "显示",
+        "clear_default": "取消默认",
+        "set_as_default": "设为默认",
+        "toasts": {
+          "default_updated": "默认标签页已更新。",
+          "default_update_error": "更新默认标签页失败，请稍后重试。",
+          "hide_error": "隐藏标签页失败，请稍后重试。",
+          "show_error": "出现错误，请稍后重试。"
+        }
+      },
+      "project_actions": {
+        "link_copied_message": "项目链接已复制到剪贴板。",
+        "copy_failed_title": "复制失败",
+        "copy_failed_message": "无法复制链接，请重试。"
+      }
+    },
+    "pages": {
+      "ai": {
+        "ask_plane_ai": "询问 Plane AI",
+        "replace_selection": "替换选中内容",
+        "tell_ai_placeholder": "告诉 AI 要做什么...",
+        "plane_ai_writing": "Plane AI 正在撰写",
+        "tones": {
+          "default": "默认",
+          "professional": "专业",
+          "casual": "轻松"
+        }
+      },
+      "header": {
+        "icon": "图标",
+        "copied": "已复制",
+        "copied_link": "已复制链接",
+        "remove_favorite": "取消收藏",
+        "add_to_favorites": "添加到收藏",
+        "lock": "锁定",
+        "locked": "已锁定",
+        "unlocked": "已解锁",
+        "syncing": "同步中...",
+        "syncing_tooltip": "同步中... 您的更改正在同步到服务器，您可以继续编辑。",
+        "connection_lost": "连接已断开",
+        "connection_lost_tooltip": "连接已断开。无法连接到 WebSocket 服务器，您的更改将每 10 秒同步并保存一次。"
+      },
+      "toolbar": {
+        "text": "正文"
+      },
+      "list": {
+        "created_on": "创建于 {date}",
+        "sort_by": {
+          "name": "名称",
+          "date_created": "创建时间",
+          "date_modified": "修改时间"
+        },
+        "tabs": {
+          "public": "公开",
+          "private": "私密",
+          "archived": "已归档"
+        }
+      },
+      "export": {
+        "pdf": "PDF",
+        "markdown": "Markdown",
+        "page_formats": {
+          "letter": "信纸（Letter）",
+          "legal": "法律用纸（Legal）",
+          "tabloid": "小报（Tabloid）"
+        },
+        "content": {
+          "everything": "全部内容",
+          "no_images": "不含图片"
+        }
+      },
+      "operations": {
+        "link_copied_title": "链接已复制",
+        "link_copied_message": "页面链接已复制到剪贴板。",
+        "duplicated_success": "页面复制成功。",
+        "duplicated_error": "无法复制页面，请稍后重试。",
+        "marked_public_success": "页面已设为公开并移至公开分类。",
+        "marked_private_success": "页面已设为私密并移至私密分类。",
+        "marked_public_error": "无法将页面设为公开，请重试。",
+        "marked_private_error": "无法将页面设为私密，请重试。",
+        "restored_success": "页面已恢复。",
+        "restored_error": "无法恢复页面，请稍后重试。",
+        "archived_success": "页面已归档。",
+        "archived_error": "无法归档页面，请稍后重试。",
+        "favorite_removed_success": "已取消收藏页面。",
+        "favorite_removed_error": "无法取消收藏页面，请稍后重试。",
+        "favorite_added_success": "已将页面添加到收藏。",
+        "favorite_added_error": "无法将页面添加到收藏，请稍后重试。",
+        "unlocked_success": "页面已解锁。",
+        "unlocked_error": "无法解锁页面，请稍后重试。",
+        "locked_success": "页面已锁定。",
+        "locked_error": "无法锁定页面，请稍后重试。",
+        "make_public_error": "无法将页面设为公开，请稍后重试。",
+        "make_private_error": "无法将页面设为私密，请稍后重试。"
+      },
+      "realtime": {
+        "deleted_title": "页面已删除",
+        "deleted_by": "{user} 删除了此页面",
+        "generic_error": "发生错误",
+        "load_failed": "加载页面失败",
+        "save_failed": "保存页面失败",
+        "page_locked_error": "此页面已锁定，无法编辑。",
+        "page_archived_error": "此页面已归档，无法编辑。",
+        "content_too_large_error": "页面内容超出大小限制，请精简内容后重试。"
+      },
+      "store": {
+        "failed_title": "操作失败",
+        "fetch_list_error": "获取页面列表失败，请稍后重试。",
+        "fetch_detail_error": "获取页面详情失败，请稍后重试。",
+        "create_error": "创建页面失败，请稍后重试。",
+        "delete_error": "删除页面失败，请稍后重试。"
+      }
+    },
+    "power_k": {
+      "theme_updated_title": "主题已更新",
+      "theme_reloading_message": "正在重新加载以应用更改...",
+      "clear_context_shortcut": "清除上下文（Backspace）",
+      "search_results_in_workspace": "工作区中“{query}”的搜索结果：",
+      "search_results_in_project": "项目中“{query}”的搜索结果：",
+      "empty": {
+        "no_results": "未找到结果",
+        "no_cycles": "未找到周期",
+        "no_labels": "未找到标签",
+        "no_modules": "未找到模块",
+        "no_projects": "未找到项目",
+        "no_settings": "未找到设置",
+        "no_views": "未找到视图",
+        "no_workspaces": "未找到工作区",
+        "no_estimate": "未找到估算值"
+      },
+      "errors": {
+        "some_error": "发生错误",
+        "epic_update_failed": "无法更新史诗，请重试。",
+        "work_item_update_failed": "无法更新工作项，请重试。"
+      }
+    },
+    "stickies": {
+      "title": "Stickies"
+    },
+    "ui": {
+      "webhooks": "Webhooks"
+    }
+  }
+}

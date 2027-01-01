@@ -10,6 +10,7 @@ import { useParams } from "next/navigation";
 import { WarningTriangleOutline } from "@makeplane/propel/icons";
 // types
 import { Button } from "@makeplane/propel/components/button";
+import { useTranslation } from "@plane/i18n";
 import type { IUserLite } from "@plane/types";
 // ui
 import {
@@ -42,6 +43,7 @@ export const ConfirmProjectMemberRemove = observer(function ConfirmProjectMember
   // store hooks
   const { data: currentUser } = useUser();
   const { getProjectById } = useProject();
+  const { t } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -77,35 +79,37 @@ export const ConfirmProjectMemberRemove = observer(function ConfirmProjectMember
               </div>
               <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
                 <DialogHeading>
-                  <DialogTitle>{isCurrentUser ? "Leave project?" : `Remove ${data?.display_name}?`}</DialogTitle>
+                  <DialogTitle>
+                    {isCurrentUser
+                      ? t("management.project.members.leave.title")
+                      : t("management.project.members.remove.title", { name: data?.display_name ?? "" })}
+                  </DialogTitle>
                 </DialogHeading>
               </div>
             </div>
           </DialogHeader>
           <DialogBody>
             <p className="text-body-xs-regular text-secondary">
-              {isCurrentUser ? (
-                <>
-                  Are you sure you want to leave the <span className="font-bold">{currentProjectDetails?.name}</span>{" "}
-                  project? You will be able to join the project if invited again or if it{"'"}s public.
-                </>
-              ) : (
-                <>
-                  Are you sure you want to remove member- <span className="font-bold">{data?.display_name}</span>? They
-                  will no longer have access to this project. This action cannot be undone.
-                </>
-              )}
+              {isCurrentUser
+                ? t("management.project.members.leave.description", { project: currentProjectDetails?.name ?? "" })
+                : t("management.project.members.remove.description", { name: data?.display_name ?? "" })}
             </p>
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={handleClose} />
           <Button
             variant="danger"
             size="md"
             stretch="auto"
             label={
-              isCurrentUser ? (isDeleteLoading ? "Leaving..." : "Leave") : isDeleteLoading ? "Removing..." : "Remove"
+              isCurrentUser
+                ? isDeleteLoading
+                  ? t("management.project.members.leave.leaving")
+                  : t("management.project.members.leave.action")
+                : isDeleteLoading
+                  ? t("management.project.members.remove.removing")
+                  : t("common.remove")
             }
             onClick={handleDeletion}
             loading={isDeleteLoading}

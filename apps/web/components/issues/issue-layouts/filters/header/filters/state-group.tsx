@@ -10,26 +10,26 @@ import { STATE_GROUPS } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
 // components
 import { FilterSubmenu } from "@/components/common/filters/filter-submenu";
+import { getLocalizedStateGroupLabel } from "../../i18n-helpers";
 
 type Props = {
   appliedFilters: string[] | null;
   handleUpdate: (val: string) => void;
 };
 
-const STATE_GROUP_OPTIONS = Object.values(STATE_GROUPS).map((stateGroup) => ({
-  value: stateGroup.key,
-  label: stateGroup.label,
-  icon: <StateGroupIcon stateGroup={stateGroup.key} />,
-}));
-
 export const FilterStateGroup = observer(function FilterStateGroup(props: Props) {
   const { t } = useTranslation();
   const { appliedFilters, handleUpdate } = props;
+  const options = Object.values(STATE_GROUPS).map((stateGroup) => ({
+    value: stateGroup.key,
+    label: getLocalizedStateGroupLabel(t, stateGroup.key, stateGroup.label),
+    icon: <StateGroupIcon stateGroup={stateGroup.key} />,
+  }));
 
   return (
     <FilterSubmenu
       label={t("common.state_group")}
-      options={STATE_GROUP_OPTIONS}
+      options={options}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}
     />

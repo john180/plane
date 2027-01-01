@@ -48,9 +48,9 @@ export const useLinks = (workspaceSlug: string) => {
           });
           toggleLinkModal(false);
         } catch (error: any) {
-          console.error("error", error?.data?.error);
+          console.error("Error creating link:", error);
           setToast({
-            message: error?.data?.error ?? t("links.toasts.not_created.message"),
+            message: t("links.toasts.not_created.message"),
             type: "error",
             title: t("links.toasts.not_created.title"),
           });
@@ -68,8 +68,9 @@ export const useLinks = (workspaceSlug: string) => {
           });
           toggleLinkModal(false);
         } catch (error: any) {
+          console.error("Error updating link:", error);
           setToast({
-            message: error?.data?.error ?? t("links.toasts.not_updated.message"),
+            message: t("links.toasts.not_updated.message"),
             type: "error",
             title: t("links.toasts.not_updated.title"),
           });
@@ -83,18 +84,19 @@ export const useLinks = (workspaceSlug: string) => {
           setToast({
             message: t("links.toasts.removed.message"),
             type: "success",
-            title: t("links.toasts.removed.message"),
+            title: t("links.toasts.removed.title"),
           });
         } catch (error: any) {
+          console.error("Error removing link:", error);
           setToast({
-            message: error?.data?.error ?? t("links.toasts.not_removed.message"),
+            message: t("links.toasts.not_removed.message"),
             type: "error",
             title: t("links.toasts.not_removed.title"),
           });
         }
       },
     }),
-    [workspaceSlug]
+    [workspaceSlug, t]
   );
 
   const handleOnClose = () => {

@@ -30,6 +30,12 @@ type Props = {
 
 const DATE_FILTERS = new Set(["start_date", "end_date"]);
 
+const CYCLE_FILTER_KEY_I18N: Partial<Record<keyof TCycleFilters, string>> = {
+  status: "common.status",
+  start_date: "project_cycles.start_date",
+  end_date: "project_cycles.end_date",
+};
+
 export const CycleAppliedFiltersList = observer(function CycleAppliedFiltersList(props: Props) {
   const { appliedFilters, handleClearAllFilters, handleRemoveFilter, alwaysAllowEditing } = props;
   // store hooks
@@ -52,11 +58,12 @@ export const CycleAppliedFiltersList = observer(function CycleAppliedFiltersList
         if (!value) return;
         if (Array.isArray(value) && value.length === 0) return;
 
+        const filterLabelKey = CYCLE_FILTER_KEY_I18N[filterKey];
+        const filterLabel = filterLabelKey ? t(filterLabelKey) : replaceUnderscoreIfSnakeCase(filterKey);
+
         return (
           <div key={filterKey} className={APPLIED_FILTER_GROUP_CLASSNAME}>
-            <span className="text-caption-sm-regular text-tertiary capitalize">
-              {replaceUnderscoreIfSnakeCase(filterKey)}
-            </span>
+            <span className="text-caption-sm-regular text-tertiary">{filterLabel}</span>
             <div className="flex flex-wrap items-center gap-1">
               {filterKey === "status" && (
                 <AppliedStatusFilters
@@ -77,7 +84,7 @@ export const CycleAppliedFiltersList = observer(function CycleAppliedFiltersList
                   type="button"
                   variant="ghost"
                   size="xs"
-                  aria-label={`${t("aria_labels.common.remove")}: ${replaceUnderscoreIfSnakeCase(filterKey)}`}
+                  aria-label={`${t("aria_labels.common.remove")}: ${filterLabel}`}
                   onClick={() => handleRemoveFilter(filterKey, null)}
                   icon={<Icon icon={CloseOutline} />}
                 />

@@ -109,7 +109,13 @@ export const Exporter = observer(function Exporter(props: Props) {
             <DialogHeading>
               <DialogTitle>
                 {t("workspace_settings.settings.exports.modal.title")}{" "}
-                {provider === "csv" ? "CSV" : provider === "xlsx" ? "Excel" : provider === "json" ? "JSON" : ""}
+                {provider === "csv"
+                  ? "CSV"
+                  : provider === "xlsx"
+                    ? t("management.exporter.formats.excel")
+                    : provider === "json"
+                      ? "JSON"
+                      : ""}
               </DialogTitle>
             </DialogHeading>
           </DialogHeader>

@@ -9,6 +9,7 @@ import type { TDocumentEventsServer } from "@plane/editor";
 import type { TDocumentEventsClient } from "@plane/editor/lib";
 import { DocumentCollaborativeEvents, getServerEventName } from "@plane/editor/lib";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
 
@@ -27,6 +28,7 @@ type Props = {
 
 export const useCollaborativePageActions = (props: Props) => {
   const { page } = props;
+  const { t } = useTranslation();
   const editorRef = page.editor.editorRef;
   // currentUserAction local state to track if the current action is being processed, a
   // local action is basically the action performed by the current user to avoid double operations
@@ -37,30 +39,30 @@ export const useCollaborativePageActions = (props: Props) => {
     () => ({
       [DocumentCollaborativeEvents.lock.client]: {
         execute: (shouldSync?: boolean, recursive?: boolean) => page.lock({ shouldSync, recursive }),
-        errorMessage: "Page could not be locked. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.locked_error"),
       },
       [DocumentCollaborativeEvents.unlock.client]: {
         execute: (shouldSync?: boolean, recursive?: boolean) => page.unlock({ shouldSync, recursive }),
-        errorMessage: "Page could not be unlocked. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.unlocked_error"),
       },
       [DocumentCollaborativeEvents.archive.client]: {
         execute: (shouldSync?: boolean) => page.archive({ shouldSync }),
-        errorMessage: "Page could not be archived. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.archived_error"),
       },
       [DocumentCollaborativeEvents.unarchive.client]: {
         execute: (shouldSync?: boolean) => page.restore({ shouldSync }),
-        errorMessage: "Page could not be restored. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.restored_error"),
       },
       [DocumentCollaborativeEvents["make-public"].client]: {
         execute: (shouldSync?: boolean) => page.makePublic({ shouldSync }),
-        errorMessage: "Page could not be made public. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.make_public_error"),
       },
       [DocumentCollaborativeEvents["make-private"].client]: {
         execute: (shouldSync?: boolean) => page.makePrivate({ shouldSync }),
-        errorMessage: "Page could not be made private. Please try again later.",
+        errorMessage: t("web_shell.pages.operations.make_private_error"),
       },
     }),
-    [page]
+    [page, t]
   );
 
   const executeCollaborativeAction = useCallback(
@@ -80,13 +82,13 @@ export const useCollaborativePageActions = (props: Props) => {
         if (actionDetails?.errorMessage) {
           setToast({
             type: "error",
-            title: "Error!",
+            title: t("common.error.label"),
             message: actionDetails.errorMessage,
           });
         }
       }
     },
-    [actionHandlerMap, editorRef]
+    [actionHandlerMap, editorRef, t]
   );
 
   useEffect(() => {

@@ -6,6 +6,8 @@
 
 import type { ReactNode } from "react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
+import type { TTranslationStore } from "@plane/i18n";
 import type { TNotification } from "@plane/types";
 import {
   cn,
@@ -16,6 +18,7 @@ import {
 } from "@plane/utils";
 // components
 import { LiteTextEditor } from "@/components/editor/lite-text";
+import { getLocalizedPriority } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 import {
   ADDITIONAL_NOTIFICATION_CONTENT_MAP,
   renderAdditionalAction,
@@ -29,6 +32,7 @@ export type TNotificationFieldData = {
   newValue: string | undefined;
   oldValue: string | undefined;
   verb: string | undefined;
+  t?: TTranslationStore["t"];
 };
 
 export type TNotificationContentDetails = {
@@ -45,63 +49,85 @@ export type TNotificationContentMap = {
 
 // Base notification content map for core fields
 export const BASE_NOTIFICATION_CONTENT_MAP: TNotificationContentMap = {
-  duplicate: ({ verb }) => ({
+  duplicate: ({ verb, t }) => ({
     action:
       verb === "created"
-        ? "marked that this work item is a duplicate of"
-        : "marked that this work item is not a duplicate",
+        ? t?.("work_item_activity.notification.duplicate_marked")
+        : t?.("work_item_activity.notification.duplicate_unmarked"),
     value: null,
     showConnector: false,
   }),
-  assignees: ({ newValue, oldValue }) => ({
-    action: newValue !== "" ? "added assignee" : "removed assignee",
+  assignees: ({ newValue, oldValue, t }) => ({
+    action:
+      newValue !== ""
+        ? t?.("work_item_activity.notification.assignee_added")
+        : t?.("work_item_activity.notification.assignee_removed"),
     value: newValue !== "" ? newValue : oldValue,
     showConnector: false,
   }),
-  start_date: ({ newValue }) => ({
-    action: newValue !== "" ? "set start date" : "removed the start date",
+  start_date: ({ newValue, t }) => ({
+    action:
+      newValue !== ""
+        ? t?.("work_item_activity.notification.start_date_set")
+        : t?.("work_item_activity.notification.start_date_removed"),
     value: renderFormattedDate(newValue),
     showConnector: false,
   }),
-  target_date: ({ newValue }) => ({
-    action: newValue !== "" ? "set due date" : "removed the due date",
+  target_date: ({ newValue, t }) => ({
+    action:
+      newValue !== ""
+        ? t?.("work_item_activity.notification.target_date_set")
+        : t?.("work_item_activity.notification.target_date_removed"),
     value: renderFormattedDate(newValue),
     showConnector: false,
   }),
-  labels: ({ newValue, oldValue }) => ({
-    action: newValue !== "" ? "added label" : "removed label",
+  labels: ({ newValue, oldValue, t }) => ({
+    action:
+      newValue !== ""
+        ? t?.("work_item_activity.notification.label_added")
+        : t?.("work_item_activity.notification.label_removed"),
     value: newValue !== "" ? newValue : oldValue,
     showConnector: false,
   }),
-  parent: ({ newValue, oldValue }) => ({
-    action: newValue !== "" ? "added parent" : "removed parent",
+  parent: ({ newValue, oldValue, t }) => ({
+    action:
+      newValue !== ""
+        ? t?.("work_item_activity.notification.parent_added")
+        : t?.("work_item_activity.notification.parent_removed"),
     value: newValue !== "" ? newValue : oldValue,
     showConnector: false,
   }),
-  relates_to: () => ({
-    action: "marked that this work item is related to",
+  relates_to: ({ t }) => ({
+    action: t?.("work_item_activity.notification.relates_to"),
     value: null,
     showConnector: true,
   }),
-  comment: ({ newValue }, renderCommentBox?: boolean) => ({
-    action: "commented",
+  comment: ({ newValue, t }, renderCommentBox?: boolean) => ({
+    action: t?.("work_item_activity.notification.commented"),
     value: renderCommentBox ? null : sanitizeCommentForNotification(newValue),
     showConnector: false,
   }),
-  archived_at: ({ newValue }) => ({
-    action: newValue === "restore" ? "restored the work item" : "archived the work item",
+  archived_at: ({ newValue, t }) => ({
+    action:
+      newValue === "restore"
+        ? t?.("work_item_activity.notification.restored")
+        : t?.("work_item_activity.notification.archived"),
     value: null,
     showConnector: false,
   }),
-  None: () => ({
+  None: ({ t }) => ({
     action: null,
-    value: "the work item and assigned it to you.",
+    value: t?.("work_item_activity.notification.assigned_to_you"),
     showConnector: false,
   }),
   // Fields below only define value - action falls through to default handler
-  attachment: () => ({
+  attachment: ({ t }) => ({
     action: null,
-    value: "the work item",
+    value: t?.("work_item_activity.notification.the_work_item"),
+    showConnector: true,
+  }),
+  priority: ({ newValue, t }) => ({
+    value: t ? getLocalizedPriority(newValue, t) : newValue,
     showConnector: true,
   }),
   description: ({ newValue }) => ({
@@ -162,6 +188,7 @@ export function NotificationContent({
   renderCommentBox?: boolean;
   isUnread?: boolean;
 }) {
+  const { t } = useTranslation();
   const { data, triggered_by_details: triggeredBy } = notification;
   const emphasisClassName = isUnread ? "font-semibold" : "font-medium";
   const notificationField = data?.issue_activity.field;
@@ -174,6 +201,7 @@ export function NotificationContent({
     newValue,
     oldValue,
     verb,
+    t,
   };
 
   const renderTriggerName = () => (
@@ -192,7 +220,7 @@ export function NotificationContent({
     // Check if action is explicitly defined in map (including null)
     if (contentDetails && "action" in contentDetails) return contentDetails.action;
     // Fallback to default action handler for fields not in map or without action defined
-    return renderAdditionalAction(notificationField, verb);
+    return renderAdditionalAction(notificationField, verb, t);
   };
 
   // Render value - use map value if defined, otherwise fall through to default handler
@@ -213,7 +241,7 @@ export function NotificationContent({
       <span className="text-tertiary">{renderAction()} </span>
       {verb !== "deleted" && (
         <>
-          {showConnector && <span className="text-tertiary">to </span>}
+          {showConnector && <span className="text-tertiary">{t("work_item_activity.notification.connector_to")} </span>}
           <span className={cn("text-primary", emphasisClassName)}>{renderValue()}</span>
           {notificationField === "comment" && renderCommentBox && (
             <div className="origin-left scale-75">

@@ -5,12 +5,15 @@
  */
 
 import { differenceInDays, format, isAfter, isEqual, isValid, parseISO } from "date-fns";
+import { enUS, zhCN } from "date-fns/locale";
 import { isNumber } from "lodash-es";
 
 const getDateTimeLocale = (locale?: string): string => {
   const activeLocale = locale || (typeof document !== "undefined" ? document.documentElement.lang : undefined) || "en";
   return activeLocale === "zh-CN" ? "zh-CN" : "en-US";
 };
+
+const getDateFnsLocale = (locale?: string) => (getDateTimeLocale(locale) === "zh-CN" ? zhCN : enUS);
 
 const RELATIVE_TIME_THRESHOLDS: {
   limit: number;
@@ -64,7 +67,7 @@ export const renderFormattedDate = (
   let formattedDate;
   try {
     formattedDate = formatToken
-      ? format(parsedDate, formatToken)
+      ? format(parsedDate, formatToken, { locale: getDateFnsLocale() })
       : new Intl.DateTimeFormat(getDateTimeLocale(), {
           month: "short",
           day: "numeric",

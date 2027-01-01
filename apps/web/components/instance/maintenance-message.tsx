@@ -4,16 +4,18 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
+
 export function MaintenanceMessage() {
+  const { t } = useTranslation();
   return (
     <>
       <div className="flex flex-col gap-2.5">
         <h1 className="text-left text-h5-semibold text-primary">
-          &#x1F6A7; Looks like Plane didn&apos;t start up correctly!
+          <span aria-hidden="true">&#x1F6A7;</span> {t("web_shell.instance.maintenance.title")}
         </h1>
         <span className="text-left text-body-sm-medium text-secondary">
-          Some services might have failed to start. Please check your container logs to identify and resolve the issue.
-          If you&apos;re stuck, contact your administrator for more help.
+          {t("web_shell.instance.maintenance.description")}
         </span>
       </div>
     </>

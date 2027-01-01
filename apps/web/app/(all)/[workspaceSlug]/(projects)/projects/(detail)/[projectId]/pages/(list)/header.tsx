@@ -56,10 +56,11 @@ export const PagesListHeader = observer(function PagesListHeader() {
         return undefined;
       })
       .catch((err) => {
+        console.error("Error creating page:", err);
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.data?.error || t("page_create_modal.toasts.error"),
+          message: t("page_create_modal.toasts.error"),
         });
         return undefined;
       })

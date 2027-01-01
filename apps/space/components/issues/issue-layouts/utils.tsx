@@ -7,7 +7,8 @@
 
 import { isNil } from "lodash-es";
 // types
-import { EIconSize, ISSUE_PRIORITIES } from "@plane/constants";
+import { EIconSize, ISSUE_PRIORITY_FILTERS } from "@plane/constants";
+import type { TTranslationStore } from "@plane/i18n";
 import { CycleGroupIcon, PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { CyclesOutline, ModuleOutline } from "@makeplane/propel/icons";
 import type {
@@ -31,6 +32,8 @@ import type { IStateStore } from "@/store/state.store";
 export const HIGHLIGHT_CLASS = "highlight";
 export const HIGHLIGHT_WITH_LINE = "highlight-with-line";
 
+type TTranslate = TTranslationStore["t"];
+
 export const getGroupByColumns = (
   groupBy: GroupByColumnTypes | null,
   cycle: ICycleStore,
@@ -38,29 +41,38 @@ export const getGroupByColumns = (
   label: IIssueLabelStore,
   projectState: IStateStore,
   member: IIssueMemberStore,
-  includeNone?: boolean
+  includeNone: boolean,
+  t: TTranslate
 ): IGroupByColumn[] | undefined => {
   switch (groupBy) {
     case "cycle":
-      return getCycleColumns(cycle);
+      return getCycleColumns(cycle, t);
     case "module":
-      return getModuleColumns(module);
+      return getModuleColumns(module, t);
     case "state":
       return getStateColumns(projectState);
     case "priority":
-      return getPriorityColumns();
+      return getPriorityColumns(t);
     case "labels":
-      return getLabelsColumns(label) as any;
+      return getLabelsColumns(label, t) as any;
     case "assignees":
-      return getAssigneeColumns(member);
+      return getAssigneeColumns(member, t);
     case "created_by":
       return getCreatedByColumns(member) as any;
     default:
-      if (includeNone) return [{ id: `All Issues`, name: `All work items`, payload: {}, icon: undefined }];
+      if (includeNone)
+        return [
+          {
+            id: `All Issues`,
+            name: t("default_global_view.all_issues"),
+            payload: {},
+            icon: undefined,
+          },
+        ];
   }
 };
 
-const getCycleColumns = (cycleStore: ICycleStore): IGroupByColumn[] | undefined => {
+const getCycleColumns = (cycleStore: ICycleStore, t: TTranslate): IGroupByColumn[] | undefined => {
   const { cycles } = cycleStore;
 
   if (!cycles) return;
@@ -80,7 +92,7 @@ const getCycleColumns = (cycleStore: ICycleStore): IGroupByColumn[] | undefined 
   });
   cycleGroups.push({
     id: "None",
-    name: "None",
+    name: t("common.none"),
     icon: <CyclesOutline className="h-3.5 w-3.5" />,
     payload: { cycle_id: null },
   });
@@ -88,7 +100,7 @@ const getCycleColumns = (cycleStore: ICycleStore): IGroupByColumn[] | undefined 
   return cycleGroups;
 };
 
-const getModuleColumns = (moduleStore: IIssueModuleStore): IGroupByColumn[] | undefined => {
+const getModuleColumns = (moduleStore: IIssueModuleStore, t: TTranslate): IGroupByColumn[] | undefined => {
   const { modules } = moduleStore;
 
   if (!modules) return;
@@ -106,7 +118,7 @@ const getModuleColumns = (moduleStore: IIssueModuleStore): IGroupByColumn[] | un
   }) as any;
   moduleGroups.push({
     id: "None",
-    name: "None",
+    name: t("common.none"),
     icon: <ModuleOutline className="h-3.5 w-3.5" />,
     payload: { module_ids: [] },
   });
@@ -130,23 +142,23 @@ const getStateColumns = (projectState: IStateStore): IGroupByColumn[] | undefine
   })) as any;
 };
 
-const getPriorityColumns = () => {
-  const priorities = ISSUE_PRIORITIES;
+const getPriorityColumns = (t: TTranslate) => {
+  const priorities = ISSUE_PRIORITY_FILTERS;
 
   return priorities.map((priority) => ({
     id: priority.key,
-    name: priority.title,
+    name: t(priority.titleTranslationKey),
     icon: <PriorityIcon priority={priority?.key} />,
     payload: { priority: priority.key },
   }));
 };
 
-const getLabelsColumns = (label: IIssueLabelStore) => {
+const getLabelsColumns = (label: IIssueLabelStore, t: TTranslate) => {
   const { labels: storeLabels } = label;
 
   if (!storeLabels) return;
 
-  const labels = [...storeLabels, { id: "None", name: "None", color: "#666" }];
+  const labels = [...storeLabels, { id: "None", name: t("common.none"), color: "#666" }];
 
   return labels.map((label) => ({
     id: label.id,
@@ -158,7 +170,7 @@ const getLabelsColumns = (label: IIssueLabelStore) => {
   }));
 };
 
-const getAssigneeColumns = (member: IIssueMemberStore) => {
+const getAssigneeColumns = (member: IIssueMemberStore, t: TTranslate) => {
   const { members } = member;
 
   if (!members) return;
@@ -176,7 +188,7 @@ const getAssigneeColumns = (member: IIssueMemberStore) => {
     payload: { assignee_ids: [member.id] },
   }));
 
-  assigneeColumns.push({ id: "None", name: "None", icon: <Avatar size="xs" />, payload: {} });
+  assigneeColumns.push({ id: "None", name: t("common.none"), icon: <Avatar size="xs" />, payload: {} });
 
   return assigneeColumns;
 };

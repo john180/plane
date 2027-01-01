@@ -1,0 +1,380 @@
+{
+  "admin": {
+    "meta": {
+      "app_title": "Plane | 简洁、可扩展的开源项目管理工具",
+      "app_description": "开源项目管理工具，助您安心管理工作项、迭代与产品路线图。",
+      "home_title": "管理端 - 实例初始化与登录",
+      "home_description": "配置您的 Plane 实例或登录管理端。",
+      "general_title": "常规设置 - 管理端",
+      "email_title": "邮件设置 - 管理端",
+      "authentication_title": "认证设置 - Plane 管理端",
+      "google_auth_title": "Google 认证 - 管理端",
+      "github_auth_title": "GitHub 认证 - 管理端",
+      "gitlab_auth_title": "GitLab 认证 - 管理端",
+      "gitea_auth_title": "Gitea 认证 - 管理端",
+      "workspace_title": "工作区管理 - 管理端",
+      "workspace_create_title": "创建工作区 - 管理端",
+      "ai_title": "人工智能设置 - 管理端",
+      "image_title": "图片库设置 - 管理端"
+    },
+    "common": {
+      "success": "成功",
+      "success_exclamation": "操作成功",
+      "error": "错误",
+      "error_exclamation": "操作失败",
+      "done": "已完成",
+      "saving": "保存中",
+      "save_changes": "保存更改",
+      "saving_configuration": "正在保存配置",
+      "configuration_saved": "配置已保存",
+      "configuration_saved_success": "配置保存成功",
+      "configuration_save_failed": "保存配置失败",
+      "edit": "编辑",
+      "configure": "配置",
+      "go_back": "返回",
+      "cancel": "取消",
+      "close": "关闭",
+      "continue": "继续",
+      "retry": "重试",
+      "load_more": "加载更多",
+      "settings": "设置",
+      "sign_out": "退出登录",
+      "sign_in": "登录",
+      "help": "帮助",
+      "documentation": "文档",
+      "web": "网页端",
+      "something_went_wrong": "出现了一些问题。",
+      "something_went_wrong_retry": "出现了一些问题，请重试。",
+      "hide_password": "隐藏密码",
+      "show_password": "显示密码",
+      "email": "邮箱",
+      "password": "密码",
+      "field_required": "{field}为必填项。",
+      "field_invalid": "{field}格式无效。",
+      "provider_logo": "{provider} 图标",
+      "plane_icon": "Plane 图标",
+      "loading_logo": "Plane 标志",
+      "learn_more": "了解更多",
+      "learn_more_dot": "了解更多。"
+    },
+    "sidebar": {
+      "instance_admin": "实例管理",
+      "toggle_sidebar": "切换侧边栏",
+      "menu": {
+        "general": {
+          "name": "常规",
+          "description": "标识您的实例并查看关键详情。"
+        },
+        "email": {
+          "name": "邮件",
+          "description": "配置您的 SMTP 邮件设置。"
+        },
+        "workspace": {
+          "name": "工作区",
+          "description": "管理此实例上的所有工作区。"
+        },
+        "authentication": {
+          "name": "认证",
+          "description": "配置实例的认证方式。"
+        },
+        "ai": {
+          "name": "人工智能",
+          "description": "配置您的 OpenAI 凭据。"
+        },
+        "image": {
+          "name": "Plane 图片库",
+          "description": "启用第三方图片库服务。"
+        }
+      }
+    },
+    "header": {
+      "general": "常规",
+      "ai": "人工智能",
+      "email": "邮件",
+      "authentication": "认证",
+      "image": "图片库",
+      "workspace": "工作区",
+      "create": "创建"
+    },
+    "auth": {
+      "heading": "管理您的 Plane 实例",
+      "sub_heading": "配置实例级设置以保障您的实例安全",
+      "password_placeholder": "请输入密码",
+      "dismiss_banner": "关闭横幅",
+      "errors": {
+        "admin_already_exist": {
+          "title": "管理员已存在",
+          "message": "管理员已存在，请重试。"
+        },
+        "required_admin_email_password_first_name": {
+          "title": "需要填写邮箱、密码和名字",
+          "message": "请填写邮箱、密码和名字后重试。"
+        },
+        "invalid_admin_email": {
+          "title": "管理员邮箱无效",
+          "message": "管理员邮箱格式无效，请重试。"
+        },
+        "invalid_admin_password": {
+          "title": "管理员密码无效",
+          "message": "管理员密码无效，请重试。"
+        },
+        "required_admin_email_password": {
+          "title": "需要填写邮箱和密码",
+          "message": "请填写邮箱和密码后重试。"
+        },
+        "admin_authentication_failed": {
+          "title": "认证失败",
+          "message": "认证失败，请重试。"
+        },
+        "admin_user_already_exist": {
+          "title": "管理员账户已存在",
+          "prefix": "管理员账户已存在，请立即",
+          "link": "登录",
+          "suffix": "。"
+        },
+        "admin_user_does_not_exist": {
+          "title": "管理员账户不存在",
+          "prefix": "管理员账户不存在，请重新",
+          "link": "登录",
+          "suffix": "。"
+        },
+        "admin_user_deactivated": {
+          "title": "用户账户已停用",
+          "message": "用户账户已停用，请联系{contact}。",
+          "administrator": "管理员"
+        }
+      }
+    },
+    "setup": {
+      "heading": "初始化您的 Plane 实例",
+      "sub_heading": "完成初始化后，您即可管理此 Plane 实例。",
+      "first_name_label": "名字",
+      "first_name_placeholder": "例如：明",
+      "last_name_label": "姓氏",
+      "last_name_placeholder": "例如：张",
+      "company_name_label": "公司名称",
+      "company_name_placeholder": "请输入公司名称",
+      "password_label": "设置密码",
+      "password_placeholder": "新密码",
+      "confirm_password_label": "确认密码",
+      "confirm_password_placeholder": "再次输入密码",
+      "passwords_mismatch": "两次输入的密码不一致"
+    },
+    "instance": {
+      "failure_illustration_alt": "实例加载失败插图",
+      "failure_title": "无法获取实例详情。",
+      "failure_description": "暂时无法获取此实例的详细信息，可能是网络连接问题导致，请稍后重试。",
+      "fetch_error": "获取实例信息失败"
+    },
+    "not_found": {
+      "title": "页面不存在。",
+      "description": "抱歉，未能找到您访问的页面。该页面可能已被移除、更名或暂时不可用。",
+      "action": "前往常规设置"
+    },
+    "discard_modal": {
+      "title": "您有未保存的更改",
+      "content": "返回后您所做的更改将会丢失，确定要返回吗？",
+      "keep_editing": "继续编辑"
+    },
+    "new_user_popup": {
+      "title": "创建工作区",
+      "description": "实例初始化已完成，欢迎使用 Plane 实例管理端。立即创建您的第一个工作区，开启使用之旅。",
+      "action": "创建工作区"
+    },
+    "general": {
+      "title": "常规设置",
+      "description": "修改您的实例名称并查看实例管理员邮箱地址。",
+      "section_title": "实例详情",
+      "instance_name_label": "实例名称",
+      "instance_name_placeholder": "请输入实例名称",
+      "admin_email_placeholder": "管理员邮箱",
+      "instance_id_label": "实例 ID",
+      "update_success": "设置已更新"
+    },
+    "email": {
+      "title": "通过您的实例安全发送邮件",
+      "description": "Plane 可直接通过您的自有实例向您和用户发送通知邮件，无需访问外部互联网服务。",
+      "setup_hint": "请在下方完成配置，并在保存前先测试您的设置。",
+      "misconfig_warning": "配置错误可能导致邮件退信或发送失败。",
+      "disable_success_title": "邮件功能已禁用",
+      "disable_success_message": "邮件功能已成功禁用",
+      "disable_error_title": "禁用邮件功能失败",
+      "disable_error_message": "无法禁用邮件功能，请重试。",
+      "update_success": "邮件设置已更新",
+      "host_label": "主机",
+      "port_label": "端口",
+      "from_label": "发件人邮箱地址",
+      "from_description": "用户在收到此实例发送的邮件时将看到该发件人地址。您需要先验证此邮箱地址。",
+      "username_label": "用户名",
+      "security_label": "邮件加密方式",
+      "security_none": "无邮件加密",
+      "auth_section_title": "身份验证",
+      "auth_section_description": "此项为可选配置，但建议您为 SMTP 服务器配置用户名和密码。",
+      "send_test_email": "发送测试邮件",
+      "test_modal": {
+        "title_send": "发送测试邮件",
+        "title_success": "邮件已发送",
+        "title_failed": "发送失败",
+        "receiver_email_label": "收件人邮箱",
+        "success_sent": "我们已向 {email} 发送了测试邮件。如果未在收件箱中找到，请检查垃圾邮件文件夹。",
+        "success_recheck": "如果仍未收到，请重新核对您的 SMTP 配置并再次发送测试邮件。",
+        "send_failed_fallback": "发送邮件失败，请检查您的 SMTP 配置后重试。",
+        "errors": {
+          "receiver_email_required": "请填写有效的收件人邮箱地址。",
+          "invalid_email_header": "邮件头格式无效，请检查发件人和收件人邮箱地址。",
+          "invalid_credentials": "提供的 SMTP 凭据无效，请核对用户名和密码。",
+          "smtp_connect_error": "无法连接到 SMTP 服务器，请检查主机、端口和加密方式设置。",
+          "invalid_from_address": "发件人邮箱地址无效或被服务器拒绝，请检查发件人地址配置。",
+          "smtp_disconnected": "SMTP 服务器意外断开连接，请检查端口和加密方式设置。",
+          "recipients_refused": "收件人邮箱地址被 SMTP 服务器拒绝，请核对收件人邮箱是否正确。",
+          "smtp_timeout": "连接 SMTP 服务器超时，请检查主机、端口及网络防火墙设置。",
+          "network_error": "网络连接错误，请检查网络连接后重试。",
+          "send_failed_check_config": "无法发送邮件，请检查您的 SMTP 配置。"
+        },
+        "sending_button": "正在发送邮件",
+        "send_button": "发送邮件"
+      }
+    },
+    "authentication": {
+      "title": "管理实例的认证方式",
+      "description": "为您的团队配置登录认证方式，并可限制为仅受邀用户注册。",
+      "allow_signup_title": "允许任何人无需邀请即可注册",
+      "allow_signup_description": "关闭此开关后，仅受邀用户可以注册账户。",
+      "available_modes_heading": "可用的认证方式",
+      "cannot_disable_title": "无法禁用此认证方式",
+      "cannot_disable_message": "至少需要保持一种认证方式处于启用状态。请先启用其他认证方式，再禁用当前方式。",
+      "provider_enabled": "{provider} 认证已启用。",
+      "provider_disabled": "{provider} 认证已禁用。",
+      "methods": {
+        "unique_codes": {
+          "name": "邮箱验证码",
+          "description": "通过邮箱发送的验证码登录或注册 Plane。使用此方式前需先配置 SMTP。"
+        },
+        "passwords": {
+          "name": "密码登录",
+          "description": "允许成员设置密码并使用邮箱和密码登录账户。"
+        },
+        "google": {
+          "description": "允许成员使用 Google 账号登录或注册 Plane。"
+        },
+        "github": {
+          "description": "允许成员使用 GitHub 账号登录或注册 Plane。"
+        },
+        "gitlab": {
+          "description": "允许成员使用 GitLab 账号登录或注册 Plane。"
+        },
+        "gitea": {
+          "description": "允许成员使用 Gitea 账号登录或注册 Plane。"
+        }
+      },
+      "oauth": {
+        "client_id_label": "客户端 ID",
+        "client_secret_label": "客户端密钥",
+        "origin_url_label": "来源 URL",
+        "callback_uri_label": "回调 URI",
+        "callback_url_label": "回调 URL",
+        "application_id_label": "应用 ID",
+        "secret_label": "密钥",
+        "host_label": "主机地址",
+        "refresh_user_attributes": "登录时从 {provider} 刷新用户属性",
+        "auto_generate_prefix": "系统将自动生成此地址，请将其粘贴到您的",
+        "auto_generate_the_prefix": "系统将自动生成此地址，请将其粘贴到",
+        "here_link": "此处配置。",
+        "google": {
+          "client_id_description": "您可在 Google API Console 中获取客户端 ID（Client ID）。",
+          "client_id_aria": "Google OAuth 客户端 ID 文档",
+          "client_secret_description": "您同样可在 Google API Console 中获取客户端密钥（Client Secret）。",
+          "client_secret_aria": "Google OAuth 客户端密钥文档",
+          "origin_url_field": "Authorized JavaScript origins",
+          "origin_url_suffix": "（已获授权的 JavaScript 来源）字段中，在 Google Cloud Console 中前往",
+          "callback_uri_field": "Authorized Redirect URI",
+          "callback_uri_suffix": "（已获授权的重定向 URI）字段中，在 Google Cloud Console 中前往",
+          "credentials_aria": "Google Cloud Console OAuth 客户端凭据"
+        },
+        "github": {
+          "client_id_prefix": "您可在以下页面获取客户端 ID：",
+          "client_secret_prefix": "客户端密钥同样位于您的",
+          "settings_link": "GitHub OAuth 应用设置。",
+          "settings_aria": "GitHub OAuth 应用设置",
+          "organization_id_label": "组织 ID",
+          "organization_id_description": "组织的 GitHub ID。",
+          "origin_url_field": "Authorized origin URL",
+          "origin_url_suffix": "（已授权的来源 URL）字段中，可前往",
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "（已授权的回调 URI）字段中，可前往"
+        },
+        "gitlab": {
+          "host_prefix": "填写 https://gitlab.com 或您自托管 GitLab 实例的",
+          "host_suffix": "域名。",
+          "application_id_prefix": "您可在以下页面获取应用 ID：",
+          "secret_prefix": "客户端密钥同样位于您的",
+          "settings_link": "GitLab OAuth 应用设置。",
+          "callback_field": "Redirect URI",
+          "callback_middle": "（重定向 URI）字段中，位置在您的",
+          "application_link": "GitLab OAuth 应用。"
+        },
+        "gitea": {
+          "host_label": "Gitea 主机地址",
+          "host_description": "填写您的 Gitea 实例 URL。如需使用官方 Gitea 实例，请填写 \"https://gitea.com\"。",
+          "client_id_prefix": "您可在以下页面获取客户端 ID：",
+          "client_secret_prefix": "客户端密钥同样位于您的",
+          "settings_link": "Gitea OAuth 应用设置。",
+          "settings_aria": "Gitea OAuth 应用设置",
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "（已授权的回调 URI）字段中，可前往"
+        }
+      }
+    },
+    "workspace": {
+      "title": "此实例上的工作区",
+      "description": "查看所有工作区并控制谁可以创建工作区。",
+      "prevent_creation_title": "禁止其他人创建工作区。",
+      "prevent_creation_description": "开启此开关后，仅您可以创建工作区，之后需手动邀请用户加入新工作区。",
+      "all_workspaces_heading": "此实例上的所有工作区",
+      "delete_notice": "目前暂不支持删除工作区，且仅当您是工作区管理员或成员时才能进入对应工作区。",
+      "create_button": "创建工作区",
+      "list_item": {
+        "unique_url_tooltip": "工作区的唯一 URL",
+        "owned_by": "所有者：",
+        "total_projects": "项目总数：",
+        "total_members": "成员总数："
+      },
+      "create": {
+        "title": "在此实例上创建新工作区。",
+        "description": "创建此工作区后，您需要在工作区设置中邀请用户加入。",
+        "name_placeholder": "建议使用熟悉且易于识别的名称。",
+        "url_taken": "此 URL 已被占用，请更换其他名称。",
+        "url_invalid": "URL 仅支持连字符（-）、下划线（_）和字母数字字符。",
+        "required_field": "此项为必填项。",
+        "organization_size_just_myself": "仅我自己",
+        "creating_button": "正在创建工作区",
+        "success_message": "工作区创建成功。",
+        "create_failed_message": "无法创建工作区，请重试。",
+        "generic_error_message": "创建工作区时发生错误，请重试。"
+      }
+    },
+    "ai": {
+      "title": "为所有工作区启用 AI 功能",
+      "description": "配置您的 AI API 凭据，以便为所有工作区开启 Plane AI 功能。",
+      "openai_description": "如果您使用 ChatGPT，可在此进行配置。",
+      "llm_model_label": "大语言模型",
+      "llm_model_description": "选择 OpenAI 模型引擎。",
+      "llm_model_link": "了解有关 OpenAI 模型的更多信息",
+      "llm_model_aria": "OpenAI 模型文档",
+      "api_key_label": "API 密钥",
+      "api_key_description": "您可以在此处获取您的 API 密钥：",
+      "api_key_link": "OpenAI API 密钥。",
+      "api_key_aria": "OpenAI API 密钥页面",
+      "update_success": "AI 设置已更新",
+      "vendor_notice": "如果您有偏好的 AI 模型供应商，请在此配置或联系您的管理员。"
+    },
+    "image": {
+      "title": "第三方图片库",
+      "description": "允许用户从第三方图片库搜索并选择图片",
+      "unsplash_key_label": "Unsplash 账户访问密钥",
+      "unsplash_key_description": "您可在 Unsplash 开发者控制台中获取访问密钥。",
+      "unsplash_docs_aria": "Unsplash 开发者账户文档",
+      "update_success": "图片库设置已更新"
+    }
+  }
+}

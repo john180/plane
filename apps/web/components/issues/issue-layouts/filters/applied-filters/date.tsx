@@ -7,9 +7,10 @@
 import { observer } from "mobx-react";
 // icons
 import { DATE_AFTER_FILTER_OPTIONS } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 // helpers
-import { renderFormattedDate, capitalizeFirstLetter } from "@plane/utils";
 import { RemovableChip } from "@/components/common/removable-chip";
+import { formatLocalizedCustomDateFilterLabel, getLocalizedDateFilterOptionName } from "../i18n-helpers";
 // constants
 
 type Props = {
@@ -19,37 +20,29 @@ type Props = {
 
 export const AppliedDateFilters = observer(function AppliedDateFilters(props: Props) {
   const { handleRemove, values } = props;
+  const { t } = useTranslation();
 
   const getDateLabel = (value: string): string => {
-    let dateLabel = "";
-
     const dateDetails = DATE_AFTER_FILTER_OPTIONS.find((d) => d.value === value);
+    if (dateDetails) return getLocalizedDateFilterOptionName(t, dateDetails.value, dateDetails.name);
 
-    if (dateDetails) dateLabel = dateDetails.name;
-    else {
-      const dateParts = value.split(";");
-
-      if (dateParts.length === 2) {
-        const [date, time] = dateParts;
-
-        dateLabel = `${capitalizeFirstLetter(time)} ${renderFormattedDate(date)}`;
-      }
-    }
-
-    return dateLabel;
+    return formatLocalizedCustomDateFilterLabel(t, value);
   };
 
   return (
     <>
-      {values.map((date) => (
-        <RemovableChip
-          key={date}
-          variant="soft"
-          label={getDateLabel(date)}
-          ariaLabel={getDateLabel(date)}
-          onRemove={() => handleRemove(date)}
-        />
-      ))}
+      {values.map((date) => {
+        const label = getDateLabel(date);
+        return (
+          <RemovableChip
+            key={date}
+            variant="soft"
+            label={label}
+            ariaLabel={label}
+            onRemove={() => handleRemove(date)}
+          />
+        );
+      })}
     </>
   );
 });

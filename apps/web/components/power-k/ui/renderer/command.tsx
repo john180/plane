@@ -7,11 +7,12 @@
 import React from "react";
 import { Command } from "cmdk";
 // plane imports
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 // local imports
 import type { TPowerKCommandConfig, TPowerKCommandGroup, TPowerKContext } from "../../core/types";
 import { PowerKModalCommandItem } from "../modal/command-item";
 import { CONTEXT_ENTITY_MAP } from "../pages/context-based";
+import { getPowerKCommandKeywords as buildPowerKCommandKeywords } from "./bilingual-search";
 import { POWER_K_GROUP_PRIORITY, POWER_K_GROUP_I18N_TITLES } from "./shared";
 
 type Props = {
@@ -19,6 +20,13 @@ type Props = {
   context: TPowerKContext;
   onCommandSelect: (command: TPowerKCommandConfig) => void;
 };
+
+export const getPowerKCommandKeywords = (
+  i18nTitle: string,
+  translatedTitle: string,
+  extraKeywords?: string[]
+): string[] =>
+  buildPowerKCommandKeywords(i18nTitle, translatedTitle, extraKeywords, (key, options) => i18nInstance.t(key, options));
 
 export function CommandRenderer(props: Props) {
   const { commands, context, onCommandSelect } = props;
@@ -59,18 +67,22 @@ export function CommandRenderer(props: Props) {
 
         return (
           <Command.Group key={groupKey} heading={title}>
-            {groupCommands.map((command) => (
-              <PowerKModalCommandItem
-                key={command.id}
-                icon={command.icon}
-                iconNode={command.iconNode}
-                label={t(command.i18n_title)}
-                keySequence={command.keySequence}
-                keySequenceSeparator={keySequenceSeparator}
-                shortcut={command.shortcut || command.modifierShortcut}
-                onSelect={() => onCommandSelect(command)}
-              />
-            ))}
+            {groupCommands.map((command) => {
+              const translatedTitle = t(command.i18n_title);
+              return (
+                <PowerKModalCommandItem
+                  key={command.id}
+                  icon={command.icon}
+                  iconNode={command.iconNode}
+                  label={translatedTitle}
+                  keywords={getPowerKCommandKeywords(command.i18n_title, translatedTitle, command.keywords)}
+                  keySequence={command.keySequence}
+                  keySequenceSeparator={keySequenceSeparator}
+                  shortcut={command.shortcut || command.modifierShortcut}
+                  onSelect={() => onCommandSelect(command)}
+                />
+              );
+            })}
           </Command.Group>
         );
       })}

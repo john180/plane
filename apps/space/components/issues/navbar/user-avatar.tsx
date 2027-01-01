@@ -10,6 +10,7 @@ import { Link } from "react-router";
 import { usePathname, useSearchParams } from "next/navigation";
 // plane imports
 import { API_BASE_URL } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -35,6 +36,7 @@ export const UserAvatar = observer(function UserAvatar() {
   const peekId = searchParams.get("peekId") || undefined;
   // hooks
   const { data: currentUser, signOut } = useUser();
+  const { t } = useTranslation();
   // states
   const [csrfToken, setCsrfToken] = useState<string | undefined>(undefined);
   // refs
@@ -56,7 +58,7 @@ export const UserAvatar = observer(function UserAvatar() {
     currentUser?.display_name ||
     `${currentUser?.first_name} ${currentUser?.first_name}` ||
     currentUser?.email ||
-    "User";
+    t("space.common.user");
 
   return (
     <div className="relative mr-2">
@@ -97,7 +99,7 @@ export const UserAvatar = observer(function UserAvatar() {
               {csrfToken && (
                 <MenuItem
                   icon={<Icon icon={LogOutOutline} tint="danger" />}
-                  label="Sign out"
+                  label={t("sign_out")}
                   onClick={() => signOutFormRef.current?.requestSubmit()}
                 />
               )}
@@ -112,7 +114,7 @@ export const UserAvatar = observer(function UserAvatar() {
             stretch="auto"
             nativeButton={false}
             render={<Link to={`/?next_path=${pathName}?${queryParam}`} />}
-            label="Sign in"
+            label={t("space.common.sign_in")}
           />
         </div>
       )}

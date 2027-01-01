@@ -118,6 +118,7 @@ export class UserStore implements IUserStore {
         this.isAuthenticated = false;
         this.error = {
           status: "user-fetch-error",
+          // i18n-ignore: internal store error state, not rendered in UI
           message: "Failed to fetch current user",
         };
         if (error instanceof AxiosError && error.status === 401) {
@@ -154,6 +155,7 @@ export class UserStore implements IUserStore {
       runInAction(() => {
         this.error = {
           status: "user-update-error",
+          // i18n-ignore: internal store error state, not rendered in UI
           message: "Failed to update current user",
         };
       });

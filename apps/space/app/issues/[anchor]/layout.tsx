@@ -4,23 +4,27 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect } from "react";
 import { observer } from "mobx-react";
 import { Outlet } from "react-router";
 import type { ShouldRevalidateFunctionArgs } from "react-router";
 import useSWR from "swr";
+import { getSpaceMeta, useTranslation } from "@plane/i18n";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { PoweredBy } from "@/components/common/powered-by";
 import { SomethingWentWrongError } from "@/components/issues/issue-layouts/error";
 import { IssuesNavbarRoot } from "@/components/issues/navbar";
+// helpers
+import { getClientLocale, resolveRequestLocale, syncDocumentMeta } from "@/helpers/meta.helper";
 // hooks
 import { PageNotFound } from "@/components/ui/not-found";
 import { usePublish, usePublishList } from "@/hooks/store/publish";
 import { useIssueFilter } from "@/hooks/store/use-issue-filter";
 import type { Route } from "./+types/layout";
 
+// i18n-ignore: product brand name
 const DEFAULT_TITLE = "Plane";
-const DEFAULT_DESCRIPTION = "Made with Plane, an AI-powered work management platform with publishing capabilities.";
 
 interface IssueMetadata {
   name?: string;
@@ -32,13 +36,14 @@ const getLocalCoverImage = (coverImage?: string) =>
   coverImage && coverImage.startsWith("/") && !coverImage.startsWith("//") ? coverImage : undefined;
 
 // Loader function runs on the server and fetches metadata
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const { anchor } = params;
+  const locale = resolveRequestLocale(request);
 
   // Validate anchor before using in request (only allow alphanumeric, -, _)
   const ANCHOR_REGEX = /^[a-zA-Z0-9_-]+$/;
   if (!ANCHOR_REGEX.test(anchor)) {
-    return { metadata: null };
+    return { metadata: null, locale };
   }
 
   try {
@@ -47,23 +52,25 @@ export async function loader({ params }: Route.LoaderArgs) {
     });
 
     if (!response.ok) {
-      return { metadata: null };
+      return { metadata: null, locale };
     }
 
     const metadata: IssueMetadata = await response.json();
-    return { metadata };
+    return { metadata, locale };
   } catch (error) {
     console.error("Error fetching issue metadata:", error);
-    return { metadata: null };
+    return { metadata: null, locale };
   }
 }
 
 // Meta function uses the loader data to generate metadata
 export function meta({ loaderData }: Route.MetaArgs) {
   const metadata = loaderData?.metadata;
+  const locale = loaderData?.locale ?? getClientLocale();
+  const { board_description: defaultDescription } = getSpaceMeta(locale);
 
   const title = metadata?.name || DEFAULT_TITLE;
-  const description = metadata?.description || DEFAULT_DESCRIPTION;
+  const description = metadata?.description || defaultDescription;
   const coverImage = getLocalCoverImage(metadata?.cover_image);
 
   const metaTags = [
@@ -100,10 +107,20 @@ export function shouldRevalidate({ currentParams, nextParams }: ShouldRevalidate
 
 function IssuesLayout(props: Route.ComponentProps) {
   const { anchor } = props.params;
+  const { t, currentLocale } = useTranslation();
+  const hasCustomDescription = Boolean(props.loaderData?.metadata?.description);
   // store hooks
   const { fetchPublishSettings } = usePublishList();
   const publishSettings = usePublish(anchor);
   const { updateLayoutOptions } = useIssueFilter();
+
+  useEffect(() => {
+    if (!hasCustomDescription) {
+      syncDocumentMeta({
+        description: t("space.meta.board_description"),
+      });
+    }
+  }, [currentLocale, hasCustomDescription, t]);
   // fetch publish settings
   const { error } = useSWR(
     anchor ? `PUBLISH_SETTINGS_${anchor}` : null,

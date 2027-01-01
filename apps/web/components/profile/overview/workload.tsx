@@ -16,6 +16,14 @@ type Props = {
   stateDistribution: IUserStateDistribution[];
 };
 
+const WORKLOAD_GROUP_LABEL_KEYS: Record<string, string> = {
+  backlog: "management.state_groups.backlog",
+  unstarted: "management.profile.workload.not_started",
+  started: "management.profile.workload.working_on",
+  completed: "management.state_groups.completed",
+  cancelled: "management.state_groups.cancelled",
+};
+
 export function ProfileWorkload({ stateDistribution }: Props) {
   const { t } = useTranslation();
 
@@ -41,11 +49,9 @@ export function ProfileWorkload({ stateDistribution }: Props) {
                   }}
                 />
                 <span className="truncate text-body-xs-regular text-placeholder">
-                  {group.state_group === "unstarted"
-                    ? "Not started"
-                    : group.state_group === "started"
-                      ? "Working on"
-                      : STATE_GROUPS[group.state_group].label}
+                  {WORKLOAD_GROUP_LABEL_KEYS[group.state_group]
+                    ? t(WORKLOAD_GROUP_LABEL_KEYS[group.state_group])
+                    : STATE_GROUPS[group.state_group].label}
                 </span>
               </div>
               <p className="text-h5-semibold">{group.state_count}</p>

@@ -110,7 +110,7 @@ export const WorkspaceDraftIssuesRoot = observer(function WorkspaceDraftIssuesRo
               )}
               onClick={handleNextIssues}
             >
-              Load More &darr;
+              {t("work_item_activity.common.load_more_arrow")}
             </button>
           )}
         </Fragment>

@@ -56,12 +56,12 @@ const defaultValues: Partial<TProjectPublishSettings> = {
 
 type TViewOption = {
   key: TProjectPublishLayouts;
-  label: string;
+  i18n_label: string;
 };
 
 const VIEW_OPTIONS: TViewOption[] = [
-  { key: "list", label: "List" },
-  { key: "kanban", label: "Kanban" },
+  { key: "list", i18n_label: "issue.layouts.list" },
+  { key: "kanban", i18n_label: "issue.layouts.kanban" },
 ];
 
 export const PublishProjectModal = observer(function PublishProjectModal(props: Props) {
@@ -118,8 +118,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
     await updatePublishSettings(workspaceSlug.toString(), projectId, payload.id, payload).then((res) => {
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Publish settings updated successfully!",
+        title: t("success"),
+        message: t("management.project.publish.update_success"),
       });
 
       handleClose();
@@ -136,8 +136,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Something went wrong while unpublishing the project.",
+          title: t("error"),
+          message: t("management.project.publish.unpublish_error"),
         })
       )
       .finally(() => setIsUnPublishing(false));
@@ -154,8 +154,8 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
     if (!selectedLayouts || selectedLayouts.length === 0) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select at least one view layout to publish the project.",
+        title: t("error"),
+        message: t("management.project.publish.select_layout_error"),
       });
       return;
     }
@@ -192,7 +192,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
       setToast({
         type: "success",
         title: "",
-        message: "Published page link copied successfully.",
+        message: t("management.project.publish.link_copied"),
       })
     );
 
@@ -216,7 +216,11 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                     variant="danger"
                     size="md"
                     stretch="auto"
-                    label={isUnPublishing ? "Unpublishing" : "Unpublish"}
+                    label={
+                      isUnPublishing
+                        ? t("management.project.publish.unpublishing")
+                        : t("management.project.publish.unpublish")
+                    }
                     onClick={() => void handleUnPublishProject(watch("id") ?? "")}
                     loading={isUnPublishing}
                   />
@@ -276,7 +280,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                   )}
                   <div className="space-y-4">
                     <div className="relative flex items-center justify-between gap-2">
-                      <div className="text-body-xs-regular">Views</div>
+                      <div className="text-body-xs-regular">{t("management.project.publish.views")}</div>
                       <Controller
                         control={control}
                         name="view_props"
@@ -298,14 +302,14 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                                 });
                               }}
                               getOptionValue={(option) => option.key}
-                              getOptionLabel={(option) => option.label}
+                              getOptionLabel={(option) => t(option.i18n_label)}
                               showSearch={false}
                               pinSelected={false}
                             >
                               <Select.Trigger<TViewOption> variant="select-ghost-md">
                                 {(options) => (
                                   <span className="min-w-0 grow truncate text-left">
-                                    {options.map((o) => o.label).join(", ")}
+                                    {options.map((o) => t(o.i18n_label)).join(", ")}
                                   </span>
                                 )}
                               </Select.Trigger>
@@ -375,7 +379,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
             </DialogInfo>
             {!fetchSettingsLoader && (
               <div className="relative flex items-center gap-2">
-                <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+                <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={handleClose} />
                 {isProjectPublished ? (
                   isDirty && (
                     <Button
@@ -383,7 +387,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                       size="md"
                       stretch="auto"
                       type="submit"
-                      label={isSubmitting ? "Updating" : "Update settings"}
+                      label={isSubmitting ? t("common.updating") : t("management.project.publish.update_settings")}
                       loading={isSubmitting}
                     />
                   )
@@ -393,7 +397,11 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                     size="md"
                     stretch="auto"
                     type="submit"
-                    label={isSubmitting ? "Publishing" : "Publish"}
+                    label={
+                      isSubmitting
+                        ? t("management.project.publish.publishing")
+                        : t("management.project.publish.publish")
+                    }
                     loading={isSubmitting}
                   />
                 )}

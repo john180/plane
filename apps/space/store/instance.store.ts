@@ -75,6 +75,7 @@ export class InstanceStore implements IInstanceStore {
         this.isLoading = false;
         this.error = {
           status: "error",
+          // i18n-ignore: internal store error state, not rendered in UI
           message: "Failed to fetch instance info",
         };
       });

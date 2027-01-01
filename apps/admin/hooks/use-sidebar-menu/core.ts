@@ -13,46 +13,47 @@ import {
   SettingsOutline,
   WorkspaceOutline,
 } from "@makeplane/propel/icons";
+import type { TTranslationStore } from "@plane/i18n";
 // types
 import type { TSidebarMenuItem } from "./types";
 
 export type TCoreSidebarMenuKey = "general" | "email" | "workspace" | "authentication" | "ai" | "image";
 
-export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
+export const getCoreSidebarMenuLinks = (t: TTranslationStore["t"]): Record<TCoreSidebarMenuKey, TSidebarMenuItem> => ({
   general: {
     Icon: SettingsOutline,
-    name: "General",
-    description: "Identify your instances and get key details.",
+    name: t("admin.sidebar.menu.general.name"),
+    description: t("admin.sidebar.menu.general.description"),
     href: `/general/`,
   },
   email: {
     Icon: MailOutline,
-    name: "Email",
-    description: "Configure your SMTP controls.",
+    name: t("admin.sidebar.menu.email.name"),
+    description: t("admin.sidebar.menu.email.description"),
     href: `/email/`,
   },
   workspace: {
     Icon: WorkspaceOutline,
-    name: "Workspaces",
-    description: "Manage all workspaces on this instance.",
+    name: t("admin.sidebar.menu.workspace.name"),
+    description: t("admin.sidebar.menu.workspace.description"),
     href: `/workspace/`,
   },
   authentication: {
     Icon: LockOutline,
-    name: "Authentication",
-    description: "Configure authentication modes.",
+    name: t("admin.sidebar.menu.authentication.name"),
+    description: t("admin.sidebar.menu.authentication.description"),
     href: `/authentication/`,
   },
   ai: {
     Icon: AiStarFourOutline,
-    name: "Artificial intelligence",
-    description: "Configure your OpenAI creds.",
+    name: t("admin.sidebar.menu.ai.name"),
+    description: t("admin.sidebar.menu.ai.description"),
     href: `/ai/`,
   },
   image: {
     Icon: ImageOutline,
-    name: "Images in Plane",
-    description: "Allow third-party image libraries.",
+    name: t("admin.sidebar.menu.image.name"),
+    description: t("admin.sidebar.menu.image.description"),
     href: `/image/`,
   },
-};
+});

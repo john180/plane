@@ -6,6 +6,7 @@
 
 export const NAMESPACES = [
   "accessibility",
+  "admin",
   "auth",
   "automation",
   "common",
@@ -15,6 +16,7 @@ export const NAMESPACES = [
   "home",
   "inbox",
   "integration",
+  "management",
   "module",
   "navigation",
   "notification",
@@ -22,9 +24,13 @@ export const NAMESPACES = [
   "power-k",
   "project",
   "project-settings",
+  "reporting",
   "settings",
+  "space",
   "stickies",
+  "web-shell",
   "work-item",
+  "work-item-activity",
   "workspace",
   "workspace-settings",
 ] as const;

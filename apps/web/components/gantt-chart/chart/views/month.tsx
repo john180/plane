@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 // components
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from "@/components/gantt-chart/constants";
 // helpers
@@ -15,12 +16,20 @@ import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
 import type { IMonthView } from "../../views";
 import { getNumberOfDaysBetweenTwoDates } from "../../views/helpers";
 
+const MONTH_YEAR_FORMATTERS = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", { month: "long", year: "numeric", timeZone: "UTC" }),
+  "en-US": new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
+} as const;
+
 export const MonthChartView = observer(function MonthChartView(_props: any) {
+  const { t, currentLocale } = useTranslation();
   // chart hook
   const { currentViewData, renderView } = useTimeLineChartStore();
   const monthView: IMonthView = renderView;
 
   if (!monthView) return <></>;
+
+  const monthYearFormatter = MONTH_YEAR_FORMATTERS[currentLocale === "zh-CN" ? "zh-CN" : "en-US"];
 
   const { months, weeks } = monthView;
 
@@ -54,12 +63,12 @@ export const MonthChartView = observer(function MonthChartView(_props: any) {
                       left: `${SIDEBAR_WIDTH}px`,
                     }}
                   >
-                    {monthBlock?.title}
+                    {monthYearFormatter.format(new Date(Date.UTC(monthBlock.year, monthBlock.month, 1)))}
                     {monthBlock.today && (
                       <span
                         className={cn("ml-2 rounded-sm bg-accent-primary px-1 text-caption-2xs-medium text-on-color")}
                       >
-                        Current
+                        {t("reporting.gantt.current")}
                       </span>
                     )}
                   </div>
@@ -88,7 +97,9 @@ export const MonthChartView = observer(function MonthChartView(_props: any) {
                       {weekBlock.startDate.getDate()}-{weekBlock.endDate.getDate()}
                     </span>
                   </div>
-                  <div className="space-x-1 text-caption-sm-medium">{weekBlock.weekData.shortTitle}</div>
+                  <div className="space-x-1 text-caption-sm-medium">
+                    {t("reporting.gantt.week_short", { week: weekBlock.weekNumber })}
+                  </div>
                 </div>
               ))}
             </div>

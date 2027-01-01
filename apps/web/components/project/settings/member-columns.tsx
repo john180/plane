@@ -19,6 +19,8 @@ import { ROLE, EUserPermissions } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import type { EUserProjectRoles, IUser, IWorkspaceMember, TProjectMembership } from "@plane/types";
 import { getFileURL } from "@plane/utils";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
@@ -97,7 +99,19 @@ export function NameColumn(props: NameProps) {
 export const AccountTypeColumn = observer(function AccountTypeColumn(props: AccountTypeProps) {
   const { rowData, projectId, workspaceSlug } = props;
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
+  const getLocalizedRoleLabel = (role: number): string => {
+    switch (role) {
+      case EUserPermissions.ADMIN:
+        return t("management.roles.admin");
+      case EUserPermissions.MEMBER:
+        return t("management.roles.member");
+      case EUserPermissions.GUEST:
+        return t("management.roles.guest");
+      default:
+        return ROLE[role as EUserPermissions] ?? "";
+    }
+  };
   // store hooks
   const {
     project: { updateMemberRole },
@@ -111,7 +125,7 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
     formState: { errors },
   } = useForm();
   // derived values
-  const roleLabel = ROLE[rowData.original_role ?? EUserPermissions.GUEST];
+  const roleLabel = getLocalizedRoleLabel(rowData.original_role ?? EUserPermissions.GUEST);
   const isCurrentUser = currentUser?.id === rowData.member.id;
   const isRowDataWorkspaceAdmin = [EUserPermissions.ADMIN].includes(
     Number(getWorkspaceMemberDetails(rowData.member.id)?.role) ?? EUserPermissions.GUEST
@@ -150,10 +164,10 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
         <Controller
           name="role"
           control={control}
-          rules={{ required: "Role is required." }}
+          rules={{ required: t("management.roles.required") }}
           render={() => {
             const roleOptions: TRoleOption[] = Object.entries(checkCurrentOptionWorkspaceRole(rowData.member.id)).map(
-              ([key, label]) => ({ key, label })
+              ([key]) => ({ key, label: getLocalizedRoleLabel(Number(key)) })
             );
             return (
               <div className="w-32">
@@ -173,8 +187,12 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
 
                       setToast({
                         type: "error",
-                        title: "You can’t change this role yet.",
-                        message: errorString ?? "An error occurred while updating member role. Please try again.",
+                        title: t("management.roles.cannot_change_title"),
+                        message: resolveLocalizedErrorMessage(
+                          errorString,
+                          t("management.roles.update_error"),
+                          currentLocale
+                        ),
                       });
                     });
                   }}

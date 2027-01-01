@@ -79,11 +79,11 @@ export function CreateWebhookModal(props: ICreateWebhookModal) {
         const csvData = getCurrentHookAsCSV(currentWorkspace, webHook, secretKey ?? undefined);
         csvDownload(csvData, `webhook-secret-key-${Date.now()}`);
       })
-      .catch((error) => {
+      .catch(() => {
         setToast({
           type: "error",
           title: t("workspace_settings.settings.webhooks.toasts.not_created.title"),
-          message: error?.error ?? t("workspace_settings.settings.webhooks.toasts.not_created.message"),
+          message: t("workspace_settings.settings.webhooks.toasts.not_created.message"),
         });
       });
   };

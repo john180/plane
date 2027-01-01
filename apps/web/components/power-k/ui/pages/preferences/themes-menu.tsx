@@ -12,6 +12,7 @@ import { THEME_OPTIONS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 // local imports
 import { PowerKModalCommandItem } from "../../modal/command-item";
+import { getPowerKCommandKeywords } from "../../renderer/command";
 
 type Props = {
   onSelect: (theme: string) => void;
@@ -33,9 +34,17 @@ export const PowerKPreferencesThemesMenu = observer(function PowerKPreferencesTh
 
   return (
     <Command.Group>
-      {THEME_OPTIONS.map((theme) => (
-        <PowerKModalCommandItem key={theme.value} onSelect={() => onSelect(theme.value)} label={t(theme.i18n_label)} />
-      ))}
+      {THEME_OPTIONS.map((theme) => {
+        const label = t(theme.i18n_label);
+        return (
+          <PowerKModalCommandItem
+            key={theme.value}
+            onSelect={() => onSelect(theme.value)}
+            label={label}
+            keywords={getPowerKCommandKeywords(theme.i18n_label, label)}
+          />
+        );
+      })}
     </Command.Group>
   );
 });

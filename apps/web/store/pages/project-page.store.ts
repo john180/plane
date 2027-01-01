@@ -9,6 +9,7 @@ import { makeObservable, observable, runInAction, action, reaction, computed } f
 import { computedFn } from "mobx-utils";
 // types
 import { EUserPermissions } from "@plane/constants";
+import { i18nInstance } from "@plane/i18n";
 import type { TPage, TPageFilters, TPageNavigationTabs } from "@plane/types";
 import { EUserProjectRoles } from "@plane/types";
 // helpers
@@ -240,8 +241,8 @@ export class ProjectPageStore implements IProjectPageStore {
       runInAction(() => {
         this.loader = undefined;
         this.error = {
-          title: "Failed",
-          description: "Failed to fetch the pages, Please try again later.",
+          title: i18nInstance.t("web_shell.pages.store.failed_title"),
+          description: i18nInstance.t("web_shell.pages.store.fetch_list_error"),
         };
       });
       throw error;
@@ -283,8 +284,8 @@ export class ProjectPageStore implements IProjectPageStore {
       runInAction(() => {
         this.loader = undefined;
         this.error = {
-          title: "Failed",
-          description: "Failed to fetch the page, Please try again later.",
+          title: i18nInstance.t("web_shell.pages.store.failed_title"),
+          description: i18nInstance.t("web_shell.pages.store.fetch_detail_error"),
         };
       });
       throw error;
@@ -316,8 +317,8 @@ export class ProjectPageStore implements IProjectPageStore {
       runInAction(() => {
         this.loader = undefined;
         this.error = {
-          title: "Failed",
-          description: "Failed to create a page, Please try again later.",
+          title: i18nInstance.t("web_shell.pages.store.failed_title"),
+          description: i18nInstance.t("web_shell.pages.store.create_error"),
         };
       });
       throw error;
@@ -342,8 +343,8 @@ export class ProjectPageStore implements IProjectPageStore {
       runInAction(() => {
         this.loader = undefined;
         this.error = {
-          title: "Failed",
-          description: "Failed to delete a page, Please try again later.",
+          title: i18nInstance.t("web_shell.pages.store.failed_title"),
+          description: i18nInstance.t("web_shell.pages.store.delete_error"),
         };
       });
       throw error;

@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 import { useForm, Controller } from "react-hook-form";
 // plane imports
 import type { EditorRefApi } from "@plane/editor";
+import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { SitesFileService } from "@plane/services";
 import type { TIssuePublicComment } from "@plane/types";
@@ -40,6 +41,7 @@ export const AddComment = observer(function AddComment(props: Props) {
   const { peekId: issueId, addIssueComment, uploadCommentAsset } = useIssueDetails();
   const { data: currentUser } = useUser();
   const { workspace: workspaceID } = usePublish(anchor);
+  const { t } = useTranslation();
   // form info
   const {
     handleSubmit,
@@ -62,12 +64,13 @@ export const AddComment = observer(function AddComment(props: Props) {
           });
           setUploadAssetIds([]);
         }
+        return;
       })
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Comment could not be posted. Please try again.",
+          title: t("common.errors.default.title"),
+          message: t("space.comments.post_error"),
         })
       );
   };
@@ -96,7 +99,7 @@ export const AddComment = observer(function AddComment(props: Props) {
               }
               onChange={(comment_json, comment_html) => onChange(comment_html)}
               isSubmitting={isSubmitting}
-              placeholder="Add comment..."
+              placeholder={t("space.comments.placeholder")}
               uploadFile={async (blockId, file) => {
                 const { asset_id } = await uploadCommentAsset(file, anchor);
                 setUploadAssetIds((prev) => [...prev, asset_id]);

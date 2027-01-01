@@ -61,13 +61,13 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
 
       setToast({
         type: "success",
-        title: "Success!",
+        title: t("success"),
         message: t("workspace_settings.settings.members.invitations_sent_successfully"),
       });
     } catch (error: unknown) {
       setToast({
         type: "error",
-        title: "Error!",
+        title: t("error"),
         message: getInviteErrorMessage(error, t),
       });
 
@@ -87,7 +87,9 @@ const WorkspaceMembersSettingsPage = observer(function WorkspaceMembersSettingsP
   };
 
   // derived values
-  const pageTitle = currentWorkspace?.name ? `${currentWorkspace.name} - Members` : undefined;
+  const pageTitle = currentWorkspace?.name
+    ? t("management.page_titles.members", { name: currentWorkspace.name })
+    : undefined;
   const appliedRoleFilters = filtersStore.filters?.roles || [];
 
   // if user is not authorized to view this page

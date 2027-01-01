@@ -35,7 +35,7 @@ const CreatedVsResolved = observer(function CreatedVsResolved() {
     isEpic,
   } = useAnalytics();
   const params = useParams();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const workspaceSlug = params.workspaceSlug.toString();
   const { data: createdVsResolvedData, isLoading: isCreatedVsResolvedLoading } = useSWR(
     `created-vs-resolved-${workspaceSlug}-${selectedDuration}-${selectedProjects}-${selectedCycle}-${selectedModule}-${isPeekView}-${isEpic}`,
@@ -60,13 +60,13 @@ const CreatedVsResolved = observer(function CreatedVsResolved() {
       [datum.key]: datum.count,
       name: renderFormattedDate(datum.key) ?? datum.key,
     }));
-  }, [createdVsResolvedData]);
+  }, [createdVsResolvedData, currentLocale]);
 
   const areas = useMemo(
     () => [
       {
         key: "completed_issues",
-        label: "Resolved",
+        label: t("reporting.analytics.resolved"),
         fill: "#19803833",
         fillOpacity: 1,
         stackId: "bar-one",
@@ -77,7 +77,7 @@ const CreatedVsResolved = observer(function CreatedVsResolved() {
       },
       {
         key: "created_issues",
-        label: "Created",
+        label: t("reporting.analytics.created"),
         fill: "#1192E833",
         fillOpacity: 1,
         stackId: "bar-one",
@@ -87,13 +87,13 @@ const CreatedVsResolved = observer(function CreatedVsResolved() {
         strokeOpacity: 1,
       },
     ],
-    []
+    [t]
   );
 
   return (
     <AnalyticsSectionWrapper
       title={t("workspace_analytics.created_vs_resolved")}
-      subtitle={selectedDurationLabel}
+      subtitle={selectedDurationLabel ? t(selectedDurationLabel) : null}
       className="col-span-1"
     >
       {isCreatedVsResolvedLoading ? (
