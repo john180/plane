@@ -62,12 +62,12 @@
       "description": "归档不在您关注范围内的页面。需要时在此处访问它们。"
     },
     "intake_sidebar": {
-      "title": "记录收集箱请求",
+      "title": "记录 Intake 请求",
       "description": "提交新请求以在项目工作流程中进行审查、优先排序和跟踪。",
-      "cta_primary": "创建收集箱请求"
+      "cta_primary": "创建 Intake 请求"
     },
     "intake_main": {
-      "title": "选择一个收集箱工作项以查看其详细信息"
+      "title": "选择一个 Intake 工作项以查看其详细信息"
     }
   },
   "workspace_empty_state": {

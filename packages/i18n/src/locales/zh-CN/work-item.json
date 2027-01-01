@@ -290,7 +290,7 @@
     "description": {
       "generate": {
         "empty_title": "工作项标题信息不足，无法生成描述。请换一个标题后重试。",
-        "rate_limit": "您已达到每位用户每月 50 次请求的上限。"
+        "rate_limit": "请求过于频繁，请稍后重试。"
       }
     },
     "activity": {

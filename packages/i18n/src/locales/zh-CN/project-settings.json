@@ -181,11 +181,11 @@
         "toggle_description": "项目成员将能够创建和编辑页面。"
       },
       "intake": {
-        "title": "收集箱",
-        "short_title": "收集箱",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "让非成员分享错误、反馈和建议；而不会中断您的工作流程。",
-        "toggle_title": "启用收集箱",
-        "toggle_description": "允许项目成员在应用中创建收集箱请求。"
+        "toggle_title": "启用 Intake",
+        "toggle_description": "允许项目成员在应用中创建 Intake 请求。"
       },
       "toggle": "切换项目功能"
     },

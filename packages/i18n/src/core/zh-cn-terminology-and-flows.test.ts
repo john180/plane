@@ -81,12 +81,26 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
       }
     }
 
-    // Intake (收集箱) vs Inbox (收件箱) & Sticky/Stickies (便签) vs Sticky toolbar (固定工具栏)
-    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["intake"]).toBe("收集箱");
+    // Brand marks per .agents/skills/translate/SKILL.md: Intake, Sticky/Stickies, Active Cycles stay Latin;
+    // Inbox stays 收件箱, Sticky toolbar stays 固定工具栏.
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["intake"]).toBe("Intake");
     expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["inbox"]).toBe("收件箱");
-    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["stickies"]).toBe("便签");
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["stickies"]).toBe("Stickies");
     expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["home"]).toBe("首页");
     expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["your_work"]).toBe("我的工作");
+    expect(
+      (zhResources["power-k"]["power_k"] as Record<string, Record<string, string>>)["navigation_actions"]["nav_home"]
+    ).toBe("转到首页");
+    expect(zhResources["common"]["active_cycles"]).toBe("Active Cycles");
+    expect(zhResources["common"]["intake"]).toBe("Intake");
+    expect((zhResources["common"]["common"] as Record<string, string>)["you"]).toBe("您");
+    expect(
+      (
+        ((zhResources["auth"]["auth"] as Record<string, unknown>)["common"] as Record<string, unknown>)[
+          "unique_code"
+        ] as Record<string, string>
+      )["label"]
+    ).toBe("验证码");
     expect(
       ((zhResources["page"]["page_editor"] as Record<string, unknown>)["toolbar"] as Record<string, string>)[
         "sticky_toolbar"
@@ -95,17 +109,39 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     expect((zhResources["settings"]["profile"] as Record<string, string>)["page_label"]).toBe("我的工作");
 
     for (const [key, val] of flattenEntries(zhResources["stickies"])) {
-      expect(val, `stickies:${key} should use 便签 instead of Sticky/Stickies`).not.toMatch(/\bStick(?:y|ies)\b/i);
+      expect(val, `stickies:${key} should keep Sticky/Stickies brand mark instead of 便签/便利贴/贴纸`).not.toMatch(
+        /便签|便利贴|贴纸/
+      );
     }
 
     for (const [key, val] of flattenEntries(zhResources["inbox"])) {
-      expect(val, `inbox:${key} should use 收集箱 instead of untranslated Intake`).not.toMatch(/\bIntake\b/i);
+      expect(val, `inbox:${key} should keep Intake brand mark instead of 收集箱`).not.toContain("收集箱");
       expect(val, `inbox:${key} should use 延后/延后处理 instead of 暂停`).not.toContain("暂停");
     }
 
     for (const [key, val] of flattenEntries(zhResources["notification"])) {
-      expect(val, `notification:${key} should use 延后提醒 instead of 暂停`).not.toContain("暂停");
+      expect(val, `notification:${key} should use 延后处理 instead of 暂停/延后提醒`).not.toMatch(/暂停|延后提醒/);
     }
+    expect(
+      ((zhResources["notification"]["notification"] as Record<string, unknown>)["options"] as Record<string, string>)[
+        "mark_snooze"
+      ]
+    ).toBe("延后处理");
+
+    // Self-hosted AI description rate_limit must not fabricate a 50 requests/month quota
+    const zhRateLimit = (
+      ((zhResources["work-item"]["issue"] as Record<string, unknown>)["description"] as Record<string, unknown>)[
+        "generate"
+      ] as Record<string, string>
+    )["rate_limit"];
+    const enRateLimit = (
+      ((enResources["work-item"]["issue"] as Record<string, unknown>)["description"] as Record<string, unknown>)[
+        "generate"
+      ] as Record<string, string>
+    )["rate_limit"];
+    expect(zhRateLimit).toBe("请求过于频繁，请稍后重试。");
+    expect(enRateLimit).not.toMatch(/\b50\b|per month/i);
+    expect(zhRateLimit).not.toMatch(/50|每月/);
 
     for (const [key, val] of flattenEntries(zhResources["settings"])) {
       expect(val, `settings:${key} should use 您的 instead of 你的`).not.toContain("你的");
@@ -115,9 +151,7 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
   it("avoids half-width punctuation adjacent to Chinese characters", () => {
     for (const ns of NAMESPACES) {
       for (const [key, val] of flattenEntries(zhResources[ns])) {
-        const cleaned = stripIcuBraces(val)
-          .replace(/https?:\/\/\S+/g, "")
-          .replace(/<\/?[a-zA-Z0-9]+>/g, "");
+        const cleaned = stripIcuBraces(val).replace(/https?:\/\/\S+/g, "");
         expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
         expect(cleaned, `${ns}:${key} has half-width exclamation next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff]!/);
         expect(cleaned, `${ns}:${key} has half-width parentheses next to CJK: ${val}`).not.toMatch(

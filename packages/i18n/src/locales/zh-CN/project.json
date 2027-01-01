@@ -147,8 +147,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "项目未启用收集箱。",
-        "description": "收集箱可帮助您管理项目的传入请求，并将其添加为工作流中的工作项。请在项目设置中启用收集箱以管理请求。",
+        "title": "项目未启用 Intake。",
+        "description": "Intake 可帮助您管理项目的传入请求，并将其添加为工作流中的工作项。请在项目设置中启用 Intake 以管理请求。",
         "primary_button": {
           "text": "管理功能"
         }
