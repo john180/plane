@@ -24,12 +24,25 @@ def normalize_stored_ui_language(language: object) -> str | None:
     return None
 
 
+def _is_script_subtag(subtag: str) -> bool:
+    return len(subtag) == 4 and subtag.isalpha()
+
+
+def _is_region_subtag(subtag: str) -> bool:
+    return (len(subtag) == 2 and subtag.isalpha()) or (len(subtag) == 3 and subtag.isdigit())
+
+
+def _is_variant_subtag(subtag: str) -> bool:
+    return (5 <= len(subtag) <= 8) or (len(subtag) == 4 and subtag[0].isdigit())
+
+
 def match_supported_ui_language(tag: object) -> str | None:
     """
-    Map a BCP 47 language tag to a supported UI language ('en' or 'zh-CN').
+    Map a valid BCP 47 language tag to a supported UI language ('en' or 'zh-CN').
 
-    Returns None for malformed tags, Traditional Chinese variants (e.g. zh-TW, zh-HK, zh-Hant),
-    and all unsupported languages.
+    Validates the entire subtag sequence (language, optional script, optional region,
+    variants, extensions, and privateuse) and returns None for malformed tags,
+    Traditional Chinese variants (e.g. zh-TW, zh-HK, zh-Hant), and all unsupported languages.
     """
     if not isinstance(tag, str):
         return None
@@ -40,25 +53,56 @@ def match_supported_ui_language(tag: object) -> str | None:
 
     subtags = normalized.split("-")
     primary = subtags[0].lower()
-
-    if primary == "en":
-        return "en"
-
-    if primary != "zh":
+    if primary not in ("en", "zh"):
         return None
 
     script: str | None = None
     region: str | None = None
     idx = 1
+    total = len(subtags)
 
-    if idx < len(subtags) and len(subtags[idx]) == 4 and subtags[idx].isalpha():
+    if idx < total and _is_script_subtag(subtags[idx]):
         script = subtags[idx].title()
         idx += 1
 
-    if idx < len(subtags) and (
-        (len(subtags[idx]) == 2 and subtags[idx].isalpha()) or (len(subtags[idx]) == 3 and subtags[idx].isdigit())
-    ):
+    if idx < total and _is_region_subtag(subtags[idx]):
         region = subtags[idx].upper()
+        idx += 1
+
+    seen_variants: set[str] = set()
+    while idx < total and _is_variant_subtag(subtags[idx]):
+        variant = subtags[idx].lower()
+        if variant in seen_variants:
+            return None
+        seen_variants.add(variant)
+        idx += 1
+
+    seen_extensions: set[str] = set()
+    while idx < total and len(subtags[idx]) == 1 and subtags[idx].lower() != "x":
+        singleton = subtags[idx].lower()
+        if singleton in seen_extensions:
+            return None
+        seen_extensions.add(singleton)
+        idx += 1
+
+        ext_subtags = 0
+        while idx < total and len(subtags[idx]) >= 2:
+            ext_subtags += 1
+            idx += 1
+        if ext_subtags == 0:
+            return None
+
+    if idx < total and subtags[idx].lower() == "x":
+        idx += 1
+        if idx == total:
+            return None
+        idx = total
+
+    if idx != total:
+        return None
+
+    if primary == "en":
+        return "en"
 
     if script is not None and script != "Hans":
         return None
