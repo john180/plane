@@ -19,33 +19,44 @@ import {
 
 export type TChartTranslator = (key: string, params?: Record<string, string | number>) => string;
 
-const PRIORITY_LABEL_KEYS: Record<string, string> = {
-  urgent: "urgent",
-  high: "high",
-  medium: "medium",
-  low: "low",
-  none: "none",
-};
+const PRIORITY_LABEL_KEYS = new Map<string, string>([
+  ["urgent", "urgent"],
+  ["high", "high"],
+  ["medium", "medium"],
+  ["low", "low"],
+  ["none", "none"],
+]);
 
-const STATE_GROUP_LABEL_KEYS: Record<string, string> = {
-  backlog: "workspace_projects.state.backlog",
-  unstarted: "workspace_projects.state.unstarted",
-  started: "workspace_projects.state.started",
-  completed: "workspace_projects.state.completed",
-  cancelled: "workspace_projects.state.cancelled",
-  canceled: "workspace_projects.state.cancelled",
-  none: "none",
+const STATE_GROUP_LABEL_KEYS = new Map<string, string>([
+  ["backlog", "workspace_projects.state.backlog"],
+  ["unstarted", "workspace_projects.state.unstarted"],
+  ["started", "workspace_projects.state.started"],
+  ["completed", "workspace_projects.state.completed"],
+  ["cancelled", "workspace_projects.state.cancelled"],
+  ["canceled", "workspace_projects.state.cancelled"],
+  ["none", "none"],
+]);
+
+const isNullSentinelKey = (key: unknown): boolean => typeof key === "string" && key.toLowerCase() === "none";
+
+const getLocalizedNullBucketLabel = (property: ChartXAxisProperty, t?: TChartTranslator): string => {
+  if (!t) {
+    return property === ChartXAxisProperty.ASSIGNEES ? "Unassigned" : "None";
+  }
+  return property === ChartXAxisProperty.ASSIGNEES ? t("unassigned") : t("none");
 };
 
 const getLocalizedCategoryLabel = (value: string, property: ChartXAxisProperty, t?: TChartTranslator): string => {
   if (!t || typeof value !== "string") return capitalizeFirstLetter(value);
 
   const normalized = value.toLowerCase();
-  if (property === ChartXAxisProperty.PRIORITY && PRIORITY_LABEL_KEYS[normalized]) {
-    return t(PRIORITY_LABEL_KEYS[normalized]);
+  if (property === ChartXAxisProperty.PRIORITY) {
+    const key = PRIORITY_LABEL_KEYS.get(normalized);
+    if (key) return t(key);
   }
-  if (property === ChartXAxisProperty.STATE_GROUPS && STATE_GROUP_LABEL_KEYS[normalized]) {
-    return t(STATE_GROUP_LABEL_KEYS[normalized]);
+  if (property === ChartXAxisProperty.STATE_GROUPS) {
+    const key = STATE_GROUP_LABEL_KEYS.get(normalized);
+    if (key) return t(key);
   }
 
   return capitalizeFirstLetter(value);
@@ -116,11 +127,13 @@ export const parseChartData = (
       // localize known priority / state group labels (falling back to capitalizeFirstLetter)
       if (TO_CAPITALIZE_PROPERTIES.includes(xAxisProperty)) {
         datum.name = getLocalizedCategoryLabel(datum.name, xAxisProperty, t);
-      }
-
-      // parse timestamp to visual date if xAxisProperty is in WIDGET_X_AXIS_DATE_PROPERTIES
-      if (CHART_X_AXIS_DATE_PROPERTIES.includes(xAxisProperty)) {
+      } else if (CHART_X_AXIS_DATE_PROPERTIES.includes(xAxisProperty)) {
+        // parse timestamp to visual date if xAxisProperty is in WIDGET_X_AXIS_DATE_PROPERTIES
         datum.name = getDateGroupingName(datum.name, xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY, t);
+      } else if (isNullSentinelKey(datum.key)) {
+        // Backend build_chart.py emits key="None"/"none" for NULL SQL buckets (e.g., unassigned work items or missing labels/cycles).
+        // Real entities use UUID or numeric keys, so checking datum.key never overwrites user-defined names.
+        datum.name = getLocalizedNullBucketLabel(xAxisProperty, t);
       }
     }
 
@@ -134,15 +147,19 @@ export const parseChartData = (
       Object.keys(updatedSchema).forEach((key) => {
         updatedSchema[key] = getLocalizedCategoryLabel(updatedSchema[key], groupByProperty, t);
       });
-    }
-
-    if (CHART_X_AXIS_DATE_PROPERTIES.includes(groupByProperty)) {
+    } else if (CHART_X_AXIS_DATE_PROPERTIES.includes(groupByProperty)) {
       Object.keys(updatedSchema).forEach((key) => {
         updatedSchema[key] = getDateGroupingName(
           updatedSchema[key],
           xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY,
           t
         );
+      });
+    } else {
+      Object.keys(updatedSchema).forEach((key) => {
+        if (isNullSentinelKey(key)) {
+          updatedSchema[key] = getLocalizedNullBucketLabel(groupByProperty, t);
+        }
       });
     }
   }

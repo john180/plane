@@ -26,6 +26,10 @@ type TEstimatePointCreateRoot = {
   estimateType: TEstimateSystemKeys;
   estimatePoints: TEstimatePointsObject[];
   setEstimatePoints: Dispatch<SetStateAction<TEstimatePointsObject[] | undefined>>;
+  onAddEstimatePoint?: (point: TEstimatePointsObject) => void;
+  onUpdateEstimatePoint?: (key: number, value: string) => void;
+  onRemoveEstimatePoint?: (key: number) => void;
+  onReorderEstimatePoints?: (points: TEstimatePointsObject[]) => void;
   estimatePointError?: TEstimateTypeError;
   handleEstimatePointError?: (
     key: number,
@@ -46,6 +50,10 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
     estimateType,
     estimatePoints,
     setEstimatePoints,
+    onAddEstimatePoint,
+    onUpdateEstimatePoint,
+    onRemoveEstimatePoint,
+    onReorderEstimatePoints,
     estimatePointError,
     handleEstimatePointError,
   } = props;
@@ -56,28 +64,40 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
     (mode: "add" | "remove" | "update", value: TEstimatePointsObject) => {
       switch (mode) {
         case "add":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return [...prevValue, value];
-          });
+          if (onAddEstimatePoint) {
+            onAddEstimatePoint(value);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return [...prevValue, value];
+            });
+          }
           break;
         case "update":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return prevValue.map((item) => (item.key === value.key ? { ...item, value: value.value } : item));
-          });
+          if (onUpdateEstimatePoint) {
+            onUpdateEstimatePoint(value.key, value.value);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return prevValue.map((item) => (item.key === value.key ? { ...item, value: value.value } : item));
+            });
+          }
           break;
         case "remove":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return prevValue.filter((item) => item.key !== value.key);
-          });
+          if (onRemoveEstimatePoint) {
+            onRemoveEstimatePoint(value.key);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return prevValue.filter((item) => item.key !== value.key);
+            });
+          }
           break;
         default:
           break;
       }
     },
-    [setEstimatePoints]
+    [onAddEstimatePoint, onRemoveEstimatePoint, onUpdateEstimatePoint, setEstimatePoints]
   );
 
   const handleEstimatePointCreate = (mode: "add" | "remove", value: TEstimatePointsObject) => {
@@ -94,6 +114,10 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
   };
 
   const handleDragEstimatePoints = (updatedEstimatedOrder: TEstimatePointsObject[]) => {
+    if (onReorderEstimatePoints) {
+      onReorderEstimatePoints(updatedEstimatedOrder);
+      return;
+    }
     const updatedEstimateKeysOrder = updatedEstimatedOrder.map((item, index) => ({ ...item, key: index + 1 }));
     setEstimatePoints(() => updatedEstimateKeysOrder);
   };

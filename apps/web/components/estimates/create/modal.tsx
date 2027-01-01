@@ -30,6 +30,16 @@ import { useProjectEstimates } from "@/hooks/store/estimates";
 // local imports
 import { EstimatePointCreateRoot } from "../points";
 import { EstimateCreateStageOne } from "./stage-one";
+import {
+  addStageTwoEstimateDraft,
+  createStageTwoEstimateDrafts,
+  removeStageTwoEstimateDraft,
+  reorderStageTwoEstimateDrafts,
+  syncStageTwoEstimateDraftsForLocale,
+  toEstimatePointsSubmissionPayload,
+  updateStageTwoEstimateDraft,
+  type TEstimateDraftPoint,
+} from "./stage-two-defaults.helper";
 
 type TCreateEstimateModal = {
   workspaceSlug: string;
@@ -43,14 +53,41 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   const { workspaceSlug, projectId, isOpen, handleClose } = props;
   // hooks
   const { createEstimate } = useProjectEstimates();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // states
   const [estimateSystem, setEstimateSystem] = useState<TEstimateSystemKeys>(EEstimateSystem.POINTS);
-  const [estimatePoints, setEstimatePoints] = useState<TEstimatePointsObject[] | undefined>(undefined);
+  const [selectedTemplate, setSelectedTemplate] = useState<string | undefined>(undefined);
+  const [estimatePoints, setEstimatePoints] = useState<TEstimateDraftPoint[] | undefined>(undefined);
   const [estimatePointError, setEstimatePointError] = useState<TEstimateTypeError>(undefined);
   const [buttonLoader, setButtonLoader] = useState(false);
 
-  const handleUpdatePoints = (newPoints: TEstimatePointsObject[] | undefined) => setEstimatePoints(newPoints);
+  const handleUpdatePoints = (newPoints: TEstimateDraftPoint[] | undefined) => setEstimatePoints(newPoints);
+
+  const handleSelectTemplate = (templateType: string) => {
+    const templateValues = ESTIMATE_SYSTEMS[estimateSystem]?.templates[templateType]?.values;
+    if (!templateValues) return;
+    setSelectedTemplate(templateType);
+    handleUpdatePoints(
+      createStageTwoEstimateDrafts({
+        estimateSystem,
+        templateType,
+        templateValues,
+        t,
+      })
+    );
+  };
+
+  const localizedEstimatePoints = useMemo(() => {
+    void currentLocale;
+    return estimatePoints
+      ? syncStageTwoEstimateDraftsForLocale({
+          drafts: estimatePoints,
+          estimateSystem,
+          templateType: selectedTemplate,
+          t,
+        })
+      : undefined;
+  }, [currentLocale, estimatePoints, estimateSystem, selectedTemplate, t]);
 
   const handleEstimatePointError = (
     key: number,
@@ -73,6 +110,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   useEffect(() => {
     if (isOpen) {
       setEstimateSystem(EEstimateSystem.POINTS);
+      setSelectedTemplate(undefined);
       setEstimatePoints(undefined);
       setEstimatePointError([]);
     }
@@ -99,7 +137,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   const handleCreateEstimate = async () => {
     if (!validateEstimatePointError()) {
       try {
-        if (!workspaceSlug || !projectId || !estimatePoints) return;
+        if (!workspaceSlug || !projectId || !localizedEstimatePoints) return;
         setButtonLoader(true);
         const payload: IEstimateFormData = {
           estimate: {
@@ -107,7 +145,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
             type: estimateSystem,
             last_used: true,
           },
-          estimate_points: estimatePoints,
+          estimate_points: toEstimatePointsSubmissionPayload(localizedEstimatePoints),
         };
         await createEstimate(workspaceSlug, projectId, payload);
         setButtonLoader(false);
@@ -176,6 +214,7 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
                   icon={<ChevronLeftOutline />}
                   onClick={() => {
                     setEstimateSystem(EEstimateSystem.POINTS);
+                    setSelectedTemplate(undefined);
                     handleUpdatePoints(undefined);
                   }}
                 />
@@ -196,19 +235,29 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
               <EstimateCreateStageOne
                 estimateSystem={estimateSystem}
                 handleEstimateSystem={setEstimateSystem}
-                handleEstimatePoints={(templateType: string) =>
-                  handleUpdatePoints(ESTIMATE_SYSTEMS[estimateSystem].templates[templateType].values)
-                }
+                handleEstimatePoints={handleSelectTemplate}
               />
             )}
-            {estimatePoints && (
+            {localizedEstimatePoints && (
               <EstimatePointCreateRoot
                 workspaceSlug={workspaceSlug}
                 projectId={projectId}
                 estimateId={undefined}
                 estimateType={estimateSystem}
-                estimatePoints={estimatePoints}
+                estimatePoints={localizedEstimatePoints}
                 setEstimatePoints={setEstimatePoints}
+                onAddEstimatePoint={(point: TEstimatePointsObject) =>
+                  setEstimatePoints((prev) => addStageTwoEstimateDraft(prev ?? [], point))
+                }
+                onUpdateEstimatePoint={(key: number, value: string) =>
+                  setEstimatePoints((prev) => updateStageTwoEstimateDraft(prev ?? [], key, value))
+                }
+                onRemoveEstimatePoint={(key: number) =>
+                  setEstimatePoints((prev) => removeStageTwoEstimateDraft(prev ?? [], key))
+                }
+                onReorderEstimatePoints={(points: TEstimatePointsObject[]) =>
+                  setEstimatePoints(reorderStageTwoEstimateDrafts(points as TEstimateDraftPoint[]))
+                }
                 estimatePointError={estimatePointError}
                 handleEstimatePointError={handleEstimatePointError}
               />
