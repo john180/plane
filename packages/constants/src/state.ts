@@ -91,22 +91,22 @@ export const STATE_DISTRIBUTION = {
 export const PROGRESS_STATE_GROUPS_DETAILS = [
   {
     key: "completed_issues",
-    title: "Completed",
+    i18nKey: "workspace_projects.state.completed",
     color: "#16A34A",
   },
   {
     key: "started_issues",
-    title: "Started",
+    i18nKey: "workspace_projects.state.started",
     color: "#F59E0B",
   },
   {
     key: "unstarted_issues",
-    title: "Unstarted",
+    i18nKey: "workspace_projects.state.unstarted",
     color: "#3A3A3A",
   },
   {
     key: "backlog_issues",
-    title: "Backlog",
+    i18nKey: "workspace_projects.state.backlog",
     color: "#A3A3A3",
   },
 ];

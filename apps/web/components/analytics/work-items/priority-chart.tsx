@@ -96,7 +96,7 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
       parsedBars = [
         {
           key: "count",
-          label: "Count",
+          label: t("reporting.analytics.count"),
           stackId: "bar-one",
           fill: (payload) => generateBarColor(payload.key, { x_axis, y_axis, group_by }, baseColors, workspaceStates),
           textClassName: "",
@@ -138,19 +138,20 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
       parsedBars = [];
     }
     return parsedBars;
-  }, [chart_model, group_by, parsedData, resolvedTheme, workspaceStates, x_axis, y_axis]);
+  }, [chart_model, group_by, parsedData, resolvedTheme, t, workspaceStates, x_axis, y_axis]);
 
-  const yAxisLabel = useMemo(
-    () => ANALYTICS_Y_AXIS_VALUES.find((item) => item.value === props.y_axis)?.label ?? props.y_axis,
-    [props.y_axis]
-  );
-  const xAxisLabel = useMemo(
-    () => ANALYTICS_X_AXIS_VALUES.find((item) => item.value === props.x_axis)?.label ?? props.x_axis,
-    [props.x_axis]
-  );
+  const yAxisLabel = useMemo(() => {
+    const item = ANALYTICS_Y_AXIS_VALUES.find((entry) => entry.value === props.y_axis);
+    return item ? t(item.i18nKey) : props.y_axis;
+  }, [props.y_axis, t]);
+  const xAxisLabel = useMemo(() => {
+    const item = ANALYTICS_X_AXIS_VALUES.find((entry) => entry.value === props.x_axis);
+    return item ? t(item.i18nKey) : props.x_axis;
+  }, [props.x_axis, t]);
 
-  const defaultColumns: ColumnDef<TChartDatum>[] = useMemo(
-    () => [
+  const defaultColumns: ColumnDef<TChartDatum>[] = useMemo(() => {
+    const countLabel = t("reporting.analytics.count");
+    return [
       {
         accessorKey: "name",
         header: () => xAxisLabel,
@@ -164,19 +165,18 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
       },
       {
         accessorKey: "count",
-        header: () => <div className="text-right">Count</div>,
+        header: () => <div className="text-right">{countLabel}</div>,
         cell: ({ row }) => <div className="text-right">{row.original.count}</div>,
         meta: {
           export: {
-            key: "Count",
+            key: countLabel,
             value: (row) => row.original.count,
-            label: "Count",
+            label: countLabel,
           },
         },
       },
-    ],
-    [xAxisLabel]
-  );
+    ];
+  }, [t, xAxisLabel]);
 
   const columns: ColumnDef<TChartDatum>[] = useMemo(
     () =>

@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 // plane utils
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // hooks
 import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
@@ -13,9 +14,31 @@ import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
 import { HEADER_HEIGHT, SIDEBAR_WIDTH } from "../../constants";
 import type { IWeekBlock } from "../../views";
 
+const WEEKDAY_NARROW_KEYS: Record<string, string> = {
+  sun: "reporting.gantt.weekdays_narrow.sun",
+  mon: "reporting.gantt.weekdays_narrow.mon",
+  tue: "reporting.gantt.weekdays_narrow.tue",
+  wed: "reporting.gantt.weekdays_narrow.wed",
+  thurs: "reporting.gantt.weekdays_narrow.thurs",
+  fri: "reporting.gantt.weekdays_narrow.fri",
+  sat: "reporting.gantt.weekdays_narrow.sat",
+};
+
 export const WeekChartView = observer(function WeekChartView(_props: any) {
+  const { t, currentLocale } = useTranslation();
   const { currentViewData, renderView } = useTimeLineChartStore();
   const weekBlocks: IWeekBlock[] = renderView;
+  const intlLocale = currentLocale === "zh-CN" ? "zh-CN" : "en-US";
+  const shortMonthYearFormatter = new Intl.DateTimeFormat(intlLocale, { month: "short", year: "numeric" });
+
+  const formatWeekRangeTitle = (block: IWeekBlock) => {
+    const startLabel = shortMonthYearFormatter.format(new Date(block.startYear, block.startMonth, 1));
+    if (block.startMonth === block.endMonth && block.startYear === block.endYear) {
+      return startLabel;
+    }
+    const endLabel = shortMonthYearFormatter.format(new Date(block.endYear, block.endMonth, 1));
+    return `${startLabel} - ${endLabel}`;
+  };
 
   return (
     <div className={`absolute top-0 left-0 flex h-max min-h-full w-max`}>
@@ -40,10 +63,10 @@ export const WeekChartView = observer(function WeekChartView(_props: any) {
                     left: `${SIDEBAR_WIDTH}px`,
                   }}
                 >
-                  {block?.title}
+                  {formatWeekRangeTitle(block)}
                 </div>
                 <div className="sticky px-3 py-2 text-caption-sm-regular whitespace-nowrap text-placeholder capitalize">
-                  {block?.weekData?.title}
+                  {t("reporting.gantt.week_number", { week: block.weekNumber })}
                 </div>
               </div>
               {/** Days Sub title */}
@@ -60,7 +83,9 @@ export const WeekChartView = observer(function WeekChartView(_props: any) {
                     style={{ width: `${currentViewData?.data.dayWidth}px` }}
                   >
                     <div className="space-x-1 text-caption-sm-medium text-placeholder">
-                      {weekDay.dayData.abbreviation}
+                      {WEEKDAY_NARROW_KEYS[weekDay.dayData.shortTitle]
+                        ? t(WEEKDAY_NARROW_KEYS[weekDay.dayData.shortTitle])
+                        : weekDay.dayData.abbreviation}
                     </div>
                     <div className="space-x-1 text-caption-sm-medium">
                       <span

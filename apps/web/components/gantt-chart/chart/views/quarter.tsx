@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 // plane utils
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // hooks
 import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
@@ -14,11 +15,21 @@ import { HEADER_HEIGHT, SIDEBAR_WIDTH } from "../../constants";
 import type { IMonthBlock, IQuarterMonthBlock } from "../../views";
 import { groupMonthsToQuarters } from "../../views";
 
+const QUARTER_RANGE_KEYS = [
+  "reporting.gantt.quarter_range.q1",
+  "reporting.gantt.quarter_range.q2",
+  "reporting.gantt.quarter_range.q3",
+  "reporting.gantt.quarter_range.q4",
+] as const;
+
 export const QuarterChartView = observer(function QuarterChartView(_props: any) {
+  const { t, currentLocale } = useTranslation();
   const { currentViewData, renderView } = useTimeLineChartStore();
   const monthBlocks: IMonthBlock[] = renderView;
 
   const quarterBlocks: IQuarterMonthBlock[] = groupMonthsToQuarters(monthBlocks);
+  const intlLocale = currentLocale === "zh-CN" ? "zh-CN" : "en-US";
+  const shortMonthFormatter = new Intl.DateTimeFormat(intlLocale, { month: "short" });
 
   return (
     <div className={`absolute top-0 left-0 flex h-max min-h-full w-max`}>
@@ -40,17 +51,19 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
                     left: `${SIDEBAR_WIDTH}px`,
                   }}
                 >
-                  {quarterBlock?.title}
+                  {t(QUARTER_RANGE_KEYS[quarterBlock.quarterNumber] ?? "reporting.gantt.quarter_range.q1", {
+                    year: quarterBlock.year,
+                  })}
                   {quarterBlock.today && (
                     <span
                       className={cn("ml-2 rounded-sm bg-accent-primary px-1 text-caption-2xs-medium text-on-color")}
                     >
-                      Current
+                      {t("reporting.gantt.current")}
                     </span>
                   )}
                 </div>
                 <div className="sticky px-3 py-2 text-caption-sm-regular whitespace-nowrap text-placeholder capitalize">
-                  {quarterBlock.shortTitle}
+                  {t("reporting.gantt.quarter_short", { quarter: quarterBlock.quarterNumber + 1 })}
                 </div>
               </div>
               {/** Months Sub title */}
@@ -72,7 +85,7 @@ export const QuarterChartView = observer(function QuarterChartView(_props: any) 
                           "rounded-lg bg-accent-primary px-2 text-on-color": monthBlock.today,
                         })}
                       >
-                        {monthBlock.monthData.shortTitle}
+                        {shortMonthFormatter.format(new Date(monthBlock.year, monthBlock.month, 1))}
                       </span>
                     </div>
                   </div>

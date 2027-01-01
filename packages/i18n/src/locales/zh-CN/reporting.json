@@ -1,0 +1,132 @@
+{
+  "reporting": {
+    "page_titles": {
+      "active_cycles": "{workspace} - Active Cycles",
+      "workspace_draft": "工作区草稿",
+      "archived_cycles": "{project} - 已归档周期",
+      "archived_work_items": "{project} - 已归档工作项",
+      "archived_modules": "{project} - 已归档模块",
+      "modules": "{project} - 模块",
+      "views": "{project} - 视图",
+      "all_views": "{workspace} - 所有视图"
+    },
+    "analytics": {
+      "add_property": "添加属性",
+      "group_by": "分组依据",
+      "duration": "时间范围",
+      "projects_more_than_three": "3 个以上项目",
+      "no_value": "无",
+      "add_metric": "添加指标",
+      "resolved": "已解决",
+      "created": "已创建",
+      "count": "数量",
+      "analytics_for": "{title} 分析",
+      "analytics_for_in_scope": "{scope} 中的 {title} 分析",
+      "x_axis": {
+        "state_name": "状态名称",
+        "state_group": "状态分组",
+        "priority": "优先级",
+        "label": "标签",
+        "assignee": "负责人",
+        "estimate_point": "估算点数",
+        "cycle": "周期",
+        "module": "模块",
+        "completed_date": "完成日期",
+        "due_date": "截止日期",
+        "start_date": "开始日期",
+        "created_date": "创建日期"
+      },
+      "y_axis": {
+        "work_item": "工作项",
+        "estimate": "估算",
+        "epic": "史诗"
+      },
+      "duration_options": {
+        "yesterday": "昨天",
+        "last_7_days": "最近 7 天",
+        "last_30_days": "最近 30 天",
+        "last_3_months": "最近 3 个月"
+      }
+    },
+    "cycles": {
+      "user": "用户",
+      "no_labels": "无标签",
+      "pending_points": "待完成点数 - {count}",
+      "pending_work_items": "待完成工作项 - {count}",
+      "closed_work_items_progress": "已关闭 {closed}/{total} 个工作项",
+      "work_items_count": "{count} 个工作项",
+      "cancelled_excluded": "已从本报告中排除 {count} 个已取消的工作项。",
+      "burndown": "燃尽图",
+      "burnup": "燃起图",
+      "members_count": "{count} 位成员"
+    },
+    "gantt": {
+      "current": "当前",
+      "week_number": "第 {week} 周",
+      "week_short": "第{week}周",
+      "quarter_short": "Q{quarter}",
+      "quarter_range": {
+        "q1": "{year}年1月 - 3月",
+        "q2": "{year}年4月 - 6月",
+        "q3": "{year}年7月 - 9月",
+        "q4": "{year}年10月 - 12月"
+      },
+      "weekdays_narrow": {
+        "sun": "日",
+        "mon": "一",
+        "tue": "二",
+        "wed": "三",
+        "thurs": "四",
+        "fri": "五",
+        "sat": "六"
+      },
+      "update_dates_error": "更新排期日期时出错",
+      "drag_drop_manual_only": "仅在按手动排序时支持拖放"
+    },
+    "filters": {
+      "apply": "应用",
+      "after": "晚于",
+      "before": "早于",
+      "range": "区间",
+      "after_colon": "晚于：",
+      "before_colon": "早于：",
+      "after_date": "晚于 {date}",
+      "before_date": "早于 {date}",
+      "date_option_with_title": "{title}（{condition}）",
+      "all_applied": "已应用所有筛选条件",
+      "config_error_title": "筛选配置错误",
+      "config_error_message": "此筛选条件配置不正确，无法应用",
+      "type_not_supported": "不支持的筛选类型",
+      "options_selected": "已选择 {count} 项",
+      "more_selected": "+{count} 项",
+      "date_presets": {
+        "1_week_from_now": "1 周后",
+        "2_weeks_from_now": "2 周后",
+        "1_month_from_now": "1 个月后",
+        "2_months_from_now": "2 个月后",
+        "1_week_ago": "1 周前",
+        "2_weeks_ago": "2 周前",
+        "1_month_ago": "1 个月前",
+        "today": "今天",
+        "yesterday": "昨天",
+        "last_7_days": "最近 7 天",
+        "last_30_days": "最近 30 天"
+      }
+    },
+    "views": {
+      "not_found_title": "找不到该视图",
+      "not_found_message": "您尝试更新的视图不存在。",
+      "updated_success": "视图已成功更新。",
+      "updated_error": "无法更新视图，请重试。",
+      "created_success": "视图创建成功。",
+      "created_error": "创建视图失败，请重试。",
+      "workspace_created_error": "无法创建视图，请重试。",
+      "workspace_updated_success": "视图更新成功。",
+      "workspace_updated_error": "无法更新视图，请重试。",
+      "deleted_success": "视图删除成功。",
+      "deleted_error": "无法删除视图，请重试。",
+      "workspace_deleted_error": "删除视图失败，请重试。",
+      "link_copied_message": "视图链接已复制到剪贴板。"
+    }
+  }
+}
