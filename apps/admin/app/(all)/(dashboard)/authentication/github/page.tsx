@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
@@ -20,6 +20,8 @@ import { AuthenticationMethodCard } from "@/components/authentication/authentica
 import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
 import { setPromiseToast } from "@plane/blocks/toast";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -125,6 +127,6 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.github_auth_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.github_auth_title") }];
 
 export default InstanceGithubAuthenticationPage;

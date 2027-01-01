@@ -15,25 +15,24 @@ import { useInstance } from "@/hooks/store/use-instance";
 
 const authContentMap = {
   [EAuthModes.SIGN_IN]: {
-    pageTitle: "auth.sign_in.page_title",
+    pageTitle: "app_metadata.web.routes.sign_in",
     text: "auth.common.new_to_plane",
-    linkText: "auth.sign_up.page_title",
+    linkText: "app_metadata.web.routes.sign_up",
     linkHref: "/sign-up",
   },
   [EAuthModes.SIGN_UP]: {
-    pageTitle: "auth.sign_up.page_title",
+    pageTitle: "app_metadata.web.routes.sign_up",
     text: "auth.common.already_have_an_account",
-    linkText: "auth.sign_in.page_title",
+    linkText: "app_metadata.web.routes.sign_in",
     linkHref: "/sign-in",
   },
 };
 
 type AuthHeaderProps = {
   type: EAuthModes;
-  pageTitle?: string;
 };
 
-export const AuthHeader = observer(function AuthHeader({ type, pageTitle }: AuthHeaderProps) {
+export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps) {
   const { t } = useTranslation();
   // store
   const { config } = useInstance();
@@ -42,7 +41,7 @@ export const AuthHeader = observer(function AuthHeader({ type, pageTitle }: Auth
 
   return (
     <AuthHeaderBase
-      pageTitle={pageTitle ?? t(authContentMap[type].pageTitle)}
+      pageTitle={t(authContentMap[type].pageTitle)}
       additionalAction={
         enableSignUpConfig && (
           <div className="flex flex-col items-end text-center text-body-xs-medium text-tertiary sm:flex-row sm:items-center sm:gap-2">

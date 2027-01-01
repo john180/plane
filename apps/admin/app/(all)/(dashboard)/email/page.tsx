@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -13,6 +13,8 @@ import { Switch } from "@makeplane/propel/components/switch";
 import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
 import { setToast } from "@plane/blocks/toast";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -109,6 +111,6 @@ const InstanceEmailPage = observer(function InstanceEmailPage(_props: Route.Comp
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.email_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.email_title") }];
 
 export default InstanceEmailPage;
