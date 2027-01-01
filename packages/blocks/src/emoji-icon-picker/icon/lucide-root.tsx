@@ -7,7 +7,7 @@
 import React from "react";
 import { useTranslation } from "@plane/i18n";
 import { LUCIDE_ICONS_LIST } from "../lucide-icons";
-import { getLucideIconLabelKey, matchesIconQuery } from "./icon-i18n";
+import { getLucideIconAliasKey, getLucideIconLabelKey, matchesIconQuery } from "./icon-i18n";
 
 type LucideIconsListProps = {
   onChange: (value: { name: string; color: string }) => void;
@@ -22,7 +22,9 @@ export function LucideIconsList(props: LucideIconsListProps) {
   const filteredIcons = LUCIDE_ICONS_LIST.reduce<Array<{ icon: (typeof LUCIDE_ICONS_LIST)[number]; label: string }>>(
     (acc, icon) => {
       const label = t(getLucideIconLabelKey(icon.name));
-      if (matchesIconQuery(icon.name, label, query)) {
+      const aliasKey = getLucideIconAliasKey(icon.name);
+      const searchAliases = aliasKey ? t(aliasKey) : undefined;
+      if (matchesIconQuery(icon.name, label, query, searchAliases)) {
         acc.push({ icon, label });
       }
       return acc;

@@ -7,7 +7,7 @@
 import useFontFaceObserver from "use-font-face-observer";
 import { useTranslation } from "@plane/i18n";
 import { MATERIAL_ICONS_LIST } from "../material-icons";
-import { getMaterialIconLabelKey, matchesIconQuery } from "./icon-i18n";
+import { getMaterialIconAliasKey, getMaterialIconLabelKey, matchesIconQuery } from "./icon-i18n";
 
 type MaterialIconListProps = {
   onChange: (value: { name: string; color: string }) => void;
@@ -23,7 +23,9 @@ export function MaterialIconList(props: MaterialIconListProps) {
     Array<{ icon: (typeof MATERIAL_ICONS_LIST)[number]; label: string }>
   >((acc, icon) => {
     const label = t(getMaterialIconLabelKey(icon.name));
-    if (matchesIconQuery(icon.name, label, query)) {
+    const aliasKey = getMaterialIconAliasKey(icon.name);
+    const searchAliases = aliasKey ? t(aliasKey) : undefined;
+    if (matchesIconQuery(icon.name, label, query, searchAliases)) {
       acc.push({ icon, label });
     }
     return acc;

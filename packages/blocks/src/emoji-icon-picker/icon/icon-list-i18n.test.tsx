@@ -78,6 +78,9 @@ describe("emoji-icon-picker icon lists bilingual localization (Batch X)", () => 
       expect(matchesIconQuery("view_kanban", "看板视图", "view_kanban")).toBe(true);
       expect(matchesIconQuery("view_kanban", "看板视图", "view kanban")).toBe(true);
       expect(matchesIconQuery("view_kanban", "看板视图", "不存在")).toBe(false);
+      expect(matchesIconQuery("Home", "首页", "主页", "主页")).toBe(true);
+      expect(matchesIconQuery("Eye", "查看", "可见", "可见, 眼睛")).toBe(true);
+      expect(matchesIconQuery("Eye", "查看", "见眼", "可见, 眼睛")).toBe(false);
     });
   });
 
@@ -92,7 +95,7 @@ describe("emoji-icon-picker icon lists bilingual localization (Batch X)", () => 
 
       const buttons = screen.getAllByRole("button");
       expect(buttons).toHaveLength(157);
-      expect(buttons[0].getAttribute("aria-label")).toBe("活动折线");
+      expect(buttons[0].getAttribute("aria-label")).toBe("活动");
       expect(buttons[buttons.length - 1].getAttribute("aria-label")).toBe("团队成员");
 
       const svgs = container.querySelectorAll("svg");
@@ -153,6 +156,67 @@ describe("emoji-icon-picker icon lists bilingual localization (Batch X)", () => 
         </TranslationProvider>
       );
       expect(screen.getByRole("button", { name: "打开的书" })).toBeTruthy();
+    });
+
+    it("unifies 首页 with 主页 search alias and uses clean single accessible names without stacked synonyms", async () => {
+      await setLanguage("zh-CN");
+      const onChange = vi.fn();
+
+      const { rerender } = render(
+        <TranslationProvider>
+          <LucideIconsList query="首页" activeColor="#112233" onChange={onChange} />
+        </TranslationProvider>
+      );
+
+      const homeButton = screen.getByRole("button", { name: "首页" });
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+      const user = userEvent.setup();
+      await user.click(homeButton);
+      expect(onChange).toHaveBeenCalledWith({ name: "Home", color: "#112233" });
+
+      // Alias 主页 still finds Home, while accessible name stays 首页
+      rerender(
+        <TranslationProvider>
+          <LucideIconsList query="主页" activeColor="#112233" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.getByRole("button", { name: "首页" })).toBeTruthy();
+
+      // Clean single accessible names with synonym search support
+      const assertSynonymSearch = async (query: string, expectedLabel: string, expectedName: string) => {
+        rerender(
+          <TranslationProvider>
+            <LucideIconsList query={query} activeColor="#112233" onChange={onChange} />
+          </TranslationProvider>
+        );
+        const button = screen.getByRole("button", { name: expectedLabel });
+        await user.click(button);
+        expect(onChange).toHaveBeenLastCalledWith({ name: expectedName, color: "#112233" });
+      };
+
+      await assertSynonymSearch("可见", "查看", "Eye");
+      await assertSynonymSearch("不可见", "隐藏", "EyeOff");
+      await assertSynonymSearch("钥匙", "密钥", "Key");
+      await assertSynonymSearch("支持", "救生圈", "LifeBuoy");
+      await assertSynonymSearch("爱心", "收藏", "Heart");
+
+      // Switching to en disables Chinese aliases and enables English aliases
+      await act(async () => {
+        await setLanguage("en");
+      });
+      rerender(
+        <TranslationProvider>
+          <LucideIconsList query="主页" activeColor="#112233" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.queryAllByRole("button")).toHaveLength(0);
+
+      rerender(
+        <TranslationProvider>
+          <LucideIconsList query="homepage" activeColor="#112233" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.getByRole("button", { name: "Home" })).toBeTruthy();
     });
   });
 
@@ -256,6 +320,67 @@ describe("emoji-icon-picker icon lists bilingual localization (Batch X)", () => 
       const historyButton = screen.getByRole("button", { name: "Search history" });
       await user.click(historyButton);
       expect(onChange).toHaveBeenLastCalledWith({ name: "youtube_searched_for", color: "#22aa66" });
+    });
+
+    it("unifies 首页 with 主页 search alias and uses clean single accessible names without stacked synonyms", async () => {
+      await setLanguage("zh-CN");
+      mockUseFontFaceObserver.mockReturnValue(true);
+      const onChange = vi.fn();
+
+      const { rerender } = render(
+        <TranslationProvider>
+          <MaterialIconList query="首页" activeColor="#334455" onChange={onChange} />
+        </TranslationProvider>
+      );
+
+      const homeButton = screen.getByRole("button", { name: "首页" });
+      expect(screen.getAllByRole("button")).toHaveLength(1);
+      const user = userEvent.setup();
+      await user.click(homeButton);
+      expect(onChange).toHaveBeenCalledWith({ name: "home", color: "#334455" });
+
+      // Alias 主页 still finds home, while accessible name stays 首页
+      rerender(
+        <TranslationProvider>
+          <MaterialIconList query="主页" activeColor="#334455" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.getByRole("button", { name: "首页" })).toBeTruthy();
+
+      // Clean single accessible names with synonym search support
+      const assertSynonymSearch = async (query: string, expectedLabel: string, expectedName: string) => {
+        rerender(
+          <TranslationProvider>
+            <MaterialIconList query={query} activeColor="#334455" onChange={onChange} />
+          </TranslationProvider>
+        );
+        const button = screen.getByRole("button", { name: expectedLabel });
+        await user.click(button);
+        expect(onChange).toHaveBeenLastCalledWith({ name: expectedName, color: "#334455" });
+      };
+
+      await assertSynonymSearch("钥匙", "密钥", "key");
+      await assertSynonymSearch("地球", "公开", "public");
+      await assertSynonymSearch("导出", "输出", "output");
+      await assertSynonymSearch("爱心", "收藏", "favorite");
+
+      // Switching to en disables Chinese aliases and enables English aliases
+      await act(async () => {
+        await setLanguage("en");
+      });
+      rerender(
+        <TranslationProvider>
+          <MaterialIconList query="主页" activeColor="#334455" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.queryAllByRole("button")).toHaveLength(0);
+
+      rerender(
+        <TranslationProvider>
+          <MaterialIconList query="homepage" activeColor="#334455" onChange={onChange} />
+        </TranslationProvider>
+      );
+      expect(screen.getByRole("button", { name: "Home" })).toBeTruthy();
     });
   });
 });
