@@ -104,4 +104,12 @@ describe("stickies-links-errors bilingual regression (Batch N)", () => {
       "Work items could not be added. Please try again."
     );
   });
+
+  it("resolves close dismissLabel for Space AuthBanner across en and zh-CN", async () => {
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("close")).toBe("关闭");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("close")).toBe("Close");
+  });
 });

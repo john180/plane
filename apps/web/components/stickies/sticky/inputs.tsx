@@ -39,7 +39,6 @@ export function StickyInput(props: TProps) {
   // refs
   const editorRef = useRef<EditorRefApi>(null);
   const tRef = useRef(t);
-  tRef.current = t;
   const previousLocaleRef = useRef(currentLocale);
   // navigation
   const pathname = usePathname();
@@ -72,8 +71,9 @@ export function StickyInput(props: TProps) {
     });
   }, [stickyData, stickyId, reset]);
 
-  // refresh empty placeholder decorations when switching language while open without losing content or focus
+  // keep latest translator in ref and refresh empty placeholder decorations when switching language while open
   useEffect(() => {
+    tRef.current = t;
     if (previousLocaleRef.current === currentLocale) return;
     previousLocaleRef.current = currentLocale;
     const editor = editorRef.current;
@@ -82,7 +82,7 @@ export function StickyInput(props: TProps) {
     if (isCommentEmpty(currentHtml)) {
       editor.setEditorValue(currentHtml, false);
     }
-  }, [currentLocale]);
+  }, [currentLocale, t]);
 
   return (
     <div className="flex-1">
