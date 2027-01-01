@@ -21,7 +21,7 @@ export { resetLanguagePreference, setLanguage } from "./core/set-language";
 export { getMatchingSupportedLanguage, getPreferredLanguage, isSupportedLanguage } from "./core/language-detector";
 export { getSpaceMeta } from "./core/space-meta";
 export type { TSpaceMeta } from "./core/space-meta";
-export { i18nInstance, initPromise } from "./core";
+export { i18nInstance, initPromise, loadLanguageNamespace } from "./core";
 export { onLanguageChanged, translate } from "./core/translate";
 
 // Constants

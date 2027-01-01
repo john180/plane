@@ -8,8 +8,9 @@ import { useEffect } from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 import { EstimateOutline } from "@makeplane/propel/icons";
-import { EEstimateSystem } from "@plane/types";
-import { cn, convertMinutesToHoursMinutesString } from "@plane/utils";
+import { cn } from "@plane/utils";
+// helpers
+import { formatEstimateDisplayValue } from "@/helpers/display-format-i18n.helper";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -36,16 +37,14 @@ export const ReadonlyEstimate = observer(function ReadonlyEstimate(props: TReado
   const estimatePoint = value ? estimatePointById(value) : null;
 
   const displayValue = estimatePoint
-    ? currentActiveEstimate?.type === EEstimateSystem.TIME
-      ? convertMinutesToHoursMinutesString(Number(estimatePoint.value))
-      : estimatePoint.value
+    ? formatEstimateDisplayValue(currentActiveEstimate?.type, estimatePoint.value, t)
     : null;
 
   useEffect(() => {
     if (projectId) {
       getProjectEstimates(workspaceSlug, projectId);
     }
-  }, [projectId, workspaceSlug]);
+  }, [projectId, workspaceSlug, getProjectEstimates]);
 
   return (
     <div className={cn("flex items-center gap-1 text-body-xs-regular", className)}>

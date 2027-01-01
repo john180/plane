@@ -277,7 +277,7 @@ const getStateGroupColumns = (): IGroupByColumn[] => {
   // map state groups to group by columns
   return Object.values(stateGroups).map((stateGroup) => ({
     id: stateGroup.key,
-    name: getLocalizedStateGroupLabel(i18nInstance.t.bind(i18nInstance), stateGroup.key, stateGroup.label),
+    name: getLocalizedStateGroupLabel(i18nInstance.t.bind(i18nInstance), stateGroup.key),
     icon: (
       <div className="size-4 rounded-full">
         <StateGroupIcon stateGroup={stateGroup.key} size={EIconSize.LG} />
@@ -292,7 +292,7 @@ const getPriorityColumns = (): IGroupByColumn[] => {
   // map priorities to group by columns
   return priorities.map((priority) => ({
     id: priority.key,
-    name: getLocalizedPriorityLabel(i18nInstance.t.bind(i18nInstance), priority.key, priority.title),
+    name: getLocalizedPriorityLabel(i18nInstance.t.bind(i18nInstance), priority.key),
     icon: <PriorityIcon priority={priority?.key} />,
     payload: { priority: priority.key },
   }));

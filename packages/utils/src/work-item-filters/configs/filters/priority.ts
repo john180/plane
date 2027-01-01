@@ -32,11 +32,11 @@ export const getPriorityMultiSelectConfig = (
   params: TCreatePriorityFilterParams,
   singleValueOperator: TSupportedOperators
 ) =>
-  getMultiSelectConfig<{ key: TIssuePriorities; title: string }, TIssuePriorities, TIssuePriorities>(
+  getMultiSelectConfig<{ key: TIssuePriorities; i18n_title: string }, TIssuePriorities, TIssuePriorities>(
     {
       items: ISSUE_PRIORITIES,
       getId: (priority) => priority.key,
-      getLabel: (priority) => params.getOptionLabel?.(priority.key) ?? priority.title,
+      getLabel: (priority) => params.getOptionLabel?.(priority.key) ?? priority.key,
       getValue: (priority) => priority.key,
       getIconData: (priority) => priority.key,
     },

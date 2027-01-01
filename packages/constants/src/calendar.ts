@@ -9,100 +9,100 @@ import { EStartOfTheWeek } from "@plane/types";
 
 export const MONTHS_LIST: {
   [monthNumber: number]: {
-    shortTitle: string;
-    title: string;
+    i18n_short_title: string;
+    i18n_title: string;
   };
 } = {
   1: {
-    shortTitle: "Jan",
-    title: "January",
+    i18n_short_title: "work_item_activity.calendar.months.short.1",
+    i18n_title: "work_item_activity.calendar.months.long.1",
   },
   2: {
-    shortTitle: "Feb",
-    title: "February",
+    i18n_short_title: "work_item_activity.calendar.months.short.2",
+    i18n_title: "work_item_activity.calendar.months.long.2",
   },
   3: {
-    shortTitle: "Mar",
-    title: "March",
+    i18n_short_title: "work_item_activity.calendar.months.short.3",
+    i18n_title: "work_item_activity.calendar.months.long.3",
   },
   4: {
-    shortTitle: "Apr",
-    title: "April",
+    i18n_short_title: "work_item_activity.calendar.months.short.4",
+    i18n_title: "work_item_activity.calendar.months.long.4",
   },
   5: {
-    shortTitle: "May",
-    title: "May",
+    i18n_short_title: "work_item_activity.calendar.months.short.5",
+    i18n_title: "work_item_activity.calendar.months.long.5",
   },
   6: {
-    shortTitle: "Jun",
-    title: "June",
+    i18n_short_title: "work_item_activity.calendar.months.short.6",
+    i18n_title: "work_item_activity.calendar.months.long.6",
   },
   7: {
-    shortTitle: "Jul",
-    title: "July",
+    i18n_short_title: "work_item_activity.calendar.months.short.7",
+    i18n_title: "work_item_activity.calendar.months.long.7",
   },
   8: {
-    shortTitle: "Aug",
-    title: "August",
+    i18n_short_title: "work_item_activity.calendar.months.short.8",
+    i18n_title: "work_item_activity.calendar.months.long.8",
   },
   9: {
-    shortTitle: "Sep",
-    title: "September",
+    i18n_short_title: "work_item_activity.calendar.months.short.9",
+    i18n_title: "work_item_activity.calendar.months.long.9",
   },
   10: {
-    shortTitle: "Oct",
-    title: "October",
+    i18n_short_title: "work_item_activity.calendar.months.short.10",
+    i18n_title: "work_item_activity.calendar.months.long.10",
   },
   11: {
-    shortTitle: "Nov",
-    title: "November",
+    i18n_short_title: "work_item_activity.calendar.months.short.11",
+    i18n_title: "work_item_activity.calendar.months.long.11",
   },
   12: {
-    shortTitle: "Dec",
-    title: "December",
+    i18n_short_title: "work_item_activity.calendar.months.short.12",
+    i18n_title: "work_item_activity.calendar.months.long.12",
   },
 };
 
 export const DAYS_LIST: {
   [dayIndex: number]: {
-    shortTitle: string;
-    title: string;
+    i18n_short_title: string;
+    i18n_title: string;
     value: EStartOfTheWeek;
   };
 } = {
   1: {
-    shortTitle: "Sun",
-    title: "Sunday",
+    i18n_short_title: "work_item_activity.calendar.days.short.0",
+    i18n_title: "management.profile.preferences.start_of_week.days.sunday",
     value: EStartOfTheWeek.SUNDAY,
   },
   2: {
-    shortTitle: "Mon",
-    title: "Monday",
+    i18n_short_title: "work_item_activity.calendar.days.short.1",
+    i18n_title: "management.profile.preferences.start_of_week.days.monday",
     value: EStartOfTheWeek.MONDAY,
   },
   3: {
-    shortTitle: "Tue",
-    title: "Tuesday",
+    i18n_short_title: "work_item_activity.calendar.days.short.2",
+    i18n_title: "management.profile.preferences.start_of_week.days.tuesday",
     value: EStartOfTheWeek.TUESDAY,
   },
   4: {
-    shortTitle: "Wed",
-    title: "Wednesday",
+    i18n_short_title: "work_item_activity.calendar.days.short.3",
+    i18n_title: "management.profile.preferences.start_of_week.days.wednesday",
     value: EStartOfTheWeek.WEDNESDAY,
   },
   5: {
-    shortTitle: "Thu",
-    title: "Thursday",
+    i18n_short_title: "work_item_activity.calendar.days.short.4",
+    i18n_title: "management.profile.preferences.start_of_week.days.thursday",
     value: EStartOfTheWeek.THURSDAY,
   },
   6: {
-    shortTitle: "Fri",
-    title: "Friday",
+    i18n_short_title: "work_item_activity.calendar.days.short.5",
+    i18n_title: "management.profile.preferences.start_of_week.days.friday",
     value: EStartOfTheWeek.FRIDAY,
   },
   7: {
-    shortTitle: "Sat",
-    title: "Saturday",
+    i18n_short_title: "work_item_activity.calendar.days.short.6",
+    i18n_title: "management.profile.preferences.start_of_week.days.saturday",
     value: EStartOfTheWeek.SATURDAY,
   },
 };
@@ -110,15 +110,15 @@ export const DAYS_LIST: {
 export const CALENDAR_LAYOUTS: {
   [layout in TCalendarLayouts]: {
     key: TCalendarLayouts;
-    title: string;
+    i18n_title: string;
   };
 } = {
   month: {
     key: "month",
-    title: "Month layout",
+    i18n_title: "work_item_activity.calendar.layouts.month",
   },
   week: {
     key: "week",
-    title: "Week layout",
+    i18n_title: "work_item_activity.calendar.layouts.week",
   },
 };
