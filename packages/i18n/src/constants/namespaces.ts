@@ -26,6 +26,8 @@ export const NAMESPACES = [
   "project-settings",
   "reporting",
   "settings",
+  "shared-errors",
+  "space",
   "stickies",
   "stickies-links-errors",
   "web-shell",

@@ -19,7 +19,17 @@ export type { TNamespace } from "./constants/namespaces";
 // Utilities
 export { resetLanguagePreference, setLanguage } from "./core/set-language";
 export { getMatchingSupportedLanguage, getPreferredLanguage, isSupportedLanguage } from "./core/language-detector";
+export { getSpaceMeta } from "./core/space-meta";
+export type { TSpaceMeta } from "./core/space-meta";
 export { i18nInstance, initPromise } from "./core";
 
 // Constants
 export { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from "./constants/language";
+
+// Localized error utilities
+export {
+  createLocalizedErrorState,
+  LocalizedErrorState,
+  resolveDragDropErrorKey,
+  resolveDragDropErrorMessage,
+} from "./core/localized-errors";
