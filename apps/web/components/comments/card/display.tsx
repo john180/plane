@@ -17,11 +17,12 @@ import { useTranslation } from "@plane/i18n";
 import { GlobeOutline, LockOutline } from "@makeplane/propel/icons";
 import { EIssueCommentAccessSpecifier } from "@plane/types";
 import type { TCommentsOperations, TIssueComment } from "@plane/types";
-import { calculateTimeAgo, getFileURL, renderFormattedDate, renderFormattedTime } from "@plane/utils";
+import { getFileURL } from "@plane/utils";
 // components
 import { LiteTextEditor } from "@/components/editor/lite-text";
 // local imports
 import { CommentReactions } from "../comment-reaction";
+import { formatCommentTimestampLabel, formatCommentTimestampTooltip, getCommentActionLabel } from "./display.helpers";
 import { CommentCardEditForm } from "./edit-form";
 import { EmojiReactionButton, EmojiReactionPicker } from "@plane/blocks/emoji-reaction";
 import { useMember } from "@/hooks/store/use-member";
@@ -66,7 +67,7 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   // store hooks
   const { getUserDetails } = useMember();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // derived values
   const userDetails = getUserDetails(comment?.actor);
   const displayName = comment?.actor_detail?.is_bot
@@ -126,7 +127,7 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
       header={
         <ActivityCommentHeader
           author={displayName}
-          action="commented"
+          action={getCommentActionLabel(t)}
           visibilityIcon={
             showAccessSpecifier ? (
               comment.access === EIssueCommentAccessSpecifier.INTERNAL ? (
@@ -137,11 +138,8 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
             ) : undefined
           }
           timestamp={
-            <ActivityTimelineTimestamp
-              tooltip={`${renderFormattedDate(comment.created_at)} at ${renderFormattedTime(comment.created_at)}`}
-            >
-              {calculateTimeAgo(comment.created_at)}
-              {comment.edited_at && " (edited)"}
+            <ActivityTimelineTimestamp tooltip={formatCommentTimestampTooltip(comment.created_at, t, currentLocale)}>
+              {formatCommentTimestampLabel(comment.created_at, comment.edited_at, t, currentLocale)}
             </ActivityTimelineTimestamp>
           }
           actions={

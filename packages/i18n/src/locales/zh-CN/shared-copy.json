@@ -1,0 +1,30 @@
+{
+  "shared_copy": {
+    "divider": {
+      "or": "或"
+    },
+    "onboarding": {
+      "step_progress": "第 {currentStep} 步，共 {totalSteps} 步"
+    },
+    "progress": {
+      "percentage_of_total": "{percentage}%（共 {total}）"
+    },
+    "duration": {
+      "days": "{count, plural, other {# 天}}"
+    },
+    "drag_overlay": {
+      "ordered_by": "此布局按{orderBy}排序。",
+      "entity_epic": "史诗",
+      "entity_work_item": "工作项"
+    },
+    "comment": {
+      "timestamp_tooltip": "{date} {time}",
+      "edited_time_ago": "{timeAgo}（已编辑）"
+    },
+    "count": {
+      "labels": "{count, plural, other {# 个标签}}",
+      "attachments": "{count, plural, other {# 个附件}}",
+      "links": "{count, plural, other {# 个链接}}"
+    }
+  }
+}
