@@ -35,7 +35,7 @@ const defaultFromData: TFormData = {
 };
 
 export function InstanceSignInForm() {
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // search params
   const searchParams = useSearchParams();
   const emailParam = searchParams.get("email") || undefined;
@@ -66,7 +66,7 @@ export function InstanceSignInForm() {
         setErrorInfo(errorDetail);
       }
     }
-  }, [errorCode]);
+  }, [errorCode, currentLocale]);
 
   return (
     <>

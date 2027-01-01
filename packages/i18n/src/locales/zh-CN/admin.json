@@ -218,7 +218,19 @@
         "receiver_email_label": "收件人邮箱",
         "success_sent": "我们已向 {email} 发送了测试邮件。如果未在收件箱中找到，请检查垃圾邮件文件夹。",
         "success_recheck": "如果仍未收到，请重新核对您的 SMTP 配置并再次发送测试邮件。",
-        "send_failed_fallback": "发送邮件失败",
+        "send_failed_fallback": "发送邮件失败，请检查您的 SMTP 配置后重试。",
+        "errors": {
+          "receiver_email_required": "请填写收件人邮箱。",
+          "invalid_email_header": "邮件头格式无效。",
+          "invalid_credentials": "提供的 SMTP 凭据无效，请核对用户名和密码。",
+          "smtp_connect_error": "无法连接到 SMTP 服务器，请检查主机、端口和加密方式设置。",
+          "invalid_from_address": "发件人邮箱地址无效或被服务器拒绝。",
+          "smtp_disconnected": "SMTP 服务器意外断开连接，请检查端口和加密方式设置。",
+          "recipients_refused": "收件人邮箱地址被 SMTP 服务器拒绝。",
+          "smtp_timeout": "连接 SMTP 服务器超时。",
+          "network_error": "网络连接错误，请检查网络连接后重试。",
+          "send_failed_check_config": "无法发送邮件，请检查您的 SMTP 配置。"
+        },
         "sending_button": "正在发送邮件",
         "send_button": "发送邮件"
       }

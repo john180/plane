@@ -118,7 +118,8 @@ describe("admin namespace localization & bilingual switching regression", () => 
       /(?:^|[^\w.$])t\(\s*["']([a-z][a-z0-9_.-]*)["']\s*(?:,|\))/gm,
       /i18nInstance\.t\(\s*["']([a-z][a-z0-9_.-]*)["']\s*(?:,|\))/gm,
       /useDocumentTitle\(\s*["']([a-z][a-z0-9_.-]*)["']\s*\)/gm,
-      /(?:nameKey|descriptionKey):\s*["']([a-z][a-z0-9_.-]*)["']/gm,
+      /(?:nameKey|descriptionKey|titleKey|prefixKey|linkKey|suffixKey|messageKey):\s*["']([a-z][a-z0-9_.-]*)["']/gm,
+      /["'](admin\.[a-z][a-z0-9_.-]*)["']/gm,
     ];
 
     for (const file of adminFiles) {
@@ -136,7 +137,7 @@ describe("admin namespace localization & bilingual switching regression", () => 
       }
     }
 
-    expect(keyRefs.length).toBeGreaterThanOrEqual(200);
+    expect(keyRefs.length).toBeGreaterThanOrEqual(250);
 
     const verifyLocale = (locale: "en" | "zh-CN") => {
       const failures: string[] = [];
@@ -161,5 +162,121 @@ describe("admin namespace localization & bilingual switching regression", () => 
     verifyLocale("en");
     await setLanguage("zh-CN");
     verifyLocale("zh-CN");
+  });
+
+  it("maps backend SMTP test email errors to localized diagnostic keys without echoing raw or sensitive details", async () => {
+    const helperPath = path.join(ADMIN_APP_DIR, "app/(all)/(dashboard)/email/test-email-error.ts");
+    const { resolveTestEmailErrorKey, TEST_EMAIL_FALLBACK_ERROR_KEY } = (await import(helperPath)) as {
+      resolveTestEmailErrorKey: (err: unknown) => string;
+      TEST_EMAIL_FALLBACK_ERROR_KEY: string;
+    };
+
+    const knownBackendErrors: Array<[string, string]> = [
+      ["Receiver email is required", "admin.email.test_modal.errors.receiver_email_required"],
+      ["Invalid email header.", "admin.email.test_modal.errors.invalid_email_header"],
+      ["Invalid credentials provided", "admin.email.test_modal.errors.invalid_credentials"],
+      ["Could not connect with the SMTP server.", "admin.email.test_modal.errors.smtp_connect_error"],
+      ["From address is invalid.", "admin.email.test_modal.errors.invalid_from_address"],
+      ["SMTP server disconnected unexpectedly.", "admin.email.test_modal.errors.smtp_disconnected"],
+      ["All recipient addresses were refused.", "admin.email.test_modal.errors.recipients_refused"],
+      ["Timeout error while trying to connect to the SMTP server.", "admin.email.test_modal.errors.smtp_timeout"],
+      [
+        "Network connection error. Please check your internet connection.",
+        "admin.email.test_modal.errors.network_error",
+      ],
+      [
+        "Could not send email. Please check your configuration",
+        "admin.email.test_modal.errors.send_failed_check_config",
+      ],
+    ];
+
+    for (const [rawError, expectedKey] of knownBackendErrors) {
+      expect(resolveTestEmailErrorKey({ error: rawError })).toBe(expectedKey);
+    }
+
+    // Unknown or sensitive backend errors must never echo raw text
+    const unknownSensitiveError = "Internal traceback: password=super-secret-value host=10.0.0.12";
+    expect(resolveTestEmailErrorKey({ error: unknownSensitiveError })).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    expect(resolveTestEmailErrorKey(null)).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    expect(resolveTestEmailErrorKey({})).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+
+    await setLanguage("zh-CN");
+    for (const [, expectedKey] of knownBackendErrors) {
+      const rendered = i18nInstance.t(expectedKey as never);
+      expect(rendered).not.toBe(expectedKey);
+      expect(rendered).toMatch(/[\u4e00-\u9fff]/);
+    }
+    const fallbackZh = i18nInstance.t(TEST_EMAIL_FALLBACK_ERROR_KEY as never);
+    expect(fallbackZh).toMatch(/[\u4e00-\u9fff]/);
+    expect(fallbackZh).not.toContain("super-secret-value");
+  });
+
+  it("covers workspace validation, OAuth async toasts, auth helpers, header segments, and OAuth method labels in en and zh-CN", async () => {
+    const bilingualKeys = [
+      // workspace/create/form.tsx
+      "admin.workspace.create.organization_size_just_myself",
+      "admin.workspace.create.url_taken",
+      "admin.workspace.create.url_invalid",
+      "admin.workspace.create.required_field",
+      "validation.workspace_name.required",
+      "validation.slug.allowed_characters",
+      // authentication OAuth async toasts
+      "admin.common.saving_configuration",
+      "admin.common.configuration_saved",
+      "admin.common.configuration_saved_success",
+      "admin.common.configuration_save_failed",
+      "admin.authentication.provider_enabled",
+      "admin.authentication.provider_disabled",
+      "aria_labels.admin.oauth_configured_message",
+      // email-config-form.tsx
+      "admin.email.security_none",
+      "aria_labels.admin.select_email_security",
+      // (home)/auth-helpers.tsx
+      "admin.auth.errors.admin_authentication_failed.title",
+      "admin.auth.errors.admin_user_deactivated.message",
+      "auth.common.password.errors.too_many_wrong",
+      "auth.common.forgot_password",
+      // components/common/header/core.ts
+      "admin.header.general",
+      "admin.header.ai",
+      "admin.header.email",
+      "admin.header.authentication",
+      "admin.header.image",
+      "admin.header.workspace",
+      "admin.header.create",
+      // hooks/oauth/core.tsx
+      "admin.authentication.methods.unique_codes.name",
+      "admin.authentication.methods.unique_codes.description",
+      "admin.authentication.methods.passwords.name",
+      "admin.authentication.methods.google.description",
+    ];
+
+    await setLanguage("en");
+    for (const key of bilingualKeys) {
+      const rendered = i18nInstance.t(
+        key as never,
+        {
+          provider: "Google",
+          contact: "administrator",
+          characters: "<>",
+        } as never
+      ) as unknown as string;
+      expect(rendered, `en ${key}`).not.toBe(key);
+      expect(rendered.trim().length, `en ${key} empty`).toBeGreaterThan(0);
+    }
+
+    await setLanguage("zh-CN");
+    for (const key of bilingualKeys) {
+      const rendered = i18nInstance.t(
+        key as never,
+        {
+          provider: "Google",
+          contact: "管理员",
+          characters: "<>",
+        } as never
+      ) as unknown as string;
+      expect(rendered, `zh-CN ${key}`).not.toBe(key);
+      expect(rendered, `zh-CN ${key} should contain Chinese`).toMatch(/[\u4e00-\u9fff]/);
+    }
   });
 });

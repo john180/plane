@@ -20,6 +20,7 @@ import {
 } from "@makeplane/propel/components/dialog";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { InstanceService } from "@plane/services";
+import { resolveTestEmailErrorKey } from "./test-email-error";
 
 type Props = {
   isOpen: boolean;
@@ -42,14 +43,14 @@ export function SendTestEmailModal(props: Props) {
   const [receiverEmail, setReceiverEmail] = useState("");
   const [sendEmailStep, setSendEmailStep] = useState<ESendEmailSteps>(ESendEmailSteps.SEND_EMAIL);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKey, setErrorKey] = useState("");
 
   // reset state
   const resetState = () => {
     setReceiverEmail("");
     setSendEmailStep(ESendEmailSteps.SEND_EMAIL);
     setIsLoading(false);
-    setError("");
+    setErrorKey("");
   };
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -63,7 +64,7 @@ export function SendTestEmailModal(props: Props) {
         return;
       })
       .catch((err) => {
-        setError(err?.error || t("admin.email.test_modal.send_failed_fallback"));
+        setErrorKey(resolveTestEmailErrorKey(err));
         setSendEmailStep(ESendEmailSteps.FAILED);
       })
       .finally(() => {
@@ -117,7 +118,9 @@ export function SendTestEmailModal(props: Props) {
                 <p>{t("admin.email.test_modal.success_recheck")}</p>
               </div>
             )}
-            {sendEmailStep === ESendEmailSteps.FAILED && <div className="text-body-xs-regular">{error}</div>}
+            {sendEmailStep === ESendEmailSteps.FAILED && (
+              <div className="text-body-xs-regular">{t(errorKey || "admin.email.test_modal.send_failed_fallback")}</div>
+            )}
           </DialogBody>
         </DialogMain>
         <DialogActions>

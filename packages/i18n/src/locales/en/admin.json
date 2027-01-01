@@ -218,7 +218,19 @@
         "receiver_email_label": "Receiver email",
         "success_sent": "We have sent the test email to {email}. Please check your spam folder if you cannot find it.",
         "success_recheck": "If you still cannot find it, recheck your SMTP configuration and trigger a new test email.",
-        "send_failed_fallback": "Failed to send email",
+        "send_failed_fallback": "Failed to send email. Please check your SMTP configuration and try again.",
+        "errors": {
+          "receiver_email_required": "Receiver email is required.",
+          "invalid_email_header": "Invalid email header.",
+          "invalid_credentials": "Invalid SMTP credentials provided. Please verify your username and password.",
+          "smtp_connect_error": "Could not connect to the SMTP server. Please check the host, port, and security settings.",
+          "invalid_from_address": "Sender's email address is invalid or refused by the server.",
+          "smtp_disconnected": "SMTP server disconnected unexpectedly. Please check your port and security settings.",
+          "recipients_refused": "The recipient email address was refused by the SMTP server.",
+          "smtp_timeout": "Timed out while trying to connect to the SMTP server.",
+          "network_error": "Network connection error. Please check your network connection and try again.",
+          "send_failed_check_config": "Could not send email. Please check your SMTP configuration."
+        },
         "sending_button": "Sending email",
         "send_button": "Send email"
       }
