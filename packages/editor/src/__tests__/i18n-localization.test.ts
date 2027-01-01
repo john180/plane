@@ -52,6 +52,10 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     expect(COMPLEX_ITEMS[0].name).toBe("Table");
     expect(COLORS_LIST[0].label).toBe("Gray");
     expect(COLORS_LIST[0].key).toBe("gray");
+    const peachColor = COLORS_LIST.find((color) => color.key === "peach");
+    expect(peachColor?.label).toBe("Peach");
+    expect(peachColor?.textColor).toBe("var(--editor-colors-peach-text)");
+    expect(peachColor?.backgroundColor).toBe("var(--editor-colors-peach-background)");
     expect(EDITOR_FONT_STYLES[0].label).toBe("Sans serif");
     expect(EDITOR_FONT_STYLES[0].key).toBe("sans-serif");
     expect(IMAGE_ALIGNMENT_OPTIONS.map((o) => o.label)).toEqual(["Left", "Center", "Right"]);
@@ -70,6 +74,9 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     expect(COMPLEX_ITEMS[0].name).toBe("表格");
     expect(COLORS_LIST[0].label).toBe("灰色");
     expect(COLORS_LIST[0].key).toBe("gray");
+    expect(peachColor?.label).toBe("蜜桃色");
+    expect(peachColor?.textColor).toBe("var(--editor-colors-peach-text)");
+    expect(peachColor?.backgroundColor).toBe("var(--editor-colors-peach-background)");
     expect(EDITOR_FONT_STYLES[0].label).toBe("无衬线");
     expect(EDITOR_FONT_STYLES[0].key).toBe("sans-serif");
     expect(IMAGE_ALIGNMENT_OPTIONS.map((o) => o.label)).toEqual(["左对齐", "居中", "右对齐"]);
@@ -125,6 +132,19 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
 
     const zhQueryColor = getSections({ query: "浅蓝" }).flatMap((s) => s.items);
     expect(zhQueryColor.some((i) => i.key === "text-color-light-blue")).toBe(true);
+
+    // Peach color aligns to 蜜桃色 while preserving legacy 桃色/桃 and English peach search aliases
+    for (const peachQuery of ["蜜桃色", "桃色", "桃", "peach"]) {
+      const peachMatches = getSections({ query: peachQuery }).flatMap((s) => s.items);
+      expect(
+        peachMatches.some((i) => i.key === "text-color-peach"),
+        `query "${peachQuery}" should match text-color-peach`
+      ).toBe(true);
+      expect(
+        peachMatches.some((i) => i.key === "background-color-peach"),
+        `query "${peachQuery}" should match background-color-peach`
+      ).toBe(true);
+    }
   });
 
   it("updates editor placeholder decorations live on language switch without recreating the editor", async () => {
@@ -387,9 +407,16 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     expect(getPlaceholders()).toEqual(["Untitled"]);
 
     await setLanguage("zh-CN");
-    expect(getPlaceholders()).toEqual(["无标题"]);
+    expect(getPlaceholders()).toEqual(["未命名"]);
+    expect(translate("editor_ui.placeholder.untitled")).toBe(translate("untitled"));
 
+    // User-authored title text must remain untouched across language switches
+    editor.commands.setContent("<h1>User Title</h1>");
+    const titleBeforeSwitch = editor.getText();
+    expect(titleBeforeSwitch.trim()).toBe("User Title");
     await setLanguage("en");
+    expect(editor.getText()).toBe(titleBeforeSwitch);
+    editor.commands.setContent("<h1></h1>");
     expect(getPlaceholders()).toEqual(["Untitled"]);
 
     editor.destroy();

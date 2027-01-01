@@ -105,7 +105,7 @@
     "placeholder": {
       "heading": "标题 {level}",
       "commands": "按 \"/\" 唤起命令...",
-      "untitled": "无标题"
+      "untitled": "未命名"
     },
     "slash_commands": {
       "sections": {
