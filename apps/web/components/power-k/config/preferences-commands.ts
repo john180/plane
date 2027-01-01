@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useTheme } from "next-themes";
 import { CalendarOutline, GlobeOutline, PaletteOutline, TranslateOutline } from "@makeplane/propel/icons";
 // plane imports
@@ -13,6 +13,8 @@ import { setToast } from "@plane/blocks/toast";
 import type { EStartOfTheWeek, TUserProfile } from "@plane/types";
 // components
 import type { TPowerKCommandConfig } from "@/components/power-k/core/types";
+// helpers
+import { executeLanguageSwitch, translateEffectiveLanguage } from "@/helpers/language-switch.helper";
 // hooks
 import { useUser, useUserProfile } from "@/hooks/store/user";
 
@@ -20,12 +22,14 @@ import { useUser, useUserProfile } from "@/hooks/store/user";
  * Preferences commands - Preferences related commands
  */
 export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
+  // refs
+  const latestLanguageRequestIdRef = useRef(0);
   // store hooks
   const { setTheme } = useTheme();
   const { updateCurrentUser } = useUser();
-  const { updateUserProfile, updateUserTheme } = useUserProfile();
+  const { data: profile, updateUserProfile, updateUserTheme } = useUserProfile();
   // translation
-  const { t } = useTranslation();
+  const { currentLocale, t } = useTranslation();
 
   const handleUpdateTheme = useCallback(
     async (newTheme: string) => {
@@ -50,8 +54,7 @@ export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
           return;
         });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setTheme, updateUserTheme]
+    [setTheme, t, updateUserTheme]
   );
 
   const handleUpdateTimezone = useCallback(
@@ -74,32 +77,56 @@ export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
           return;
         });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [updateCurrentUser]
+    [t, updateCurrentUser]
   );
 
   const handleUpdateUserProfile = useCallback(
-    (payload: Partial<TUserProfile>) => {
-      updateUserProfile(payload)
-        .then(() => {
-          setToast({
-            type: "success",
-            title: t("toast.success"),
-            message: t("power_k.preferences_actions.toast.generic.success"),
-          });
-          return;
-        })
-        .catch(() => {
+    async (payload: Partial<TUserProfile>) => {
+      if ("language" in payload) {
+        if (typeof payload.language !== "string" || !isSupportedLanguage(payload.language)) return;
+        await executeLanguageSwitch({
+          targetLanguage: payload.language,
+          savedProfileLanguage: profile?.language,
+          currentLocale,
+          latestRequestIdRef: latestLanguageRequestIdRef,
+          updateUserProfile,
+          fallbackT: t,
+          toastKeys: {
+            successTitle: "toast.success",
+            successMessage: "power_k.preferences_actions.toast.generic.success",
+            errorTitle: "toast.error",
+            errorMessage: "power_k.preferences_actions.toast.generic.error",
+          },
+          onToast: setToast,
+        });
+        return;
+      }
+
+      try {
+        const updatedProfile = await updateUserProfile(payload);
+        if (!updatedProfile) {
           setToast({
             type: "error",
-            title: t("toast.error"),
-            message: t("power_k.preferences_actions.toast.generic.error"),
+            title: translateEffectiveLanguage("toast.error", t),
+            message: translateEffectiveLanguage("power_k.preferences_actions.toast.generic.error", t),
           });
           return;
+        }
+
+        setToast({
+          type: "success",
+          title: translateEffectiveLanguage("toast.success", t),
+          message: translateEffectiveLanguage("power_k.preferences_actions.toast.generic.success", t),
         });
+      } catch (_error) {
+        setToast({
+          type: "error",
+          title: translateEffectiveLanguage("toast.error", t),
+          message: translateEffectiveLanguage("power_k.preferences_actions.toast.generic.error", t),
+        });
+      }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [updateUserProfile]
+    [currentLocale, profile?.language, t, updateUserProfile]
   );
 
   return [
@@ -142,7 +169,7 @@ export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
       icon: CalendarOutline,
       onSelect: (data) => {
         const startOfWeek = data as EStartOfTheWeek;
-        handleUpdateUserProfile({ start_of_the_week: startOfWeek });
+        void handleUpdateUserProfile({ start_of_the_week: startOfWeek });
       },
       isEnabled: () => true,
       isVisible: () => true,
@@ -158,7 +185,7 @@ export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
       onSelect: (data) => {
         const language = typeof data === "string" ? data : undefined;
         if (language && isSupportedLanguage(language)) {
-          handleUpdateUserProfile({ language });
+          void handleUpdateUserProfile({ language });
         }
       },
       isEnabled: () => true,
