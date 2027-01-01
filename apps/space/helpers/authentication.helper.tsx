@@ -92,7 +92,7 @@ export enum EAuthenticationErrorCodes {
 
 export type TAuthErrorInfo = {
   type: EErrorAlertType;
-  code: EAuthenticationErrorCodes;
+  code: EAuthenticationErrorCodes | string;
   title: string;
   message: React.ReactNode;
 };
@@ -114,17 +114,14 @@ function PasswordSignInLimitedMessage() {
 
 type TTranslate = TTranslationStore["t"];
 
-const translate = (t: TTranslate | undefined, key: TTranslationKeys, params?: Record<string, unknown>): string =>
-  t ? t(key, params) : key;
-
 const translateWithFallback = (
-  t: TTranslate | undefined,
+  t: TTranslate,
   key: TTranslationKeys,
   fallbackKey: TTranslationKeys,
   params?: Record<string, unknown>
 ): string => {
-  const translated = translate(t, key, params);
-  return translated && translated !== key ? translated : translate(t, fallbackKey);
+  const translated = t(key, params);
+  return translated && translated !== key ? translated : t(fallbackKey);
 };
 
 const LINKED_ERROR_CONFIG: Partial<
@@ -164,17 +161,21 @@ const LINKED_ERROR_CONFIG: Partial<
   },
 };
 
-const getAuthErrorTitle = (errorCode: EAuthenticationErrorCodes, t?: TTranslate): string => {
+const getAuthErrorTitle = (errorCode: EAuthenticationErrorCodes, t: TTranslate): string => {
   if (errorCode === EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED) {
     return "";
   }
   if (errorCode === EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED) {
-    return translate(t, "auth.common.errors.too_many_attempts");
+    return translateWithFallback(t, "auth.common.errors.too_many_attempts", "auth.errors.default.title");
   }
   return translateWithFallback(t, `auth.errors.${errorCode}.title` as TTranslationKeys, "auth.errors.default.title");
 };
 
-const getAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email?: string, t?: TTranslate): React.ReactNode => {
+const getAuthErrorMessage = (
+  errorCode: EAuthenticationErrorCodes,
+  email: string | undefined,
+  t: TTranslate
+): React.ReactNode => {
   if (errorCode === EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED) {
     return <PasswordSignInLimitedMessage />;
   }
@@ -183,21 +184,21 @@ const getAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email?: strin
   if (linkedConfig) {
     return (
       <div>
-        {translate(t, linkedConfig.prefixKey)}
+        {t(linkedConfig.prefixKey)}
         <Link
           className="font-medium underline underline-offset-4 transition-all hover:font-bold"
           to={linkedConfig.to(email)}
         >
-          {translate(t, linkedConfig.linkKey)}
+          {t(linkedConfig.linkKey)}
         </Link>
-        {translate(t, linkedConfig.suffixKey)}
+        {t(linkedConfig.suffixKey)}
       </div>
     );
   }
 
   if (errorCode === EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED) {
-    const contact = SUPPORT_EMAIL || translate(t, "auth.errors.contact.administrator");
-    return translate(t, "auth.errors.5019.message", { contact });
+    const contact = SUPPORT_EMAIL || t("auth.errors.contact.administrator");
+    return t("auth.errors.5019.message", { contact });
   }
 
   return translateWithFallback(
@@ -208,10 +209,10 @@ const getAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email?: strin
 };
 
 export const authErrorHandler = (
-  errorCode: EAuthenticationErrorCodes,
-  email?: string,
-  t?: TTranslate
-): TAuthErrorInfo | undefined => {
+  errorCode: EAuthenticationErrorCodes | string | undefined,
+  email: string | undefined,
+  t: TTranslate
+): TAuthErrorInfo => {
   const bannerAlertErrorCodes = [
     EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED,
     EAuthenticationErrorCodes.INVALID_EMAIL,
@@ -263,14 +264,20 @@ export const authErrorHandler = (
     EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED,
   ];
 
-  if (bannerAlertErrorCodes.includes(errorCode)) {
+  if (errorCode && bannerAlertErrorCodes.includes(errorCode as EAuthenticationErrorCodes)) {
+    const knownCode = errorCode as EAuthenticationErrorCodes;
     return {
       type: EErrorAlertType.BANNER_ALERT,
-      code: errorCode,
-      title: getAuthErrorTitle(errorCode, t),
-      message: getAuthErrorMessage(errorCode, email, t),
+      code: knownCode,
+      title: getAuthErrorTitle(knownCode, t),
+      message: getAuthErrorMessage(knownCode, email, t),
     };
   }
 
-  return undefined;
+  return {
+    type: EErrorAlertType.BANNER_ALERT,
+    code: errorCode || "default",
+    title: t("auth.errors.default.title"),
+    message: t("auth.errors.default.message"),
+  };
 };

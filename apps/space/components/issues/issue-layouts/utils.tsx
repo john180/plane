@@ -41,8 +41,8 @@ export const getGroupByColumns = (
   label: IIssueLabelStore,
   projectState: IStateStore,
   member: IIssueMemberStore,
-  includeNone?: boolean,
-  t?: TTranslate
+  includeNone: boolean,
+  t: TTranslate
 ): IGroupByColumn[] | undefined => {
   switch (groupBy) {
     case "cycle":
@@ -64,7 +64,7 @@ export const getGroupByColumns = (
         return [
           {
             id: `All Issues`,
-            name: t ? t("default_global_view.all_issues") : `All work items`,
+            name: t("default_global_view.all_issues"),
             payload: {},
             icon: undefined,
           },
@@ -72,7 +72,7 @@ export const getGroupByColumns = (
   }
 };
 
-const getCycleColumns = (cycleStore: ICycleStore, t?: TTranslate): IGroupByColumn[] | undefined => {
+const getCycleColumns = (cycleStore: ICycleStore, t: TTranslate): IGroupByColumn[] | undefined => {
   const { cycles } = cycleStore;
 
   if (!cycles) return;
@@ -92,7 +92,7 @@ const getCycleColumns = (cycleStore: ICycleStore, t?: TTranslate): IGroupByColum
   });
   cycleGroups.push({
     id: "None",
-    name: t ? t("common.none") : "None",
+    name: t("common.none"),
     icon: <CyclesOutline className="h-3.5 w-3.5" />,
     payload: { cycle_id: null },
   });
@@ -100,7 +100,7 @@ const getCycleColumns = (cycleStore: ICycleStore, t?: TTranslate): IGroupByColum
   return cycleGroups;
 };
 
-const getModuleColumns = (moduleStore: IIssueModuleStore, t?: TTranslate): IGroupByColumn[] | undefined => {
+const getModuleColumns = (moduleStore: IIssueModuleStore, t: TTranslate): IGroupByColumn[] | undefined => {
   const { modules } = moduleStore;
 
   if (!modules) return;
@@ -118,7 +118,7 @@ const getModuleColumns = (moduleStore: IIssueModuleStore, t?: TTranslate): IGrou
   }) as any;
   moduleGroups.push({
     id: "None",
-    name: t ? t("common.none") : "None",
+    name: t("common.none"),
     icon: <ModuleOutline className="h-3.5 w-3.5" />,
     payload: { module_ids: [] },
   });
@@ -142,23 +142,23 @@ const getStateColumns = (projectState: IStateStore): IGroupByColumn[] | undefine
   })) as any;
 };
 
-const getPriorityColumns = (t?: TTranslate) => {
+const getPriorityColumns = (t: TTranslate) => {
   const priorities = ISSUE_PRIORITY_FILTERS;
 
   return priorities.map((priority) => ({
     id: priority.key,
-    name: t ? t(priority.titleTranslationKey) : priority.key,
+    name: t(priority.titleTranslationKey),
     icon: <PriorityIcon priority={priority?.key} />,
     payload: { priority: priority.key },
   }));
 };
 
-const getLabelsColumns = (label: IIssueLabelStore, t?: TTranslate) => {
+const getLabelsColumns = (label: IIssueLabelStore, t: TTranslate) => {
   const { labels: storeLabels } = label;
 
   if (!storeLabels) return;
 
-  const labels = [...storeLabels, { id: "None", name: t ? t("common.none") : "None", color: "#666" }];
+  const labels = [...storeLabels, { id: "None", name: t("common.none"), color: "#666" }];
 
   return labels.map((label) => ({
     id: label.id,
@@ -170,7 +170,7 @@ const getLabelsColumns = (label: IIssueLabelStore, t?: TTranslate) => {
   }));
 };
 
-const getAssigneeColumns = (member: IIssueMemberStore, t?: TTranslate) => {
+const getAssigneeColumns = (member: IIssueMemberStore, t: TTranslate) => {
   const { members } = member;
 
   if (!members) return;
@@ -188,7 +188,7 @@ const getAssigneeColumns = (member: IIssueMemberStore, t?: TTranslate) => {
     payload: { assignee_ids: [member.id] },
   }));
 
-  assigneeColumns.push({ id: "None", name: t ? t("common.none") : "None", icon: <Avatar size="xs" />, payload: {} });
+  assigneeColumns.push({ id: "None", name: t("common.none"), icon: <Avatar size="xs" />, payload: {} });
 
   return assigneeColumns;
 };

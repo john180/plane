@@ -99,15 +99,35 @@ describe("apps/space i18n localization regression", () => {
     }
   });
 
-  it("localizes default SSR/client metadata for en and zh-CN via getSpaceMeta", () => {
+  it("localizes default SSR/client metadata for en and zh-CN via getSpaceMeta and syncs all meta tags", () => {
     const enMeta = getSpaceMeta("en");
     const zhMeta = getSpaceMeta("zh-CN");
+    const fallbackMeta = getSpaceMeta("fr" as never);
 
     expect(enMeta.title).toContain("Plane Publish");
     expect(zhMeta.title).toContain("Plane Publish");
     expect(zhMeta.title).not.toBe(enMeta.title);
     expect(zhMeta.description).not.toBe(enMeta.description);
     expect(zhMeta.board_description).not.toBe(enMeta.board_description);
+    expect(fallbackMeta).toEqual(enMeta);
+
+    const rootSource = fs.readFileSync(path.join(REPO_ROOT, "apps/space/app/root.tsx"), "utf-8");
+    const layoutSource = fs.readFileSync(path.join(REPO_ROOT, "apps/space/app/issues/[anchor]/layout.tsx"), "utf-8");
+    const metaHelperSource = fs.readFileSync(path.join(REPO_ROOT, "apps/space/helpers/meta.helper.ts"), "utf-8");
+
+    expect(rootSource).not.toContain("i18n-ignore");
+    expect(rootSource).toContain('property: "og:title"');
+    expect(rootSource).toContain('property: "og:description"');
+    expect(rootSource).toContain('name: "twitter:title"');
+    expect(rootSource).toContain('name: "twitter:description"');
+    expect(layoutSource).toContain("metadata?.name || DEFAULT_TITLE");
+    expect(layoutSource).toContain("metadata?.description || defaultDescription");
+    expect(layoutSource).toContain("if (!hasCustomDescription)");
+    expect(metaHelperSource).toContain('meta[property="og:title"]');
+    expect(metaHelperSource).toContain('meta[name="twitter:title"]');
+    expect(metaHelperSource).toContain('meta[name="description"]');
+    expect(metaHelperSource).toContain('meta[property="og:description"]');
+    expect(metaHelperSource).toContain('meta[name="twitter:description"]');
   });
 
   it("formats comment timestamp tooltip naturally without English 'at' in zh-CN", async () => {
@@ -220,5 +240,67 @@ describe("apps/space i18n localization regression", () => {
       const titleKey = code === "5900" ? "auth.common.errors.too_many_attempts" : `auth.errors.${code}.title`;
       expect(i18nInstance.t(titleKey as never), `missing zh-CN title for auth error ${code}`).not.toBe(titleKey);
     }
+  });
+
+  it("requires translator in issue-layouts/utils.tsx without hardcoded display fallbacks while keeping group IDs", () => {
+    const utilsSource = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/space/components/issues/issue-layouts/utils.tsx"),
+      "utf-8"
+    );
+
+    expect(utilsSource).not.toContain("t?: TTranslate");
+    expect(utilsSource).not.toContain("All work items");
+    expect(utilsSource).not.toContain('t("common.none") : "None"');
+    expect(utilsSource).not.toContain("t(priority.titleTranslationKey) : priority.key");
+    expect(utilsSource).toContain("id: `All Issues`");
+    expect(utilsSource).toContain('id: "None"');
+    expect(utilsSource).toContain('t("default_global_view.all_issues")');
+    expect(utilsSource).toContain('t("common.none")');
+    expect(utilsSource).toContain("t(priority.titleTranslationKey)");
+  });
+
+  it("provides safe bilingual default fallback for unknown/missing auth error codes including 5006", async () => {
+    await setLanguage("en");
+    const enDefaultTitle = i18nInstance.t("auth.errors.default.title" as never);
+    const enDefaultMessage = i18nInstance.t("auth.errors.default.message" as never);
+    expect(enDefaultTitle).not.toBe("auth.errors.default.title");
+    expect(enDefaultMessage).not.toBe("auth.errors.default.message");
+
+    await setLanguage("zh-CN");
+    const zhDefaultTitle = i18nInstance.t("auth.errors.default.title" as never);
+    const zhDefaultMessage = i18nInstance.t("auth.errors.default.message" as never);
+    expect(zhDefaultTitle).not.toBe("auth.errors.default.title");
+    expect(zhDefaultMessage).not.toBe("auth.errors.default.message");
+    expect(zhDefaultTitle).not.toBe(enDefaultTitle);
+    expect(zhDefaultMessage).not.toBe(enDefaultMessage);
+
+    const authHelperSource = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/space/helpers/authentication.helper.tsx"),
+      "utf-8"
+    );
+    const authRootSource = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/space/components/account/auth-forms/auth-root.tsx"),
+      "utf-8"
+    );
+    const toolbarSource = fs.readFileSync(path.join(REPO_ROOT, "apps/space/components/editor/toolbar.tsx"), "utf-8");
+
+    // Auth helper: always returns BANNER_ALERT with default bilingual fallback and requires t
+    expect(authHelperSource).not.toContain("return undefined;");
+    expect(authHelperSource).not.toContain("t ? t(key, params) : key");
+    expect(authHelperSource).toContain('title: t("auth.errors.default.title")');
+    expect(authHelperSource).toContain('message: t("auth.errors.default.message")');
+    expect(authHelperSource).toContain("LINKED_ERROR_CONFIG");
+
+    // Auth root: null-safe error_code access and always sets errorContext even for unknown/missing codes
+    expect(authRootSource).not.toMatch(/error\.error_code\.toString\(\)/);
+    expect(authRootSource).toContain("error?.error_code?.toString()");
+    expect(authRootSource).toContain('setErrorContext({ code: "5006" })');
+
+    // Toolbar: uses getToolbarItemLabel for Tooltip label and aria-label instead of raw item.name
+    expect(toolbarSource).not.toContain("label={item.name}");
+    expect(toolbarSource).not.toContain("aria-label={item.name}");
+    expect(toolbarSource).toContain("const itemLabel = getToolbarItemLabel(item, t);");
+    expect(toolbarSource).toContain("label={itemLabel}");
+    expect(toolbarSource).toContain("aria-label={itemLabel}");
   });
 });
