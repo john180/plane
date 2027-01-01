@@ -28,7 +28,7 @@ export function PasswordInput({
   label,
   value,
   onChange,
-  placeholder = "Enter your password",
+  placeholder,
   className,
   showToggle = true,
   error = false,
@@ -38,20 +38,21 @@ export function PasswordInput({
   const { t } = useTranslation();
   // states
   const [showPassword, setShowPassword] = useState(false);
+  const resolvedPlaceholder = placeholder ?? t("blocks.auth.password.placeholder");
   return (
     <div className={className}>
       <InputField
         size="xl"
         orientation="vertical"
         label={label}
-        aria-label={label ? undefined : placeholder}
+        aria-label={label ? undefined : resolvedPlaceholder}
         data-invalid={error || undefined}
         aria-invalid={error || undefined}
         id={id}
         type={showPassword ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
+        placeholder={resolvedPlaceholder}
         autoComplete={autoComplete}
         endIcon={
           showToggle && (

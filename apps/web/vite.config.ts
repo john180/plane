@@ -3,6 +3,7 @@ import * as dotenv from "dotenv";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import { emojibaseAssetsPlugin } from "@plane/blocks/vite/emojibase-assets";
 import { getLocalDevRedirect } from "./lib/dev-server";
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
@@ -23,6 +24,7 @@ export default defineConfig(() => ({
     assetsInlineLimit: 0,
   },
   plugins: [
+    emojibaseAssetsPlugin({ resolveFrom: import.meta.url }),
     {
       name: "plane-local-login",
       configureServer(server) {

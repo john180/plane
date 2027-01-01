@@ -8,6 +8,7 @@ import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { TableMap } from "@tiptap/pm/tables";
 import type { Editor } from "@tiptap/react";
 import { DragDropOutline } from "@makeplane/propel/icons";
+import { translate } from "@plane/i18n";
 // constants
 import { CORE_EXTENSIONS } from "@/constants/extension";
 // types
@@ -82,11 +83,14 @@ const setTableToFullWidth = (editor: Editor): void => {
   }
 };
 
-export const getNodeOptions = (editor: Editor): BlockMenuOption[] => [
+export const getNodeOptions = (
+  editor: Editor,
+  t: (key: string, params?: Record<string, unknown>) => string = translate
+): BlockMenuOption[] => [
   {
     icon: DragDropOutline,
     key: "table-full-width",
-    label: "Fit to width",
+    label: t("editor_ui.block_menu.fit_to_width"),
     isDisabled: !editor.isActive(CORE_EXTENSIONS.TABLE),
     onClick: () => setTableToFullWidth(editor),
   },

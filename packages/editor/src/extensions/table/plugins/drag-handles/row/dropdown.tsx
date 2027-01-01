@@ -6,6 +6,8 @@
 
 import type { Editor } from "@tiptap/core";
 import { TableMap } from "@tiptap/pm/tables";
+import { useTranslation } from "@plane/i18n";
+import type { TTranslationKeys } from "@plane/i18n";
 import {
   ArrowDownOutline,
   CloseOutline,
@@ -26,25 +28,25 @@ import { TableDragHandleDropdownColorSelector } from "../color-selector";
 
 const DROPDOWN_ITEMS: {
   key: string;
-  label: string;
+  labelKey: TTranslationKeys;
   icon: React.FC<React.SVGProps<SVGSVGElement>> | React.FC<ISvgIcons>;
   action: (editor: Editor) => void;
 }[] = [
   {
     key: "insert-above",
-    label: "Insert above",
+    labelKey: "editor_ui.table.insert_above",
     icon: TopArrowOutline,
     action: (editor) => editor.chain().focus().addRowBefore().run(),
   },
   {
     key: "insert-below",
-    label: "Insert below",
+    labelKey: "editor_ui.table.insert_below",
     icon: ArrowDownOutline,
     action: (editor) => editor.chain().focus().addRowAfter().run(),
   },
   {
     key: "duplicate",
-    label: "Duplicate",
+    labelKey: "editor_ui.table.duplicate",
     icon: CopyOutline,
     action: (editor) => {
       const table = findTable(editor.state.selection);
@@ -59,13 +61,13 @@ const DROPDOWN_ITEMS: {
   },
   {
     key: "clear-contents",
-    label: "Clear contents",
+    labelKey: "editor_ui.table.clear_contents",
     icon: CloseOutline,
     action: (editor) => editor.chain().focus().clearSelectedCells().run(),
   },
   {
     key: "delete",
-    label: "Delete",
+    labelKey: "editor_ui.table.delete",
     icon: DeleteOutline,
     action: (editor) => editor.chain().focus().deleteRow().run(),
   },
@@ -77,6 +79,7 @@ type Props = {
 };
 
 export function RowOptionsDropdown(props: Props) {
+  const { t } = useTranslation();
   const { editor, onClose } = props;
 
   return (
@@ -91,7 +94,7 @@ export function RowOptionsDropdown(props: Props) {
         }}
       >
         <MenuItemContent>
-          <MenuItemTitle>Header row</MenuItemTitle>
+          <MenuItemTitle>{t("editor_ui.table.header_row")}</MenuItemTitle>
         </MenuItemContent>
         <MenuItemTrailing>
           <Icon icon={ToggleFilled} tint="secondary" />
@@ -113,7 +116,7 @@ export function RowOptionsDropdown(props: Props) {
         >
           <Icon icon={item.icon} />
           <MenuItemContent>
-            <MenuItemTitle>{item.label}</MenuItemTitle>
+            <MenuItemTitle>{t(item.labelKey)}</MenuItemTitle>
           </MenuItemContent>
         </FloatingMenuItem>
       ))}

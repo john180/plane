@@ -7,8 +7,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { i18nInstance, initPromise, setLanguage } from "./index";
+
+vi.mock("@plane/blocks/icons", () => ({
+  MonospaceIcon: () => null,
+  SansSerifIcon: () => null,
+  SerifIcon: () => null,
+}));
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
@@ -17,6 +23,34 @@ type TThemeOption = {
   key: string;
   value: string;
   i18n_label: string;
+};
+
+type TEditorToolbarMenuItem = {
+  itemKey: string;
+  renderKey: string;
+  name: string;
+  shortcut?: string[];
+  editors: string[];
+  extraProps?: Record<string, unknown>;
+};
+
+type TEditorColorItem = {
+  key: string;
+  label: string;
+  textColor: string;
+  backgroundColor: string;
+};
+
+type TEditorFontStyleItem = {
+  key: string;
+  label: string;
+};
+
+type TEditorConstantsModule = {
+  TYPOGRAPHY_ITEMS: TEditorToolbarMenuItem[];
+  TOOLBAR_ITEMS: Record<string, Record<string, TEditorToolbarMenuItem[]>>;
+  COLORS_LIST: TEditorColorItem[];
+  EDITOR_FONT_STYLES: TEditorFontStyleItem[];
 };
 
 type TToolbarI18nModule = {
@@ -85,6 +119,7 @@ function extractPlaceholders(value: string): string[] {
 
 describe("Batch G (web-shell) localization & behavioral regression", () => {
   let themeOptions: TThemeOption[];
+  let editorConstants: TEditorConstantsModule;
   let toolbarI18n: TToolbarI18nModule;
   let bilingualSearch: TBilingualSearchModule;
   let appMetadata: TAppMetadataModule;
@@ -94,6 +129,7 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
     await initPromise;
     const themesMod = await importRepoModule<{ THEME_OPTIONS: TThemeOption[] }>("packages/constants/src/themes.ts");
     themeOptions = themesMod.THEME_OPTIONS;
+    editorConstants = await importRepoModule<TEditorConstantsModule>("packages/editor/src/constants/common.ts");
     toolbarI18n = await importRepoModule<TToolbarI18nModule>("apps/web/components/editor/toolbar-i18n.ts");
     bilingualSearch = await importRepoModule<TBilingualSearchModule>(
       "apps/web/components/power-k/ui/renderer/bilingual-search.ts"
@@ -229,57 +265,168 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
   });
 
   it("translates all shared editor toolbar items, typography options, and color labels by stable ID without altering commands", async () => {
-    const editorConstantsSource = fs.readFileSync(
-      path.join(REPO_ROOT, "packages/editor/src/constants/common.ts"),
-      "utf-8"
-    );
+    const realEditorItems: TEditorToolbarMenuItem[] = [
+      ...editorConstants.TYPOGRAPHY_ITEMS,
+      ...editorConstants.TOOLBAR_ITEMS.document.basic,
+      ...editorConstants.TOOLBAR_ITEMS.document.alignment,
+      ...editorConstants.TOOLBAR_ITEMS.document.list,
+      ...editorConstants.TOOLBAR_ITEMS.document.userAction,
+      ...editorConstants.TOOLBAR_ITEMS.document.complex,
+    ];
 
-    const editorItems = Array.from(editorConstantsSource.matchAll(/renderKey:\s*"([^"]+)",\s*name:\s*"([^"]+)"/g)).map(
-      (m) => ({ renderKey: m[1], name: m[2] })
-    );
+    expect(realEditorItems.length).toBe(21);
+    const renderKeys = realEditorItems.map((item) => item.renderKey);
+    expect(new Set(renderKeys).size).toBe(21);
+    expect(renderKeys.toSorted()).toEqual(Object.keys(toolbarI18n.EDITOR_TOOLBAR_ITEM_I18N_KEYS).toSorted());
 
-    expect(editorItems.length).toBe(21);
+    const alignmentEnWebLabels: Record<string, string> = {
+      "text-align-left": "Align left",
+      "text-align-center": "Align center",
+      "text-align-right": "Align right",
+    };
+
+    await setLanguage("en");
+    const tEn = (key: string) => i18nInstance.t(key);
+    const enSnapshots = new Map<
+      string,
+      {
+        name: string;
+        itemKey: string;
+        shortcut: string[] | undefined;
+        extraProps: Record<string, unknown> | undefined;
+        editors: string[];
+      }
+    >();
+
+    for (const item of realEditorItems) {
+      const enName = item.name;
+      expect(enName.trim(), `Empty en name for ${item.renderKey}`).toBeTruthy();
+      expect(enName, `Raw i18n key leaked in en for ${item.renderKey}`).not.toMatch(/^(editor_ui|web_shell|editor)\./);
+
+      const webEnLabel = toolbarI18n.getEditorToolbarItemLabel(item, tEn);
+      const expectedWebEnLabel = alignmentEnWebLabels[item.renderKey] ?? enName;
+      expect(webEnLabel, `en Web toolbar label mismatch for ${item.renderKey}`).toBe(expectedWebEnLabel);
+
+      enSnapshots.set(item.renderKey, {
+        name: enName,
+        itemKey: item.itemKey,
+        shortcut: item.shortcut ? [...item.shortcut] : undefined,
+        extraProps: item.extraProps ? { ...item.extraProps } : undefined,
+        editors: [...item.editors],
+      });
+    }
+
+    expect(editorConstants.COLORS_LIST.length).toBe(8);
+    expect(editorConstants.COLORS_LIST.map((color) => color.key).toSorted()).toEqual(
+      Object.keys(toolbarI18n.EDITOR_COLOR_I18N_KEYS).toSorted()
+    );
+    const enColorLabels = new Map<string, string>();
+    for (const color of editorConstants.COLORS_LIST) {
+      expect(color.label.trim(), `Empty en color label for ${color.key}`).toBeTruthy();
+      expect(color.label, `Raw i18n key leaked in en for color ${color.key}`).not.toMatch(
+        /^(editor_ui|web_shell|editor)\./
+      );
+      expect(toolbarI18n.getEditorColorLabel(color, tEn)).toBe(color.label);
+      enColorLabels.set(color.key, color.label);
+    }
+
+    expect(editorConstants.EDITOR_FONT_STYLES.map((style) => style.key)).toEqual(["sans-serif", "serif", "monospace"]);
+    expect(editorConstants.EDITOR_FONT_STYLES.map((style) => style.label)).toEqual(["Sans serif", "Serif", "Mono"]);
 
     await setLanguage("zh-CN");
     const tZh = (key: string) => i18nInstance.t(key);
-    for (const item of editorItems) {
+    for (const item of realEditorItems) {
+      const snapshot = enSnapshots.get(item.renderKey)!;
       expect(
         toolbarI18n.EDITOR_TOOLBAR_ITEM_I18N_KEYS[item.renderKey],
         `Missing i18n mapping for ${item.renderKey}`
       ).toBeTruthy();
-      const zhLabel = toolbarI18n.getEditorToolbarItemLabel(item, tZh);
-      expect(zhLabel, `zh-CN label for ${item.renderKey} should not stay English`).not.toBe(item.name);
-      expect(zhLabel).not.toBe(toolbarI18n.EDITOR_TOOLBAR_ITEM_I18N_KEYS[item.renderKey]);
+
+      const liveZhName = item.name;
+      const webZhLabel = toolbarI18n.getEditorToolbarItemLabel(item, tZh);
+      expect(liveZhName, `zh-CN getter for ${item.renderKey} should not stay English`).not.toBe(snapshot.name);
+      expect(liveZhName, `Raw i18n key leaked in zh-CN for ${item.renderKey}`).not.toMatch(
+        /^(editor_ui|web_shell|editor)\./
+      );
+      expect(webZhLabel, `zh-CN label for ${item.renderKey} should not stay English`).not.toBe(snapshot.name);
+      expect(webZhLabel).not.toBe(toolbarI18n.EDITOR_TOOLBAR_ITEM_I18N_KEYS[item.renderKey]);
+      expect(liveZhName, `zh-CN editor constant should match Web toolbar label for ${item.renderKey}`).toBe(webZhLabel);
+
+      // Commands, shortcuts, extraProps, and editor bindings must stay immutable across locale switches
+      expect(item.itemKey).toBe(snapshot.itemKey);
+      expect(item.shortcut).toEqual(snapshot.shortcut);
+      expect(item.extraProps).toEqual(snapshot.extraProps);
+      expect(item.editors).toEqual(snapshot.editors);
     }
 
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "bold", name: "Bold" }, tZh)).toBe("粗体");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "italic", name: "Italic" }, tZh)).toBe("斜体");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "text-align-left", name: "Left align" }, tZh)).toBe(
-      "左对齐"
-    );
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "to-do-list", name: "To-do list" }, tZh)).toBe(
-      "待办列表"
-    );
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h1", name: "Heading 1" }, tZh)).toBe("一级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h2", name: "Heading 2" }, tZh)).toBe("二级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h3", name: "Heading 3" }, tZh)).toBe("三级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h4", name: "Heading 4" }, tZh)).toBe("四级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h5", name: "Heading 5" }, tZh)).toBe("五级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h6", name: "Heading 6" }, tZh)).toBe("六级标题");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "table", name: "Table" }, tZh)).toBe("表格");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "image", name: "Image" }, tZh)).toBe("图片");
+    const itemByRenderKey = new Map(realEditorItems.map((item) => [item.renderKey, item]));
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("bold")!, tZh)).toBe("粗体");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("italic")!, tZh)).toBe("斜体");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("text-align-left")!, tZh)).toBe("左对齐");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("to-do-list")!, tZh)).toBe("待办列表");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h1")!, tZh)).toBe("一级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h2")!, tZh)).toBe("二级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h3")!, tZh)).toBe("三级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h4")!, tZh)).toBe("四级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h5")!, tZh)).toBe("五级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h6")!, tZh)).toBe("六级标题");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("table")!, tZh)).toBe("表格");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("image")!, tZh)).toBe("图片");
     expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "future-action", name: "Future action" }, tZh)).toBe(
       "Future action"
     );
 
     expect(Object.keys(toolbarI18n.EDITOR_COLOR_I18N_KEYS).length).toBe(8);
-    expect(toolbarI18n.getEditorColorLabel({ key: "gray", label: "Gray" }, tZh)).toBe("灰色");
-    expect(toolbarI18n.getEditorColorLabel({ key: "light-blue", label: "Light blue" }, tZh)).toBe("浅蓝色");
+    for (const color of editorConstants.COLORS_LIST) {
+      const webZhColor = toolbarI18n.getEditorColorLabel(color, tZh);
+      expect(color.label, `zh-CN color getter for ${color.key} should not stay English`).not.toBe(
+        enColorLabels.get(color.key)
+      );
+      expect(color.label).not.toMatch(/^(editor_ui|web_shell|editor)\./);
+      expect(webZhColor, `zh-CN Web color label for ${color.key} should not stay English`).not.toBe(
+        enColorLabels.get(color.key)
+      );
+      expect(webZhColor).not.toBe(toolbarI18n.EDITOR_COLOR_I18N_KEYS[color.key]);
+      expect(color.label, `zh-CN color mismatch for ${color.key}`).toBe(webZhColor);
+    }
+    const colorByKey = new Map(editorConstants.COLORS_LIST.map((color) => [color.key, color]));
+    expect(toolbarI18n.getEditorColorLabel(colorByKey.get("gray")!, tZh)).toBe("灰色");
+    expect(toolbarI18n.getEditorColorLabel(colorByKey.get("light-blue")!, tZh)).toBe("浅蓝色");
+    expect(toolbarI18n.getEditorColorLabel({ key: "custom-tint", label: "Custom tint" }, tZh)).toBe("Custom tint");
+
+    expect(editorConstants.EDITOR_FONT_STYLES.map((style) => style.label)).toEqual(["无衬线", "衬线", "等宽"]);
+
+    // Verify stable command IDs and shortcuts on real toolbar items
+    expect(itemByRenderKey.get("bold")?.itemKey).toBe("bold");
+    expect(itemByRenderKey.get("bold")?.shortcut).toEqual(["Cmd", "B"]);
+    expect(itemByRenderKey.get("italic")?.shortcut).toEqual(["Cmd", "I"]);
+    expect(itemByRenderKey.get("underline")?.shortcut).toEqual(["Cmd", "U"]);
+    expect(itemByRenderKey.get("strikethrough")?.shortcut).toEqual(["Cmd", "Shift", "S"]);
+    expect(itemByRenderKey.get("text-align-left")?.itemKey).toBe("text-align");
+    expect(itemByRenderKey.get("text-align-left")?.shortcut).toEqual(["Cmd", "Shift", "L"]);
+    expect(itemByRenderKey.get("text-align-left")?.extraProps).toEqual({ alignment: "left" });
+    expect(itemByRenderKey.get("text-align-center")?.shortcut).toEqual(["Cmd", "Shift", "E"]);
+    expect(itemByRenderKey.get("text-align-right")?.shortcut).toEqual(["Cmd", "Shift", "R"]);
+    expect(itemByRenderKey.get("bulleted-list")?.shortcut).toEqual(["Cmd", "Shift", "7"]);
+    expect(itemByRenderKey.get("numbered-list")?.shortcut).toEqual(["Cmd", "Shift", "8"]);
+    expect(itemByRenderKey.get("to-do-list")?.shortcut).toEqual(["Cmd", "Shift", "9"]);
+    expect(
+      [...editorConstants.TOOLBAR_ITEMS.sticky.basic, ...editorConstants.TOOLBAR_ITEMS.sticky.list].map(
+        (item) => item.itemKey
+      )
+    ).toEqual(["bold", "italic", "to-do-list"]);
 
     await setLanguage("en");
-    const tEn = (key: string) => i18nInstance.t(key);
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "bold", name: "Bold" }, tEn)).toBe("Bold");
-    expect(toolbarI18n.getEditorToolbarItemLabel({ renderKey: "h1", name: "Heading 1" }, tEn)).toBe("Heading 1");
+    for (const item of realEditorItems) {
+      expect(item.name).toBe(enSnapshots.get(item.renderKey)!.name);
+    }
+    for (const color of editorConstants.COLORS_LIST) {
+      expect(color.label).toBe(enColorLabels.get(color.key));
+      expect(toolbarI18n.getEditorColorLabel(color, tEn)).toBe(enColorLabels.get(color.key));
+    }
+    expect(editorConstants.EDITOR_FONT_STYLES.map((style) => style.label)).toEqual(["Sans serif", "Serif", "Mono"]);
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("bold")!, tEn)).toBe("Bold");
+    expect(toolbarI18n.getEditorToolbarItemLabel(itemByRenderKey.get("h1")!, tEn)).toBe("Heading 1");
 
     for (const relPath of [
       "apps/web/components/editor/lite-text/toolbar.tsx",

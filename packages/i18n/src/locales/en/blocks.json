@@ -1,0 +1,60 @@
+{
+  "blocks": {
+    "loading": "Loading...",
+    "auth": {
+      "password": {
+        "placeholder": "Enter your password",
+        "strength": {
+          "empty": "Please enter your password",
+          "too_short": "Password is too short",
+          "weak": "Password is weak",
+          "strong": "Password is strong"
+        }
+      }
+    },
+    "charts": {
+      "comparison_line": "Comparison line"
+    },
+    "emoji_icon_picker": {
+      "tabs": {
+        "emoji": "Emoji",
+        "icon": "Icon"
+      },
+      "emoji": {
+        "change_skin_tone": "Change skin tone"
+      },
+      "icon": {
+        "contrast_notice": "Colors will be adjusted to ensure sufficient contrast."
+      }
+    },
+    "emoji_reaction": {
+      "user_separator": ", ",
+      "tooltip": "{emoji}: {users}",
+      "users_more": "{users} and {count} more"
+    },
+    "property_select": {
+      "estimate": {
+        "no_estimate": "No estimate"
+      },
+      "member": {
+        "suspended": "Suspended",
+        "no_assignee": "No assignee",
+        "search_placeholder": "Search members...",
+        "selected_count": "{count, plural, one {# member} other {# members}}"
+      },
+      "module": {
+        "selected_count": "{count, plural, one {# module} other {# modules}}"
+      },
+      "project": {
+        "selected_count": "{count, plural, one {# project} other {# projects}}"
+      }
+    },
+    "select": {
+      "no_results": "No results found",
+      "selected_count": "{count} selected"
+    },
+    "skeleton": {
+      "loading_content": "Loading content"
+    }
+  }
+}

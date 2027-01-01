@@ -6,15 +6,26 @@
 
 import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
-import ICU from "i18next-icu";
+import ICUModule from "i18next-icu/cjs";
 import resourcesToBackend from "i18next-resources-to-backend";
 import { FALLBACK_LANGUAGE, LANGUAGE_BY_TAG } from "../constants/language";
 import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
+import enBlocks from "../locales/en/blocks.json";
+import enEditorUi from "../locales/en/editor-ui.json";
+import zhCnBlocks from "../locales/zh-CN/blocks.json";
+import zhCnEditorUi from "../locales/zh-CN/editor-ui.json";
 import { getInitialLanguage } from "./language-detector";
 
 import type { i18n as I18nInstance } from "i18next";
 import type { TNamespace } from "../constants/namespaces";
 import type { TLanguage } from "../types";
+
+// Use i18next-icu's official ./cjs entry so `intl-messageformat` is resolved via CJS
+// interop in Node ESM, SSR, Vitest, and Vite alike (its ./esm entry receives the CJS
+// namespace object in Node ESM because intl-messageformat@10.7.16 has no exports map).
+type TIcuConstructor = typeof ICUModule;
+const ICU: TIcuConstructor =
+  typeof ICUModule === "function" ? ICUModule : (ICUModule as unknown as { default: TIcuConstructor }).default;
 
 export const i18nInstance: I18nInstance = createInstance();
 
@@ -31,7 +42,7 @@ const loadLocaleResource = async (language: string, namespace: string) => {
   return load();
 };
 
-i18nInstance.use(ICU).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
+i18nInstance.use(new ICU()).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
 
 const initialLng = getInitialLanguage();
 
@@ -45,6 +56,19 @@ export const initPromise = i18nInstance
     // fallbackNS ensures all namespaces are searched for any key, so components
     // don't need to pass NAMESPACES to useTranslation (which triggers re-render cascades).
     fallbackNS: NAMESPACES.filter((ns) => ns !== DEFAULT_NAMESPACE),
+    // Pre-bundle shared UI package namespaces (blocks, editor-ui) so imperative
+    // translate() calls and ICU formatting work synchronously before async backend loads.
+    resources: {
+      en: {
+        blocks: enBlocks,
+        "editor-ui": enEditorUi,
+      },
+      "zh-CN": {
+        blocks: zhCnBlocks,
+        "editor-ui": zhCnEditorUi,
+      },
+    },
+    initAsync: false,
     partialBundledLanguages: true,
     keySeparator: ".",
     nsSeparator: false,

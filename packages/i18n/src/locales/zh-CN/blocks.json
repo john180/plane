@@ -1,0 +1,60 @@
+{
+  "blocks": {
+    "loading": "加载中...",
+    "auth": {
+      "password": {
+        "placeholder": "请输入密码",
+        "strength": {
+          "empty": "请输入您的密码",
+          "too_short": "密码长度不足",
+          "weak": "密码强度较弱",
+          "strong": "密码强度较强"
+        }
+      }
+    },
+    "charts": {
+      "comparison_line": "对比线"
+    },
+    "emoji_icon_picker": {
+      "tabs": {
+        "emoji": "表情",
+        "icon": "图标"
+      },
+      "emoji": {
+        "change_skin_tone": "切换肤色"
+      },
+      "icon": {
+        "contrast_notice": "颜色将自动调整以确保足够的对比度。"
+      }
+    },
+    "emoji_reaction": {
+      "user_separator": "、",
+      "tooltip": "{emoji}：{users}",
+      "users_more": "{users}，另有 {count} 人"
+    },
+    "property_select": {
+      "estimate": {
+        "no_estimate": "无估算"
+      },
+      "member": {
+        "suspended": "已停用",
+        "no_assignee": "无负责人",
+        "search_placeholder": "搜索成员...",
+        "selected_count": "{count} 名成员"
+      },
+      "module": {
+        "selected_count": "{count} 个模块"
+      },
+      "project": {
+        "selected_count": "{count} 个项目"
+      }
+    },
+    "select": {
+      "no_results": "未找到结果",
+      "selected_count": "已选择 {count} 项"
+    },
+    "skeleton": {
+      "loading_content": "正在加载内容"
+    }
+  }
+}

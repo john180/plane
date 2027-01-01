@@ -5,6 +5,7 @@
  */
 
 import type { Editor } from "@tiptap/react";
+import { useTranslation } from "@plane/i18n";
 
 import { ChevronDownOutline, TickOutline } from "@makeplane/propel/icons";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -37,6 +38,7 @@ type Props = {
 };
 
 export function BubbleMenuNodeSelector(props: Props) {
+  const { t } = useTranslation();
   const { editor } = props;
   // floating ui
   const { options, getReferenceProps, getFloatingProps } = useFloatingMenu({});
@@ -57,7 +59,8 @@ export function BubbleMenuNodeSelector(props: Props) {
   ] as EditorMenuItem<TEditorCommands>[];
 
   const activeItem = items.filter((item) => item.isActive()).pop() ?? {
-    name: "Multiple",
+    key: "multiple",
+    name: t("editor_ui.node_selector.multiple"),
   };
 
   return (
@@ -81,9 +84,9 @@ export function BubbleMenuNodeSelector(props: Props) {
       <MenuPopup elevation="raised" render={<section className="mt-1 max-h-[90vh] overflow-y-scroll" />}>
         {items.map((item) => (
           <FloatingMenuItem
-            key={item.name}
+            key={item.key}
             type="button"
-            aria-pressed={activeItem.name === item.name}
+            aria-pressed={activeItem.key === item.key}
             onClick={(e) => {
               item.command();
               context.onOpenChange(false);
@@ -94,7 +97,7 @@ export function BubbleMenuNodeSelector(props: Props) {
             <MenuItemContent>
               <MenuItemTitle>{item.name}</MenuItemTitle>
             </MenuItemContent>
-            {activeItem.name === item.name && (
+            {activeItem.key === item.key && (
               <MenuItemIndicator data-selected="">
                 <TickOutline />
               </MenuItemIndicator>

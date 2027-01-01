@@ -1,0 +1,151 @@
+{
+  "editor_ui": {
+    "block_menu": {
+      "delete": "Delete",
+      "duplicate": "Duplicate",
+      "fit_to_width": "Fit to width"
+    },
+    "collaboration": {
+      "auth_failed": "Authentication failed",
+      "manually_disconnected": "Manually disconnected",
+      "server_forced_close": "Server forced connection close",
+      "max_retries": "Failed to connect after {count} attempts"
+    },
+    "colors": {
+      "gray": "Gray",
+      "peach": "Peach",
+      "pink": "Pink",
+      "orange": "Orange",
+      "green": "Green",
+      "light_blue": "Light blue",
+      "dark_blue": "Dark blue",
+      "purple": "Purple",
+      "default": "Default",
+      "default_background": "Default background"
+    },
+    "emoji": {
+      "no_results": "No emojis found"
+    },
+    "file": {
+      "no_file_selected": "No file selected. Please select a file to upload.",
+      "invalid_file_type": "Invalid file type.",
+      "file_too_large": "File size too large. Please select a file smaller than {size}MB."
+    },
+    "font_styles": {
+      "sans_serif": "Sans serif",
+      "serif": "Serif",
+      "mono": "Mono"
+    },
+    "image": {
+      "align": "Align",
+      "align_left": "Left",
+      "align_center": "Center",
+      "align_right": "Right",
+      "download": "Download",
+      "download_image": "Download image",
+      "fullscreen_viewer": "Fullscreen image viewer",
+      "close_viewer": "Close image viewer",
+      "zoom_out": "Zoom out",
+      "zoom_in": "Zoom in",
+      "open_in_new_tab": "Open image in new tab",
+      "view_full_screen": "View in full screen",
+      "view_image_full_screen": "View image in full screen",
+      "error_loading": "Error loading image",
+      "uploading": "Uploading...",
+      "drop_here": "Drop image here",
+      "add_image": "Add an image",
+      "retry_duplication": "Retry duplication"
+    },
+    "link": {
+      "label": "Link",
+      "url_label": "URL",
+      "enter_or_paste_url": "Enter or paste URL",
+      "text_label": "Text",
+      "enter_text_to_display": "Enter Text to display",
+      "copy": "Copy link",
+      "enter_or_paste_link": "Enter or paste a link",
+      "invalid_url": "Please enter a valid URL"
+    },
+    "mentions": {
+      "loading": "Loading...",
+      "no_results": "No results"
+    },
+    "menu_items": {
+      "text": "Text",
+      "heading_1": "Heading 1",
+      "heading_2": "Heading 2",
+      "heading_3": "Heading 3",
+      "heading_4": "Heading 4",
+      "heading_5": "Heading 5",
+      "heading_6": "Heading 6",
+      "left_align": "Left align",
+      "center_align": "Center align",
+      "right_align": "Right align",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strikethrough": "Strikethrough",
+      "bulleted_list": "Bulleted list",
+      "numbered_list": "Numbered list",
+      "todo_list": "To-do list",
+      "quote": "Quote",
+      "code": "Code",
+      "table": "Table",
+      "image": "Image",
+      "divider": "Divider",
+      "callout": "Callout",
+      "emoji": "Emoji",
+      "text_align": "Text align",
+      "text_color": "Color",
+      "background_color": "Background color"
+    },
+    "node_selector": {
+      "multiple": "Multiple"
+    },
+    "placeholder": {
+      "heading": "Heading {level}",
+      "commands": "Press '/' for commands...",
+      "untitled": "Untitled"
+    },
+    "slash_commands": {
+      "sections": {
+        "colors": "Colors",
+        "background_colors": "Background colors"
+      },
+      "descriptions": {
+        "text": "Just start typing with plain text.",
+        "heading_1": "Big section heading.",
+        "heading_2": "Medium section heading.",
+        "heading_3": "Small section heading.",
+        "heading_4": "Small section heading.",
+        "heading_5": "Small section heading.",
+        "heading_6": "Small section heading.",
+        "numbered_list": "Create a numbered list.",
+        "bulleted_list": "Create a bulleted list.",
+        "todo_list": "Create a to-do list.",
+        "table": "Create a table",
+        "quote": "Capture a quote.",
+        "code": "Capture a code snippet.",
+        "callout": "Insert callout",
+        "divider": "Visually divide blocks.",
+        "emoji": "Insert an emoji",
+        "text_color": "Change text color",
+        "background_color": "Change background color",
+        "image": "Insert an image"
+      }
+    },
+    "table": {
+      "header_column": "Header column",
+      "header_row": "Header row",
+      "insert_left": "Insert left",
+      "insert_right": "Insert right",
+      "insert_above": "Insert above",
+      "insert_below": "Insert below",
+      "duplicate": "Duplicate",
+      "clear_contents": "Clear contents",
+      "delete": "Delete",
+      "insert_columns": "Insert columns",
+      "insert_rows": "Insert rows"
+    }
+  }
+}

@@ -242,7 +242,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
           ref={setModalRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Fullscreen image viewer"
+          aria-label={t("editor_ui.image.fullscreen_viewer")}
           onKeyDown={handleKeyDown}
           onMouseDown={(e) => {
             if (e.target !== modalRef.current) return;
@@ -257,7 +257,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
               type="button"
               variant="secondary"
               size="md"
-              aria-label="Close image viewer"
+              aria-label={t("editor_ui.image.close_viewer")}
               showTooltip={false}
               icon={<Icon icon={CloseOutline} />}
               onClick={handleClose}
@@ -295,7 +295,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                     handleMagnification("decrease");
                   }}
                   disabled={magnification <= MIN_ZOOM}
-                  aria-label="Zoom out"
+                  aria-label={t("editor_ui.image.zoom_out")}
                 >
                   <Icon icon={MinusOutline} />
                 </ToolbarButton>
@@ -314,7 +314,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                     handleMagnification("increase");
                   }}
                   disabled={magnification >= MAX_ZOOM}
-                  aria-label="Zoom in"
+                  aria-label={t("editor_ui.image.zoom_in")}
                 >
                   <Icon icon={AddOutline} />
                 </ToolbarButton>
@@ -326,7 +326,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                   size="md"
                   labeled={false}
                   onClick={() => openImageInNewTab(downloadSrc)}
-                  aria-label="Download image"
+                  aria-label={t("editor_ui.image.download_image")}
                 >
                   <Icon icon={DownloadOutline} />
                 </ToolbarButton>
@@ -337,7 +337,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                   size="md"
                   labeled={false}
                   onClick={() => openImageInNewTab(src)}
-                  aria-label="Open image in new tab"
+                  aria-label={t("editor_ui.image.open_in_new_tab")}
                 >
                   <Icon icon={NewTabOutline} />
                 </ToolbarButton>

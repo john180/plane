@@ -20,6 +20,7 @@ import {
 } from "@makeplane/propel/elements/suggestion-menu";
 // plane utils
 import { useOutsideClickDetector } from "@plane/hooks";
+import { useTranslation } from "@plane/i18n";
 // helpers
 import { DROPDOWN_NAVIGATION_KEYS, getNextValidIndex } from "@/helpers/tippy";
 // types
@@ -31,6 +32,7 @@ export type MentionsListDropdownProps = SuggestionProps<TMentionSection, TMentio
   };
 
 export const MentionsListDropdown = forwardRef(function MentionsListDropdown(props: MentionsListDropdownProps, ref) {
+  const { t } = useTranslation();
   const { command, query, searchCallback, onClose } = props;
   // states
   const [sections, setSections] = useState<TMentionSection[]>([]);
@@ -169,7 +171,7 @@ export const MentionsListDropdown = forwardRef(function MentionsListDropdown(pro
         }
       >
         {isLoading ? (
-          <div className="p-2 text-center text-body-sm-regular text-placeholder">Loading...</div>
+          <div className="p-2 text-center text-body-sm-regular text-placeholder">{t("editor_ui.mentions.loading")}</div>
         ) : sections.length ? (
           sections.map((section, sectionIndex) => (
             <SuggestionMenuGroup key={section.key}>
@@ -218,7 +220,9 @@ export const MentionsListDropdown = forwardRef(function MentionsListDropdown(pro
             </SuggestionMenuGroup>
           ))
         ) : (
-          <div className="p-2 text-center text-body-sm-regular text-placeholder">No results</div>
+          <div className="p-2 text-center text-body-sm-regular text-placeholder">
+            {t("editor_ui.mentions.no_results")}
+          </div>
         )}
       </SuggestionMenu>
     </>

@@ -1,0 +1,151 @@
+{
+  "editor_ui": {
+    "block_menu": {
+      "delete": "删除",
+      "duplicate": "复制",
+      "fit_to_width": "自适应宽度"
+    },
+    "collaboration": {
+      "auth_failed": "身份验证失败",
+      "manually_disconnected": "已手动断开连接",
+      "server_forced_close": "服务器强制关闭连接",
+      "max_retries": "尝试连接 {count} 次后失败"
+    },
+    "colors": {
+      "gray": "灰色",
+      "peach": "蜜桃色",
+      "pink": "粉色",
+      "orange": "橙色",
+      "green": "绿色",
+      "light_blue": "浅蓝色",
+      "dark_blue": "深蓝色",
+      "purple": "紫色",
+      "default": "默认",
+      "default_background": "默认背景"
+    },
+    "emoji": {
+      "no_results": "未找到表情"
+    },
+    "file": {
+      "no_file_selected": "未选择文件。请选择要上传的文件。",
+      "invalid_file_type": "无效的文件类型。",
+      "file_too_large": "文件过大。请选择小于 {size} MB 的文件。"
+    },
+    "font_styles": {
+      "sans_serif": "无衬线",
+      "serif": "衬线",
+      "mono": "等宽"
+    },
+    "image": {
+      "align": "对齐",
+      "align_left": "左对齐",
+      "align_center": "居中",
+      "align_right": "右对齐",
+      "download": "下载",
+      "download_image": "下载图片",
+      "fullscreen_viewer": "全屏图片查看器",
+      "close_viewer": "关闭图片查看器",
+      "zoom_out": "缩小",
+      "zoom_in": "放大",
+      "open_in_new_tab": "在新标签页中打开图片",
+      "view_full_screen": "全屏查看",
+      "view_image_full_screen": "全屏查看图片",
+      "error_loading": "图片加载失败",
+      "uploading": "正在上传...",
+      "drop_here": "将图片拖放到此处",
+      "add_image": "添加图片",
+      "retry_duplication": "重试复制"
+    },
+    "link": {
+      "label": "链接",
+      "url_label": "URL",
+      "enter_or_paste_url": "输入或粘贴 URL",
+      "text_label": "文本",
+      "enter_text_to_display": "输入要显示的文本",
+      "copy": "复制链接",
+      "enter_or_paste_link": "输入或粘贴链接",
+      "invalid_url": "请输入有效的 URL"
+    },
+    "mentions": {
+      "loading": "加载中...",
+      "no_results": "无结果"
+    },
+    "menu_items": {
+      "text": "正文",
+      "heading_1": "一级标题",
+      "heading_2": "二级标题",
+      "heading_3": "三级标题",
+      "heading_4": "四级标题",
+      "heading_5": "五级标题",
+      "heading_6": "六级标题",
+      "left_align": "左对齐",
+      "center_align": "居中对齐",
+      "right_align": "右对齐",
+      "bold": "粗体",
+      "italic": "斜体",
+      "underline": "下划线",
+      "strikethrough": "删除线",
+      "bulleted_list": "无序列表",
+      "numbered_list": "有序列表",
+      "todo_list": "待办列表",
+      "quote": "引用",
+      "code": "代码",
+      "table": "表格",
+      "image": "图片",
+      "divider": "分割线",
+      "callout": "提示框",
+      "emoji": "表情",
+      "text_align": "文本对齐",
+      "text_color": "颜色",
+      "background_color": "背景颜色"
+    },
+    "node_selector": {
+      "multiple": "多项"
+    },
+    "placeholder": {
+      "heading": "标题 {level}",
+      "commands": "按 \"/\" 唤起命令...",
+      "untitled": "未命名"
+    },
+    "slash_commands": {
+      "sections": {
+        "colors": "颜色",
+        "background_colors": "背景颜色"
+      },
+      "descriptions": {
+        "text": "直接输入纯文本。",
+        "heading_1": "大号章节标题。",
+        "heading_2": "中号章节标题。",
+        "heading_3": "小号章节标题。",
+        "heading_4": "小号章节标题。",
+        "heading_5": "小号章节标题。",
+        "heading_6": "小号章节标题。",
+        "numbered_list": "创建有序列表。",
+        "bulleted_list": "创建无序列表。",
+        "todo_list": "创建待办列表。",
+        "table": "创建表格",
+        "quote": "插入引用内容。",
+        "code": "插入代码片段。",
+        "callout": "插入提示框",
+        "divider": "直观分隔内容块。",
+        "emoji": "插入表情",
+        "text_color": "更改文字颜色",
+        "background_color": "更改背景颜色",
+        "image": "插入图片"
+      }
+    },
+    "table": {
+      "header_column": "标题列",
+      "header_row": "标题行",
+      "insert_left": "在左侧插入",
+      "insert_right": "在右侧插入",
+      "insert_above": "在上方插入",
+      "insert_below": "在下方插入",
+      "duplicate": "复制",
+      "clear_contents": "清空内容",
+      "delete": "删除",
+      "insert_columns": "插入列",
+      "insert_rows": "插入行"
+    }
+  }
+}

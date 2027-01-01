@@ -108,7 +108,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
         showEmojiTab
           ? {
               key: "emoji",
-              label: "Emoji",
+              label: t("blocks.emoji_icon_picker.tabs.emoji"),
               content: (
                 <EmojiRoot
                   onChange={handleEmojiChange}
@@ -122,7 +122,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
           : null,
         {
           key: "icon",
-          label: "Icon",
+          label: t("blocks.emoji_icon_picker.tabs.icon"),
           content: (
             <IconRoot
               defaultColor={defaultIconColor}
@@ -145,6 +145,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
       handleEmojiChange,
       handleIconChange,
       showEmojiTab,
+      t,
     ]
   );
 

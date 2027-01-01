@@ -8,6 +8,7 @@ import React, { useMemo, useState } from "react";
 import { Area, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis, Line, ComposedChart, CartesianGrid } from "recharts";
 // plane imports
 import { AXIS_LABEL_CLASSNAME } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import type { TAreaChartProps } from "@plane/types";
 // local components
 import { getLegendProps } from "../components/legend";
@@ -33,6 +34,7 @@ export const AreaChart = React.memo(function AreaChart<K extends string, T exten
     showTooltip = true,
     comparisonLine,
   } = props;
+  const { t } = useTranslation();
   // states
   const [activeArea, setActiveArea] = useState<string | null>(null);
   const [activeLegend, setActiveLegend] = useState<string | null>(null);
@@ -200,7 +202,7 @@ export const AreaChart = React.memo(function AreaChart<K extends string, T exten
               strokeDasharray={comparisonLine.dashedLine ? "4 4" : "none"}
               activeDot={false}
               legendType="none"
-              name="Comparison line"
+              name={t("blocks.charts.comparison_line")}
             />
           )}
         </ComposedChart>

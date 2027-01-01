@@ -41,6 +41,10 @@
     "./types": "./dist/types/index.js",
     "./utils": "./dist/utils/index.js",
     "./virtual-list": "./dist/virtual-list/index.js",
+    "./vite/emojibase-assets": {
+      "types": "./vite/emojibase-assets.d.ts",
+      "import": "./vite/emojibase-assets.mjs"
+    },
     "./work-item-properties": "./dist/work-item-properties/index.js",
     "./package.json": "./package.json"
   },
@@ -85,6 +89,7 @@
     "@types/lodash-es": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "emojibase-data": "catalog:",
     "jsdom": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

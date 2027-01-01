@@ -5,6 +5,7 @@
  */
 
 import { HocuspocusProvider } from "@hocuspocus/provider";
+import { translate } from "@plane/i18n";
 // react
 import { useCallback, useEffect, useRef, useState } from "react";
 // indexeddb
@@ -65,7 +66,10 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
       url: serverUrl,
       onAuthenticationFailed: () => {
         if (isDisposedRef.current) return;
-        const error: CollaborationError = { type: "auth-failed", message: "Authentication failed" };
+        const error: CollaborationError = {
+          type: "auth-failed",
+          message: translate("editor_ui.collaboration.auth_failed"),
+        };
         const newStage = { kind: "disconnected" as const, error };
         stageRef.current = newStage;
         setStage(newStage);
@@ -158,7 +162,9 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
         const error: CollaborationError = {
           type: "forced-close",
           code: closeCode || 0,
-          message: isManualDisconnect ? "Manually disconnected" : "Server forced connection close",
+          message: isManualDisconnect
+            ? translate("editor_ui.collaboration.manually_disconnected")
+            : translate("editor_ui.collaboration.server_forced_close"),
         };
         const newStage = { kind: "disconnected" as const, error };
         stageRef.current = newStage;
@@ -180,7 +186,7 @@ export const useYjsSetup = ({ docId, serverUrl, authToken, onStateChange }: UseY
           // Exceeded max retry attempts
           const error: CollaborationError = {
             type: "max-retries",
-            message: `Failed to connect after ${DEFAULT_MAX_RETRIES} attempts`,
+            message: translate("editor_ui.collaboration.max_retries", { count: DEFAULT_MAX_RETRIES }),
           };
           const newStage = { kind: "disconnected" as const, error };
           stageRef.current = newStage;

@@ -66,7 +66,7 @@ export function BubbleMenuLinkSelector(props: Props) {
       getReferenceProps={getReferenceProps}
       menuButton={
         <span className={editor.isActive(CORE_EXTENSIONS.CUSTOM_LINK) ? "contents text-primary" : "contents"}>
-          <ToolbarMenuTriggerLabel>Link</ToolbarMenuTriggerLabel>
+          <ToolbarMenuTriggerLabel>{t("editor_ui.link.label")}</ToolbarMenuTriggerLabel>
           <Icon icon={LinkOutline} />
         </span>
       }
@@ -83,7 +83,7 @@ export function BubbleMenuLinkSelector(props: Props) {
             aria-invalid={error || undefined}
             aria-describedby={error ? errorId : undefined}
             data-invalid={error ? "" : undefined}
-            placeholder="Enter or paste a link"
+            placeholder={t("editor_ui.link.enter_or_paste_link")}
             onClick={(e) => e.stopPropagation()}
             defaultValue={editor.getAttributes("link").href || ""}
             onKeyDown={(e) => {
@@ -130,7 +130,7 @@ export function BubbleMenuLinkSelector(props: Props) {
             id={errorId}
             className="animate-in fade-in slide-in-from-top-0 pointer-events-none text-caption-sm-regular text-danger-primary"
           >
-            Please enter a valid URL
+            {t("editor_ui.link.invalid_url")}
           </p>
         )}
       </PopoverPopup>

@@ -11,6 +11,7 @@ import { InputGroup } from "@makeplane/propel/components/input";
 import { Input } from "@makeplane/propel/elements/input";
 import { SearchOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
+import { resolveEmojibaseUrl } from "./emojibase-url";
 
 /** Emoji cells per row; rows are a fixed grid of 32px cells so every column fits the picker. */
 const EMOJI_COLUMNS = 9;
@@ -25,8 +26,10 @@ type EmojiRootProps = {
 
 export function EmojiRoot(props: EmojiRootProps) {
   const { onChange, searchPlaceholder, searchDisabled = false, searchQuery, onSearchQueryChange } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const searchLabel = searchPlaceholder ?? t("common.search.label");
+  const frimousseLocale = currentLocale === "zh-CN" ? "zh" : "en";
+  const resolvedEmojibaseUrl = resolveEmojibaseUrl();
   const searchWrapperRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const focusInput = () => {
@@ -45,6 +48,8 @@ export function EmojiRoot(props: EmojiRootProps) {
   return (
     <EmojiPicker.Root
       data-slot="emoji-picker"
+      locale={frimousseLocale}
+      emojibaseUrl={resolvedEmojibaseUrl}
       columns={EMOJI_COLUMNS}
       className="isolate flex h-full w-full flex-col"
       onEmojiSelect={(val) => onChange(val.emoji)}
@@ -69,6 +74,7 @@ export function EmojiRoot(props: EmojiRootProps) {
         </div>
         <EmojiPicker.SkinToneSelector
           data-slot="emoji-picker-skin-tone-selector"
+          aria-label={t("blocks.emoji_icon_picker.emoji.change_skin_tone")}
           className="grid size-7 flex-shrink-0 place-items-center rounded-md bg-layer-3 text-body-md-regular hover:bg-layer-3-hover"
         />
       </div>
@@ -83,22 +89,22 @@ export function EmojiRoot(props: EmojiRootProps) {
           data-slot="emoji-picker-list"
           className="pb-2 select-none"
           components={{
-            CategoryHeader: ({ category, ...props }) => (
+            CategoryHeader: ({ category, ...headerProps }) => (
               // frimousse renders headers sticky inside the scrolling viewport, so they need an
               // opaque background or rows scroll visibly underneath the label text.
               <div
                 data-slot="emoji-picker-list-category-header"
                 className="bg-layer-2 pt-2 pb-1.5 text-caption-sm-medium text-tertiary"
-                {...props}
+                {...headerProps}
               >
                 {category.label}
               </div>
             ),
-            Row: ({ children, style, ...props }) => (
+            Row: ({ children, style, ...rowProps }) => (
               <div
                 data-slot="emoji-picker-list-row"
                 className="scroll-my-1.5 justify-between"
-                {...props}
+                {...rowProps}
                 // A grid of cells up to 32px spread across the row, so the columns line up row to row and
                 // still all fit when an always-visible scrollbar takes some of the width.
                 style={{
@@ -110,13 +116,13 @@ export function EmojiRoot(props: EmojiRootProps) {
                 {children}
               </div>
             ),
-            Emoji: ({ emoji, ...props }) => (
+            Emoji: ({ emoji, ...emojiProps }) => (
               <button
                 type="button"
                 aria-label={emoji?.label ?? emoji?.emoji}
                 data-slot="emoji-picker-list-emoji"
                 className="data-active:bg-accent flex h-8 w-full max-w-8 items-center justify-center rounded-md text-body-md-regular"
-                {...props}
+                {...emojiProps}
               >
                 {emoji.emoji}
               </button>

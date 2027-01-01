@@ -22,6 +22,7 @@ export { getMatchingSupportedLanguage, getPreferredLanguage, isSupportedLanguage
 export { getSpaceMeta } from "./core/space-meta";
 export type { TSpaceMeta } from "./core/space-meta";
 export { i18nInstance, initPromise, loadLanguageNamespace } from "./core";
+export { onLanguageChanged, translate } from "./core/translate";
 
 // Constants
 export { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from "./constants/language";

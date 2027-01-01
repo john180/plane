@@ -70,9 +70,15 @@ const EmojiReaction = React.forwardRef(function EmojiReaction(
     const displayUsers = users.slice(0, 5);
     const remainingCount = users.length - displayUsers.length;
 
+    const formattedUsers = displayUsers.join(t("blocks.emoji_reaction.user_separator"));
+
     // `emoji` is already the rendered character (callers convert the stored code), so use it as is.
-    return [emoji, `${displayUsers.join(", ")}${remainingCount > 0 ? ` and ${remainingCount} more` : ""}`].join(": ");
-  }, [emoji, users]);
+    const usersText =
+      remainingCount > 0
+        ? t("blocks.emoji_reaction.users_more", { users: formattedUsers, count: remainingCount })
+        : formattedUsers;
+    return t("blocks.emoji_reaction.tooltip", { emoji, users: usersText });
+  }, [emoji, users, t]);
 
   const ariaLabelKey =
     showCount && count > 0 ? "ui_copy.emoji_reaction.aria_label_with_count" : "ui_copy.emoji_reaction.aria_label";
@@ -157,6 +163,7 @@ const EmojiReactionGroup = React.forwardRef(function EmojiReactionGroup(
     <div ref={ref} className={cn("flex flex-wrap items-center gap-2", className)} {...props}>
       {reactions.map((reaction, index) => (
         <EmojiReaction
+          // oxlint-disable-next-line react/no-array-index-key
           key={`${reaction.emoji}-${index}`}
           emoji={reaction.emoji}
           count={reaction.count}

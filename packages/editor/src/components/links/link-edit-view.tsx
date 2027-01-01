@@ -10,6 +10,7 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { Button } from "@makeplane/propel/elements/button";
 import { UnlinkOutline } from "@makeplane/propel/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "@plane/i18n";
 // components
 import type { LinkViewProps, LinkViews } from "@/components/links";
 // helpers
@@ -47,6 +48,7 @@ type LinkEditViewProps = {
 };
 
 export function LinkEditView({ viewProps }: LinkEditViewProps) {
+  const { t } = useTranslation();
   const { editor, from, to, url: initialUrl, text: initialText, closeLinkView } = viewProps;
 
   // State
@@ -149,8 +151,19 @@ export function LinkEditView({ viewProps }: LinkEditViewProps) {
       }}
       tabIndex={0}
     >
-      <InputView label="URL" placeholder="Enter or paste URL" value={localUrl} onChange={setLocalUrl} autoFocus />
-      <InputView label="Text" placeholder="Enter Text to display" value={localText} onChange={handleTextChange} />
+      <InputView
+        label={t("editor_ui.link.url_label")}
+        placeholder={t("editor_ui.link.enter_or_paste_url")}
+        value={localUrl}
+        onChange={setLocalUrl}
+        autoFocus
+      />
+      <InputView
+        label={t("editor_ui.link.text_label")}
+        placeholder={t("editor_ui.link.enter_text_to_display")}
+        value={localText}
+        onChange={handleTextChange}
+      />
       <div className="bg-strong mb-1 h-[1px] w-full gap-2" />
       <Button
         type="button"
@@ -163,7 +176,7 @@ export function LinkEditView({ viewProps }: LinkEditViewProps) {
         }}
       >
         <Icon icon={UnlinkOutline} />
-        Remove Link
+        {t("editor.link.remove")}
       </Button>
     </div>
   );
