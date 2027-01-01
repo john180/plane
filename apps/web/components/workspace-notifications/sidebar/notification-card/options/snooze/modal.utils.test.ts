@@ -66,18 +66,39 @@ describe("NotificationSnoozeModal 12-hour conversion and option filtering", () =
     assert.equal(noonHalf.getHours(), 12);
     assert.equal(noonHalf.getMinutes(), 30);
 
+    const earlyMorning = buildSnoozeDateTime(baseDate, "01:00", "AM");
+    assert.ok(earlyMorning);
+    assert.equal(earlyMorning.getHours(), 1);
+    assert.equal(earlyMorning.getMinutes(), 0);
+
     const morning = buildSnoozeDateTime(baseDate, "09:30", "AM");
     assert.ok(morning);
     assert.equal(morning.getHours(), 9);
     assert.equal(morning.getMinutes(), 30);
+
+    const earlyAfternoon = buildSnoozeDateTime(baseDate, "01:00", "PM");
+    assert.ok(earlyAfternoon);
+    assert.equal(earlyAfternoon.getHours(), 13);
+    assert.equal(earlyAfternoon.getMinutes(), 0);
 
     const afternoon = buildSnoozeDateTime(baseDate, "03:30", "PM");
     assert.ok(afternoon);
     assert.equal(afternoon.getHours(), 15);
     assert.equal(afternoon.getMinutes(), 30);
 
+    const lateNight = buildSnoozeDateTime(baseDate, "11:30", "PM");
+    assert.ok(lateNight);
+    assert.equal(lateNight.getHours(), 23);
+    assert.equal(lateNight.getMinutes(), 30);
+
+    const fromIsoDate = buildSnoozeDateTime("2027-01-02", "12:30", "PM");
+    assert.ok(fromIsoDate);
+    assert.equal(fromIsoDate.getHours(), 12);
+    assert.equal(fromIsoDate.getMinutes(), 30);
+
     assert.equal(buildSnoozeDateTime(undefined, "12:00", "AM"), undefined);
     assert.equal(buildSnoozeDateTime(baseDate, undefined, "AM"), undefined);
+    assert.equal(buildSnoozeDateTime(new Date("invalid"), "12:00", "AM"), undefined);
   });
 
   it("filters today's available time options consistently with submission 24-hour conversion", () => {

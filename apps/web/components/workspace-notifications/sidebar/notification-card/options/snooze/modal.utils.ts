@@ -4,13 +4,28 @@
  * See the LICENSE file for details.
  */
 
-import { getDate } from "@plane/utils";
-
 export type TSnoozePeriod = "AM" | "PM";
 
 export type TSnoozeTimeParts = {
   hours: number;
   minutes: number;
+};
+
+const toValidDate = (date: Date | string | undefined | null): Date | undefined => {
+  if (!date) return undefined;
+
+  if (date instanceof Date) {
+    return Number.isNaN(date.getTime()) ? undefined : date;
+  }
+
+  const [yearString, monthString, dayString] = date.substring(0, 10).split("-");
+  const year = Number.parseInt(yearString, 10);
+  const month = Number.parseInt(monthString, 10);
+  const day = Number.parseInt(dayString, 10);
+  if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day)) return undefined;
+
+  const parsed = new Date(year, month - 1, day);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed;
 };
 
 /**
@@ -49,13 +64,13 @@ export const parseSnoozeTimeTo24Hour = (time: string, period: TSnoozePeriod): TS
  */
 export const filterAvailableSnoozeTimeOptions = <T extends { value: string }>(
   options: readonly T[],
-  selectedDate: Date | undefined,
+  selectedDate: Date | string | undefined,
   period: TSnoozePeriod,
   now: Date = new Date()
 ): T[] => {
   if (!selectedDate) return [...options];
 
-  const parsedSelectedDate = getDate(selectedDate);
+  const parsedSelectedDate = toValidDate(selectedDate);
   if (!parsedSelectedDate || now.toDateString() !== parsedSelectedDate.toDateString()) {
     return [...options];
   }
@@ -78,7 +93,7 @@ export const filterAvailableSnoozeTimeOptions = <T extends { value: string }>(
  * Builds the final snooze Date payload from selected date, 12-hour "HH:mm" time, and AM/PM period.
  */
 export const buildSnoozeDateTime = (
-  date: Date | undefined,
+  date: Date | string | undefined,
   time: string | undefined,
   period: TSnoozePeriod
 ): Date | undefined => {
@@ -87,7 +102,7 @@ export const buildSnoozeDateTime = (
   const parsedTime = parseSnoozeTimeTo24Hour(time, period);
   if (!parsedTime) return undefined;
 
-  const dateTime = getDate(date);
+  const dateTime = toValidDate(date);
   if (!dateTime) return undefined;
 
   const result = new Date(dateTime.getTime());
