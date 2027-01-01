@@ -4,9 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { StateGroupIcon } from "../icons/state/state-group-icon";
-import type { TPaginatedResponse, TStateGroups } from "@plane/types";
+import type { TDefaultStateKey, TPaginatedResponse, TStateGroups } from "@plane/types";
 import { Select } from "../select/select";
 import type { SelectPaginationParams, SelectTooltip, SelectVariant } from "../select/types";
 import type { ReactNode } from "react";
@@ -21,6 +21,8 @@ export type StateOption = {
   order?: number;
   /** Owning project's short code, shown as a pill when `showIdentifier` is set. */
   identifier?: string;
+  /** Reliable server-provided marker for system default states so display labels derive from the live locale. */
+  readonly default_state_key?: TDefaultStateKey | null;
 };
 
 export type StateSelectProps = {
@@ -91,7 +93,7 @@ export function StateSelect(props: StateSelectProps) {
       onClose={onClose}
       pinSelected={false}
       getOptionValue={(state) => state.id}
-      getOptionLabel={(state) => state.name}
+      getOptionLabel={(state) => getLocalizedStateName(t, state)}
       filterOption={shouldFilterStates ? (state) => allowedStateIds.has(state.id) : undefined}
       getOptionIcon={(state) => (
         <StateGroupIcon
@@ -121,12 +123,12 @@ export function StateSelect(props: StateSelectProps) {
             size="md"
           />
         )}
-        label={(states) => states[0]?.name ?? placeholder}
+        label={(states) => (states[0] ? getLocalizedStateName(t, states[0]) : placeholder)}
         tooltip={tooltip}
       >
         {(states) => {
           const selected = states[0];
-          const label = selected?.name ?? placeholder;
+          const label = selected ? getLocalizedStateName(t, selected) : placeholder;
           return (
             (!!selected || !!placeholder) && (
               <span className="flex min-w-0 grow items-center gap-2 truncate text-left">

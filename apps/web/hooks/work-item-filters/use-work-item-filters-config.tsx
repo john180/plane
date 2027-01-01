@@ -23,7 +23,7 @@ import {
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
 import { CycleGroupIcon, PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, getStateSearchText, useTranslation } from "@plane/i18n";
 import type {
   ICycle,
   IState,
@@ -189,10 +189,12 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
         isEnabled: isFilterEnabled("state_id") && workItemStates !== undefined,
         filterIcon: StateOutline,
         getOptionIcon: (state) => <StateGroupIcon stateGroup={state.group} color={state.color} />,
+        getOptionLabel: (state) => getLocalizedStateName(t, state),
+        getOptionSearchText: (state) => getStateSearchText(t, state),
         states: workItemStates ?? [],
         ...operatorConfigs,
       }),
-    [isFilterEnabled, workItemStates, operatorConfigs, filterLabels.state_id]
+    [isFilterEnabled, workItemStates, operatorConfigs, filterLabels.state_id, t]
   );
 
   // label filter config

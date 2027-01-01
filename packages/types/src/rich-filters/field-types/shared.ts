@@ -37,6 +37,7 @@ export interface IFilterOption<V extends TFilterValue> {
   id: string;
   label: string;
   value: V;
+  searchText?: string;
   icon?: React.ReactNode;
   iconClassName?: string;
   disabled?: boolean;

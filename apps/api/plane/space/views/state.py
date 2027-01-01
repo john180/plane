@@ -13,6 +13,7 @@ from rest_framework.response import Response
 # Module imports
 from .base import BaseAPIView
 from plane.db.models import DeployBoard, State
+from plane.db.models.state import resolve_default_state_key
 
 
 class ProjectStatesEndpoint(BaseAPIView):
@@ -23,10 +24,39 @@ class ProjectStatesEndpoint(BaseAPIView):
         if not deploy_board:
             return Response({"error": "Invalid anchor"}, status=status.HTTP_404_NOT_FOUND)
 
-        states = State.objects.filter(
+        raw_states = State.objects.filter(
             ~Q(name="Triage"),
             workspace__slug=deploy_board.workspace.slug,
             project_id=deploy_board.project_id,
-        ).values("name", "group", "color", "id", "sequence")
+        ).values(
+            "name",
+            "group",
+            "color",
+            "id",
+            "sequence",
+            "slug",
+            "description",
+            "external_source",
+            "external_id",
+        )
+
+        states = [
+            {
+                "id": state["id"],
+                "name": state["name"],
+                "group": state["group"],
+                "color": state["color"],
+                "sequence": state["sequence"],
+                "default_state_key": resolve_default_state_key(
+                    name=state["name"],
+                    group=state["group"],
+                    slug=state["slug"],
+                    description=state["description"],
+                    external_source=state["external_source"],
+                    external_id=state["external_id"],
+                ),
+            }
+            for state in raw_states
+        ]
 
         return Response(states, status=status.HTTP_200_OK)

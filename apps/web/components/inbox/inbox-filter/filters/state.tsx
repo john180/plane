@@ -5,7 +5,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { EIconSize } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import type { IState } from "@plane/types";
@@ -27,7 +27,8 @@ export const FilterState = observer(function FilterState(props: Props) {
   const filterValue = inboxFilters?.state || [];
   const options = (states ?? []).map((item) => ({
     value: item.id,
-    label: item.name,
+    label: getLocalizedStateName(t, item),
+    searchText: item.name,
     icon: <StateGroupIcon stateGroup={item.group} color={item.color} size={EIconSize.MD} percentage={item.order} />,
   }));
 

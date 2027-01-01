@@ -34,16 +34,24 @@ function PopoverButton({ color, group }: { color?: string; group?: TStateGroups 
   );
 }
 
+function omitReadOnlyDefaultStateKey(data: Partial<IState>): Partial<IState> {
+  if (!Object.prototype.hasOwnProperty.call(data, "default_state_key")) return data;
+  const { default_state_key: _defaultStateKey, ...editableData } = data;
+  return editableData;
+}
+
 export function StateForm(props: TStateForm) {
   const { data, onSubmit, onCancel, buttonDisabled, buttonTitle } = props;
   // plane hooks
   const { t } = useTranslation();
   // states
-  const [formData, setFromData] = useState<Partial<IState> | undefined>(undefined);
+  const [formData, setFromData] = useState<Partial<IState> | undefined>(() =>
+    data ? omitReadOnlyDefaultStateKey(data) : undefined
+  );
   const [errors, setErrors] = useState<Partial<Record<keyof IState, string>> | undefined>(undefined);
 
   useEffect(() => {
-    if (data && !formData) setFromData(data);
+    if (data && !formData) setFromData(omitReadOnlyDefaultStateKey(data));
   }, [data, formData]);
 
   const handleFormData = <T extends keyof IState>(key: T, value: IState[T]) => {
@@ -63,7 +71,7 @@ export function StateForm(props: TStateForm) {
     }
 
     try {
-      await onSubmit(formData);
+      await onSubmit(omitReadOnlyDefaultStateKey(formData));
     } catch (error) {
       console.log("error", error);
     }
@@ -105,6 +113,7 @@ export function StateForm(props: TStateForm) {
               value={formData?.name}
               onChange={(e) => handleFormData("name", e.target.value)}
               maxLength={100}
+              // oxlint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
               error={errors?.name || undefined}
             />

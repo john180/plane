@@ -1,0 +1,10 @@
+{
+  "default_states": {
+    "backlog": "待办",
+    "todo": "未开始",
+    "in_progress": "进行中",
+    "done": "已完成",
+    "cancelled": "已取消",
+    "triage": "待分流"
+  }
+}

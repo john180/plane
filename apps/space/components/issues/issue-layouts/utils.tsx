@@ -8,6 +8,7 @@
 import { isNil } from "lodash-es";
 // types
 import { EIconSize, ISSUE_PRIORITY_FILTERS } from "@plane/constants";
+import { getLocalizedStateName } from "@plane/i18n";
 import type { TTranslationStore } from "@plane/i18n";
 import { CycleGroupIcon, PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { CyclesOutline, ModuleOutline } from "@makeplane/propel/icons";
@@ -50,7 +51,7 @@ export const getGroupByColumns = (
     case "module":
       return getModuleColumns(module, t);
     case "state":
-      return getStateColumns(projectState);
+      return getStateColumns(projectState, t);
     case "priority":
       return getPriorityColumns(t);
     case "labels":
@@ -126,13 +127,13 @@ const getModuleColumns = (moduleStore: IIssueModuleStore, t: TTranslate): IGroup
   return moduleGroups as any;
 };
 
-const getStateColumns = (projectState: IStateStore): IGroupByColumn[] | undefined => {
+const getStateColumns = (projectState: IStateStore, t: TTranslate): IGroupByColumn[] | undefined => {
   const { sortedStates } = projectState;
   if (!sortedStates) return;
 
   return sortedStates.map((state) => ({
     id: state.id,
-    name: state.name,
+    name: getLocalizedStateName(t, state),
     icon: (
       <div className="h-3.5 w-3.5 rounded-full">
         <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.MD} />

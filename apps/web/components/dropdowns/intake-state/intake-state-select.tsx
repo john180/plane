@@ -34,6 +34,7 @@ const mapIntakeStateToOption = (state: IIntakeState): IntakeStateOption => ({
   name: state.name,
   color: state.color,
   group: state.group,
+  default_state_key: state.default_state_key,
 });
 
 /**

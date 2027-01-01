@@ -8,7 +8,7 @@ import { observer } from "mobx-react";
 // plane imports
 import { EIconSize } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { CloseOutline } from "@makeplane/propel/icons";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
@@ -33,14 +33,16 @@ export const AppliedStateFilters = observer(function AppliedStateFilters(props: 
 
         if (!stateDetails) return null;
 
+        const stateLabel = getLocalizedStateName(t, stateDetails);
+
         return (
           <div key={stateId} className="flex items-center gap-1 rounded-sm bg-layer-3 p-1 text-caption-sm-regular">
             <StateGroupIcon color={stateDetails.color} stateGroup={stateDetails.group} size={EIconSize.SM} />
-            {stateDetails.name}
+            {stateLabel}
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`${t("common.remove")} ${stateDetails.name}`}
+              aria-label={`${t("common.remove")} ${stateLabel}`}
               showTooltip={false}
               icon={<Icon icon={CloseOutline} />}
               onClick={() => handleRemove(stateId)}

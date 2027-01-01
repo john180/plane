@@ -14,6 +14,7 @@ export const NAMESPACES = [
   "common",
   "cycle",
   "dashboard",
+  "default-states",
   "display-format",
   "editor",
   "empty-state",

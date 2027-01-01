@@ -5,11 +5,14 @@
  */
 
 import type { TTranslationKeys, TTranslationStore } from "@plane/i18n";
-import { getLocalizedActivityVerb } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
+import {
+  getLocalizedActivityStateValue,
+  getLocalizedActivityVerb,
+} from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 import type {
   TNotificationContentMap,
   TNotificationFieldData,
-} from "@/components/workspace-notifications/sidebar/notification-card/content";
+} from "@/components/workspace-notifications/sidebar/notification-card/content.helper";
 
 // Additional notification content map for CE (empty - EE extends this)
 export const ADDITIONAL_NOTIFICATION_CONTENT_MAP: TNotificationContentMap = {};
@@ -93,11 +96,24 @@ export const resolveNotificationValue = (
  * Isolated state value formatter to stay compatible with #34's state source/snapshot handling
  * without introducing English lookup tables or extra requests.
  */
-export const formatNotificationStateValue = (fieldData: TNotificationFieldData): string | undefined =>
-  resolveNotificationValue(fieldData.newValue, {
+export const formatNotificationStateValue = (fieldData: TNotificationFieldData): string | undefined => {
+  const cleanValue = resolveNotificationValue(fieldData.newValue, {
     identifier: fieldData.newIdentifier,
     verb: fieldData.verb,
   });
+  if (!cleanValue) return undefined;
+  if (fieldData.t && fieldData.getStateById) {
+    return getLocalizedActivityStateValue({
+      field: fieldData.field,
+      projectId: fieldData.projectId,
+      stateId: fieldData.newIdentifier,
+      rawValue: cleanValue,
+      getStateById: fieldData.getStateById,
+      t: fieldData.t,
+    });
+  }
+  return cleanValue;
+};
 
 // Fallback action renderer for fields not in the map (preserved for EE compatibility)
 export const renderAdditionalAction = (

@@ -7,7 +7,8 @@
 import { observer } from "mobx-react";
 // plane imports
 import { PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
-import type { TIssue, TStateGroups } from "@plane/types";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
+import type { TDefaultStateKey, TIssue, TStateGroups } from "@plane/types";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -15,6 +16,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 // local imports
 import { WorkItemPreviewCardDate } from "./date";
+import { resolvePreviewCardStateDetails } from "./state-details.helper";
 
 type Props = {
   projectId: string;
@@ -22,12 +24,14 @@ type Props = {
     group?: TStateGroups;
     id?: string;
     name?: string;
+    default_state_key?: TDefaultStateKey | null | undefined;
   };
   workItem: Pick<TIssue, "id" | "name" | "sequence_id" | "priority" | "start_date" | "target_date" | "type_id">;
 };
 
 export const WorkItemPreviewCard = observer(function WorkItemPreviewCard(props: Props) {
   const { projectId, stateDetails, workItem } = props;
+  const { t } = useTranslation();
   // store hooks
   const { getProjectIdentifierById } = useProject();
   const { getStateById } = useProjectState();
@@ -35,7 +39,8 @@ export const WorkItemPreviewCard = observer(function WorkItemPreviewCard(props: 
   const projectIdentifier = getProjectIdentifierById(projectId);
   const fallbackStateDetails = stateDetails.id ? getStateById(stateDetails.id) : undefined;
   const stateGroup = stateDetails?.group ?? fallbackStateDetails?.group ?? "backlog";
-  const stateName = stateDetails?.name ?? fallbackStateDetails?.name;
+  const resolvedState = resolvePreviewCardStateDetails(stateDetails, fallbackStateDetails);
+  const stateName = resolvedState ? getLocalizedStateName(t, resolvedState) : undefined;
 
   return (
     <div className="w-72 space-y-2">

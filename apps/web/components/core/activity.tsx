@@ -36,12 +36,14 @@ import { renderFormattedDate, generateWorkItemLink } from "@plane/utils";
 // helpers
 import type { TActivityTranslate } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 import {
+  getLocalizedActivityStateValue,
   getLocalizedPriority,
   getRelationActivityContent,
   makeSlotToken,
   renderLocalizedTemplate,
 } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 import { useLabel } from "@/hooks/store/use-label";
+import { useProjectState } from "@/hooks/store/use-project-state";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
 
@@ -102,6 +104,26 @@ function UserLink({ activity }: { activity: IIssueActivity }) {
     </a>
   );
 }
+
+const LocalizedActivityStateValue = observer(function LocalizedActivityStateValue({
+  activity,
+}: {
+  activity: IIssueActivity;
+}) {
+  const { t } = useTranslation();
+  const { getStateById, getIntakeStateById } = useProjectState();
+
+  const stateValue = getLocalizedActivityStateValue({
+    field: activity.field,
+    projectId: activity.project,
+    stateId: activity.new_identifier,
+    rawValue: activity.new_value,
+    getStateById: (stateId) => getStateById(stateId) ?? getIntakeStateById(stateId),
+    t,
+  });
+
+  return <span className="font-medium break-all text-primary">{stateValue}</span>;
+});
 
 const LabelPill = observer(function LabelPill({ labelId, workspaceSlug }: { labelId: string; workspaceSlug: string }) {
   // store hooks
@@ -641,7 +663,7 @@ const activityDetails: {
   },
   state: {
     message: (activity, showIssue, _workspaceSlug, t) => {
-      const valueNode = <span className="font-medium break-all text-primary">{activity.new_value}</span>;
+      const valueNode = <LocalizedActivityStateValue activity={activity} />;
       return showIssue
         ? renderLocalizedTemplate(
             t("work_item_activity.issue_activity.state_set_with_issue", {

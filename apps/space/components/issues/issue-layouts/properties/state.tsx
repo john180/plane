@@ -33,11 +33,24 @@ export const IssueBlockState = observer(function IssueBlockState(props: Props) {
   const state = getStateById(stateId);
   if (!state) return null;
 
-  const value: StateOption = { id: state.id, name: state.name, color: state.color, group: state.group };
+  const value: StateOption = {
+    id: state.id,
+    name: state.name,
+    color: state.color,
+    group: state.group,
+    default_state_key: state.default_state_key,
+  };
+  const stateOptions: StateOption[] | undefined = sortedStates?.map((item) => ({
+    id: item.id,
+    name: item.name,
+    color: item.color,
+    group: item.group,
+    default_state_key: item.default_state_key,
+  }));
 
   return (
     <StateSelect
-      getValues={() => toSinglePage(sortedStates)}
+      getValues={() => toSinglePage(stateOptions)}
       value={value}
       onChange={() => {}}
       variant={variant}

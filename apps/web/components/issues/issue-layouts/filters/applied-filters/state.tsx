@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 // plane imports
 import { EIconSize } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import type { IState } from "@plane/types";
 import { RemovableChip } from "@/components/common/removable-chip";
 
@@ -21,6 +22,7 @@ type Props = {
 
 export const AppliedStateFilters = observer(function AppliedStateFilters(props: Props) {
   const { handleRemove, states, values, editable } = props;
+  const { t } = useTranslation();
 
   return (
     <>
@@ -28,6 +30,8 @@ export const AppliedStateFilters = observer(function AppliedStateFilters(props: 
         const stateDetails = states?.find((s) => s.id === stateId);
 
         if (!stateDetails) return null;
+
+        const stateLabel = getLocalizedStateName(t, stateDetails);
 
         return (
           <RemovableChip
@@ -41,8 +45,8 @@ export const AppliedStateFilters = observer(function AppliedStateFilters(props: 
                 percentage={stateDetails?.order}
               />
             }
-            label={stateDetails.name}
-            ariaLabel={stateDetails.name}
+            label={stateLabel}
+            ariaLabel={stateLabel}
             onRemove={editable ? () => handleRemove(stateId) : undefined}
           />
         );

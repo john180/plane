@@ -10,7 +10,7 @@ import { useParams } from "next/navigation";
 // Plane imports
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import type { IState } from "@plane/types";
 // hooks
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -68,7 +68,9 @@ export const StateDeleteModal = observer(function StateDeleteModal(props: TState
       isSubmitting={isDeleteLoading}
       isOpen={isOpen}
       title={t("project_settings.states.delete_title")}
-      content={<>{t("management.states.delete.confirm_description", { name: data?.name ?? "" })}</>}
+      content={
+        <>{t("management.states.delete.confirm_description", { name: data ? getLocalizedStateName(t, data) : "" })}</>
+      }
     />
   );
 });
