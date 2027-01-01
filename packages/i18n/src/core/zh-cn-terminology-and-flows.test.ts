@@ -128,6 +128,23 @@ function findMapCallbackJsxElements(sourceFile: ts.SourceFile, arrayName: string
   return elements;
 }
 
+function findHardcodedMetaTitleLiterals(sourceFile: ts.SourceFile): string[] {
+  const hardcodedTitles: string[] = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isPropertyAssignment(node)) {
+      const propName = ts.isIdentifier(node.name) || ts.isStringLiteral(node.name) ? node.name.text : undefined;
+      if (propName === "title") {
+        if (ts.isStringLiteral(node.initializer) || ts.isNoSubstitutionTemplateLiteral(node.initializer)) {
+          hardcodedTitles.push(node.initializer.text);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return hardcodedTitles;
+}
+
 describe("zh-CN full-namespace terminology, punctuation, and register invariants", () => {
   const zhResources = loadAllLocaleResources("zh-CN");
   const enResources = loadAllLocaleResources("en");
@@ -502,16 +519,38 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     expect(authHelperSrc).toContain("withNextPath(`/${email");
     expect(authHelperSrc).toContain("`/admin`");
 
-    // 8. Kept auth layout.tsx files must not export static English titles, while preserving robots,
-    // real localized page titles, "- Plane" brand suffix, and language-switch reactivity via AuthHeader/PageHead
+    // 8. Kept auth layout.tsx files must not export static hardcoded English title literals (while allowing dynamic
+    // t(...) bilingual titles), and must preserve robots, real localized page titles, "- Plane" brand suffix,
+    // and language-switch reactivity via AuthHeader/PageHead
+    const staticTitleSample = ts.createSourceFile(
+      "static-title.tsx",
+      `export const meta = () => [{ title: "Forgot Password - Plane" }, { title: 'Sign up - Plane' }];`,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX
+    );
+    expect(findHardcodedMetaTitleLiterals(staticTitleSample)).toEqual(["Forgot Password - Plane", "Sign up - Plane"]);
+
+    const dynamicTitleSample = ts.createSourceFile(
+      "dynamic-title.tsx",
+      `export const meta = () => [{ title: t("app_metadata.web.routes.sign_up_title") }];`,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX
+    );
+    expect(findHardcodedMetaTitleLiterals(dynamicTitleSample)).toEqual([]);
+
     for (const relPath of [
       "apps/web/app/(all)/accounts/forgot-password/layout.tsx",
       "apps/web/app/(all)/accounts/reset-password/layout.tsx",
       "apps/web/app/(all)/accounts/set-password/layout.tsx",
       "apps/web/app/(all)/sign-up/layout.tsx",
     ]) {
-      const layoutSrc = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
-      expect(layoutSrc, `${relPath} must not export hardcoded English title meta`).not.toMatch(/title\s*:/);
+      const layoutAst = parseTsxFile(path.join(repoRoot, relPath));
+      expect(
+        findHardcodedMetaTitleLiterals(layoutAst),
+        `${relPath} must not export hardcoded static English title meta`
+      ).toEqual([]);
     }
 
     const signUpLayoutSrc = fs.readFileSync(path.join(repoRoot, "apps/web/app/(all)/sign-up/layout.tsx"), "utf-8");
@@ -531,6 +570,9 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     }
 
     const authHeaderSrc = fs.readFileSync(path.join(repoRoot, "apps/web/components/auth-screens/header.tsx"), "utf-8");
+    expect(authHeaderSrc, "AuthHeader must map SIGN_UP to app_metadata.web.routes.sign_up").toContain(
+      'pageTitle: "app_metadata.web.routes.sign_up"'
+    );
     expect(authHeaderSrc, "AuthHeader must use useTranslation for reactive language switching").toContain(
       "useTranslation()"
     );
