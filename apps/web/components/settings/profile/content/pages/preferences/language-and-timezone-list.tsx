@@ -32,14 +32,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateCurrentUser({ user_timezone: value });
         setToast({
-          title: "Success!",
-          message: "Timezone updated successfully",
+          title: t("success"),
+          message: t("management.profile.preferences.toasts.timezone_updated"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update timezone",
+          title: t("error"),
+          message: t("management.profile.preferences.toasts.timezone_error"),
           type: "error",
         });
       }
@@ -50,14 +50,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateUserProfile({ language: value });
         setToast({
-          title: "Success!",
-          message: "Language updated successfully",
+          title: t("success"),
+          message: t("management.profile.preferences.toasts.language_updated"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update language",
+          title: t("error"),
+          message: t("management.profile.preferences.toasts.language_error"),
           type: "error",
         });
       }
@@ -98,8 +98,8 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
         />
         <StartOfWeekPreference
           option={{
-            title: "First day of the week",
-            description: "This will change how all calendars in your app look.",
+            title: t("management.profile.preferences.start_of_week.title"),
+            description: t("management.profile.preferences.start_of_week.description"),
           }}
         />
       </div>

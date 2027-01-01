@@ -30,7 +30,10 @@ function FeaturesCyclesSettingsPage({ params }: Route.ComponentProps) {
   const { t } = useTranslation();
   // derived values
   const pageTitle = currentProjectDetails?.name
-    ? `${currentProjectDetails?.name} settings - ${t("project_settings.features.cycles.short_title")}`
+    ? t("management.page_titles.feature_settings", {
+        name: currentProjectDetails.name,
+        feature: t("project_settings.features.cycles.short_title"),
+      })
     : undefined;
   const canPerformProjectAdminActions = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT);
 

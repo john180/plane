@@ -25,6 +25,14 @@ const priorityColors = {
   none: "#e5e5e5",
 };
 
+const PRIORITY_LABEL_KEYS: Record<string, string> = {
+  urgent: "management.priority.urgent",
+  high: "management.priority.high",
+  medium: "management.priority.medium",
+  low: "management.priority.low",
+  none: "management.priority.none",
+};
+
 export function ProfilePriorityDistribution({ userProfile }: Props) {
   const { t } = useTranslation();
   return (
@@ -36,15 +44,19 @@ export function ProfilePriorityDistribution({ userProfile }: Props) {
             <BarChart
               className="h-[300px] w-full"
               margin={{ top: 20, right: 30, bottom: 5, left: 0 }}
-              data={userProfile.priority_distribution.map((priority) => ({
-                key: priority.priority ?? "None",
-                name: capitalizeFirstLetter(priority.priority ?? "None"),
-                count: priority.priority_count,
-              }))}
+              data={userProfile.priority_distribution.map((priority) => {
+                const rawKey = (priority.priority ?? "none").toLowerCase();
+                const labelKey = PRIORITY_LABEL_KEYS[rawKey];
+                return {
+                  key: priority.priority ?? "None",
+                  name: labelKey ? t(labelKey) : capitalizeFirstLetter(priority.priority ?? "None"),
+                  count: priority.priority_count,
+                };
+              })}
               bars={[
                 {
                   key: "count",
-                  label: "Count",
+                  label: t("management.profile.stats.count"),
                   stackId: "bar-one",
                   fill: (payload: any) => priorityColors[payload.key as keyof typeof priorityColors], // TODO: fix types
                   textClassName: "",

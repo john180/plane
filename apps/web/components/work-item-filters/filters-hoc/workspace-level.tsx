@@ -12,7 +12,7 @@ import { DEFAULT_GLOBAL_VIEWS_LIST, EUserPermissionsLevel } from "@plane/constan
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { IWorkspaceView, TWorkItemFilterExpression } from "@plane/types";
-import { EUserProjectRoles, EViewAccess } from "@plane/types";
+import { EUserProjectRoles } from "@plane/types";
 // components
 import { removeNilKeys } from "@/components/issues/issue-layouts/utils";
 import { CreateUpdateWorkspaceViewModal } from "@/components/workspace/views/modal";
@@ -25,6 +25,7 @@ import { useUser, useUserPermissions } from "@/hooks/store/user";
 // local imports
 import { WorkItemFiltersHOC } from "./base";
 import type { TEnableSaveViewProps, TEnableUpdateViewProps, TSharedWorkItemFiltersHOCProps } from "./shared";
+import { getDefaultWorkspaceViewDetailPayload } from "./view-defaults";
 
 type TWorkspaceLevelWorkItemFiltersHOCProps = TSharedWorkItemFiltersHOCProps & {
   workspaceSlug: string;
@@ -92,12 +93,8 @@ export const WorkspaceLevelWorkItemFiltersHOC = observer(function WorkspaceLevel
   );
 
   const getDefaultViewDetailPayload: () => Partial<IWorkspaceView> = useCallback(
-    () => ({
-      name: viewDetails ? `${viewDetails?.name} 2` : "Untitled",
-      description: viewDetails ? viewDetails.description : "",
-      access: viewDetails ? viewDetails.access : EViewAccess.PUBLIC,
-    }),
-    [viewDetails]
+    () => getDefaultWorkspaceViewDetailPayload(viewDetails, t("untitled")),
+    [viewDetails, t]
   );
 
   const getViewFilterPayload: (filterExpression: TWorkItemFilterExpression) => Partial<IWorkspaceView> = useCallback(

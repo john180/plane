@@ -10,6 +10,7 @@ import { useTranslation } from "@plane/i18n";
 import { DATE_AFTER_FILTER_OPTIONS } from "@plane/constants";
 // components
 import { DateFilterSubmenu, isCustomDateFilterValue } from "@/components/common/filters/date-filter-submenu";
+import { localizeDateFilterOptions } from "../../i18n-helpers";
 
 type Props = {
   appliedFilters: string[] | null;
@@ -23,7 +24,7 @@ export const FilterDueDate = observer(function FilterDueDate(props: Props) {
   return (
     <DateFilterSubmenu
       label={t("due_date")}
-      options={DATE_AFTER_FILTER_OPTIONS}
+      options={localizeDateFilterOptions(t, DATE_AFTER_FILTER_OPTIONS)}
       appliedFilters={appliedFilters}
       onToggleOption={handleUpdate}
       onSelectCustomRange={handleUpdate}

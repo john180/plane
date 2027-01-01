@@ -71,8 +71,14 @@ export const CommentCard = observer(function CommentCard(props: Props) {
   };
 
   const displayName = comment.actor_detail.is_bot
-    ? comment.actor_detail.first_name + " Bot"
+    ? t("space.comments.bot_display_name", { name: comment.actor_detail.first_name })
     : comment.actor_detail.display_name;
+  const formattedDate = renderFormattedDate(comment.created_at) ?? "";
+  const formattedTime = renderFormattedTime(comment.created_at) ?? "";
+  const timestampTooltip =
+    formattedDate && formattedTime
+      ? t("space.comments.timestamp_tooltip", { date: formattedDate, time: formattedTime })
+      : formattedDate || formattedTime;
   const canManageComment = !isInIframe && currentUser?.id === comment?.actor_detail?.id;
 
   return (
@@ -90,11 +96,9 @@ export const CommentCard = observer(function CommentCard(props: Props) {
       header={
         <ActivityCommentHeader
           author={displayName}
-          action="commented"
+          action={t("space.comments.commented")}
           timestamp={
-            <ActivityTimelineTimestamp
-              tooltip={`${renderFormattedDate(comment.created_at)} at ${renderFormattedTime(comment.created_at)}`}
-            >
+            <ActivityTimelineTimestamp tooltip={timestampTooltip}>
               {calculateTimeAgo(comment.created_at)}
             </ActivityTimelineTimestamp>
           }

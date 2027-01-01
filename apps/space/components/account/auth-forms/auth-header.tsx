@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
+import type { TTranslationKeys } from "@plane/i18n";
 // helpers
 import { EAuthModes } from "@/types/auth";
 
@@ -11,47 +13,48 @@ type TAuthHeader = {
   authMode: EAuthModes;
 };
 
-type TAuthHeaderContent = {
-  header: string;
-  subHeader: string;
+type TAuthHeaderKeys = {
+  headerKey: TTranslationKeys;
+  subHeaderKey: TTranslationKeys;
 };
 
 type TAuthHeaderDetails = {
-  [mode in EAuthModes]: TAuthHeaderContent;
+  [mode in EAuthModes]: TAuthHeaderKeys;
 };
 
-const Titles: TAuthHeaderDetails = {
+const TITLE_KEYS: TAuthHeaderDetails = {
   [EAuthModes.SIGN_IN]: {
-    header: "Sign in to upvote or comment",
-    subHeader: "Contribute in nudging the features you want to get built.",
+    headerKey: "space.auth.header.sign_in.title",
+    subHeaderKey: "space.auth.header.sign_in.subtitle",
   },
   [EAuthModes.SIGN_UP]: {
-    header: "View, comment, and do more",
-    subHeader: "Sign up or log in to work with Plane work items and Pages.",
+    headerKey: "space.auth.header.sign_up.title",
+    subHeaderKey: "space.auth.header.sign_up.subtitle",
   },
 };
 
 export function AuthHeader(props: TAuthHeader) {
   const { authMode } = props;
+  const { t } = useTranslation();
 
-  const getHeaderSubHeader = (mode: EAuthModes | null): TAuthHeaderContent => {
+  const getHeaderSubHeader = (mode: EAuthModes | null): TAuthHeaderKeys => {
     if (mode) {
-      return Titles[mode];
+      return TITLE_KEYS[mode];
     }
 
     return {
-      header: "Comment or react to work items",
-      subHeader: "Use plane to add your valuable inputs to features.",
+      headerKey: "space.auth.header.default.title",
+      subHeaderKey: "space.auth.header.default.subtitle",
     };
   };
 
-  const { header, subHeader } = getHeaderSubHeader(authMode);
+  const { headerKey, subHeaderKey } = getHeaderSubHeader(authMode);
 
   return (
     <>
       <div className="flex flex-col gap-1">
-        <span className="text-h4-semibold text-primary">{header}</span>
-        <span className="text-h4-semibold text-placeholder">{subHeader}</span>
+        <span className="text-h4-semibold text-primary">{t(headerKey)}</span>
+        <span className="text-h4-semibold text-placeholder">{t(subHeaderKey)}</span>
       </div>
     </>
   );

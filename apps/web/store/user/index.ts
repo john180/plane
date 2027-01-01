@@ -8,6 +8,7 @@ import { cloneDeep, set } from "lodash-es";
 import { action, makeObservable, observable, runInAction, computed } from "mobx";
 // plane imports
 import { EUserPermissions, API_BASE_URL } from "@plane/constants";
+import { createLocalizedErrorState } from "@plane/i18n";
 import type { IUser, TUserPermissions } from "@plane/types";
 // plane web imports
 import type { RootStore } from "@/store/root.store";
@@ -138,10 +139,7 @@ export class UserStore implements IUserStore {
       runInAction(() => {
         this.isLoading = false;
         this.isAuthenticated = false;
-        this.error = {
-          status: "user-fetch-error",
-          message: "Failed to fetch current user",
-        };
+        this.error = createLocalizedErrorState("user-fetch-error", "shared_errors.store.current_user_fetch_failed");
       });
       throw error;
     }
@@ -179,10 +177,7 @@ export class UserStore implements IUserStore {
         });
       }
       runInAction(() => {
-        this.error = {
-          status: "user-update-error",
-          message: "Failed to update current user",
-        };
+        this.error = createLocalizedErrorState("user-update-error", "shared_errors.store.current_user_update_failed");
       });
       throw error;
     }
@@ -205,10 +200,7 @@ export class UserStore implements IUserStore {
     } catch (error) {
       if (this.data) set(this.data, ["is_password_autoset"], true);
       runInAction(() => {
-        this.error = {
-          status: "user-update-error",
-          message: "Failed to update current user",
-        };
+        this.error = createLocalizedErrorState("user-update-error", "shared_errors.store.current_user_update_failed");
       });
       throw error;
     }

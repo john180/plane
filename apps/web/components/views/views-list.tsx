@@ -31,7 +31,7 @@ export const ProjectViewsList = observer(function ProjectViewsList() {
   const { allowPermissions } = useUserPermissions();
   // derived values
   const projectViews = getProjectViews(projectId?.toString());
-  const filteredProjectViews = getFilteredProjectViews(projectId?.toString());
+  const filteredProjectViews = getFilteredProjectViews(projectId?.toString(), t("untitled"));
   const canPerformEmptyStateActions = allowPermissions(
     [EUserProjectRoles.ADMIN, EUserProjectRoles.MEMBER, EUserProjectRoles.GUEST],
     EUserPermissionsLevel.PROJECT

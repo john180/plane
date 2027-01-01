@@ -22,6 +22,7 @@ import { getDescriptionPlaceholderI18n, getTabIndex } from "@plane/utils";
 import { GptAssistantPopover } from "@/components/core/modals/gpt-assistant-popover";
 import { RichTextEditor } from "@/components/editor/rich-text";
 // helpers
+import { getLocalizedWorkItemErrorMessage } from "@/components/issues/issue-layouts/filters/i18n-helpers";
 // hooks
 import { useEditorAsset } from "@/hooks/store/use-editor-asset";
 import { useInstance } from "@/hooks/store/use-instance";
@@ -135,20 +136,11 @@ export const IssueDescriptionEditor = observer(function IssueDescriptionEditor(p
         return undefined;
       })
       .catch((err) => {
-        const error = err?.data?.error;
-
-        if (err.status === 429)
-          setToast({
-            type: "error",
-            title: t("common.error.label"),
-            message: error || t("issue.description.generate.rate_limit"),
-          });
-        else
-          setToast({
-            type: "error",
-            title: t("common.error.label"),
-            message: error || t("common.error.message"),
-          });
+        setToast({
+          type: "error",
+          title: t("common.error.label"),
+          message: getLocalizedWorkItemErrorMessage(t, err, t("common.error.message"), "description_generate"),
+        });
         return undefined;
       })
       .finally(() => setIAmFeelingLucky(false));
@@ -256,10 +248,11 @@ export const IssueDescriptionEditor = observer(function IssueDescriptionEditor(p
                 tabIndex={getIndex("feeling_lucky")}
               >
                 {iAmFeelingLucky ? (
-                  "Generating response"
+                  t("work_item_activity.description_editor.generating_response")
                 ) : (
                   <>
-                    <AiStar1Outline className="h-3.5 w-3.5" />I{"'"}m feeling lucky
+                    <AiStar1Outline className="h-3.5 w-3.5" />
+                    {t("work_item_activity.description_editor.feeling_lucky")}
                   </>
                 )}
               </button>

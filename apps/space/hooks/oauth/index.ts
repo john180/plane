@@ -6,13 +6,15 @@
 
 // plane imports
 import type { TOAuthConfigs } from "@plane/types";
+// types
+import { EAuthModes } from "@/types/auth";
 // local imports
 import { useCoreOAuthConfig } from "./core";
 import { useExtendedOAuthConfig } from "./extended";
 
-export const useOAuthConfig = (oauthActionText: string = "Continue"): TOAuthConfigs => {
-  const coreOAuthConfig = useCoreOAuthConfig(oauthActionText);
-  const extendedOAuthConfig = useExtendedOAuthConfig(oauthActionText);
+export const useOAuthConfig = (authMode: EAuthModes = EAuthModes.SIGN_IN): TOAuthConfigs => {
+  const coreOAuthConfig = useCoreOAuthConfig(authMode);
+  const extendedOAuthConfig = useExtendedOAuthConfig(authMode);
   return {
     isOAuthEnabled: coreOAuthConfig.isOAuthEnabled || extendedOAuthConfig.isOAuthEnabled,
     oAuthOptions: [...coreOAuthConfig.oAuthOptions, ...extendedOAuthConfig.oAuthOptions],

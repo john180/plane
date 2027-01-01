@@ -1,0 +1,355 @@
+{
+  "work_item_activity": {
+    "common": {
+      "bot_suffix": "{name} 机器人",
+      "default_value": "默认",
+      "unknown_cycle": "未知周期",
+      "unknown_module": "未知模块",
+      "untitled_label": "未命名标签",
+      "untitled_page": "未命名页面",
+      "unknown_field": "字段",
+      "a_work_item": "一个工作项",
+      "this_work_item": "此工作项",
+      "link": "链接",
+      "dropdown": "下拉菜单",
+      "week_view": "周视图",
+      "saving_ellipsis": "正在保存……",
+      "saved": "已保存",
+      "deleting_ellipsis": "正在删除……",
+      "load_more_arrow": "加载更多 ↓"
+    },
+    "priority": {
+      "urgent": "紧急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "无"
+    },
+    "date_range": {
+      "from": "自 {date} 起",
+      "till": "截至 {date}",
+      "between": "{startDate} 至 {endDate}",
+      "till_datetime": "截至 {date} {time}"
+    },
+    "header": {
+      "project_work_item_count": "{count, plural, other {此项目中共有 # 个工作项}}"
+    },
+    "search": {
+      "results_in_project_rich": "项目内 {query} 的搜索结果："
+    },
+    "bulk_delete": {
+      "success_message": "工作项已成功删除。",
+      "delete_selected": "删除所选工作项"
+    },
+    "description_versions": {
+      "markdown_copied": "Markdown 已复制到剪贴板。"
+    },
+    "description_editor": {
+      "generating_response": "正在生成回复",
+      "feeling_lucky": "帮我生成"
+    },
+    "attachment": {
+      "uploaded_on": "{name} 于 {date} 上传",
+      "uploaded_on_anonymous": "上传于 {date}",
+      "percent_done": "已完成 {progress}%",
+      "invalid_file": "文件类型无效或超过大小限制（最大 {maxSize} MB）",
+      "drop_here": "拖放到此处……",
+      "uploading": "正在上传……",
+      "click_or_drag": "点击或拖拽文件到此处",
+      "delete_confirm": "确定要删除附件 {name} 吗？此附件将被永久移除，且此操作无法撤销。"
+    },
+    "link": {
+      "added_ago": "添加于 {time}",
+      "added_by": "由 {name} 添加"
+    },
+    "label": {
+      "count": "{count, plural, other {# 个标签}}"
+    },
+    "spreadsheet": {
+      "select_cycle": "选择周期",
+      "select_labels": "选择标签",
+      "select_modules": "选择模块",
+      "sub_work_items_count": "{count, plural, other {# 个子工作项}}"
+    },
+    "relations": {
+      "add_related_placeholder": "添加关联工作项"
+    },
+    "quick_actions": {
+      "action_not_available": "操作不可用",
+      "action_not_implemented": "“{action}”操作尚未实现。",
+      "remove_from_cycle": "从周期中移除",
+      "remove_from_module": "从模块中移除"
+    },
+    "intake": {
+      "fetch_error": "获取 Intake 工作项失败，请稍后重试。",
+      "fetch_pagination_error": "加载更多 Intake 工作项失败，请稍后重试。",
+      "activity": {
+        "declined": "已从 Intake 拒绝此工作项。",
+        "declined_with_issue": "拒绝了工作项 {issue}。",
+        "snoozed": "已延后处理此工作项。",
+        "snoozed_with_issue": "延后处理了工作项 {issue}。",
+        "accepted": "已从 Intake 接受此工作项。",
+        "accepted_with_issue": "接受了工作项 {issue}。",
+        "marked_duplicate": "通过标记重复工作项从 Intake 拒绝了此工作项。",
+        "marked_duplicate_with_issue": "通过标记重复工作项从 Intake 拒绝了工作项 {issue}。",
+        "updated_status": "更新了 Intake 工作项状态。",
+        "updated_status_with_issue": "更新了 {issue} 的 Intake 状态。"
+      }
+    },
+    "issue_activity": {
+      "archived": "归档了此工作项。",
+      "archived_with_issue": "归档了 {issue}。",
+      "restored": "恢复了此工作项。",
+      "restored_with_issue": "恢复了 {issue}。",
+      "assignee_added": "添加了新负责人 {assignee}。",
+      "assignee_added_with_issue": "为 {issue} 添加了新负责人 {assignee}。",
+      "assignee_removed": "移除了负责人 {assignee}。",
+      "assignee_removed_with_issue": "从 {issue} 移除了负责人 {assignee}。",
+      "attachment_uploaded": "上传了新附件。",
+      "attachment_uploaded_with_issue": "为 {issue} 上传了新附件。",
+      "attachment_removed": "移除了附件。",
+      "attachment_removed_with_issue": "从 {issue} 移除了附件。",
+      "cycle_added": "将 {issue} 添加到了周期 {cycle}。",
+      "cycle_set": "将周期设置为 {cycle}。",
+      "cycle_removed": "将 {issue} 从周期 {cycle} 中移除。",
+      "module_added": "将 {issue} 添加到了模块 {module}。",
+      "module_set": "将模块设置为 {module}。",
+      "module_removed": "将 {issue} 从模块 {module} 中移除。",
+      "created": "创建了此工作项。",
+      "created_with_issue": "创建了 {issue}。",
+      "created_via": "通过 {source} 创建了此工作项。",
+      "deleted": "删除了一个工作项。",
+      "deleted_with_issue": "删除了 {issue}。",
+      "converted_to_epic": "将 {issue} 转换为了史诗。",
+      "converted_to_work_item": "将 {issue} 转换为了工作项。",
+      "description_updated": "更新了描述。",
+      "description_updated_with_issue": "更新了 {issue} 的描述。",
+      "estimate_set": "将估算点数设置为 {value}。",
+      "estimate_set_with_issue": "将 {issue} 的估算点数设置为 {value}。",
+      "estimate_removed": "移除了估算点数。",
+      "estimate_removed_value": "移除了估算点数 {value}。",
+      "estimate_removed_with_issue": "移除了 {issue} 的估算点数。",
+      "estimate_removed_value_with_issue": "从 {issue} 移除了估算点数 {value}。",
+      "label_added": "添加了新标签 {label}。",
+      "label_added_with_issue": "为 {issue} 添加了新标签 {label}。",
+      "label_removed": "移除了标签 {label}。",
+      "label_removed_with_issue": "从 {issue} 移除了标签 {label}。",
+      "link_added": "添加了此{link}。",
+      "link_added_with_issue": "为 {issue} 添加了此{link}。",
+      "link_updated": "更新了此{link}。",
+      "link_updated_with_issue": "更新了 {issue} 的此{link}。",
+      "link_removed": "移除了此{link}。",
+      "link_removed_with_issue": "从 {issue} 移除了此{link}。",
+      "name_set": "将名称设置为 {value}。",
+      "title_set": "将标题设置为 {value}。",
+      "title_set_with_issue": "将 {issue} 的标题设置为 {value}。",
+      "parent_set": "将父工作项设置为 {value}。",
+      "parent_set_with_issue": "将 {issue} 的父工作项设置为 {value}。",
+      "parent_removed": "移除了父工作项 {value}。",
+      "parent_removed_with_issue": "从 {issue} 移除了父工作项 {value}。",
+      "priority_set": "将优先级设置为 {value}。",
+      "priority_set_with_issue": "将 {issue} 的优先级设置为 {value}。",
+      "start_date_set": "将开始日期设置为 {date}。",
+      "start_date_set_with_issue": "将 {issue} 的开始日期设置为 {date}。",
+      "start_date_removed": "移除了开始日期。",
+      "start_date_removed_with_issue": "移除了 {issue} 的开始日期。",
+      "target_date_set": "将截止日期设置为 {date}。",
+      "target_date_set_with_issue": "将 {issue} 的截止日期设置为 {date}。",
+      "target_date_removed": "移除了截止日期。",
+      "target_date_removed_with_issue": "移除了 {issue} 的截止日期。",
+      "state_set": "将状态设置为 {value}。",
+      "state_set_with_issue": "将 {issue} 的状态设置为 {value}。",
+      "relation": {
+        "blocking_added": "将 {issue} 标记为正在阻塞 {target}。",
+        "blocking_removed": "解除了 {issue} 对 {target} 的阻塞关系。",
+        "blocked_by_added": "将 {issue} 标记为被 {target} 阻塞。",
+        "blocked_by_removed": "解除了 {issue} 被 {target} 阻塞的关系。",
+        "duplicate_added": "将 {issue} 标记为 {target} 的重复项。",
+        "duplicate_removed": "移除了 {issue} 与 {target} 的重复关系。",
+        "relates_to_added": "将 {issue} 标记为与 {target} 关联。",
+        "relates_to_removed": "移除了与 {target} 的关联关系。",
+        "fallback_added": "更新了与 {target} 的关联关系。",
+        "fallback_removed": "移除了与 {target} 的关联关系。"
+      }
+    },
+    "project_activity": {
+      "priority_set": "将优先级设置为 {value}",
+      "restored": "恢复了项目",
+      "archived": "归档了项目",
+      "renamed": "将项目重命名为 {value}",
+      "description_updated": "更新了项目描述",
+      "description_removed": "移除了项目描述",
+      "start_date_set": "将开始日期设置为 {value}",
+      "start_date_removed": "移除了开始日期",
+      "target_date_set": "将目标日期设置为 {value}",
+      "target_date_removed": "移除了目标日期",
+      "state_set": "将状态设置为 {value}",
+      "estimate_set": "将估算点数设置为 {value}",
+      "estimate_removed": "移除了估算点数",
+      "estimate_removed_value": "移除了估算点数 {value}",
+      "cycle_added": "将此项目添加到了周期 {cycle}",
+      "cycle_removed": "将此项目从周期 {cycle} 中移除",
+      "cycle_updated": "更新了周期 {cycle}",
+      "module_added": "将此项目添加到了模块 {module}",
+      "module_removed": "将此项目从模块 {module} 中移除",
+      "module_updated": "更新了模块 {module}",
+      "label_added": "添加了标签 {label}",
+      "label_removed": "移除了标签 {label}",
+      "label_updated": "更新了标签 {label}",
+      "intake_enabled": "启用了 Intake",
+      "intake_disabled": "禁用了 Intake",
+      "page_created": "创建了项目页面 {page}",
+      "page_removed": "移除了项目页面 {page}",
+      "network_enabled": "启用了网络访问",
+      "network_disabled": "禁用了网络访问",
+      "identifier_updated": "将项目标识符更新为 {value}",
+      "timezone_changed": "将项目时区更改为 {value}",
+      "feature_enabled": "启用了{feature}",
+      "feature_disabled": "禁用了{feature}",
+      "feature_updated": "更新了{feature}",
+      "features": {
+        "module_view": "模块视图",
+        "cycle_view": "周期视图",
+        "issue_views_view": "视图",
+        "page_view": "页面视图",
+        "intake_view": "Intake 视图",
+        "project_updates": "项目动态",
+        "epics": "史诗",
+        "custom_workflow": "自定义工作流",
+        "time_tracking": "工时追踪",
+        "work_item_types": "工作项类型"
+      },
+      "fallback_action": "{verb}了{field}",
+      "verbs": {
+        "created": "创建",
+        "updated": "更新",
+        "deleted": "删除",
+        "added": "添加",
+        "removed": "移除",
+        "default": "更新"
+      }
+    },
+    "notification": {
+      "snooze_date_required": "请选择日期",
+      "snooze_time_required": "请选择时间",
+      "duplicate_marked": "将此工作项标记为重复项",
+      "duplicate_unmarked": "取消了此工作项的重复标记",
+      "assignee_added": "添加了负责人",
+      "assignee_removed": "移除了负责人",
+      "start_date_set": "将开始日期设置为",
+      "start_date_removed": "移除了开始日期",
+      "target_date_set": "将截止日期设置为",
+      "target_date_removed": "移除了截止日期",
+      "label_added": "添加了标签",
+      "label_removed": "移除了标签",
+      "parent_added": "添加了父工作项",
+      "parent_removed": "移除了父工作项",
+      "relates_to": "将此工作项标记为关联到",
+      "commented": "发表了评论",
+      "restored": "恢复了此工作项",
+      "archived": "归档了此工作项",
+      "assigned_to_you": "此工作项并将其分配给了您",
+      "the_work_item": "此工作项",
+      "connector_to": "为",
+      "fields": {
+        "priority": "优先级",
+        "state": "状态",
+        "name": "标题",
+        "description": "描述",
+        "estimate_point": "估算点数",
+        "estimate_time": "估算工时",
+        "attachment": "附件",
+        "link": "链接",
+        "cycle": "周期",
+        "cycles": "周期",
+        "module": "模块",
+        "modules": "模块",
+        "issue": "工作项",
+        "sub_issue": "子工作项",
+        "blocking": "阻塞关系",
+        "blocked_by": "被阻塞关系",
+        "inbox": "Intake"
+      },
+      "fallback_action": "{verb}了{field}"
+    },
+    "calendar": {
+      "months": {
+        "long": {
+          "1": "1月",
+          "2": "2月",
+          "3": "3月",
+          "4": "4月",
+          "5": "5月",
+          "6": "6月",
+          "7": "7月",
+          "8": "8月",
+          "9": "9月",
+          "10": "10月",
+          "11": "11月",
+          "12": "12月"
+        },
+        "short": {
+          "1": "1月",
+          "2": "2月",
+          "3": "3月",
+          "4": "4月",
+          "5": "5月",
+          "6": "6月",
+          "7": "7月",
+          "8": "8月",
+          "9": "9月",
+          "10": "10月",
+          "11": "11月",
+          "12": "12月"
+        }
+      },
+      "days": {
+        "short": {
+          "0": "周日",
+          "1": "周一",
+          "2": "周二",
+          "3": "周三",
+          "4": "周四",
+          "5": "周五",
+          "6": "周六"
+        }
+      },
+      "layouts": {
+        "month": "月视图",
+        "week": "周视图"
+      },
+      "formats": {
+        "month_year": "{year}年{month}",
+        "full_date": "{year}年{month}{day}日",
+        "week_range_same_year": "{year}年{startMonth} - {endMonth}",
+        "week_range_cross_year": "{startYear}年{startMonth} - {endYear}年{endMonth}",
+        "year_label": "{year}年",
+        "prev_year_aria": "上一年 {year}年",
+        "next_year_aria": "下一年 {year}年",
+        "select_date_aria": "选择 {date}"
+      }
+    },
+    "filters": {
+      "date_options": {
+        "1_weeks_after": "1 周后",
+        "2_weeks_after": "2 周后",
+        "1_months_after": "1 个月后",
+        "2_months_after": "2 个月后",
+        "1_weeks_before": "1 周前",
+        "2_weeks_before": "2 周前",
+        "1_months_before": "1 个月前",
+        "today": "今天",
+        "yesterday": "昨天",
+        "last_7_days": "最近 7 天",
+        "last_30_days": "最近 30 天",
+        "after_date": "晚于 {date}",
+        "before_date": "早于 {date}"
+      }
+    },
+    "errors": {
+      "invalid_url": "链接地址格式无效。",
+      "duplicate_url": "此工作项中已存在该链接。",
+      "permission_denied": "您没有权限执行此操作。"
+    }
+  }
+}
