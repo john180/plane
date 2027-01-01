@@ -13,29 +13,23 @@ interface IAcceptLanguageEntry {
   index: number;
 }
 
-const VALID_Q_VALUE_REGEX = /^(?:0(?:\.\d+)?|1(?:\.0+)?)$/;
+const VALID_Q_VALUE_REGEX = /^(?:0(?:\.\d{1,3})?|1(?:\.0{1,3})?)$/;
 
 const parseQValue = (params: string[]): number | null => {
-  let matchedQValue: string | undefined;
+  if (params.length === 0) return 1;
+  if (params.length > 1) return null;
 
-  for (const rawParam of params) {
-    const param = rawParam.trim();
-    if (!param) continue;
+  const param = params[0]?.trim() ?? "";
+  const eqIndex = param.indexOf("=");
+  if (eqIndex === -1) return null;
 
-    const eqIndex = param.indexOf("=");
-    if (eqIndex === -1) continue;
+  const key = param.slice(0, eqIndex).trim().toLowerCase();
+  if (key !== "q") return null;
 
-    const key = param.slice(0, eqIndex).trim().toLowerCase();
-    if (key !== "q") continue;
+  const rawQ = param.slice(eqIndex + 1).trim();
+  if (!VALID_Q_VALUE_REGEX.test(rawQ)) return null;
 
-    if (matchedQValue !== undefined) return null;
-    matchedQValue = param.slice(eqIndex + 1).trim();
-  }
-
-  if (matchedQValue === undefined) return 1;
-  if (!VALID_Q_VALUE_REGEX.test(matchedQValue)) return null;
-
-  const q = Number(matchedQValue);
+  const q = Number(rawQ);
   if (!Number.isFinite(q) || q <= 0 || q > 1) return null;
 
   return q;
