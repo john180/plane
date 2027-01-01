@@ -21,6 +21,12 @@ const SINGLE_PROGRESS_HELPER_PATH = path.join(
   REPO_ROOT,
   "apps/web/components/core/sidebar/single-progress-stats.helpers.ts"
 );
+const SPACE_MENTION_HELPER_PATH = path.join(REPO_ROOT, "apps/space/components/editor/embeds/mentions/user.helpers.ts");
+const COMMENT_DISPLAY_HELPER_PATH = path.join(REPO_ROOT, "apps/web/components/comments/card/display.helpers.ts");
+const WORKSPACE_ROLE_HELPER_PATH = path.join(
+  REPO_ROOT,
+  "apps/web/components/workspace/sidebar/dropdown-item.helpers.ts"
+);
 
 const ISSUE_ORDER_BY_KEYS = [
   "sort_order",
@@ -49,12 +55,46 @@ type TSingleProgressHelperModule = {
   computeProgressPercentage: (completed: number, total: number) => number;
 };
 
+type TSpaceMentionHelperModule = {
+  formatEditorUserMentionLabel: (
+    displayName: string | null | undefined,
+    hasUserDetails: boolean,
+    t: TTranslateFn
+  ) => string;
+};
+
+type TCommentDisplayHelperModule = {
+  formatCommentTimestampTooltip: (createdAt: string | Date | undefined | null, t: TTranslateFn) => string;
+  formatCommentTimestampLabel: (
+    createdAt: string | number | Date | null,
+    editedAt: string | Date | null | undefined,
+    t: TTranslateFn,
+    locale?: string
+  ) => string;
+};
+
+type TWorkspaceRoleHelperModule = {
+  getWorkspaceSidebarRoleLabel: (role: number | null | undefined, t: TTranslateFn) => string;
+};
+
 async function loadGroupDragOverlayHelper(): Promise<TGroupDragOverlayHelperModule> {
   return (await import(pathToFileURL(GROUP_DRAG_OVERLAY_HELPER_PATH).href)) as TGroupDragOverlayHelperModule;
 }
 
 async function loadSingleProgressHelper(): Promise<TSingleProgressHelperModule> {
   return (await import(pathToFileURL(SINGLE_PROGRESS_HELPER_PATH).href)) as TSingleProgressHelperModule;
+}
+
+async function loadSpaceMentionHelper(): Promise<TSpaceMentionHelperModule> {
+  return (await import(pathToFileURL(SPACE_MENTION_HELPER_PATH).href)) as TSpaceMentionHelperModule;
+}
+
+async function loadCommentDisplayHelper(): Promise<TCommentDisplayHelperModule> {
+  return (await import(pathToFileURL(COMMENT_DISPLAY_HELPER_PATH).href)) as TCommentDisplayHelperModule;
+}
+
+async function loadWorkspaceRoleHelper(): Promise<TWorkspaceRoleHelperModule> {
+  return (await import(pathToFileURL(WORKSPACE_ROLE_HELPER_PATH).href)) as TWorkspaceRoleHelperModule;
 }
 
 function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
@@ -97,6 +137,11 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     const zhKeys = Object.keys(zhSharedCopy).toSorted();
     expect(zhKeys).toEqual(enKeys);
     expect(enKeys).toEqual([
+      "shared_copy.comment.edited_time_ago",
+      "shared_copy.comment.timestamp_tooltip",
+      "shared_copy.count.attachments",
+      "shared_copy.count.labels",
+      "shared_copy.count.links",
       "shared_copy.divider.or",
       "shared_copy.drag_overlay.entity_epic",
       "shared_copy.drag_overlay.entity_work_item",
@@ -234,5 +279,138 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
       suffix: ".",
     });
     expect(getGroupDragOverlayMoveMessage(true, enAgainStrict.t)).toBe("Drop here to move the epic");
+  });
+
+  it("localizes Space deactivated user mention while preserving @ prefix and real user display names across en -> zh-CN -> en", async () => {
+    const { formatEditorUserMentionLabel } = await loadSpaceMentionHelper();
+
+    await setLanguage("en");
+    const enStrict = createStrictTranslator();
+    expect(formatEditorUserMentionLabel(undefined, false, enStrict.t)).toBe("@Deactivated user");
+    expect(enStrict.calls).toEqual(["common.deactivated_user"]);
+    expect(formatEditorUserMentionLabel("Alice Zhang", true, enStrict.t)).toBe("@Alice Zhang");
+    expect(enStrict.calls).toEqual(["common.deactivated_user"]);
+
+    await setLanguage("zh-CN");
+    const zhStrict = createStrictTranslator();
+    expect(formatEditorUserMentionLabel(undefined, false, zhStrict.t)).toBe("@已停用用户");
+    expect(zhStrict.calls).toEqual(["common.deactivated_user"]);
+    expect(formatEditorUserMentionLabel("Alice Zhang", true, zhStrict.t)).toBe("@Alice Zhang");
+    expect(zhStrict.calls).toEqual(["common.deactivated_user"]);
+
+    await setLanguage("en");
+    const enAgainStrict = createStrictTranslator();
+    expect(formatEditorUserMentionLabel(undefined, false, enAgainStrict.t)).toBe("@Deactivated user");
+    expect(formatEditorUserMentionLabel("Alice Zhang", true, enAgainStrict.t)).toBe("@Alice Zhang");
+  });
+
+  it("localizes comment timestamp tooltip and edited label and refreshes across en -> zh-CN -> en", async () => {
+    const { formatCommentTimestampTooltip, formatCommentTimestampLabel } = await loadCommentDisplayHelper();
+    const createdAt = "2026-03-15T14:30:00.000Z";
+    const editedAt = "2026-03-15T15:00:00.000Z";
+
+    const originalDocument = globalThis.document;
+    const mockDocument = { documentElement: { lang: "en" } };
+    Object.defineProperty(globalThis, "document", {
+      value: mockDocument,
+      configurable: true,
+      writable: true,
+    });
+
+    try {
+      await setLanguage("en");
+      const enStrict = createStrictTranslator();
+      const enTooltip = formatCommentTimestampTooltip(createdAt, enStrict.t);
+      expect(enTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
+      const enUnedited = formatCommentTimestampLabel(createdAt, null, enStrict.t, i18nInstance.language);
+      expect(enUnedited).toContain("ago");
+      expect(enUnedited).not.toContain("edited");
+      const enEdited = formatCommentTimestampLabel(createdAt, editedAt, enStrict.t, i18nInstance.language);
+      expect(enEdited).toBe(`${enUnedited} (edited)`);
+
+      await setLanguage("zh-CN");
+      const zhStrict = createStrictTranslator();
+      const zhTooltip = formatCommentTimestampTooltip(createdAt, zhStrict.t);
+      expect(zhTooltip).toMatch(/2026年3月15日 \d{2}:\d{2}/);
+      expect(zhTooltip).not.toContain(" at ");
+      const zhUnedited = formatCommentTimestampLabel(createdAt, null, zhStrict.t, i18nInstance.language);
+      expect(zhUnedited).toContain("前");
+      expect(zhUnedited).not.toContain("已编辑");
+      const zhEdited = formatCommentTimestampLabel(createdAt, editedAt, zhStrict.t, i18nInstance.language);
+      expect(zhEdited).toBe(`${zhUnedited}（已编辑）`);
+      expect(zhEdited).not.toContain("(edited)");
+
+      await setLanguage("en");
+      const enAgainStrict = createStrictTranslator();
+      const enAgainTooltip = formatCommentTimestampTooltip(createdAt, enAgainStrict.t);
+      expect(enAgainTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
+      const enAgainUnedited = formatCommentTimestampLabel(createdAt, null, enAgainStrict.t, i18nInstance.language);
+      const enAgainEdited = formatCommentTimestampLabel(createdAt, editedAt, enAgainStrict.t, i18nInstance.language);
+      expect(enAgainEdited).toBe(`${enAgainUnedited} (edited)`);
+    } finally {
+      Object.defineProperty(globalThis, "document", {
+        value: originalDocument,
+        configurable: true,
+        writable: true,
+      });
+    }
+  }, 15_000);
+
+  it("formats inbox label count and spreadsheet attachment/link counts with zero/singular/plural ICU rules across en -> zh-CN -> en", async () => {
+    await setLanguage("en");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 0 })).toBe("0 labels");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 1 })).toBe("1 label");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 labels");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 attachments");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 attachment");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 3 })).toBe("3 attachments");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 links");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 link");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 5 })).toBe("5 links");
+
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 0 })).toBe("0 个标签");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 1 })).toBe("1 个标签");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 个标签");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 个附件");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 个附件");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 3 })).toBe("3 个附件");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 个链接");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 个链接");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 5 })).toBe("5 个链接");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 labels");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 attachment");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 attachments");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 link");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 links");
+  });
+
+  it("localizes workspace switcher sidebar roles via PR #21 helper with guest fallback across en -> zh-CN -> en", async () => {
+    const { getWorkspaceSidebarRoleLabel } = await loadWorkspaceRoleHelper();
+
+    await setLanguage("en");
+    const enStrict = createStrictTranslator();
+    expect(getWorkspaceSidebarRoleLabel(20, enStrict.t)).toBe("Admin");
+    expect(getWorkspaceSidebarRoleLabel(15, enStrict.t)).toBe("Member");
+    expect(getWorkspaceSidebarRoleLabel(5, enStrict.t)).toBe("Guest");
+    expect(getWorkspaceSidebarRoleLabel(999, enStrict.t)).toBe("Guest");
+    expect(getWorkspaceSidebarRoleLabel(undefined, enStrict.t)).toBe("Guest");
+    expect(getWorkspaceSidebarRoleLabel(null, enStrict.t)).toBe("Guest");
+
+    await setLanguage("zh-CN");
+    const zhStrict = createStrictTranslator();
+    expect(getWorkspaceSidebarRoleLabel(20, zhStrict.t)).toBe("管理员");
+    expect(getWorkspaceSidebarRoleLabel(15, zhStrict.t)).toBe("成员");
+    expect(getWorkspaceSidebarRoleLabel(5, zhStrict.t)).toBe("访客");
+    expect(getWorkspaceSidebarRoleLabel(999, zhStrict.t)).toBe("访客");
+    expect(getWorkspaceSidebarRoleLabel(undefined, zhStrict.t)).toBe("访客");
+    expect(getWorkspaceSidebarRoleLabel(null, zhStrict.t)).toBe("访客");
+
+    await setLanguage("en");
+    const enAgainStrict = createStrictTranslator();
+    expect(getWorkspaceSidebarRoleLabel(20, enAgainStrict.t)).toBe("Admin");
+    expect(getWorkspaceSidebarRoleLabel(undefined, enAgainStrict.t)).toBe("Guest");
   });
 });

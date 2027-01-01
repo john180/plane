@@ -16,6 +16,15 @@
       "ordered_by": "此布局按{orderBy}排序。",
       "entity_epic": "史诗",
       "entity_work_item": "工作项"
+    },
+    "comment": {
+      "timestamp_tooltip": "{date} {time}",
+      "edited_time_ago": "{timeAgo}（已编辑）"
+    },
+    "count": {
+      "labels": "{count, plural, other {# 个标签}}",
+      "attachments": "{count, plural, other {# 个附件}}",
+      "links": "{count, plural, other {# 个链接}}"
     }
   }
 }
