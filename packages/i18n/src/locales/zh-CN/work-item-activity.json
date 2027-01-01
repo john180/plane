@@ -32,8 +32,7 @@
       "till_datetime": "截至 {date} {time}"
     },
     "header": {
-      "project_work_item_count": "{count, plural, other {此项目中共有 # 个工作项}}",
-      "archived_work_items_title": "{project} - 已归档工作项"
+      "project_work_item_count": "{count, plural, other {此项目中共有 # 个工作项}}"
     },
     "search": {
       "results_in_project_rich": "项目内 {query} 的搜索结果："
@@ -125,12 +124,12 @@
       "converted_to_work_item": "将 {issue} 转换为了工作项。",
       "description_updated": "更新了描述。",
       "description_updated_with_issue": "更新了 {issue} 的描述。",
-      "estimate_set": "将预估点数设置为 {value}。",
-      "estimate_set_with_issue": "将 {issue} 的预估点数设置为 {value}。",
-      "estimate_removed": "移除了预估点数。",
-      "estimate_removed_value": "移除了预估点数 {value}。",
-      "estimate_removed_with_issue": "移除了 {issue} 的预估点数。",
-      "estimate_removed_value_with_issue": "从 {issue} 移除了预估点数 {value}。",
+      "estimate_set": "将估算点数设置为 {value}。",
+      "estimate_set_with_issue": "将 {issue} 的估算点数设置为 {value}。",
+      "estimate_removed": "移除了估算点数。",
+      "estimate_removed_value": "移除了估算点数 {value}。",
+      "estimate_removed_with_issue": "移除了 {issue} 的估算点数。",
+      "estimate_removed_value_with_issue": "从 {issue} 移除了估算点数 {value}。",
       "label_added": "添加了新标签 {label}。",
       "label_added_with_issue": "为 {issue} 添加了新标签 {label}。",
       "label_removed": "移除了标签 {label}。",
@@ -185,9 +184,9 @@
       "target_date_set": "将目标日期设置为 {value}",
       "target_date_removed": "移除了目标日期",
       "state_set": "将状态设置为 {value}",
-      "estimate_set": "将预估点数设置为 {value}",
-      "estimate_removed": "移除了预估点数",
-      "estimate_removed_value": "移除了预估点数 {value}",
+      "estimate_set": "将估算点数设置为 {value}",
+      "estimate_removed": "移除了估算点数",
+      "estimate_removed_value": "移除了估算点数 {value}",
       "cycle_added": "将此项目添加到了周期 {cycle}",
       "cycle_removed": "将此项目从周期 {cycle} 中移除",
       "cycle_updated": "更新了周期 {cycle}",
@@ -257,8 +256,8 @@
         "state": "状态",
         "name": "标题",
         "description": "描述",
-        "estimate_point": "预估点数",
-        "estimate_time": "预估工时",
+        "estimate_point": "估算点数",
+        "estimate_time": "估算工时",
         "attachment": "附件",
         "link": "链接",
         "cycle": "周期",
@@ -341,11 +340,10 @@
         "1_months_before": "1 个月前",
         "today": "今天",
         "yesterday": "昨天",
-        "last_7_days": "过去 7 天",
-        "last_30_days": "过去 30 天",
-        "custom": "自定义",
-        "after_date": "{date} 之后",
-        "before_date": "{date} 之前"
+        "last_7_days": "最近 7 天",
+        "last_30_days": "最近 30 天",
+        "after_date": "晚于 {date}",
+        "before_date": "早于 {date}"
       }
     },
     "errors": {

@@ -32,8 +32,7 @@
       "till_datetime": "Till {date}, {time}"
     },
     "header": {
-      "project_work_item_count": "{count, plural, one {There is # work item in this project} other {There are # work items in this project}}",
-      "archived_work_items_title": "{project} - Archived work items"
+      "project_work_item_count": "{count, plural, one {There is # work item in this project} other {There are # work items in this project}}"
     },
     "search": {
       "results_in_project_rich": "Search results for {query} in project:"
@@ -343,7 +342,6 @@
         "yesterday": "Yesterday",
         "last_7_days": "Last 7 days",
         "last_30_days": "Last 30 days",
-        "custom": "Custom",
         "after_date": "After {date}",
         "before_date": "Before {date}"
       }

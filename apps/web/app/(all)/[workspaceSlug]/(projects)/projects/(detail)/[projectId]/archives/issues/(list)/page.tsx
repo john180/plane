@@ -5,7 +5,6 @@
  */
 
 import { observer } from "mobx-react";
-import { useTranslation } from "@plane/i18n";
 // components
 import { PageHead } from "@/components/core/page-title";
 import { ArchivedIssuesHeader } from "@/components/issues/archived-issues-header";
@@ -17,14 +16,11 @@ import type { Route } from "./+types/page";
 function ProjectArchivedIssuesPage({ params }: Route.ComponentProps) {
   // router
   const { projectId } = params;
-  // i18n
-  const { t } = useTranslation();
   // store hooks
   const { getProjectById } = useProject();
   // derived values
   const project = getProjectById(projectId);
-  const pageTitle =
-    project?.name && t("work_item_activity.header.archived_work_items_title", { project: project.name });
+  const pageTitle = project?.name && `${project?.name} - Archived work items`;
 
   return (
     <>

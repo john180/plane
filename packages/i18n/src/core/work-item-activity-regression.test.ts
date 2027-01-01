@@ -388,21 +388,29 @@ describe("Batch E work-item-activity i18n regression", () => {
     expect(i18nInstance.t("work_item_activity.calendar.formats.next_year_aria", { year: 2027 })).toBe("Next year 2027");
   });
 
-  it("localizes system priority, state-group, date filter presets, custom date chips, and API error fallbacks in zh-CN and en", async () => {
+  it("localizes system priority, state-group, date filter presets, custom date chips, estimate terms, and API error fallbacks in zh-CN and en", async () => {
     await setLanguage("zh-CN");
     expect(i18nInstance.t("work_item_activity.priority.urgent")).toBe("紧急");
     expect(i18nInstance.t("work_item_activity.priority.none")).toBe("无");
     expect(i18nInstance.t("workspace_projects.state.backlog")).toBe("待办");
     expect(i18nInstance.t("workspace_projects.state.cancelled")).toBe("已取消");
     expect(i18nInstance.t("work_item_activity.filters.date_options.1_weeks_after")).toBe("1 周后");
-    expect(i18nInstance.t("work_item_activity.filters.date_options.last_7_days")).toBe("过去 7 天");
-    expect(i18nInstance.t("work_item_activity.filters.date_options.custom")).toBe("自定义");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.last_7_days")).toBe("最近 7 天");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.last_30_days")).toBe("最近 30 天");
     expect(i18nInstance.t("work_item_activity.filters.date_options.after_date", { date: "2026-01-01" })).toBe(
-      "2026-01-01 之后"
+      "晚于 2026-01-01"
     );
     expect(i18nInstance.t("work_item_activity.filters.date_options.before_date", { date: "2026-01-31" })).toBe(
-      "2026-01-31 之前"
+      "早于 2026-01-31"
     );
+    expect(i18nInstance.t("work_item_activity.issue_activity.estimate_set", { value: "5" })).toBe(
+      "将估算点数设置为 5。"
+    );
+    expect(i18nInstance.t("work_item_activity.project_activity.estimate_set", { value: "5" })).toBe(
+      "将估算点数设置为 5"
+    );
+    expect(i18nInstance.t("work_item_activity.notification.fields.estimate_point")).toBe("估算点数");
+    expect(i18nInstance.t("work_item_activity.notification.fields.estimate_time")).toBe("估算工时");
     expect(i18nInstance.t("work_item_activity.errors.invalid_url")).toBe("链接地址格式无效。");
     expect(i18nInstance.t("work_item_activity.errors.duplicate_url")).toBe("此工作项中已存在该链接。");
     expect(i18nInstance.t("work_item_activity.errors.permission_denied")).toBe("您没有权限执行此操作。");
@@ -414,13 +422,21 @@ describe("Batch E work-item-activity i18n regression", () => {
     expect(i18nInstance.t("workspace_projects.state.cancelled")).toBe("Cancelled");
     expect(i18nInstance.t("work_item_activity.filters.date_options.1_weeks_after")).toBe("1 week from now");
     expect(i18nInstance.t("work_item_activity.filters.date_options.last_7_days")).toBe("Last 7 days");
-    expect(i18nInstance.t("work_item_activity.filters.date_options.custom")).toBe("Custom");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.last_30_days")).toBe("Last 30 days");
     expect(i18nInstance.t("work_item_activity.filters.date_options.after_date", { date: "2026-01-01" })).toBe(
       "After 2026-01-01"
     );
     expect(i18nInstance.t("work_item_activity.filters.date_options.before_date", { date: "2026-01-31" })).toBe(
       "Before 2026-01-31"
     );
+    expect(i18nInstance.t("work_item_activity.issue_activity.estimate_set", { value: "5" })).toBe(
+      "set the estimate point to 5."
+    );
+    expect(i18nInstance.t("work_item_activity.project_activity.estimate_set", { value: "5" })).toBe(
+      "set the estimate point to 5"
+    );
+    expect(i18nInstance.t("work_item_activity.notification.fields.estimate_point")).toBe("estimate point");
+    expect(i18nInstance.t("work_item_activity.notification.fields.estimate_time")).toBe("estimate time");
     expect(i18nInstance.t("work_item_activity.errors.invalid_url")).toBe("Invalid URL format.");
     expect(i18nInstance.t("work_item_activity.errors.duplicate_url")).toBe(
       "This URL already exists for this work item."
