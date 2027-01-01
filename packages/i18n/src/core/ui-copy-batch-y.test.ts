@@ -186,4 +186,35 @@ describe("Batch Y: punctuation interpolation & API token / webhook secret key co
     // Reset language to default en
     await setLanguage("en");
   });
+
+  it("removes obsolete workspace-settings keys in both en and zh-CN so misleading copy cannot be reused", () => {
+    const enWorkspaceSettings = flattenObject(
+      JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, "en/workspace-settings.json"), "utf-8")) as Record<
+        string,
+        unknown
+      >
+    );
+    const zhWorkspaceSettings = flattenObject(
+      JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, "zh-CN/workspace-settings.json"), "utf-8")) as Record<
+        string,
+        unknown
+      >
+    );
+
+    const removedObsoleteKeys = [
+      "workspace_settings.key_created",
+      "workspace_settings.copy_key",
+      "workspace_settings.token_copied",
+      "workspace_settings.settings.webhooks.secret_key.title",
+      "workspace_settings.settings.webhooks.secret_key.message",
+      "workspace_settings.settings.webhooks.toasts.secret_key_copied.message",
+      "workspace_settings.settings.webhooks.toasts.secret_key_not_copied.message",
+      "api_token.modal.copy_secret_key",
+    ];
+
+    for (const obsoleteKey of removedObsoleteKeys) {
+      expect(enWorkspaceSettings[obsoleteKey], `en still has obsolete key ${obsoleteKey}`).toBeUndefined();
+      expect(zhWorkspaceSettings[obsoleteKey], `zh-CN still has obsolete key ${obsoleteKey}`).toBeUndefined();
+    }
+  });
 });

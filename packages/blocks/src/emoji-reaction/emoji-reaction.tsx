@@ -77,8 +77,7 @@ const EmojiReaction = React.forwardRef(function EmojiReaction(
   const ariaLabelKey =
     showCount && count > 0 ? "ui_copy.emoji_reaction.aria_label_with_count" : "ui_copy.emoji_reaction.aria_label";
   const translatedAriaLabel = t(ariaLabelKey, showCount && count > 0 ? { emoji, count } : { emoji });
-  const ariaLabel =
-    translatedAriaLabel !== ariaLabelKey ? translatedAriaLabel : showCount && count > 0 ? `${emoji} (${count})` : emoji;
+  const ariaLabel = translatedAriaLabel !== ariaLabelKey ? translatedAriaLabel : emoji;
 
   const button = (
     <button

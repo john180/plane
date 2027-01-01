@@ -18,27 +18,12 @@ import type { TLanguage } from "../types";
 
 export const i18nInstance: I18nInstance = createInstance();
 
-const icuPlugin = new ICU({
-  parseErrorHandler: (err, _key, res, options) => {
-    if (err instanceof TypeError && options && typeof res === "string") {
-      const params = options as Record<string, unknown>;
-      return res.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, token: string) => {
-        if (Object.prototype.hasOwnProperty.call(params, token) && params[token] !== undefined) {
-          return String(params[token]);
-        }
-        return match;
-      });
-    }
-    return res;
-  },
-});
-
 const loadLocaleResource = (language: string, namespace: string) => {
   const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
   return import(`../locales/${resolvedLanguage}/${namespace}.json`);
 };
 
-i18nInstance.use(icuPlugin).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
+i18nInstance.use(ICU).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
 
 const initialLng = getInitialLanguage();
 
