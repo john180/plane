@@ -23,6 +23,7 @@ import { Tooltip, TooltipProvider } from "@makeplane/propel/components/tooltip";
 import type { ToolbarMenuItem } from "@plane/editor";
 import { TOOLBAR_ITEMS, TYPOGRAPHY_ITEMS } from "@plane/editor";
 // local imports
+import { getEditorToolbarItemLabel } from "@/components/editor/toolbar-i18n";
 import { ColorDropdown } from "./color-dropdown";
 
 type Props = {
@@ -31,6 +32,7 @@ type Props = {
 
 type ToolbarItemProps = {
   item: ToolbarMenuItem;
+  label: string;
   isActive: boolean;
   // insert actions (table, image, attachment) are plain buttons, not pressed-state toggles
   isInsertAction: boolean;
@@ -38,7 +40,7 @@ type ToolbarItemProps = {
 };
 
 const ToolbarItem = React.memo(function ToolbarItem(props: ToolbarItemProps) {
-  const { item, isActive, isInsertAction, executeCommand } = props;
+  const { item, label, isActive, isInsertAction, executeCommand } = props;
 
   const handleClick = () =>
     // TODO: update this while toolbar homogenization
@@ -50,12 +52,12 @@ const ToolbarItem = React.memo(function ToolbarItem(props: ToolbarItemProps) {
   const icon = <Icon icon={item.icon} />;
 
   return (
-    <Tooltip label={item.name} shortcut={item.shortcut?.join(" + ")}>
+    <Tooltip label={label} shortcut={item.shortcut?.join(" + ")}>
       {isInsertAction ? (
-        <ToolbarButton aria-label={item.name} icon={icon} onClick={handleClick} />
+        <ToolbarButton aria-label={label} icon={icon} onClick={handleClick} />
       ) : (
         <ToolbarToggle
-          aria-label={item.name}
+          aria-label={label}
           render={<button className="data-pressed:text-icon-secondary!" />}
           icon={icon}
           pressed={!!isActive}
@@ -121,12 +123,16 @@ export function PageToolbar(props: Props) {
       <div className="animate-in fade-in relative -top-px flex h-header items-center overflow-x-auto duration-200">
         <Toolbar size="md" elevation="flat" aria-label={t("editor.toolbar.formatting")}>
           <Menu>
-            <ToolbarMenuTrigger label={activeTypography?.name || t("web_shell.pages.toolbar.text")} />
+            <ToolbarMenuTrigger
+              label={
+                activeTypography ? getEditorToolbarItemLabel(activeTypography, t) : t("web_shell.pages.toolbar.text")
+              }
+            />
             <MenuContent side="bottom" align="start">
               {TYPOGRAPHY_ITEMS.map((item) => (
                 <MenuItem
                   key={item.renderKey}
-                  label={item.name}
+                  label={getEditorToolbarItemLabel(item, t)}
                   icon={<Icon icon={item.icon} />}
                   selected={activeTypography?.itemKey === item.itemKey}
                   onClick={() => {
@@ -164,6 +170,7 @@ export function PageToolbar(props: Props) {
                   <ToolbarItem
                     key={item.renderKey}
                     item={item}
+                    label={getEditorToolbarItemLabel(item, t)}
                     isActive={activeStates[item.renderKey]}
                     isInsertAction={key === "complex"}
                     executeCommand={editorRef.executeMenuItemCommand}

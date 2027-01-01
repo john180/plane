@@ -13,6 +13,8 @@ import { useTranslation } from "@plane/i18n";
 import type { IUserLite } from "@plane/types";
 // components
 import type { TEditorBodyHandlers } from "@/components/pages/editor/editor-body";
+// helpers
+import { getRealtimePageErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -150,12 +152,7 @@ export const useRealtimePageEvents = ({
           if (data.error_message) {
             console.error("Realtime page error:", data.error_message);
           }
-          const errorMessage =
-            errorCode === "page_locked"
-              ? t("web_shell.pages.realtime.page_locked_error")
-              : errorCode === "page_archived"
-                ? t("web_shell.pages.realtime.page_archived_error")
-                : t("web_shell.pages.realtime.generic_error");
+          const errorMessage = getRealtimePageErrorMessage(errorCode, t);
 
           if (page.id && pageIds.includes(page.id)) {
             // Show toast notification

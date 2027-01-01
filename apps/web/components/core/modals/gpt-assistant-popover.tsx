@@ -21,6 +21,8 @@ import { cn } from "@plane/utils";
 
 // components
 import { RichTextEditor } from "@/components/editor/rich-text";
+// helpers
+import { getGptAssistantErrorMessage } from "@/helpers/localized-error.helper";
 // services
 import { AIService } from "@/services/ai.service";
 const aiService = new AIService();
@@ -90,8 +92,7 @@ export function GptAssistantPopover(props: Props) {
 
   const handleServiceError = (err: any) => {
     console.error("Error calling AI service:", err);
-    const errorMessage =
-      err?.status === 429 ? t("web_shell.gpt_assistant.rate_limit_error") : t("web_shell.gpt_assistant.generic_error");
+    const errorMessage = getGptAssistantErrorMessage(err, t);
 
     setToast({
       type: "error",
@@ -267,7 +268,6 @@ export function GptAssistantPopover(props: Props) {
                         ? t("web_shell.gpt_assistant.prompt_with_content_placeholder")
                         : t("web_shell.gpt_assistant.prompt_empty_placeholder")
                     }
-                    autoFocus
                   />
                 </InputGroup>
               )}

@@ -2,6 +2,9 @@
   "web_shell": {
     "app": {
       "default_title": "Plane | 简洁、可扩展的开源项目管理工具。",
+      "default_description": "开源项目管理工具，轻松管理工作项、周期与产品路线图",
+      "default_image_alt": "Plane - 现代项目管理平台",
+      "error_title": "出错了 - Plane",
       "not_found_title": "404 - 页面未找到",
       "project_pages_title": "{project} - 页面",
       "dev_error": {
@@ -89,6 +92,25 @@
       },
       "mentions": {
         "users": "用户"
+      },
+      "toolbar_items": {
+        "h1": "标题 1",
+        "h2": "标题 2",
+        "h3": "标题 3",
+        "h4": "标题 4",
+        "h5": "标题 5",
+        "h6": "标题 6",
+        "bold": "粗体",
+        "italic": "斜体",
+        "underline": "下划线",
+        "strikethrough": "删除线",
+        "bulleted_list": "无序列表",
+        "numbered_list": "有序列表",
+        "to_do_list": "待办列表",
+        "quote": "引用",
+        "code": "代码",
+        "table": "表格",
+        "image": "图片"
       }
     },
     "global": {
@@ -220,7 +242,8 @@
         "load_failed": "加载页面失败",
         "save_failed": "保存页面失败",
         "page_locked_error": "此页面已锁定，无法编辑。",
-        "page_archived_error": "此页面已归档，无法编辑。"
+        "page_archived_error": "此页面已归档，无法编辑。",
+        "content_too_large_error": "页面内容超出最大大小限制，请精简内容后重试。"
       },
       "store": {
         "failed_title": "操作失败",

@@ -13,9 +13,12 @@ import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
 import { usePowerK } from "@/hooks/store/use-power-k";
 // local imports
 import type { TPowerKCommandConfig, TPowerKContext } from "../../core/types";
+import { filterPowerKCommand } from "../renderer/bilingual-search";
 import type { TPowerKCommandsListProps } from "./commands-list";
 import { PowerKModalFooter } from "./footer";
 import { PowerKModalHeader } from "./header";
+
+export { filterPowerKCommand };
 
 type Props = {
   commandsListComponent: React.FC<TPowerKCommandsListProps>;
@@ -23,15 +26,6 @@ type Props = {
   hideFooter?: boolean;
   isOpen: boolean;
   onClose: () => void;
-};
-
-export const filterPowerKCommand = (i18nValue: string, search: string, keywords?: string[]): number => {
-  if (i18nValue === "no-results") return 1;
-  const normalizedSearch = search.trim().toLowerCase();
-  if (!normalizedSearch) return 1;
-  if (i18nValue.toLowerCase().includes(normalizedSearch)) return 1;
-  if (keywords?.some((keyword) => keyword.toLowerCase().includes(normalizedSearch))) return 1;
-  return 0;
 };
 
 export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerKModalWrapper(props: Props) {

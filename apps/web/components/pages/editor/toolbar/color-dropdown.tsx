@@ -16,6 +16,7 @@ import { COLORS_LIST } from "@plane/editor";
 import type { TEditorCommands } from "@plane/editor";
 // helpers
 import { cn } from "@plane/utils";
+import { getEditorColorLabel } from "@/components/editor/toolbar-i18n";
 
 type Props = {
   handleColorSelect: (
@@ -49,7 +50,7 @@ export const ColorDropdown = memo(function ColorDropdown(props: Props) {
               <button
                 key={color.key}
                 type="button"
-                aria-label={color.label}
+                aria-label={t("editor.color.text_color_option", { color: getEditorColorLabel(color, t) })}
                 aria-pressed={isColorActive("text-color", color.key)}
                 className={cn(
                   "size-6 shrink-0 rounded-sm border-xs border-subtle transition-opacity hover:opacity-60",
@@ -77,7 +78,7 @@ export const ColorDropdown = memo(function ColorDropdown(props: Props) {
               <button
                 key={color.key}
                 type="button"
-                aria-label={color.label}
+                aria-label={t("editor.color.background_color_option", { color: getEditorColorLabel(color, t) })}
                 aria-pressed={isColorActive("background-color", color.key)}
                 className={cn(
                   "size-6 shrink-0 rounded-sm border-xs border-subtle transition-opacity hover:opacity-60",

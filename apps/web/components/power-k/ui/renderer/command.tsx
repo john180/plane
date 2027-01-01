@@ -12,6 +12,7 @@ import { i18nInstance, useTranslation } from "@plane/i18n";
 import type { TPowerKCommandConfig, TPowerKCommandGroup, TPowerKContext } from "../../core/types";
 import { PowerKModalCommandItem } from "../modal/command-item";
 import { CONTEXT_ENTITY_MAP } from "../pages/context-based";
+import { getPowerKCommandKeywords as buildPowerKCommandKeywords } from "./bilingual-search";
 import { POWER_K_GROUP_PRIORITY, POWER_K_GROUP_I18N_TITLES } from "./shared";
 
 type Props = {
@@ -24,20 +25,8 @@ export const getPowerKCommandKeywords = (
   i18nTitle: string,
   translatedTitle: string,
   extraKeywords?: string[]
-): string[] => {
-  const keywordSet = new Set<string>();
-  if (translatedTitle) keywordSet.add(translatedTitle);
-  const enTitle = i18nInstance.t(i18nTitle, { lng: "en" });
-  if (enTitle && enTitle !== i18nTitle) keywordSet.add(enTitle);
-  const zhTitle = i18nInstance.t(i18nTitle, { lng: "zh-CN" });
-  if (zhTitle && zhTitle !== i18nTitle) keywordSet.add(zhTitle);
-  if (extraKeywords) {
-    for (const kw of extraKeywords) {
-      if (kw) keywordSet.add(kw);
-    }
-  }
-  return Array.from(keywordSet);
-};
+): string[] =>
+  buildPowerKCommandKeywords(i18nTitle, translatedTitle, extraKeywords, (key, options) => i18nInstance.t(key, options));
 
 export function CommandRenderer(props: Props) {
   const { commands, context, onCommandSelect } = props;
