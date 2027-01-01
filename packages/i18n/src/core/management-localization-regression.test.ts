@@ -106,23 +106,49 @@ describe("management namespace localization regression (Batch F)", () => {
   });
 
   it("localizes workspace organization size Just myself and contextual error toast messages in both locales", async () => {
+    const organizationSizes = ["Just myself", "2-10", "11-50", "51-200", "201-500", "500+"] as const;
+    const mapOrganizationSizeOptions = () =>
+      organizationSizes.map((item) => ({
+        value: item,
+        label:
+          item === "Just myself" ? i18nInstance.t("management.workspace.settings.organization_size.just_myself") : item,
+      }));
+
     await setLanguage("zh-CN");
 
-    expect(i18nInstance.t("management.workspace.settings.organization_size.just_myself")).toBe("仅我自己");
+    expect(mapOrganizationSizeOptions()).toEqual([
+      { value: "Just myself", label: "仅我自己" },
+      { value: "2-10", label: "2-10" },
+      { value: "11-50", label: "11-50" },
+      { value: "51-200", label: "51-200" },
+      { value: "201-500", label: "201-500" },
+      { value: "500+", label: "500+" },
+    ]);
     expect(i18nInstance.t("management.api_tokens.create.error")).toBe("创建 API 令牌失败，请重试。");
     expect(i18nInstance.t("management.account.deactivate.toasts.error")).toBe("停用账号失败，请重试。");
     expect(i18nInstance.t("management.webhooks.secret_key.regenerate_error")).toBe("重新生成密钥失败，请重试。");
+    expect(i18nInstance.t("management.webhooks.toasts.update_error")).toBe("更新 Webhook 失败，请重试。");
     expect(i18nInstance.t("management.image_upload.errors.upload_failed")).toBe("图片上传失败，请重试。");
 
     await setLanguage("en");
 
-    expect(i18nInstance.t("management.workspace.settings.organization_size.just_myself")).toBe("Just myself");
+    expect(mapOrganizationSizeOptions()).toEqual([
+      { value: "Just myself", label: "Just myself" },
+      { value: "2-10", label: "2-10" },
+      { value: "11-50", label: "11-50" },
+      { value: "51-200", label: "51-200" },
+      { value: "201-500", label: "201-500" },
+      { value: "500+", label: "500+" },
+    ]);
     expect(i18nInstance.t("management.api_tokens.create.error")).toBe("Failed to create API token. Please try again.");
     expect(i18nInstance.t("management.account.deactivate.toasts.error")).toBe(
       "Failed to deactivate your account. Please try again."
     );
     expect(i18nInstance.t("management.webhooks.secret_key.regenerate_error")).toBe(
       "Failed to regenerate secret key. Please try again."
+    );
+    expect(i18nInstance.t("management.webhooks.toasts.update_error")).toBe(
+      "Failed to update webhook. Please try again."
     );
     expect(i18nInstance.t("management.image_upload.errors.upload_failed")).toBe(
       "Failed to upload image. Please try again."

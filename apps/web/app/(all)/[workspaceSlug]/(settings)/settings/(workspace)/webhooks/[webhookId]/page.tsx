@@ -17,8 +17,6 @@ import { LogoSpinner } from "@/components/common/logo-spinner";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { DeleteWebhookModal, WebhookDeleteSection, WebhookForm } from "@/components/web-hooks";
-// helpers
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useWebhook } from "@/hooks/store/use-webhook";
 import { useWorkspace } from "@/hooks/store/use-workspace";
@@ -28,7 +26,7 @@ import type { Route } from "./+types/page";
 import { WebhookDetailsWorkspaceSettingsHeader } from "./header";
 
 function WebhookDetailsPage({ params }: Route.ComponentProps) {
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
   // states
   const [deleteWebhookModal, setDeleteWebhookModal] = useState(false);
   // router
@@ -73,12 +71,11 @@ function WebhookDetailsPage({ params }: Route.ComponentProps) {
         title: t("success"),
         message: t("management.webhooks.toasts.updated_success"),
       });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
+    } catch {
       setToast({
         type: "error",
         title: t("error"),
-        message: resolveLocalizedErrorMessage(error?.error, t("something_went_wrong_please_try_again"), currentLocale),
+        message: t("management.webhooks.toasts.update_error"),
       });
     }
   };

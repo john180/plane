@@ -228,35 +228,32 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
               <Controller
                 name="organization_size"
                 control={control}
-                render={({ field: { value, onChange } }) => (
-                  <Select<string>
-                    value={value || null}
-                    onValueChange={(next) => onChange(next ?? "")}
-                    disabled={!isAdmin}
-                  >
-                    <SelectTrigger
-                      id="workspace-company-size"
-                      size="lg"
-                      placeholder={t("workspace_settings.settings.general.errors.company_size.select_a_range")}
-                    />
-                    <SelectContent side="bottom" align="end">
-                      <SelectList>
-                        {ORGANIZATION_SIZE.map((item) => (
-                          <SelectItem
-                            key={item}
-                            value={item}
-                            size="lg"
-                            label={
-                              item === "Just myself"
-                                ? t("management.workspace.settings.organization_size.just_myself")
-                                : item
-                            }
-                          />
-                        ))}
-                      </SelectList>
-                    </SelectContent>
-                  </Select>
-                )}
+                render={({ field: { value, onChange } }) => {
+                  const getOrganizationSizeLabel = (size: string) =>
+                    size === "Just myself" ? t("management.workspace.settings.organization_size.just_myself") : size;
+
+                  return (
+                    <Select<string>
+                      value={value || null}
+                      onValueChange={(next) => onChange(next ?? "")}
+                      itemToStringLabel={getOrganizationSizeLabel}
+                      disabled={!isAdmin}
+                    >
+                      <SelectTrigger
+                        id="workspace-company-size"
+                        size="lg"
+                        placeholder={t("workspace_settings.settings.general.errors.company_size.select_a_range")}
+                      />
+                      <SelectContent side="bottom" align="end">
+                        <SelectList>
+                          {ORGANIZATION_SIZE.map((item) => (
+                            <SelectItem key={item} value={item} size="lg" label={getOrganizationSizeLabel(item)} />
+                          ))}
+                        </SelectList>
+                      </SelectContent>
+                    </Select>
+                  );
+                }}
               />
             </div>
             <div className="col-span-1 flex flex-col gap-1.5">

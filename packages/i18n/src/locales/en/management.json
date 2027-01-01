@@ -255,12 +255,8 @@
       },
       "settings": {
         "archive_description": "Archiving a project will unlist your project from your side navigation, although you will still be able to access it from your projects page. You can restore or delete the project whenever you want.",
-        "cover_image_alt": "Project cover image",
-        "cover_image_error": "Failed to process cover image.",
         "delete_description": "When deleting a project, all data and resources within that project will be permanently removed and cannot be recovered.",
-        "identifier": "Identifier",
-        "name_max_length": "Project name should be less than 255 characters.",
-        "project_id": "Project ID"
+        "identifier": "Identifier"
       }
     },
     "projects": {
@@ -382,6 +378,7 @@
         "view": "View secret key"
       },
       "toasts": {
+        "update_error": "Failed to update webhook. Please try again.",
         "updated_success": "Webhook updated successfully."
       }
     },
