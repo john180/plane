@@ -143,7 +143,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading user cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? t("web_shell.image_picker.upload_error_message"),
+            message: t("web_shell.image_picker.upload_error_message"),
             type: "error",
             title: t("web_shell.image_picker.upload_error_title"),
           });
@@ -164,7 +164,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading project cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? t("web_shell.image_picker.upload_error_message"),
+            message: t("web_shell.image_picker.upload_error_message"),
             type: "error",
             title: t("web_shell.image_picker.upload_error_title"),
           });

@@ -146,8 +146,16 @@ export const useRealtimePageEvents = ({
 
         error: ({ pageIds, data }: { pageIds: string[]; data: EventToPayloadMap["error"] }) => {
           const errorType = data.error_type;
-          const errorMessage = data.error_message || t("web_shell.pages.realtime.generic_error");
           const errorCode = data.error_code;
+          if (data.error_message) {
+            console.error("Realtime page error:", data.error_message);
+          }
+          const errorMessage =
+            errorCode === "page_locked"
+              ? t("web_shell.pages.realtime.page_locked_error")
+              : errorCode === "page_archived"
+                ? t("web_shell.pages.realtime.page_archived_error")
+                : t("web_shell.pages.realtime.generic_error");
 
           if (page.id && pageIds.includes(page.id)) {
             // Show toast notification

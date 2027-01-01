@@ -218,7 +218,9 @@
         "deleted_by": "{user} 删除了此页面",
         "generic_error": "发生错误",
         "load_failed": "加载页面失败",
-        "save_failed": "保存页面失败"
+        "save_failed": "保存页面失败",
+        "page_locked_error": "此页面已锁定，无法编辑。",
+        "page_archived_error": "此页面已归档，无法编辑。"
       },
       "store": {
         "failed_title": "操作失败",

@@ -218,7 +218,9 @@
         "deleted_by": "Page deleted by {user}",
         "generic_error": "An error occurred",
         "load_failed": "Failed to load page",
-        "save_failed": "Failed to save page"
+        "save_failed": "Failed to save page",
+        "page_locked_error": "This page is locked and cannot be edited.",
+        "page_archived_error": "This page is archived and cannot be edited."
       },
       "store": {
         "failed_title": "Failed",

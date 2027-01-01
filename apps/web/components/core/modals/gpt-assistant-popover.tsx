@@ -89,11 +89,9 @@ export function GptAssistantPopover(props: Props) {
   };
 
   const handleServiceError = (err: any) => {
-    const error = err?.data?.error;
+    console.error("Error calling AI service:", err);
     const errorMessage =
-      err?.status === 429
-        ? error || t("web_shell.gpt_assistant.rate_limit_error")
-        : error || t("web_shell.gpt_assistant.generic_error");
+      err?.status === 429 ? t("web_shell.gpt_assistant.rate_limit_error") : t("web_shell.gpt_assistant.generic_error");
 
     setToast({
       type: "error",
