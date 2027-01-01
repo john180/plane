@@ -4,14 +4,17 @@
  * See the LICENSE file for details.
  */
 
+import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { initPromise, setLanguage, TranslationProvider } from "@plane/i18n";
 import { EInboxIssueSource } from "@plane/types";
-import type { TIssueActivity, TNotification } from "@plane/types";
+import type { IIntakeState, IState, TIssueActivity, TNotification } from "@plane/types";
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { IssueDefaultActivity } from "../../../apps/web/components/issues/issue-detail/issue-activity/activity/actions/default";
 import { NotificationContent } from "../../../apps/web/components/workspace-notifications/sidebar/notification-card/content";
+import { StoreContext } from "../../../apps/web/lib/store-context";
+import type { RootStore } from "../../../apps/web/store/root.store";
 
 const mockActivities = vi.hoisted(() => new Map<string, Partial<TIssueActivity>>());
 
@@ -43,6 +46,35 @@ type TActivityOverrides = {
   new_identifier?: string | null;
   old_identifier?: string | null;
 };
+
+const makeState = (overrides: Partial<IState> = {}): IState => ({
+  id: "state-todo",
+  name: "Todo",
+  color: "#60646C",
+  group: "unstarted",
+  default: false,
+  description: "",
+  sequence: 25000,
+  order: 0,
+  project_id: "proj-1",
+  workspace_id: "ws-1",
+  default_state_key: "todo",
+  ...overrides,
+});
+
+const makeIntakeState = (overrides: Partial<IIntakeState> = {}): IIntakeState => ({
+  id: "state-triage",
+  name: "Triage",
+  color: "#60646C",
+  group: "triage",
+  default: false,
+  description: "",
+  sequence: 10000,
+  project_id: "proj-1",
+  workspace_id: "ws-1",
+  default_state_key: "triage",
+  ...overrides,
+});
 
 const createNotification = (
   activityOverrides: TActivityOverrides,
@@ -635,6 +667,186 @@ describe("Batch N NotificationContent whole-sentence rendering", () => {
       </TranslationProvider>
     );
     expect(screen.getByTestId("notification-root").textContent).toBe("归档了此工作项。");
+  });
+
+  it("localizes trusted default and intake states via StateStore, reacts to cache and locale updates without fetching, and protects custom or unverified states", async () => {
+    const stateMap = new Map<string, IState>();
+    const intakeStateMap = new Map<string, IIntakeState>();
+    const fetchProjectStatesSpy = vi.fn(async () => []);
+
+    stateMap.set("state-todo", makeState());
+    stateMap.set("state-custom", makeState({ id: "state-custom", name: "Todo", default_state_key: null }));
+    stateMap.set(
+      "state-other-proj",
+      makeState({
+        id: "state-other-proj",
+        name: "Done",
+        group: "completed",
+        project_id: "proj-2",
+        default_state_key: "done",
+      })
+    );
+    intakeStateMap.set("state-triage", makeIntakeState());
+
+    let triggerStoreUpdate: (() => void) | undefined;
+
+    function StateNotificationHarness() {
+      const [revision, setRevision] = useState(0);
+      triggerStoreUpdate = () => setRevision((r) => r + 1);
+      const mockRootStore = useMemo(
+        () =>
+          ({
+            state: {
+              getStateById: (stateId: string) => stateMap.get(stateId),
+              getIntakeStateById: (stateId: string) => intakeStateMap.get(stateId),
+              fetchProjectStates: fetchProjectStatesSpy,
+            },
+          }) as unknown as RootStore,
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [revision]
+      );
+
+      return (
+        <StoreContext.Provider value={mockRootStore}>
+          <TranslationProvider>
+            <div data-testid="state-default-todo">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Todo",
+                  new_identifier: "state-todo",
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+            <div data-testid="state-default-triage">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Triage",
+                  new_identifier: "state-triage",
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+            <div data-testid="state-reactive-done">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Done",
+                  new_identifier: "state-done",
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+            <div data-testid="state-custom-same-name">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Todo",
+                  new_identifier: "state-custom",
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+            <div data-testid="state-cross-project">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Done",
+                  new_identifier: "state-other-proj",
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+            <div data-testid="state-missing-identifier">
+              <NotificationContent
+                notification={createNotification({
+                  field: "state",
+                  verb: "updated",
+                  new_value: "Done",
+                  new_identifier: null,
+                })}
+                workspaceId="ws-1"
+                workspaceSlug="ws-slug"
+                projectId="proj-1"
+              />
+            </div>
+          </TranslationProvider>
+        </StoreContext.Provider>
+      );
+    }
+
+    await setLanguage("zh-CN");
+    render(<StateNotificationHarness />);
+
+    // Trusted default states localize in zh-CN; uncached / custom / cross-project / missing-identifier preserve raw text
+    expect(screen.getByTestId("state-default-todo").textContent).toBe("林 将状态设置为 未开始。");
+    expect(screen.getByTestId("state-default-triage").textContent).toBe("林 将状态设置为 待分流。");
+    expect(screen.getByTestId("state-reactive-done").textContent).toBe("林 将状态设置为 Done。");
+    expect(screen.getByTestId("state-custom-same-name").textContent).toBe("林 将状态设置为 Todo。");
+    expect(screen.getByTestId("state-cross-project").textContent).toBe("林 将状态设置为 Done。");
+    expect(screen.getByTestId("state-missing-identifier").textContent).toBe("林 将状态设置为 Done。");
+
+    // Reactively localizes once StateStore cache loads the matching default state (no extra fetch)
+    await act(async () => {
+      stateMap.set(
+        "state-done",
+        makeState({
+          id: "state-done",
+          name: "Done",
+          group: "completed",
+          default_state_key: "done",
+        })
+      );
+      triggerStoreUpdate?.();
+    });
+    expect(screen.getByTestId("state-reactive-done").textContent).toBe("林 将状态设置为 已完成。");
+
+    // Language switch zh-CN -> en -> zh-CN updates rendered sentences immediately
+    await act(async () => {
+      await setLanguage("en");
+    });
+    expect(screen.getByTestId("state-default-todo").textContent).toBe("林 set the state to Todo.");
+    expect(screen.getByTestId("state-default-triage").textContent).toBe("林 set the state to Triage.");
+    expect(screen.getByTestId("state-reactive-done").textContent).toBe("林 set the state to Done.");
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+    expect(screen.getByTestId("state-default-todo").textContent).toBe("林 将状态设置为 未开始。");
+    expect(screen.getByTestId("state-reactive-done").textContent).toBe("林 将状态设置为 已完成。");
+
+    // Renaming the state in StateStore invalidates snapshot equality and falls back to raw historical text
+    await act(async () => {
+      stateMap.set(
+        "state-done",
+        makeState({
+          id: "state-done",
+          name: "Released",
+          group: "completed",
+          default_state_key: null,
+        })
+      );
+      triggerStoreUpdate?.();
+    });
+    expect(screen.getByTestId("state-reactive-done").textContent).toBe("林 将状态设置为 Done。");
+    expect(fetchProjectStatesSpy).not.toHaveBeenCalled();
   });
 });
 
