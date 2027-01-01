@@ -4,11 +4,20 @@
  * See the LICENSE file for details.
  */
 
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createInstance } from "i18next";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
+import enCommon from "../locales/en/common.json";
+import enCycle from "../locales/en/cycle.json";
+import enProject from "../locales/en/project.json";
 import enReporting from "../locales/en/reporting.json";
+import zhCnCommon from "../locales/zh-CN/common.json";
+import zhCnCycle from "../locales/zh-CN/cycle.json";
+import zhCnProject from "../locales/zh-CN/project.json";
 import zhCnReporting from "../locales/zh-CN/reporting.json";
 import { i18nInstance, initPromise, setLanguage } from "./index";
 
@@ -49,7 +58,7 @@ function collectLeafKeys(obj: Record<string, unknown>, prefix = ""): string[] {
       keys.push(fullKey);
     }
   }
-  return keys.sort();
+  return keys.toSorted();
 }
 
 describe("Batch H: reporting namespace (views, filters, analytics, cycles, gantt)", () => {
@@ -141,5 +150,53 @@ describe("Batch H: reporting namespace (views, filters, analytics, cycles, gantt
     // DNT glossary: Active Cycles stays in English
     expect(i18n.t("reporting.page_titles.active_cycles", { workspace: "Acme" })).toBe("Acme - Active Cycles");
     expect(i18n.t("reporting.page_titles.archived_cycles", { project: "Plane" })).toBe("Plane - 已归档周期");
+  });
+
+  it("ensures all date filter option constants map to valid aligned keys in en and zh-CN with no missing-key fallback", async () => {
+    const i18n = await createIcuReportingI18n("en");
+    const currentDir = dirname(fileURLToPath(import.meta.url));
+    const filterConstantsSource = readFileSync(resolve(currentDir, "../../../constants/src/filter.ts"), "utf8");
+
+    expect(filterConstantsSource).not.toContain("date_filters.");
+
+    const optionMatches = Array.from(
+      filterConstantsSource.matchAll(/name:\s*"([^"]+)",\s*\n\s*i18n_name:\s*"([^"]+)",\s*\n\s*value:\s*"([^"]+)"/g)
+    );
+    expect(optionMatches.length).toBe(11);
+
+    for (const [, name, i18nName] of optionMatches) {
+      expect(i18nName).toBeTruthy();
+      expect(i18nName.startsWith("date_filters.")).toBe(false);
+      expect(i18n.exists(i18nName, { lng: "en" })).toBe(true);
+      expect(i18n.exists(i18nName, { lng: "zh-CN" })).toBe(true);
+
+      const enLabel = i18n.t(i18nName, { lng: "en" });
+      const zhLabel = i18n.t(i18nName, { lng: "zh-CN" });
+
+      expect(enLabel).toBe(name);
+      expect(enLabel).not.toBe(i18nName);
+      expect(zhLabel).not.toBe(i18nName);
+      expect(zhLabel).not.toBe(enLabel);
+      expect(zhLabel.trim().length).toBeGreaterThan(0);
+    }
+
+    // Verify created-at filter label & custom before/after date labels
+    expect(enCommon.created_date).toBe("Created date");
+    expect(zhCnCommon.created_date).toBe("创建日期");
+    expect(i18n.t("reporting.filters.before_date", { lng: "en", date: "Jan 15, 2026" })).toBe("Before Jan 15, 2026");
+    expect(i18n.t("reporting.filters.before_date", { lng: "zh-CN", date: "2026年1月15日" })).toBe("早于 2026年1月15日");
+  });
+
+  it("provides aligned en and zh-CN localized error messages for cycle creation, update, and transfer modals", () => {
+    expect(enCycle.cycle_create_update.toasts.create_error).toBe("Error in creating cycle. Please try again.");
+    expect(zhCnCycle.cycle_create_update.toasts.create_error).toBe("创建周期时出错。请重试。");
+
+    expect(enProject.project_cycles.action.update.failed.description).toBe(
+      "Error updating the cycle. Please try again."
+    );
+    expect(zhCnProject.project_cycles.action.update.failed.description).toBe("更新周期时出错。请重试。");
+
+    expect(enCycle.cycle_transfer.toasts.fetch_error).toBe("Unable to fetch cycle details.");
+    expect(zhCnCycle.cycle_transfer.toasts.fetch_error).toBe("无法获取周期详情。");
   });
 });
