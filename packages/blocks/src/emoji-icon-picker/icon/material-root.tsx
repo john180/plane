@@ -5,7 +5,9 @@
  */
 
 import useFontFaceObserver from "use-font-face-observer";
+import { useTranslation } from "@plane/i18n";
 import { MATERIAL_ICONS_LIST } from "../material-icons";
+import { getMaterialIconAliasKey, getMaterialIconLabelKey, matchesIconQuery } from "./icon-i18n";
 
 type MaterialIconListProps = {
   onChange: (value: { name: string; color: string }) => void;
@@ -15,8 +17,19 @@ type MaterialIconListProps = {
 
 export function MaterialIconList(props: MaterialIconListProps) {
   const { query, onChange, activeColor } = props;
+  const { t } = useTranslation();
 
-  const filteredArray = MATERIAL_ICONS_LIST.filter((icon) => icon.name.toLowerCase().includes(query.toLowerCase()));
+  const filteredIcons = MATERIAL_ICONS_LIST.reduce<
+    Array<{ icon: (typeof MATERIAL_ICONS_LIST)[number]; label: string }>
+  >((acc, icon) => {
+    const label = t(getMaterialIconLabelKey(icon.name));
+    const aliasKey = getMaterialIconAliasKey(icon.name);
+    const searchAliases = aliasKey ? t(aliasKey) : undefined;
+    if (matchesIconQuery(icon.name, label, query, searchAliases)) {
+      acc.push({ icon, label });
+    }
+    return acc;
+  }, []);
 
   const isMaterialSymbolsFontLoaded = useFontFaceObserver([
     {
@@ -29,10 +42,11 @@ export function MaterialIconList(props: MaterialIconListProps) {
 
   return (
     <>
-      {filteredArray.map((icon) => (
+      {filteredIcons.map(({ icon, label }) => (
         <button
           key={icon.name}
           type="button"
+          aria-label={label}
           className="grid h-9 w-9 place-items-center rounded-sm text-body-md-regular select-none hover:bg-layer-1"
           onClick={() => {
             onChange({
@@ -42,11 +56,15 @@ export function MaterialIconList(props: MaterialIconListProps) {
           }}
         >
           {isMaterialSymbolsFontLoaded ? (
-            <span style={{ color: activeColor }} className="material-symbols-rounded text-h4-regular! leading-5!">
+            <span
+              aria-hidden="true"
+              style={{ color: activeColor }}
+              className="material-symbols-rounded text-h4-regular! leading-5!"
+            >
               {icon.name}
             </span>
           ) : (
-            <span className="size-5 animate-pulse rounded-sm bg-layer-1" />
+            <span aria-hidden="true" className="size-5 animate-pulse rounded-sm bg-layer-1" />
           )}
         </button>
       ))}

@@ -13,10 +13,15 @@ import { EEstimateSystem, MAX_ESTIMATE_POINT_INPUT_LENGTH } from "@plane/constan
 import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
-import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObject } from "@plane/types";
+import type { TEstimatePointsObject, TEstimateSystemKeys } from "@plane/types";
 import { cn, isEstimatePointValuesRepeated } from "@plane/utils";
 import { EstimateInputRoot } from "@/components/estimates/inputs/root";
 // helpers
+import {
+  resolveEstimateValidationErrorMessage,
+  type TEstimateDraftErrorEntry,
+  type TEstimateValidationErrorReason,
+} from "../create/stage-two-defaults.helper";
 // hooks
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
 // plane web constants
@@ -30,8 +35,12 @@ type TEstimatePointCreate = {
   handleEstimatePointValue?: (estimateValue: string) => void;
   closeCallBack: () => void;
   handleCreateCallback: () => void;
-  estimatePointError?: TEstimateTypeErrorObject | undefined;
-  handleEstimatePointError?: (newValue: string, message: string | undefined, mode?: "add" | "delete") => void;
+  estimatePointError?: TEstimateDraftErrorEntry | undefined;
+  handleEstimatePointError?: (
+    newValue: string,
+    reason: TEstimateValidationErrorReason | undefined,
+    mode?: "add" | "delete"
+  ) => void;
 };
 
 export const EstimatePointCreate = observer(function EstimatePointCreate(props: TEstimatePointCreate) {
@@ -51,18 +60,19 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
   const { creteEstimatePoint } = useEstimate(estimateId);
   // i18n
   const { t } = useTranslation();
+  const errorMessage = resolveEstimateValidationErrorMessage(estimatePointError?.reason, t);
   // states
   const [estimateInputValue, setEstimateInputValue] = useState("");
   const [loader, setLoader] = useState(false);
 
   const handleSuccess = (value: string) => {
-    handleEstimatePointValue && handleEstimatePointValue(value);
+    handleEstimatePointValue?.(value);
     setEstimateInputValue("");
     closeCallBack();
   };
 
   const handleClose = () => {
-    handleEstimatePointError && handleEstimatePointError(estimateInputValue, undefined, "delete");
+    handleEstimatePointError?.(estimateInputValue, undefined, "delete");
     setEstimateInputValue("");
     closeCallBack();
   };
@@ -96,8 +106,7 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
         if (currentEstimateType && [EEstimateSystem.TIME, EEstimateSystem.POINTS].includes(currentEstimateType)) {
           if (estimateInputValue && !isNaN(Number(estimateInputValue))) {
             if (Number(estimateInputValue) <= 0) {
-              if (handleEstimatePointError)
-                handleEstimatePointError(estimateInputValue, t("project_settings.estimates.validation.min_length"));
+              if (handleEstimatePointError) handleEstimatePointError(estimateInputValue, "min_length");
               return;
             } else {
               isEstimateValid = true;
@@ -121,7 +130,7 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
               await creteEstimatePoint(workspaceSlug, projectId, payload);
 
               setLoader(false);
-              handleEstimatePointError && handleEstimatePointError(estimateInputValue, undefined, "delete");
+              handleEstimatePointError?.(estimateInputValue, undefined, "delete");
               setToast({
                 type: "success",
                 title: t("project_settings.estimates.toasts.created.success.title"),
@@ -130,11 +139,7 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
               handleClose();
             } catch {
               setLoader(false);
-              handleEstimatePointError &&
-                handleEstimatePointError(
-                  estimateInputValue,
-                  t("project_settings.estimates.validation.unable_to_process")
-                );
+              handleEstimatePointError?.(estimateInputValue, "unable_to_process");
               setToast({
                 type: "error",
                 title: t("project_settings.estimates.toasts.created.error.title"),
@@ -149,20 +154,13 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
           }
         } else {
           setLoader(false);
-          handleEstimatePointError &&
-            handleEstimatePointError(
-              estimateInputValue,
-              [EEstimateSystem.POINTS, EEstimateSystem.TIME].includes(estimateType)
-                ? t("project_settings.estimates.validation.numeric")
-                : t("project_settings.estimates.validation.character")
-            );
+          handleEstimatePointError?.(
+            estimateInputValue,
+            [EEstimateSystem.POINTS, EEstimateSystem.TIME].includes(estimateType) ? "numeric" : "character"
+          );
         }
-      } else
-        handleEstimatePointError &&
-          handleEstimatePointError(estimateInputValue, t("project_settings.estimates.validation.already_exists"));
-    } else
-      handleEstimatePointError &&
-        handleEstimatePointError(estimateInputValue, t("project_settings.estimates.validation.empty"));
+      } else handleEstimatePointError?.(estimateInputValue, "already_exists");
+    } else handleEstimatePointError?.(estimateInputValue, "empty");
   };
 
   return (
@@ -172,7 +170,7 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
     >
       <div
         className={cn("relative flex min-w-0 flex-1 items-center gap-2 rounded-md", {
-          "border border-danger-strong": estimatePointError?.message,
+          "border border-danger-strong": Boolean(errorMessage),
         })}
       >
         <EstimateInputRoot
@@ -181,8 +179,8 @@ export const EstimatePointCreate = observer(function EstimatePointCreate(props: 
           handleEstimateInputValue={handleEstimateInputValue}
           value={estimateInputValue}
         />
-        {estimatePointError?.message && (
-          <Tooltip label={estimatePointError?.message} layout="stacked" side="bottom">
+        {errorMessage && (
+          <Tooltip label={errorMessage} layout="stacked" side="bottom">
             <div className="relative mr-3 flex size-3.5 shrink-0 items-center justify-center overflow-hidden text-danger-primary">
               <InfoOutline width={14} height={14} />
             </div>

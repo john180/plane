@@ -1,0 +1,10 @@
+{
+  "ui_a11y": {
+    "power_k": {
+      "suggestions": "Suggestions"
+    },
+    "toast": {
+      "notifications": "Notifications"
+    }
+  }
+}
