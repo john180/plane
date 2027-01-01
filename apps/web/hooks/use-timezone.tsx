@@ -29,7 +29,7 @@ const renderTimezoneContent = (timezone: TLocalizedTimezoneOption) => {
 };
 
 const useTimezone = () => {
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
 
   // fetching the timezone from the server
   const {
@@ -43,13 +43,12 @@ const useTimezone = () => {
   // derived values
   const isDisabled = timezoneIsLoading || timezonesError || !timezones;
 
-  const options: TUseTimezoneOption[] = useMemo(
-    () =>
-      buildTimezoneOptions(timezones?.timezones, t).map((option) =>
-        Object.assign(option, { content: renderTimezoneContent(option) })
-      ),
-    [timezones?.timezones, t]
-  );
+  const options: TUseTimezoneOption[] = useMemo(() => {
+    void currentLocale;
+    return buildTimezoneOptions(timezones?.timezones, t).map((option) =>
+      Object.assign(option, { content: renderTimezoneContent(option) })
+    );
+  }, [timezones?.timezones, t, currentLocale]);
 
   const selectedTimezone = (value: string | undefined) => options.find((option) => option.value === value)?.content;
 
