@@ -26,7 +26,6 @@ import { CoverImage } from "@/components/common/cover-image";
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
 // helpers
 import { handleCoverImageChange } from "@/helpers/cover-image.helper";
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser, useUserProfile } from "@/hooks/store/user";
@@ -60,7 +59,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
   const [deactivateAccountModal, setDeactivateAccountModal] = useState(false);
   const [isChangeEmailModalOpen, setIsChangeEmailModalOpen] = useState(false);
   // language support
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
   // form info
   const {
     handleSubmit,
@@ -142,11 +141,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: resolveLocalizedErrorMessage(
-          error instanceof Error ? error.message : error,
-          t("management.image_upload.errors.cover_process_failed"),
-          currentLocale
-        ),
+        message: t("management.image_upload.errors.cover_process_failed"),
       });
       setIsLoading(false);
       return;

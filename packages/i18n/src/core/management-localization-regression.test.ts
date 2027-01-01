@@ -104,4 +104,52 @@ describe("management namespace localization regression (Batch F)", () => {
     expect(i18nInstance.t("management.roles.admin")).toBe("Admin");
     expect(i18nInstance.t("management.project.favorites.adding")).toBe("Adding project to favorites...");
   });
+
+  it("localizes workspace organization size Just myself and contextual error toast messages in both locales", async () => {
+    await setLanguage("zh-CN");
+
+    expect(i18nInstance.t("management.workspace.settings.organization_size.just_myself")).toBe("仅我自己");
+    expect(i18nInstance.t("management.api_tokens.create.error")).toBe("创建 API 令牌失败，请重试。");
+    expect(i18nInstance.t("management.account.deactivate.toasts.error")).toBe("停用账号失败，请重试。");
+    expect(i18nInstance.t("management.webhooks.secret_key.regenerate_error")).toBe("重新生成密钥失败，请重试。");
+    expect(i18nInstance.t("management.image_upload.errors.upload_failed")).toBe("图片上传失败，请重试。");
+
+    await setLanguage("en");
+
+    expect(i18nInstance.t("management.workspace.settings.organization_size.just_myself")).toBe("Just myself");
+    expect(i18nInstance.t("management.api_tokens.create.error")).toBe("Failed to create API token. Please try again.");
+    expect(i18nInstance.t("management.account.deactivate.toasts.error")).toBe(
+      "Failed to deactivate your account. Please try again."
+    );
+    expect(i18nInstance.t("management.webhooks.secret_key.regenerate_error")).toBe(
+      "Failed to regenerate secret key. Please try again."
+    );
+    expect(i18nInstance.t("management.image_upload.errors.upload_failed")).toBe(
+      "Failed to upload image. Please try again."
+    );
+  });
+
+  it("resolves all theme option keys safely in both en and zh-CN without modifying packages/constants", async () => {
+    const themeKeys = ["system_preference", "light", "dark", "light_contrast", "dark_contrast", "custom"] as const;
+
+    await setLanguage("zh-CN");
+    expect(themeKeys.map((key) => i18nInstance.t(key))).toEqual([
+      "系统偏好",
+      "浅色",
+      "深色",
+      "浅色高对比度",
+      "深色高对比度",
+      "自定义主题",
+    ]);
+
+    await setLanguage("en");
+    expect(themeKeys.map((key) => i18nInstance.t(key))).toEqual([
+      "System Preference",
+      "Light",
+      "Dark",
+      "Light high contrast",
+      "Dark high contrast",
+      "Custom theme",
+    ]);
+  });
 });

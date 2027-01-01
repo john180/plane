@@ -27,8 +27,6 @@ import { UserOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { EFileAssetType } from "@plane/types";
 import { getAssetIdFromUrl, getFileURL, checkURLValidity } from "@plane/utils";
-// helpers
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 // services
@@ -46,7 +44,7 @@ type Props = {
 const fileService = new FileService();
 
 export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadModal(props: Props) {
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
   const { handleRemove, isOpen, onClose, onSuccess, value } = props;
   // states
   const [image, setImage] = useState<File | null>(null);
@@ -94,7 +92,7 @@ export const WorkspaceImageUploadModal = observer(function WorkspaceImageUploadM
       setToast({
         type: "error",
         title: t("error"),
-        message: resolveLocalizedErrorMessage(error?.error, t("something_went_wrong"), currentLocale),
+        message: t("management.image_upload.errors.upload_failed"),
       });
     } finally {
       setIsImageUploading(false);

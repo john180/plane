@@ -3,11 +3,15 @@
     "account": {
       "deactivate": {
         "toasts": {
+          "error": "停用账号失败，请重试。",
           "success": "账号已成功停用。"
         }
       }
     },
     "api_tokens": {
+      "create": {
+        "error": "创建 API 令牌失败，请重试。"
+      },
       "empty_state": {
         "description": "创建 API Token，以便与外部应用安全便捷地共享数据，同时保持权限可控与安全。"
       },
@@ -98,7 +102,8 @@
       "errors": {
         "cover_process_failed": "处理封面图片失败。",
         "file_too_large": "请选择小于 5 MB 的文件。",
-        "invalid_format": "请选择 JPG、JPEG、PNG 或 WebP 格式的图片文件。"
+        "invalid_format": "请选择 JPG、JPEG、PNG 或 WebP 格式的图片文件。",
+        "upload_failed": "图片上传失败，请重试。"
       },
       "preview_alt": "已上传图片预览",
       "upload_and_save": "上传并保存",
@@ -372,6 +377,7 @@
       "secret_key": {
         "copy": "复制密钥",
         "hide": "隐藏密钥",
+        "regenerate_error": "重新生成密钥失败，请重试。",
         "regenerated": "新密钥已成功重新生成。",
         "view": "查看密钥"
       },
@@ -393,6 +399,9 @@
         }
       },
       "settings": {
+        "organization_size": {
+          "just_myself": "仅我自己"
+        },
         "picture_remove_error": "删除工作区图标时出错，请重试。",
         "picture_removed": "工作区图标已成功移除。",
         "updated": "工作区已成功更新。",

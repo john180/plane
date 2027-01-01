@@ -15,8 +15,6 @@ import type { IApiToken } from "@plane/types";
 import { ConfirmDialog } from "@plane/blocks/dialog";
 // fetch-keys
 import { API_TOKENS_LIST } from "@plane/constants";
-// helpers
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 
 type Props = {
   isOpen: boolean;
@@ -31,7 +29,7 @@ export function DeleteApiTokenModal(props: Props) {
   // states
   const [deleteLoading, setDeleteLoading] = useState<boolean>(false);
   // router params
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -59,15 +57,11 @@ export function DeleteApiTokenModal(props: Props) {
         handleClose();
         setDeleteLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         setToast({
           type: "error",
           title: t("workspace_settings.settings.api_tokens.delete.error.title"),
-          message: resolveLocalizedErrorMessage(
-            err?.message,
-            t("workspace_settings.settings.api_tokens.delete.error.message"),
-            currentLocale
-          ),
+          message: t("workspace_settings.settings.api_tokens.delete.error.message"),
         });
         setDeleteLoading(false);
       });

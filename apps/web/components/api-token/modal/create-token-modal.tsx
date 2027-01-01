@@ -15,8 +15,6 @@ import type { IApiToken } from "@plane/types";
 import { renderFormattedDate, csvDownload } from "@plane/utils";
 // constants
 import { API_TOKENS_LIST } from "@plane/constants";
-// helpers
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // local imports
 import { CreateApiTokenForm } from "./form";
 import { GeneratedTokenDetails } from "./generated-token-details";
@@ -35,7 +33,7 @@ export function CreateApiTokenModal(props: Props) {
   const [neverExpires, setNeverExpires] = useState<boolean>(false);
   const [generatedToken, setGeneratedToken] = useState<IApiToken | null | undefined>(null);
   // hooks
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -79,11 +77,7 @@ export function CreateApiTokenModal(props: Props) {
         setToast({
           type: "error",
           title: t("error"),
-          message: resolveLocalizedErrorMessage(
-            err?.message || err?.detail,
-            t("something_went_wrong_please_try_again"),
-            currentLocale
-          ),
+          message: t("management.api_tokens.create.error"),
         });
 
         throw err;

@@ -242,7 +242,16 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
                     <SelectContent side="bottom" align="end">
                       <SelectList>
                         {ORGANIZATION_SIZE.map((item) => (
-                          <SelectItem key={item} value={item} size="lg" label={item} />
+                          <SelectItem
+                            key={item}
+                            value={item}
+                            size="lg"
+                            label={
+                              item === "Just myself"
+                                ? t("management.workspace.settings.organization_size.just_myself")
+                                : item
+                            }
+                          />
                         ))}
                       </SelectList>
                     </SelectContent>

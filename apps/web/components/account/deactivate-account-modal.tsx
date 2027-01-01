@@ -10,8 +10,6 @@ import { useTranslation } from "@plane/i18n";
 // ui
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
-// helpers
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser } from "@/hooks/store/user";
@@ -26,7 +24,7 @@ export const DeactivateAccountModal = observer(function DeactivateAccountModal(p
   const router = useAppRouter();
   const { isOpen, onClose } = props;
   // hooks
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
   const { config: instanceConfig } = useInstance();
   const { deactivateAccount, signOut } = useUser();
 
@@ -58,11 +56,11 @@ export const DeactivateAccountModal = observer(function DeactivateAccountModal(p
         handleClose();
         return;
       })
-      .catch((err: any) => {
+      .catch(() => {
         setToast({
           type: "error",
           title: t("error"),
-          message: resolveLocalizedErrorMessage(err?.error, t("something_went_wrong_please_try_again"), currentLocale),
+          message: t("management.account.deactivate.toasts.error"),
         });
       })
       .finally(() => setIsDeactivating(false));

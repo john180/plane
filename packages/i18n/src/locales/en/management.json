@@ -3,11 +3,15 @@
     "account": {
       "deactivate": {
         "toasts": {
+          "error": "Failed to deactivate your account. Please try again.",
           "success": "Account deactivated successfully."
         }
       }
     },
     "api_tokens": {
+      "create": {
+        "error": "Failed to create API token. Please try again."
+      },
       "empty_state": {
         "description": "Create API tokens for safe and easy data sharing with external apps, maintaining control and security."
       },
@@ -98,7 +102,8 @@
       "errors": {
         "cover_process_failed": "Failed to process cover image.",
         "file_too_large": "Please select a file smaller than 5 MB.",
-        "invalid_format": "Please select a JPG, JPEG, PNG, or WebP file."
+        "invalid_format": "Please select a JPG, JPEG, PNG, or WebP file.",
+        "upload_failed": "Failed to upload image. Please try again."
       },
       "preview_alt": "Uploaded image preview",
       "upload_and_save": "Upload & Save",
@@ -372,6 +377,7 @@
       "secret_key": {
         "copy": "Copy secret key",
         "hide": "Hide secret key",
+        "regenerate_error": "Failed to regenerate secret key. Please try again.",
         "regenerated": "New key regenerated successfully.",
         "view": "View secret key"
       },
@@ -393,6 +399,9 @@
         }
       },
       "settings": {
+        "organization_size": {
+          "just_myself": "Just myself"
+        },
         "picture_remove_error": "There was an error deleting the workspace picture. Please try again.",
         "picture_removed": "Workspace picture removed successfully.",
         "updated": "Workspace updated successfully.",

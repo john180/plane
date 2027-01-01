@@ -24,7 +24,6 @@ import { useWorkspace } from "@/hooks/store/use-workspace";
 // types
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // utils
-import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 import { getCurrentHookAsCSV } from "../utils";
 // hooks
 
@@ -43,7 +42,7 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
   const { currentWorkspace } = useWorkspace();
   const { currentWebhook, regenerateSecretKey, webhookSecretKey } = useWebhook();
   const { isMobile } = usePlatformOS();
-  const { t, currentLocale } = useTranslation();
+  const { t } = useTranslation();
   const handleCopySecretKey = () => {
     if (!webhookSecretKey) return;
 
@@ -82,11 +81,11 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
           csvDownload(csvData, `webhook-secret-key-${Date.now()}`);
         }
       })
-      .catch((err) =>
+      .catch(() =>
         setToast({
           type: "error",
           title: t("error"),
-          message: resolveLocalizedErrorMessage(err?.error, t("something_went_wrong_please_try_again"), currentLocale),
+          message: t("management.webhooks.secret_key.regenerate_error"),
         })
       )
       .finally(() => setIsRegenerating(false));
