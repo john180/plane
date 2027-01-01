@@ -95,9 +95,10 @@ describe("setLanguage and resetLanguagePreference", () => {
     expect(mockDocumentElement.lang).toBe("en");
   });
 
-  it.each(["fr", "zh-TW", "ua", "de", "", "invalid"])(
-    "never activates or persists unsupported language %j",
+  it.each(["fr", "zh-TW", "ua", "de", "", "invalid", 123, {}, []])(
+    "never activates or persists unsupported or non-string language %j when storage is invalid",
     async (invalid) => {
+      await setLanguage("en");
       mockStorage.setItem(LANGUAGE_STORAGE_KEY, "fr");
 
       await setLanguage(invalid as TLanguage);
@@ -106,6 +107,77 @@ describe("setLanguage and resetLanguagePreference", () => {
       expect(mockStorage.getItem(LANGUAGE_STORAGE_KEY)).toBeNull();
     }
   );
+
+  it.each(["fr", "zh-TW", "", "invalid", 123, {}, []])(
+    "preserves valid stored zh-CN preference and keeps i18n, HTML lang, and storage in sync on invalid input %j",
+    async (invalid) => {
+      await setLanguage("en");
+      mockStorage.setItem(LANGUAGE_STORAGE_KEY, "zh-CN");
+
+      await setLanguage(invalid as TLanguage);
+      expect(i18nInstance.language).toBe("zh-CN");
+      expect(mockDocumentElement.lang).toBe("zh-CN");
+      expect(mockStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe("zh-CN");
+    }
+  );
+
+  it("works cleanly when localStorage is disabled or throws", async () => {
+    await setLanguage("zh-CN");
+
+    Object.defineProperty(globalThis, "window", {
+      value: {
+        localStorage: {
+          getItem: () => {
+            throw new Error("Storage disabled");
+          },
+          setItem: () => {
+            throw new Error("Storage disabled");
+          },
+          removeItem: () => {
+            throw new Error("Storage disabled");
+          },
+        },
+      },
+      configurable: true,
+      writable: true,
+    });
+
+    await setLanguage("fr" as TLanguage);
+    expect(i18nInstance.language).toBe("zh-CN");
+    expect(mockDocumentElement.lang).toBe("zh-CN");
+
+    await setLanguage("en");
+    expect(i18nInstance.language).toBe("en");
+    expect(mockDocumentElement.lang).toBe("en");
+
+    await resetLanguagePreference();
+    expect(i18nInstance.language).toBe("en");
+    expect(mockDocumentElement.lang).toBe("en");
+  });
+
+  it("works cleanly in non-browser environments without window or document", async () => {
+    await setLanguage("zh-CN");
+
+    Object.defineProperty(globalThis, "window", {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+    Object.defineProperty(globalThis, "document", {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+
+    await setLanguage({} as unknown as TLanguage);
+    expect(i18nInstance.language).toBe("zh-CN");
+
+    await setLanguage("en");
+    expect(i18nInstance.language).toBe("en");
+
+    await resetLanguagePreference();
+    expect(i18nInstance.language).toBe("en");
+  });
 
   it("resets language preference using strict bilingual browser detection", async () => {
     mockStorage.setItem(LANGUAGE_STORAGE_KEY, "zh-CN");

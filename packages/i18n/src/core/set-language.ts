@@ -9,20 +9,51 @@ import { FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY } from "../constants/language";
 import { getBrowserPreferredLanguage, isSupportedLanguage } from "./language-detector";
 import type { TLanguage } from "../types";
 
-export async function setLanguage(lng: TLanguage): Promise<void> {
-  const isValidLanguage = isSupportedLanguage(lng);
-  const targetLanguage: TLanguage = isValidLanguage ? lng : FALLBACK_LANGUAGE;
+function readStoredLanguage(): string | null {
+  if (typeof window === "undefined") return null;
 
+  try {
+    return window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function clearStoredLanguage(): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors (e.g. restricted or private browsing mode)
+  }
+}
+
+export async function setLanguage(lng: TLanguage): Promise<void> {
   await initPromise;
+
+  const isValidLanguage = isSupportedLanguage(lng);
+  let targetLanguage: TLanguage;
+
+  if (isValidLanguage) {
+    targetLanguage = lng;
+  } else {
+    const storedLanguage = readStoredLanguage();
+    if (isSupportedLanguage(storedLanguage)) {
+      targetLanguage = storedLanguage;
+    } else {
+      if (storedLanguage !== null) {
+        clearStoredLanguage();
+      }
+      targetLanguage = isSupportedLanguage(i18nInstance.language) ? i18nInstance.language : FALLBACK_LANGUAGE;
+    }
+  }
+
   await i18nInstance.changeLanguage(targetLanguage);
 
-  if (typeof window !== "undefined") {
+  if (isValidLanguage && typeof window !== "undefined") {
     try {
-      if (isValidLanguage) {
-        window.localStorage.setItem(LANGUAGE_STORAGE_KEY, targetLanguage);
-      } else if (!isSupportedLanguage(window.localStorage.getItem(LANGUAGE_STORAGE_KEY))) {
-        window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-      }
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, targetLanguage);
     } catch {
       // Ignore storage access errors (e.g. restricted or private browsing mode)
     }
