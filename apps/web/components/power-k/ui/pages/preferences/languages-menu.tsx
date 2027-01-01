@@ -9,11 +9,12 @@ import { Command } from "cmdk";
 import { observer } from "mobx-react";
 // plane imports
 import { SUPPORTED_LANGUAGES } from "@plane/i18n";
+import type { TLanguage } from "@plane/i18n";
 // local imports
 import { PowerKModalCommandItem } from "../../modal/command-item";
 
 type Props = {
-  onSelect: (language: string) => void;
+  onSelect: (language: TLanguage) => void;
 };
 
 export const PowerKPreferencesLanguagesMenu = observer(function PowerKPreferencesLanguagesMenu(props: Props) {

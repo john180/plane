@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { SUPPORTED_LANGUAGES } from "../constants/language";
 import { i18nInstance, setLanguage } from "./index";
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
@@ -74,15 +75,16 @@ describe("i18n missing keys & locale parity regression", () => {
     expect(zhFlat["issue.add.cycle.success"]).toContain("{count, plural,");
   });
 
-  it("keeps all 23 locales in 100% key parity with en", () => {
+  it("contains strictly en and zh-CN locales on disk and in runtime registry with 100% key parity", () => {
+    expect(allLocales).toEqual(["en", "zh-CN"]);
+    expect(SUPPORTED_LANGUAGES.map((language) => language.value)).toEqual(["en", "zh-CN"]);
+
     const enKeys = Object.keys(enFlat).toSorted();
-    for (const locale of allLocales) {
-      const localeKeys = Object.keys(loadLocaleFlat(locale)).toSorted();
-      expect(localeKeys, `key mismatch in locale ${locale}`).toEqual(enKeys);
-    }
+    const zhKeys = Object.keys(zhFlat).toSorted();
+    expect(zhKeys, "key mismatch between en and zh-CN").toEqual(enKeys);
   });
 
-  it("uses localized translations instead of English fallbacks in bg, ka-ge, nl, sv", () => {
+  it("uses localized Simplified Chinese translations instead of English fallbacks for core modals and errors", () => {
     const sampleKeys = [
       "auth.errors.5000.message",
       "auth.errors.default.message",
@@ -92,12 +94,9 @@ describe("i18n missing keys & locale parity regression", () => {
       "workspace_invitation.invited_title",
     ];
 
-    for (const locale of ["bg", "ka-ge", "nl", "sv"]) {
-      const locFlat = loadLocaleFlat(locale);
-      for (const key of sampleKeys) {
-        expect(locFlat[key], `${locale} missing ${key}`).toBeTruthy();
-        expect(locFlat[key], `${locale} still has English fallback for ${key}`).not.toBe(enFlat[key]);
-      }
+    for (const key of sampleKeys) {
+      expect(zhFlat[key], `zh-CN missing ${key}`).toBeTruthy();
+      expect(zhFlat[key], `zh-CN still has English fallback for ${key}`).not.toBe(enFlat[key]);
     }
   });
 
@@ -366,7 +365,7 @@ describe("i18n missing keys & locale parity regression", () => {
     verifyAllCalls("zh-CN");
   });
 
-  it("renders restored view access, delete view, inbox closed tab, and stickies keys in en, zh-CN, and new locales", async () => {
+  it("renders restored view access, delete view, inbox closed tab, and stickies keys in en and zh-CN", async () => {
     const restoredKeys = [
       "common.access.label",
       "common.access.public",
@@ -383,15 +382,7 @@ describe("i18n missing keys & locale parity regression", () => {
     for (const key of restoredKeys) {
       expect(typeof enFlat[key], `en missing ${key}`).toBe("string");
       expect(typeof zhFlat[key], `zh-CN missing ${key}`).toBe("string");
-    }
-
-    for (const locale of ["bg", "ka-ge", "nl", "sv"]) {
-      const locFlat = loadLocaleFlat(locale);
-      for (const key of restoredKeys) {
-        expect(locFlat[key], `${locale} missing ${key}`).toBeTruthy();
-        if (locale === "sv" && key === "common.layout.label") continue;
-        expect(locFlat[key], `${locale} still English for ${key}`).not.toBe(enFlat[key]);
-      }
+      expect(zhFlat[key], `zh-CN still English for ${key}`).not.toBe(enFlat[key]);
     }
 
     await setLanguage("zh-CN");

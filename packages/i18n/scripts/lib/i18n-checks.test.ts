@@ -262,7 +262,46 @@ describe("sync-check strict --base error handling and local report behavior", ()
     );
 
     expect(result.exitCode).toBe(1);
+    expect(result.hasFailure).toBe(true);
     expect(result.fatalErrors.some((e) => e.includes("zh-CN"))).toBe(true);
+  });
+
+  it("fails with non-zero exit code when en locale directory is missing in CI mode", () => {
+    const errors: string[] = [];
+    const result = runSyncCheck(
+      { ciMode: true, baseRef: null, skipWebDiff: true },
+      makeBaseDeps({
+        listLocales: () => ["zh-CN"],
+        error: (...args) => errors.push(args.map(String).join(" ")),
+      })
+    );
+
+    expect(result.exitCode).toBe(1);
+    expect(result.hasFailure).toBe(true);
+    expect(result.fatalErrors.some((e) => e.includes("en"))).toBe(true);
+    expect(errors.join("\n")).toContain("en");
+  });
+
+  it("rejects adding a third complete locale directory in CI mode", () => {
+    const frLocale = makeLocaleData("fr", { greeting: "Bonjour" });
+    const logs: string[] = [];
+    const result = runSyncCheck(
+      { ciMode: true, baseRef: "origin/preview", skipWebDiff: false },
+      makeBaseDeps({
+        listLocales: () => ["en", "fr", "zh-CN"],
+        loadLocale: (locale: string) => {
+          if (locale === "en") return enLocale;
+          if (locale === "zh-CN") return zhLocale;
+          return frLocale;
+        },
+        log: (...args) => logs.push(args.map(String).join(" ")),
+      })
+    );
+
+    expect(result.exitCode).toBe(1);
+    expect(result.hasFailure).toBe(true);
+    expect(logs.join("\n")).toContain("UNSUPPORTED LOCALES");
+    expect(logs.join("\n")).toContain("fr");
   });
 
   it("preserves non-failing local report mode when --base and --ci are not passed", () => {

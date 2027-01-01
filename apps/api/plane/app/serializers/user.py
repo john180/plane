@@ -230,11 +230,28 @@ class ResetPasswordSerializer(serializers.Serializer):
     new_password = serializers.CharField(required=True, min_length=8)
 
 
+SUPPORTED_UI_LANGUAGES = ("en", "zh-CN")
+DEFAULT_UI_LANGUAGE = "en"
+
+
 class ProfileSerializer(BaseSerializer):
     class Meta:
         model = Profile
         fields = "__all__"
         read_only_fields = ["user"]
+
+    def validate_language(self, value):
+        if value not in SUPPORTED_UI_LANGUAGES:
+            raise serializers.ValidationError(
+                f"Unsupported language. Must be one of: {', '.join(SUPPORTED_UI_LANGUAGES)}."
+            )
+        return value
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if data.get("language") not in SUPPORTED_UI_LANGUAGES:
+            data["language"] = DEFAULT_UI_LANGUAGE
+        return data
 
 
 class AccountSerializer(BaseSerializer):

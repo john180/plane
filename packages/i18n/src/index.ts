@@ -18,6 +18,7 @@ export type { TNamespace } from "./constants/namespaces";
 
 // Utilities
 export { resetLanguagePreference, setLanguage } from "./core/set-language";
+export { getMatchingSupportedLanguage, getPreferredLanguage, isSupportedLanguage } from "./core/language-detector";
 export { initPromise } from "./core";
 
 // Constants

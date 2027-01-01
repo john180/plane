@@ -8,47 +8,43 @@ import { FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY, SUPPORTED_LANGUAGES } from "..
 import type { TLanguage } from "../types";
 
 type TLanguageDetectionOptions = {
-  storedLanguage?: string | null;
-  browserLanguages?: readonly (string | null | undefined)[];
+  storedLanguage?: unknown;
+  browserLanguages?: readonly unknown[];
 };
 
-const SUPPORTED_LANGUAGE_VALUES = SUPPORTED_LANGUAGES.map((language) => language.value);
-const SUPPORTED_LANGUAGE_BY_TAG = new Map(
-  SUPPORTED_LANGUAGE_VALUES.map((language) => [normalizeLanguageTag(language), language])
-);
+const SUPPORTED_LANGUAGE_SET = new Set<string>(SUPPORTED_LANGUAGES.map((language) => language.value));
+const SIMPLIFIED_CHINESE_REGIONS = new Set(["CN", "SG"]);
 
-function normalizeLanguageTag(language: string): string {
-  return language.trim().replaceAll("_", "-").toLowerCase();
+export function isSupportedLanguage(language: unknown): language is TLanguage {
+  return typeof language === "string" && SUPPORTED_LANGUAGE_SET.has(language);
 }
 
-export function isSupportedLanguage(language: string | null | undefined): language is TLanguage {
-  if (!language) return false;
-  return SUPPORTED_LANGUAGE_BY_TAG.get(normalizeLanguageTag(language)) === language;
+function parseLanguageTag(language: string): Intl.Locale | undefined {
+  const normalizedTag = language.trim().replaceAll("_", "-");
+  if (!normalizedTag) return undefined;
+
+  try {
+    return new Intl.Locale(normalizedTag);
+  } catch {
+    return undefined;
+  }
 }
 
-export function getMatchingSupportedLanguage(language: string | null | undefined): TLanguage | undefined {
-  if (!language) return undefined;
+export function getMatchingSupportedLanguage(language: unknown): TLanguage | undefined {
+  if (typeof language !== "string") return undefined;
 
-  const normalizedLanguage = normalizeLanguageTag(language);
-  const exactLanguage = SUPPORTED_LANGUAGE_BY_TAG.get(normalizedLanguage);
-  if (exactLanguage) return exactLanguage;
+  const locale = parseLanguageTag(language);
+  if (!locale) return undefined;
 
-  const languageParts = normalizedLanguage.split("-");
-  const languageCode = languageParts[0];
-  if (!languageCode) return undefined;
+  if (locale.language === "en") return "en";
 
-  if (languageCode === "zh") {
-    const modifiers = new Set(languageParts.slice(1));
-    if (modifiers.has("hant") || modifiers.has("tw") || modifiers.has("hk") || modifiers.has("mo")) return "zh-TW";
+  if (locale.language === "zh") {
+    if (locale.script && locale.script !== "Hans") return undefined;
+    if (locale.region && !SIMPLIFIED_CHINESE_REGIONS.has(locale.region)) return undefined;
     return "zh-CN";
   }
 
-  if (languageCode === "pt") return "pt-BR";
-  if (languageCode === "tr") return "tr-TR";
-  if (languageCode === "vi") return "vi-VN";
-  if (languageCode === "uk") return "ua";
-
-  return SUPPORTED_LANGUAGE_BY_TAG.get(languageCode);
+  return undefined;
 }
 
 export function getPreferredLanguage({
@@ -84,11 +80,26 @@ function getStoredLanguage(): string | null {
   }
 }
 
+function clearStoredLanguage(): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    window.localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors (e.g. restricted or private browsing mode)
+  }
+}
+
 export function getInitialLanguage(): TLanguage {
   if (typeof window === "undefined") return FALLBACK_LANGUAGE;
 
+  const storedLanguage = getStoredLanguage();
+  if (storedLanguage !== null && !isSupportedLanguage(storedLanguage)) {
+    clearStoredLanguage();
+  }
+
   return getPreferredLanguage({
-    storedLanguage: getStoredLanguage(),
+    storedLanguage,
     browserLanguages: getBrowserLanguages(),
   });
 }

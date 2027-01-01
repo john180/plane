@@ -19,8 +19,11 @@ import { runWebDiffCheck } from "./lib/web-diff-check.js";
 import { checkZhCnValues, classifyZhCnIssues } from "./lib/zh-cn-checks.js";
 
 // ---------------------------------------------------------------------------
-// Helpers
+// Constants & Helpers
 // ---------------------------------------------------------------------------
+
+export const REQUIRED_LOCALES = ["en", "zh-CN"] as const;
+const ALLOWED_LOCALES = new Set<string>(REQUIRED_LOCALES);
 
 /** Format a number with commas (e.g. 7712 -> "7,712"). */
 function fmt(n: number): string {
@@ -243,9 +246,11 @@ export function runSyncCheck(options: CliOptions, overrides: Partial<SyncCheckDe
 
   // Discover all locale directories
   const localeDirs = deps.listLocales();
+  const missingRequiredLocales = REQUIRED_LOCALES.filter((locale) => !localeDirs.includes(locale));
+  const unsupportedLocales = localeDirs.filter((locale) => !ALLOWED_LOCALES.has(locale));
 
   if (!localeDirs.includes("en")) {
-    const msg = `ERROR: English locale (en) not found in ${deps.localesDir}`;
+    const msg = `ERROR: Required locale(s) missing in ${deps.localesDir}: ${missingRequiredLocales.join(", ")}`;
     deps.error(msg);
     return { exitCode: 1, fatalErrors: [msg], hasFailure: true };
   }
@@ -359,6 +364,15 @@ export function runSyncCheck(options: CliOptions, overrides: Partial<SyncCheckDe
     if (comp.missingKeys.length > 0) {
       hasFailure = true;
     }
+  }
+
+  // Unsupported locales check (strict bilingual policy: only en and zh-CN)
+  if (unsupportedLocales.length > 0) {
+    hasFailure = true;
+    deps.log("\nUNSUPPORTED LOCALES:");
+    deps.log(
+      `  ✗ Product UI localization only supports ${REQUIRED_LOCALES.join(" and ")}. Remove unsupported locale directory(ies): ${unsupportedLocales.join(", ")}`
+    );
   }
 
   // Cross-namespace collisions
@@ -476,7 +490,7 @@ export function runSyncCheck(options: CliOptions, overrides: Partial<SyncCheckDe
   // CI exit code
   if (ciMode && hasFailure) {
     deps.log(
-      "\nCI mode: exiting with code 1 due to missing keys, collisions, path conflicts, or new i18n regressions."
+      "\nCI mode: exiting with code 1 due to unsupported/missing locales, missing keys, collisions, path conflicts, or new i18n regressions."
     );
     return { exitCode: 1, fatalErrors, hasFailure: true };
   }

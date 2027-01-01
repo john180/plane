@@ -135,13 +135,15 @@ To ensure consistency throughout the source code, please keep these rules in min
 
 ## Contributing to language support
 
-This guide is designed to help contributors understand how to add or update translations in the application.
+This guide explains how to maintain product UI translations in this repository.
+
+> **Supported product UI locales:** Product UI localization in this fork supports **only** English (`en`, source of truth and final fallback) and Simplified Chinese (`zh-CN`), as defined in [AGENTS.md](./AGENTS.md#translations). This applies only to product UI localization and does not affect user content, country/timezone settings, or code syntax-highlighting languages.
 
 ### Understanding translation structure
 
 #### File organization
 
-Translations are organized by language in the locales directory. Each language has its own folder with one JSON file per namespace (the namespaces are listed in `packages/i18n/src/constants/namespaces.ts`). English (`en/`) is the source of truth: every other language mirrors it file for file and key for key. Here's how it looks:
+Translations are organized by language in the locales directory. Each supported language (`en` and `zh-CN`) has its own folder with one JSON file per namespace (listed in `packages/i18n/src/constants/namespaces.ts`). English (`en/`) is the source of truth, and `zh-CN/` mirrors it file for file and key for key:
 
 ```
 packages/i18n/src/locales/
@@ -149,10 +151,9 @@ packages/i18n/src/locales/
     │   ├── common.json
     │   ├── work-item.json
     │   └── ...             # one file per namespace
-    ├── fr/
-    │   ├── common.json
-    │   └── ...
-    └── [language]/
+    └── zh-CN/
+        ├── common.json
+        ├── work-item.json
         └── ...
 ```
 
@@ -198,20 +199,19 @@ We use [i18next](https://www.i18next.com/) with ICU message format ([i18next-icu
 
 #### Updating existing translations
 
-1. Locate the key in `locales/<language>/<namespace>.json`.
-
+1. Locate the key in `packages/i18n/src/locales/en/<namespace>.json` and `packages/i18n/src/locales/zh-CN/<namespace>.json`.
 2. Update the value while ensuring the key structure remains intact.
-3. Preserve any existing ICU formats (e.g., variables, pluralization).
+3. Preserve any existing ICU formats (e.g., variables, pluralization) and follow the English–Simplified Chinese glossary in `.agents/skills/translate/SKILL.md`.
 
 #### Adding new translation keys
 
-1. Add the key to the right namespace file in `locales/en/` first, then to the same file in **all** other languages, even if translations are not immediately available. Use English as a placeholder if needed.
+1. Add the key to the right namespace file in `packages/i18n/src/locales/en/` first, then add the Simplified Chinese translation to the same file in `packages/i18n/src/locales/zh-CN/`.
 
-2. Keep the nesting structure consistent across all languages.
+2. Keep the nesting structure consistent between `en` and `zh-CN`.
 
-3. If the new key requires dynamic content (e.g., variables or pluralization), ensure the ICU format is applied uniformly across all languages.
+3. If the new key requires dynamic content (e.g., variables or pluralization), ensure placeholders and ICU format remain valid in both `en` and `zh-CN`.
 
-4. Run the sync check. It reports keys missing from a language, keys duplicated across namespaces, and keys that are both a value and a parent of other keys. CI runs it in `--ci` mode on every pull request that touches `packages/i18n`.
+4. Run the sync check. It verifies that only `en` and `zh-CN` exist, reports missing or stale keys, cross-namespace collisions, path conflicts, and `zh-CN` value/placeholder regressions. CI runs it in `--ci` mode on every pull request that touches `packages/i18n`.
 
 ```bash
 pnpm --filter=@plane/i18n sync:check
@@ -227,7 +227,7 @@ User-facing text in `apps/web`, `apps/admin`, `apps/space` and `packages/*` must
 pnpm --filter=@plane/i18n check:hardcoded
 ```
 
-To fix a failure, add the string to `locales/en/` (see [Adding new translation keys](#adding-new-translation-keys)) and use `t()`.
+To fix a failure, add the string to `locales/en/` and `locales/zh-CN/` (see [Adding new translation keys](#adding-new-translation-keys)) and use `t()`.
 
 If a string must not be translated (a standalone product name such as `Wiki`, a code sample), mark it with `i18n-ignore` and a reason:
 
@@ -247,48 +247,20 @@ const app = { title: "Plane" }; // i18n-ignore: product name
 
 If copy is not final, or a hotfix cannot wait for translations, a maintainer can add the `i18n-hardcoded-ok` label. The check then lists the new strings as a warning and passes.
 
-### Adding new languages
+### Locale scope policy
 
-Adding a new language involves several steps to ensure it integrates seamlessly with the project. Follow these instructions carefully:
-
-1.  **Update type definitions**
-    Add the new language to the TLanguage type in the language definitions file:
-
-```ts
-// packages/i18n/src/types/language.ts
-export type TLanguage = "en" | "fr" | "your-lang";
-```
-
-2.  **Add language configuration**
-    Include the new language in the list of supported languages:
-
-```ts
-// packages/i18n/src/constants/language.ts
-export const SUPPORTED_LANGUAGES: ILanguageOption[] = [
-  { label: "English", value: "en" },
-  { label: "Your Language", value: "your-lang" },
-];
-```
-
-3.  **Create translation files**
-    1. Copy `locales/en/` to a new folder for your language (e.g., `locales/your-lang/`), keeping every namespace file.
-
-    2. Translate all keys in every file.
-
-    3. Run `pnpm --filter=@plane/i18n sync:check` and fix anything it reports.
-
-No loader change is needed: namespace files are imported dynamically by language code (`packages/i18n/src/core/instance.ts`).
+Adding additional product UI languages beyond `en` and `zh-CN` is not supported in this fork. Do not add new locale directories under `packages/i18n/src/locales/`, new `TLanguage` entries, or additional language selector options. The CI gate (`pnpm --filter=@plane/i18n check:sync`) enforces that only `en` and `zh-CN` are present and complete.
 
 ### Quality checklist
 
 Before submitting your contribution, please ensure the following:
 
-- All translation keys exist in every language file.
-- Nested structures match across all language files.
-- ICU message formats are correctly implemented.
-- All languages load without errors in the application.
-- Dynamic values and pluralization work as expected.
-- There are no missing or untranslated keys.
+- Only `en` and `zh-CN` exist under `packages/i18n/src/locales/`.
+- All translation keys exist in both `en` and `zh-CN` namespace files.
+- Nested structures match across `en` and `zh-CN`.
+- ICU message formats and placeholders are valid and preserved.
+- Both `en` and `zh-CN` load without errors in the application.
+- `pnpm --filter=@plane/i18n check:sync`, `pnpm --filter=@plane/i18n check:hardcoded`, and `pnpm --filter=@plane/i18n test` pass.
 
 #### Pro tips
 
