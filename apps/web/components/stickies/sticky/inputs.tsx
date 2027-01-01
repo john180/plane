@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 // plane imports
 import type { EditorRefApi } from "@plane/editor";
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance } from "@plane/i18n";
 import type { TSticky } from "@plane/types";
 import { cn, isCommentEmpty } from "@plane/utils";
 import { StickyEditor } from "@/components/editor/sticky-editor";
@@ -21,6 +21,9 @@ import { useWorkspace } from "@/hooks/store/use-workspace";
 // const StickyEditor = dynamic(() => import("../../editor/sticky-editor").then((mod) => mod.StickyEditor), {
 //   ssr: false,
 // });
+
+export const resolveStickyEditorPlaceholder = (_isFocused: boolean, value: string): string =>
+  getStickyEditorPlaceholder(isCommentEmpty(value), (key) => i18nInstance.t(key));
 
 type TProps = {
   stickyData: Partial<TSticky> | undefined;
@@ -34,12 +37,8 @@ type TProps = {
 
 export function StickyInput(props: TProps) {
   const { stickyData, workspaceSlug, handleUpdate, stickyId, handleDelete, handleChange, showToolbar } = props;
-  // i18n
-  const { t, currentLocale } = useTranslation();
   // refs
   const editorRef = useRef<EditorRefApi>(null);
-  const tRef = useRef(t);
-  const previousLocaleRef = useRef(currentLocale);
   // navigation
   const pathname = usePathname();
   // store hooks
@@ -71,19 +70,6 @@ export function StickyInput(props: TProps) {
     });
   }, [stickyData, stickyId, reset]);
 
-  // keep latest translator in ref and refresh empty placeholder decorations when switching language while open
-  useEffect(() => {
-    tRef.current = t;
-    if (previousLocaleRef.current === currentLocale) return;
-    previousLocaleRef.current = currentLocale;
-    const editor = editorRef.current;
-    if (!editor) return;
-    const currentHtml = editor.getDocument().html;
-    if (isCommentEmpty(currentHtml)) {
-      editor.setEditorValue(currentHtml, false);
-    }
-  }, [currentLocale, t]);
-
   return (
     <div className="flex-1">
       <Controller
@@ -100,7 +86,7 @@ export function StickyInput(props: TProps) {
               onChange(description_html);
               handleSubmit(handleFormSubmit)();
             }}
-            placeholder={(_, value) => getStickyEditorPlaceholder(isCommentEmpty(value), tRef.current)}
+            placeholder={resolveStickyEditorPlaceholder}
             containerClassName={cn(
               "vertical-scrollbar scrollbar-sm max-h-[540px] min-h-[256px] w-full overflow-y-scroll p-4 text-body-sm-regular",
               {

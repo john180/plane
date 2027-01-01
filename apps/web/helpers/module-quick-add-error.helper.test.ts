@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 import {
   getLinkUrlFieldError,
   getStickyEditorPlaceholder,
+  isDateOrderValidationErrorText,
   resolveModuleErrorMessage,
   resolveModuleLinkErrorMessage,
   resolveQuickAddIssueErrorMessage,
@@ -288,6 +289,131 @@ describe("resolveQuickAddIssueErrorMessage", () => {
         "work_item"
       ),
       "Network Error"
+    );
+  });
+
+  it("matches real backend date order errors and known equivalents without misreporting unrelated date errors", () => {
+    const calendarFallbackZh = tZh("stickies_links_errors.quick_add.add_existing_error");
+    const calendarFallbackEn = tEn("stickies_links_errors.quick_add.add_existing_error");
+    const workItemFallbackZh = tZh("stickies_links_errors.quick_add.create_error");
+    const moduleUpdateFallbackZh = tZh("module_create_update.toasts.update_error");
+
+    // Direct predicate positive cases
+    for (const positive of [
+      "Start date cannot exceed target date",
+      "Start date cannot exceed target date.",
+      "target_date cannot be earlier than start_date",
+      "Due date cannot be before start date",
+      "start_date must be before target_date",
+      "Target date must be after start date",
+      "start_date is later than due_date",
+    ]) {
+      assert.equal(isDateOrderValidationErrorText(positive), true, `Expected positive match for: ${positive}`);
+    }
+
+    // Direct predicate negative cases
+    for (const negative of [
+      "Unrecognized due date format",
+      "start_date must be provided",
+      "target_date unavailable",
+      "Invalid start_date format",
+      "start_date and target_date are required",
+      "Failed to update target_date",
+    ]) {
+      assert.equal(isDateOrderValidationErrorText(negative), false, `Expected negative match for: ${negative}`);
+    }
+
+    // Real backend shapes: { message } (views/issue/base.py:1201) and { non_field_errors: [...] } (serializers/issue.py:149)
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { message: "Start date cannot exceed target date" },
+        tZh,
+        "zh-CN",
+        calendarFallbackZh,
+        "calendar"
+      ),
+      "截止日期不能早于开始日期。"
+    );
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { non_field_errors: ["Start date cannot exceed target date"] },
+        tZh,
+        "zh-CN",
+        calendarFallbackZh,
+        "calendar"
+      ),
+      "截止日期不能早于开始日期。"
+    );
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { response: { data: { non_field_errors: ["Start date cannot exceed target date"] } } },
+        tZh,
+        "zh-CN",
+        workItemFallbackZh,
+        "work_item"
+      ),
+      "截止日期不能早于开始日期。"
+    );
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { message: "Start date cannot exceed target date" },
+        tEn,
+        "en",
+        calendarFallbackEn,
+        "calendar"
+      ),
+      "Due date cannot be earlier than start date."
+    );
+
+    // Negative cases: unrelated date format / missing / unavailable errors must NOT be misreported as date order errors
+    for (const unrelated of [
+      { message: "Unrecognized due date format" },
+      { non_field_errors: ["start_date must be provided"] },
+      { error: "target_date unavailable" },
+    ]) {
+      assert.equal(
+        resolveQuickAddIssueErrorMessage(unrelated, tZh, "zh-CN", calendarFallbackZh, "calendar"),
+        calendarFallbackZh
+      );
+      assert.equal(resolveModuleErrorMessage(unrelated, tZh, "zh-CN", moduleUpdateFallbackZh), moduleUpdateFallbackZh);
+    }
+
+    // English preserves safe raw error text for unrelated date errors
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { message: "Unrecognized due date format" },
+        tEn,
+        "en",
+        calendarFallbackEn,
+        "calendar"
+      ),
+      "Unrecognized due date format"
+    );
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { non_field_errors: ["start_date must be provided"] },
+        tEn,
+        "en",
+        calendarFallbackEn,
+        "calendar"
+      ),
+      "start_date must be provided"
+    );
+    assert.equal(
+      resolveQuickAddIssueErrorMessage({ error: "target_date unavailable" }, tEn, "en", calendarFallbackEn, "calendar"),
+      "target_date unavailable"
+    );
+
+    // 403 permission priority beats date order messages
+    assert.equal(
+      resolveQuickAddIssueErrorMessage(
+        { status: 403, message: "Start date cannot exceed target date" },
+        tZh,
+        "zh-CN",
+        calendarFallbackZh,
+        "calendar"
+      ),
+      "您没有权限执行此操作。"
     );
   });
 });

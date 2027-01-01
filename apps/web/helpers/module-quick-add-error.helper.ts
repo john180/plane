@@ -36,7 +36,20 @@ export function getLinkUrlFieldError(urlError: TLinkUrlFieldError | undefined, t
   return t("common.url_is_invalid");
 }
 
-function extractHttpStatus(rawError: unknown): number | undefined {
+const START_DATE_TOKEN = "start[\\s_-]?date";
+const END_OR_TARGET_DATE_TOKEN = "(?:target|due|end)[\\s_-]?date";
+
+const START_AFTER_TARGET_DATE_REGEX = new RegExp(
+  `\\b${START_DATE_TOKEN}\\b\\s+(?:(?:cannot|can't|must\\s+not|should\\s+not)\\s+(?:exceed|be\\s+(?:after|later\\s+than|greater\\s+than))|(?:exceeds|is\\s+(?:after|later\\s+than|greater\\s+than))|must\\s+be\\s+(?:on\\s+or\\s+)?(?:before|earlier\\s+than|less\\s+than(?:\\s+or\\s+equal\\s+to)?))\\s+(?:the\\s+)?\\b${END_OR_TARGET_DATE_TOKEN}\\b`,
+  "i"
+);
+
+const TARGET_BEFORE_START_DATE_REGEX = new RegExp(
+  `\\b${END_OR_TARGET_DATE_TOKEN}\\b\\s+(?:(?:cannot|can't|must\\s+not|should\\s+not)\\s+(?:precede|be\\s+(?:before|earlier\\s+than|less\\s+than))|(?:precedes|is\\s+(?:before|earlier\\s+than|less\\s+than))|must\\s+be\\s+(?:on\\s+or\\s+)?(?:after|later\\s+than|greater\\s+than(?:\\s+or\\s+equal\\s+to)?))\\s+(?:the\\s+)?\\b${START_DATE_TOKEN}\\b`,
+  "i"
+);
+
+export function extractErrorHttpStatus(rawError: unknown): number | undefined {
   if (!rawError || typeof rawError !== "object") return undefined;
   const candidate = rawError as {
     status?: unknown;
@@ -65,17 +78,17 @@ function unwrapErrorPayload(rawError: unknown): unknown {
   return rawError;
 }
 
-function collectNormalizedErrorTexts(rawError: unknown, out: string[]): void {
+export function collectNormalizedErrorTexts(rawError: unknown, out: string[] = []): string[] {
   if (typeof rawError === "string") {
     const trimmed = rawError.trim().toLowerCase();
     if (trimmed) out.push(trimmed);
-    return;
+    return out;
   }
   if (Array.isArray(rawError)) {
     for (const item of rawError) {
       collectNormalizedErrorTexts(item, out);
     }
-    return;
+    return out;
   }
   if (rawError && typeof rawError === "object") {
     const candidate = rawError as Record<string, unknown>;
@@ -85,6 +98,15 @@ function collectNormalizedErrorTexts(rawError: unknown, out: string[]): void {
       }
     }
   }
+  return out;
+}
+
+export function isDateOrderValidationErrorText(text: string): boolean {
+  return START_AFTER_TARGET_DATE_REGEX.test(text) || TARGET_BEFORE_START_DATE_REGEX.test(text);
+}
+
+export function isDateOrderValidationError(texts: string[]): boolean {
+  return texts.some(isDateOrderValidationErrorText);
 }
 
 function matchesAny(texts: string[], predicate: (text: string) => boolean): boolean {
@@ -102,9 +124,8 @@ export function resolveModuleLinkErrorMessage(
   currentLocale: TLanguage | string,
   fallback: string
 ): string {
-  const status = extractHttpStatus(rawError);
-  const texts: string[] = [];
-  collectNormalizedErrorTexts(rawError, texts);
+  const status = extractErrorHttpStatus(rawError);
+  const texts = collectNormalizedErrorTexts(rawError);
 
   if (
     status === 403 ||
@@ -135,9 +156,8 @@ export function resolveModuleErrorMessage(
   currentLocale: TLanguage | string,
   fallback: string
 ): string {
-  const status = extractHttpStatus(rawError);
-  const texts: string[] = [];
-  collectNormalizedErrorTexts(rawError, texts);
+  const status = extractErrorHttpStatus(rawError);
+  const texts = collectNormalizedErrorTexts(rawError);
 
   if (
     status === 403 ||
@@ -163,14 +183,7 @@ export function resolveModuleErrorMessage(
     return t("stickies_links_errors.module.not_found");
   }
 
-  if (
-    matchesAny(
-      texts,
-      (text) =>
-        text.includes("start date cannot exceed target date") ||
-        (text.includes("start_date") && text.includes("target_date"))
-    )
-  ) {
+  if (isDateOrderValidationError(texts)) {
     return t("stickies_links_errors.module.invalid_date_range");
   }
 
@@ -183,7 +196,7 @@ export function resolveModuleErrorMessage(
 
 /**
  * Resolves quick-add work item / calendar existing-issue add errors into localized messages.
- * Maps known work item / calendar error scenarios (permission denied, calendar date range)
+ * Maps known work item / calendar error scenarios (permission denied, date order validation)
  * to existing localized keys and delegates unknown/mixed/empty/object payloads to
  * `resolveLocalizedErrorMessage`.
  */
@@ -192,11 +205,10 @@ export function resolveQuickAddIssueErrorMessage(
   t: TTranslateFn,
   currentLocale: TLanguage | string,
   fallback: string,
-  scenario: "calendar" | "work_item" = "work_item"
+  _scenario: "calendar" | "work_item" = "work_item"
 ): string {
-  const status = extractHttpStatus(rawError);
-  const texts: string[] = [];
-  collectNormalizedErrorTexts(rawError, texts);
+  const status = extractErrorHttpStatus(rawError);
+  const texts = collectNormalizedErrorTexts(rawError);
 
   if (
     status === 403 ||
@@ -205,13 +217,7 @@ export function resolveQuickAddIssueErrorMessage(
     return t("work_item_activity.errors.permission_denied");
   }
 
-  if (
-    scenario === "calendar" &&
-    matchesAny(
-      texts,
-      (text) => text.includes("start_date") || text.includes("target_date") || text.includes("due date")
-    )
-  ) {
+  if (isDateOrderValidationError(texts)) {
     return t("issue.layouts.calendar.due_before_start");
   }
 
