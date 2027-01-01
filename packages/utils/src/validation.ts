@@ -144,31 +144,31 @@ export const validateDisplayName = (displayName: string): true | string => {
  * @description Validates company and organization names
  * @param {string} companyName - Company name to validate
  * @param {boolean} required - Whether the field is required
- * @returns {boolean | string} true if valid, error message if invalid
+ * @returns {true | string} true if valid, translation key of the error if invalid
  * @example
  * validateCompanyName("Acme Corp") // returns true
  * validateCompanyName("Acme_Corp-123") // returns true
- * validateCompanyName("Acme{Corp}") // returns error message
+ * validateCompanyName("Acme{Corp}") // returns a translation key
  */
-export const validateCompanyName = (companyName: string, required: boolean = false): boolean | string => {
+export const validateCompanyName = (companyName: string, required: boolean = false): true | string => {
   if (!companyName || companyName.trim() === "") {
-    return required ? "Company name is required" : true;
+    return required ? "shared_errors.validation.company_name.required" : true;
   }
 
   if (companyName.length > 80) {
-    return "Company name must be 80 characters or less";
+    return "shared_errors.validation.company_name.max_length";
   }
 
   if (hasInjectionRiskChars(companyName)) {
-    return "Company name cannot contain special characters like < > ' \" { } [ ] * ^ ! # %";
+    return "shared_errors.validation.company_name.special_characters";
   }
 
   if (!COMPANY_NAME_REGEX.test(companyName)) {
-    return "Company name can only contain letters, numbers, spaces, hyphens, and underscores";
+    return "shared_errors.validation.company_name.allowed_characters";
   }
 
   if (!HAS_ALPHANUMERIC_REGEX.test(companyName)) {
-    return "Company name must contain at least one letter or number";
+    return "shared_errors.validation.company_name.alphanumeric";
   }
 
   return true;

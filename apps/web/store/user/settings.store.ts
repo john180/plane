@@ -6,6 +6,7 @@
 
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
+import { createLocalizedErrorState } from "@plane/i18n";
 import type { IUserSettings } from "@plane/types";
 // services
 import { UserService } from "@/services/user.service";
@@ -96,10 +97,7 @@ export class UserSettingsStore implements IUserSettingsStore {
     } catch (error) {
       runInAction(() => {
         this.isLoading = false;
-        this.error = {
-          status: "error",
-          message: "Failed to fetch user settings",
-        };
+        this.error = createLocalizedErrorState("error", "shared_errors.store.user_settings_fetch_failed");
       });
       throw error;
     }

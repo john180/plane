@@ -1,0 +1,38 @@
+{
+  "shared_errors": {
+    "drag_and_drop": {
+      "update_work_item_failed": "Error while updating work item",
+      "action_failed": "Failed to perform this action",
+      "permission_denied": "You do not have permission to update this work item.",
+      "not_found": "The work item or target group could not be found.",
+      "rate_limited": "Too many requests. Please try again later."
+    },
+    "store": {
+      "estimates_fetch_failed": "Error fetching estimates",
+      "estimate_create_failed": "Error creating estimate",
+      "estimate_delete_failed": "Error deleting estimate",
+      "instance_fetch_failed": "Failed to fetch instance info",
+      "current_user_fetch_failed": "Failed to fetch current user",
+      "current_user_update_failed": "Failed to update current user",
+      "user_profile_fetch_failed": "Failed to fetch user profile",
+      "user_profile_update_failed": "Failed to update user profile",
+      "user_onboarding_finish_failed": "Failed to finish user onboarding",
+      "user_tour_update_failed": "Failed to update product tour status",
+      "user_theme_update_failed": "Failed to update user profile theme",
+      "user_settings_fetch_failed": "Failed to fetch user settings"
+    },
+    "navigation": {
+      "unsaved_changes_confirm": "Are you sure you want to leave? Changes you made may not be saved.",
+      "bulk_selection_leave_confirm": "Are you sure you want to leave? Your current bulk operation selections will be lost."
+    },
+    "validation": {
+      "company_name": {
+        "required": "Company name is required",
+        "max_length": "Company name must be 80 characters or less",
+        "special_characters": "Company name cannot contain special characters like {characters}",
+        "allowed_characters": "Company name can only contain letters, numbers, spaces, hyphens, and underscores",
+        "alphanumeric": "Company name must contain at least one letter or number"
+      }
+    }
+  }
+}
