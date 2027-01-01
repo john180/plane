@@ -173,7 +173,7 @@ export class ProfileStore implements IUserProfileStore {
       const pending = this.unsavedFields[key];
       this.unsavedFields[key] = { savedValue: pending ? pending.savedValue : this.data[key], update: data, request };
     });
-    let didUpdateSucceed = false;
+    let updatedProfile: TUserProfile | undefined;
     try {
       this.mutateUserProfile(data);
       const userProfile = await request;
@@ -182,8 +182,7 @@ export class ProfileStore implements IUserProfileStore {
         if (pending?.update === data) delete this.unsavedFields[key];
         else if (pending) pending.savedValue = data[key];
       });
-      didUpdateSucceed = true;
-      return userProfile;
+      updatedProfile = userProfile;
     } catch {
       runInAction(() => {
         keys.forEach((key) => {
@@ -198,20 +197,31 @@ export class ProfileStore implements IUserProfileStore {
           "shared_errors.store.user_profile_update_failed"
         );
       });
-      return undefined;
-    } finally {
-      // once no language update is pending, the UI follows the saved language
-      if (data.language && this.data.language && !this.unsavedFields.language) {
-        const nextLanguage = isSupportedLanguage(this.data.language) ? this.data.language : FALLBACK_LANGUAGE;
-        if (didUpdateSucceed || i18nInstance.language !== nextLanguage) {
-          try {
-            await setLanguage(nextLanguage);
-          } catch (error) {
-            console.error("Failed to apply updated language:", error);
+      updatedProfile = undefined;
+    }
+
+    // once no language update is pending, align the UI with the real saved language
+    if (data.language && this.data.language && !this.unsavedFields.language) {
+      const nextLanguage = isSupportedLanguage(this.data.language) ? this.data.language : FALLBACK_LANGUAGE;
+      if (updatedProfile !== undefined || i18nInstance.language !== nextLanguage) {
+        try {
+          await setLanguage(nextLanguage);
+        } catch (error) {
+          console.error("Failed to apply updated language:", error);
+          runInAction(() => {
+            this.error = createLocalizedErrorState(
+              "user-profile-update-error",
+              "shared_errors.store.user_profile_update_failed"
+            );
+          });
+          if (updatedProfile !== undefined) {
+            throw error;
           }
         }
       }
     }
+
+    return updatedProfile;
   };
 
   /**
