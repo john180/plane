@@ -26,6 +26,28 @@ from django.middleware.csrf import get_token
 from plane.utils.cache import invalidate_cache
 from plane.authentication.utils.host import base_host
 from plane.authentication.rate_limit import AuthenticationThrottle
+from plane.utils.ui_language import DEFAULT_UI_LANGUAGE, resolve_request_ui_language
+
+CSRF_FAILURE_COPY = {
+    "en": {
+        "title": "CSRF Verification Failed",
+        "heading": "CSRF Verification Failed",
+        "description": "It looks like your form submission has expired or there was a problem with your request.",
+        "instructions_intro": "Please try the following:",
+        "step_refresh": "Refresh the page and try submitting the form again.",
+        "step_cookies": "Ensure that cookies are enabled in your browser.",
+        "home_button": "Go to Home Page",
+    },
+    "zh-CN": {
+        "title": "CSRF 验证失败",
+        "heading": "CSRF 验证失败",
+        "description": "您的表单提交可能已过期，或本次请求存在问题。",
+        "instructions_intro": "请尝试以下操作：",
+        "step_refresh": "刷新页面并重新提交表单。",
+        "step_cookies": "请确保浏览器已启用 Cookie。",
+        "home_button": "返回首页",
+    },
+}
 
 
 class CSRFTokenEndpoint(APIView):
@@ -40,10 +62,16 @@ class CSRFTokenEndpoint(APIView):
 
 def csrf_failure(request, reason=""):
     """Custom CSRF failure view"""
+    lang = resolve_request_ui_language(request)
+    copy = CSRF_FAILURE_COPY.get(lang, CSRF_FAILURE_COPY[DEFAULT_UI_LANGUAGE])
     return render(
         request,
         "csrf_failure.html",
-        {"reason": reason, "root_url": base_host(request=request)},
+        {
+            "lang": lang,
+            "copy": copy,
+            "root_url": base_host(request=request),
+        },
     )
 
 
