@@ -85,7 +85,7 @@ export const DraftIssueLayout = observer(function DraftIssueLayout(props: DraftI
       .then((res) => {
         setToast({
           type: "success",
-          title: `${t("success")}!`,
+          title: t("toast.success"),
           message: t("workspace_draft_issues.toasts.created.success"),
         });
         onChange(null);
@@ -96,7 +96,7 @@ export const DraftIssueLayout = observer(function DraftIssueLayout(props: DraftI
       .catch((_error) => {
         setToast({
           type: "error",
-          title: `${t("error")}!`,
+          title: t("toast.error"),
           message: t("workspace_draft_issues.toasts.created.error"),
         });
       });

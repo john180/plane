@@ -12,6 +12,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "../../apps/web"),
       "next/link": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
+      "next/navigation": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/navigation.ts"),
     },
   },
   test: {

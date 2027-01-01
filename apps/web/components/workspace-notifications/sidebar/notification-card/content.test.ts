@@ -84,7 +84,10 @@ describe("NotificationContent state localization (getNotificationContentDetails)
       getStateById,
       t,
     });
-    assert.deepEqual(todoDetails, { value: "未开始", showConnector: true });
+    assert.deepEqual(todoDetails, {
+      sentenceKey: "workspace_notifications.sentences.state_set",
+      value: "未开始",
+    });
 
     const triageDetails = getNotificationContentDetails({
       field: "state",
@@ -96,7 +99,10 @@ describe("NotificationContent state localization (getNotificationContentDetails)
       getStateById,
       t,
     });
-    assert.deepEqual(triageDetails, { value: "待分流", showConnector: true });
+    assert.deepEqual(triageDetails, {
+      sentenceKey: "workspace_notifications.sentences.state_set",
+      value: "待分流",
+    });
 
     await setLanguage("en");
     const enTodoDetails = getNotificationContentDetails({
@@ -109,7 +115,10 @@ describe("NotificationContent state localization (getNotificationContentDetails)
       getStateById,
       t,
     });
-    assert.deepEqual(enTodoDetails, { value: "Todo", showConnector: true });
+    assert.deepEqual(enTodoDetails, {
+      sentenceKey: "workspace_notifications.sentences.state_set",
+      value: "Todo",
+    });
   });
 
   it("reacts to StateStore cache updates without fetching and falls back when state is renamed, custom, cross-project, or missing", () => {
@@ -219,8 +228,8 @@ describe("NotificationContent state localization (getNotificationContentDetails)
     const getStateById = (stateId: string) => store.getStateById(stateId) ?? store.getIntakeStateById(stateId);
     const t = i18nInstance.t.bind(i18nInstance);
 
-    // Unmapped field (e.g. name) still returns null so fallback renderer uses raw value
-    assert.equal(
+    // Name field keeps raw value untouched
+    assert.deepEqual(
       getNotificationContentDetails({
         field: "name",
         newValue: "Done",
@@ -231,7 +240,10 @@ describe("NotificationContent state localization (getNotificationContentDetails)
         getStateById,
         t,
       }),
-      null
+      {
+        sentenceKey: "workspace_notifications.sentences.name_set",
+        value: "Done",
+      }
     );
 
     // Labels field keeps raw value untouched

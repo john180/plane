@@ -7,14 +7,28 @@
 import { observer } from "mobx-react";
 // plane imports
 import { WorkItemsOutline } from "@makeplane/propel/icons";
+import type { TTranslationStore } from "@plane/i18n";
 import { useTranslation } from "@plane/i18n";
 import { EInboxIssueSource } from "@plane/types";
 // hooks
-import { capitalizeFirstLetter } from "@plane/utils";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { IssueActivityBlockComponent } from "./";
 import { makeSlotToken, renderLocalizedTemplate } from "./helpers/activity";
+
+export const getLocalizedActivitySource = (source: string | undefined, t: TTranslationStore["t"]): string => {
+  if (!source) return "";
+  switch (source) {
+    case EInboxIssueSource.FORMS:
+      return t("workspace_notifications.activity_source.forms");
+    case EInboxIssueSource.EMAIL:
+      return t("workspace_notifications.activity_source.email");
+    case EInboxIssueSource.IN_APP:
+      return t("workspace_notifications.activity_source.in_app");
+    default:
+      return source;
+  }
+};
 
 type TIssueDefaultActivity = { activityId: string; ends: "top" | "bottom" | undefined };
 
@@ -44,7 +58,7 @@ export const IssueDefaultActivity = observer(function IssueDefaultActivity(props
               {renderLocalizedTemplate(
                 t("work_item_activity.issue_activity.created_via", { source: makeSlotToken("source") }),
                 {
-                  source: <span className="font-medium">{capitalizeFirstLetter(source.toLowerCase() || "")}</span>,
+                  source: <span className="font-medium">{getLocalizedActivitySource(source, t)}</span>,
                 }
               )}
             </span>
