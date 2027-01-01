@@ -4,9 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { observer } from "mobx-react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 // constants
 import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
@@ -21,7 +21,12 @@ import { Select } from "@plane/blocks/select";
 import { Spinner } from "@plane/blocks/spinner";
 import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
 // helpers
-import { getWorkspaceSlugValidationErrorKey, translateWorkspaceSlugError } from "@/helpers/workspace-slug.helper";
+import type { TWorkspaceSlugValidationErrorState } from "@/helpers/workspace-slug.helper";
+import {
+  createWorkspaceSlugValidationError,
+  getActiveWorkspaceSlugValidationErrorKey,
+  translateWorkspaceSlugError,
+} from "@/helpers/workspace-slug.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserProfile, useUserSettings } from "@/hooks/store/user";
@@ -41,9 +46,9 @@ const workspaceService = new WorkspaceService();
 export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
   const { stepChange, user, invitedWorkspaces, handleCurrentViewChange } = props;
   // states
-  const [slugError, setSlugError] = useState(false);
-  const [slugValidationErrorKey, setSlugValidationErrorKey] = useState<string | null>(null);
-  const invalidSlug = Boolean(slugValidationErrorKey);
+  const [takenSlug, setTakenSlug] = useState<string | null>(null);
+  const [slugValidationError, setSlugValidationError] = useState<TWorkspaceSlugValidationErrorState>(null);
+  const slugCheckRequestIdRef = useRef(0);
   // plane hooks
   const { t } = useTranslation();
   // store hooks
@@ -55,6 +60,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
     handleSubmit,
     control,
     setValue,
+    getValues,
     formState: { errors, isSubmitting, isValid },
   } = useForm<IWorkspace>({
     defaultValues: {
@@ -64,14 +70,23 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
     },
     mode: "onChange",
   });
+  const currentSlug = useWatch({ control, name: "slug" }) ?? "";
+  const activeSlugValidationErrorKey = getActiveWorkspaceSlugValidationErrorKey(slugValidationError, currentSlug);
+  const invalidSlug = Boolean(activeSlugValidationErrorKey);
+  const slugError = Boolean(takenSlug && currentSlug && takenSlug === currentSlug);
 
   const handleCreateWorkspace = async (formData: IWorkspace) => {
     if (isSubmitting) return;
 
+    const requestId = ++slugCheckRequestIdRef.current;
+    const checkedSlug = formData.slug;
     try {
-      const res = await workspaceService.workspaceSlugCheck(formData.slug);
-      if (res?.status === true && !RESTRICTED_URLS.includes(formData.slug)) {
-        setSlugError(false);
+      const res = await workspaceService.workspaceSlugCheck(checkedSlug);
+      if (requestId !== slugCheckRequestIdRef.current || getValues("slug") !== checkedSlug) {
+        return;
+      }
+      if (res?.status === true && !RESTRICTED_URLS.includes(checkedSlug)) {
+        setTakenSlug(null);
         const workspaceResponse = await createWorkspace(formData);
         setToast({
           type: "success",
@@ -80,7 +95,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
         });
         await fetchWorkspaces();
         await completeStep(workspaceResponse.id);
-      } else setSlugError(true);
+      } else setTakenSlug(checkedSlug);
     } catch (_error) {
       setToast({
         type: "error",
@@ -107,7 +122,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
   const isButtonDisabled = !isValid || invalidSlug || isSubmitting;
   const slugValidationErrorMessage = translateWorkspaceSlugError(
     t,
-    slugValidationErrorKey,
+    activeSlugValidationErrorKey,
     errors.slug?.type,
     errors.slug?.message
   );
@@ -174,9 +189,13 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                       type="text"
                       value={value}
                       onChange={(event) => {
+                        const nextSlug = event.target.value.toLocaleLowerCase().trim().replace(/ /g, "-");
+                        slugCheckRequestIdRef.current += 1;
+                        setTakenSlug(null);
+                        setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
                         onChange(event.target.value);
                         setValue("name", event.target.value);
-                        setValue("slug", event.target.value.toLocaleLowerCase().trim().replace(/ /g, "-"), {
+                        setValue("slug", nextSlug, {
                           shouldValidate: true,
                         });
                       }}
@@ -219,8 +238,11 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                     type="text"
                     value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
                     onChange={(e) => {
-                      setSlugValidationErrorKey(getWorkspaceSlugValidationErrorKey(e.target.value));
-                      onChange(e.target.value.toLowerCase());
+                      const nextSlug = e.target.value.toLowerCase();
+                      slugCheckRequestIdRef.current += 1;
+                      setTakenSlug(null);
+                      setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
+                      onChange(nextSlug);
                     }}
                     ref={ref}
                     placeholder={t("workspace_creation.form.url.placeholder")}

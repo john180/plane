@@ -954,14 +954,18 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       );
 
       // Verify all three workspace creation forms delegate slug validation display to the shared helper
+      // and scope validation errors to the active slug value
       for (const relPath of [
         "apps/web/components/onboarding/create-workspace.tsx",
         "apps/web/components/onboarding/steps/workspace/create.tsx",
         "apps/web/components/workspace/create-workspace-form.tsx",
       ]) {
         const src = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
-        expect(src, `${relPath} should use getWorkspaceSlugValidationErrorKey`).toContain(
-          "getWorkspaceSlugValidationErrorKey"
+        expect(src, `${relPath} should use createWorkspaceSlugValidationError`).toContain(
+          "createWorkspaceSlugValidationError"
+        );
+        expect(src, `${relPath} should use getActiveWorkspaceSlugValidationErrorKey`).toContain(
+          "getActiveWorkspaceSlugValidationErrorKey"
         );
         expect(src, `${relPath} should use translateWorkspaceSlugError`).toContain("translateWorkspaceSlugError");
         expect(src, `${relPath} should not collapse all slug failures into url_alphanumeric`).not.toContain(

@@ -13,9 +13,29 @@ export type TWorkspaceSlugValidationErrorKey =
   | "validation.slug.special_characters"
   | "validation.slug.allowed_characters";
 
+export type TWorkspaceSlugValidationErrorState = {
+  slug: string;
+  key: TWorkspaceSlugValidationErrorKey;
+} | null;
+
 export function getWorkspaceSlugValidationErrorKey(slug: string): TWorkspaceSlugValidationErrorKey | null {
   const validation = validateSlug(slug);
   return validation === true ? null : (validation as TWorkspaceSlugValidationErrorKey);
+}
+
+export function createWorkspaceSlugValidationError(slug: string): TWorkspaceSlugValidationErrorState {
+  const key = getWorkspaceSlugValidationErrorKey(slug);
+  return key ? { slug, key } : null;
+}
+
+export function getActiveWorkspaceSlugValidationErrorKey(
+  state: TWorkspaceSlugValidationErrorState,
+  currentSlug: string
+): TWorkspaceSlugValidationErrorKey | null {
+  if (!state || state.slug !== currentSlug) {
+    return null;
+  }
+  return state.key;
 }
 
 export function translateWorkspaceSlugError(
