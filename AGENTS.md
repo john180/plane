@@ -9,6 +9,7 @@ This fork tracks upstream Plane while preserving a privacy-first, self-hostable 
 - Keep local deployment safe by default: `deployments/local-aio`, Dockerfiles, and env examples should route to local services or empty same-origin defaults unless an operator explicitly configures an integration.
 - When syncing upstream, audit new env vars, dependencies, background jobs, frontend scripts, and external links for telemetry or privacy-reporting behavior, then remove or gate them behind explicit opt-in settings.
 - Operator-configured integrations such as SMTP, S3-compatible storage, LLM providers, Unsplash, webhooks, or update checks must stay opt-in and make any outbound data flow obvious in configuration.
+- Keep product UI localization strictly scoped to English (`en`, source of truth and final fallback) and Simplified Chinese (`zh-CN`); see `## Translations` for ongoing localization maintenance requirements.
 
 ## Commands
 
@@ -79,7 +80,12 @@ See `apps/api/tests/RUNNING_TESTS.md` for the full walkthrough and troubleshooti
 
 ## Translations
 
-Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the source of truth and every locale must have the same keys. Use the `translate` skill when changing locale files, and run `pnpm --filter=@plane/i18n sync:check` (CI runs it with `--ci`).
+Product UI localization in this fork is limited to two supported locales: English (`en`, the source of truth and final fallback) and Simplified Chinese (`zh-CN`). Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`, and both locales must share the same keys and placeholders. Treat the rules below as ongoing maintenance requirements rather than assuming legacy multi-locale code cleanup has already been completed.
+
+- **End-to-end locale scope**: Locale bundles, locale registries and type definitions, language-selector UI, automatic language detection, frontend and backend language preference persistence, and locale-aware formatting must only use `en` and `zh-CN`. Legacy stored preferences and unsupported locale inputs must normalize safely or fall back (for example, to `en`).
+- **Upstream sync and tooling**: When syncing upstream changes, keep new feature copy for `en` and `zh-CN` and exclude other locales' resources, selector options, detection mappings, and generation logic. Translation tools, scripts, and related skills (including the `translate` skill when editing locale files) must follow this two-locale policy.
+- **Verification**: When changing localization files or language handling, verify that the supported locale set is strictly `en` and `zh-CN`, translation keys and placeholders stay aligned, language selection and auto-detection have no regressions, and existing i18n checks pass (`pnpm --filter=@plane/i18n sync:check` — CI runs it with `--ci` — along with `pnpm --filter=@plane/i18n check:hardcoded` and package tests).
+- **Policy boundary**: This policy applies only to product UI localization; it does not affect user content, country/timezone settings, or code syntax-highlighting languages.
 
 ### Hardcoded strings
 
