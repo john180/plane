@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Command } from "cmdk";
 import { observer } from "mobx-react";
 import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
+import { useTranslation } from "@plane/i18n";
 // hooks
 import { usePowerK } from "@/hooks/store/use-power-k";
 // local imports
@@ -35,6 +36,8 @@ export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerK
   const [isWorkspaceLevel, setIsWorkspaceLevel] = useState(false);
   // store hooks
   const { activePage, setActivePage } = usePowerK();
+  // translation
+  const { t } = useTranslation();
 
   // Handle command selection
   const handleCommandSelect = useCallback(
@@ -147,7 +150,10 @@ export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerK
             onSearchChange={setSearchTerm}
             searchTerm={searchTerm}
           />
-          <Command.List className="vertical-scrollbar scrollbar-sm max-h-96 min-h-0 flex-1 overflow-scroll outline-none">
+          <Command.List
+            label={t("ui_a11y.power_k.suggestions")}
+            className="vertical-scrollbar scrollbar-sm max-h-96 min-h-0 flex-1 overflow-scroll outline-none"
+          >
             <CommandsListComponent
               activePage={activePage}
               context={context}

@@ -4,10 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import { useRef } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { SelectField } from "@makeplane/propel/components/select-field";
-import { isSupportedLanguage, SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
+import { i18nInstance, isSupportedLanguage, SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
+import type { TLanguage } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 // components
 import { TimezoneSelect } from "@/components/global/timezone-select";
@@ -16,8 +18,18 @@ import { SettingsControlItem } from "@/components/settings/control-item";
 // hooks
 import { useUser, useUserProfile } from "@/hooks/store/user";
 
+function translateForLanguage(lng: TLanguage, key: string, fallbackT: (k: string) => string): string {
+  if (i18nInstance.isInitialized) {
+    const translated: unknown = i18nInstance.t(key, { lng });
+    if (typeof translated === "string") return translated;
+  }
+  return fallbackT(key);
+}
+
 export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
   function ProfileSettingsLanguageAndTimezonePreferencesList() {
+    // refs
+    const latestLanguageRequestIdRef = useRef(0);
     // store hooks
     const {
       data: user,
@@ -47,14 +59,29 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
 
     const handleLanguageChange = async (value: string) => {
       if (!isSupportedLanguage(value)) return;
+      if (profile?.language === value && currentLocale === value) return;
+
+      const requestId = ++latestLanguageRequestIdRef.current;
       try {
-        await updateUserProfile({ language: value });
+        const updatedProfile = await updateUserProfile({ language: value });
+        if (requestId !== latestLanguageRequestIdRef.current) return;
+
+        if (!updatedProfile) {
+          setToast({
+            title: t("error"),
+            message: t("management.profile.preferences.toasts.language_error"),
+            type: "error",
+          });
+          return;
+        }
+
         setToast({
-          title: t("success"),
-          message: t("management.profile.preferences.toasts.language_updated"),
+          title: translateForLanguage(value, "success", t),
+          message: translateForLanguage(value, "management.profile.preferences.toasts.language_updated", t),
           type: "success",
         });
       } catch (_error) {
+        if (requestId !== latestLanguageRequestIdRef.current) return;
         setToast({
           title: t("error"),
           message: t("management.profile.preferences.toasts.language_error"),

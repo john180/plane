@@ -7,7 +7,13 @@
 import { cloneDeep, set } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
-import { createLocalizedErrorState, FALLBACK_LANGUAGE, isSupportedLanguage, setLanguage } from "@plane/i18n";
+import {
+  createLocalizedErrorState,
+  FALLBACK_LANGUAGE,
+  i18nInstance,
+  isSupportedLanguage,
+  setLanguage,
+} from "@plane/i18n";
 // types
 import type { IUserTheme, TUserProfile } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
@@ -167,6 +173,7 @@ export class ProfileStore implements IUserProfileStore {
       const pending = this.unsavedFields[key];
       this.unsavedFields[key] = { savedValue: pending ? pending.savedValue : this.data[key], update: data, request };
     });
+    let didUpdateSucceed = false;
     try {
       this.mutateUserProfile(data);
       const userProfile = await request;
@@ -175,6 +182,7 @@ export class ProfileStore implements IUserProfileStore {
         if (pending?.update === data) delete this.unsavedFields[key];
         else if (pending) pending.savedValue = data[key];
       });
+      didUpdateSucceed = true;
       return userProfile;
     } catch {
       runInAction(() => {
@@ -190,11 +198,18 @@ export class ProfileStore implements IUserProfileStore {
           "shared_errors.store.user_profile_update_failed"
         );
       });
+      return undefined;
     } finally {
       // once no language update is pending, the UI follows the saved language
       if (data.language && this.data.language && !this.unsavedFields.language) {
         const nextLanguage = isSupportedLanguage(this.data.language) ? this.data.language : FALLBACK_LANGUAGE;
-        void setLanguage(nextLanguage);
+        if (didUpdateSucceed || i18nInstance.language !== nextLanguage) {
+          try {
+            await setLanguage(nextLanguage);
+          } catch (error) {
+            console.error("Failed to apply updated language:", error);
+          }
+        }
       }
     }
   };

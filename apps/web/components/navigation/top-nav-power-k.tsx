@@ -284,7 +284,10 @@ export const TopNavPowerK = observer(() => {
                      but we might need the context indicator if we want that feature.
                      For now, let's just render the list. */}
 
-            <Command.List className="vertical-scrollbar scrollbar-sm max-h-[60vh] overflow-y-auto px-2 pb-4 outline-none">
+            <Command.List
+              label={t("ui_a11y.power_k.suggestions")}
+              className="vertical-scrollbar scrollbar-sm max-h-[60vh] overflow-y-auto px-2 pb-4 outline-none"
+            >
               <ProjectsAppPowerKCommandsList
                 activePage={activePage}
                 context={context}
