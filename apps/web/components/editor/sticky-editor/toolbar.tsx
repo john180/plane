@@ -18,6 +18,7 @@ import type { EditorRefApi, ToolbarMenuItem } from "@plane/editor";
 import { TOOLBAR_ITEMS } from "@plane/editor";
 import type { TSticky } from "@plane/types";
 // local imports
+import { getEditorToolbarItemLabel } from "../toolbar-i18n";
 import { ColorPalette } from "./color-palette";
 
 type Props = {
@@ -89,18 +90,21 @@ export function StickyEditorToolbar(props: Props) {
             </Popover>
             {Object.keys(toolbarItems).map((key) => (
               <ToolbarGroup key={key}>
-                {toolbarItems[key].map((item) => (
-                  <Tooltip key={item.renderKey} label={item.name} shortcut={item.shortcut?.join(" + ")}>
-                    <ToolbarToggle
-                      aria-label={item.name}
-                      render={<button className="data-pressed:text-icon-secondary!" />}
-                      icon={<Icon icon={item.icon} />}
-                      pressed={!!activeStates[item.renderKey]}
-                      onMouseDown={preserveEditorFocus}
-                      onPressedChange={() => executeCommand(item)}
-                    />
-                  </Tooltip>
-                ))}
+                {toolbarItems[key].map((item) => {
+                  const itemLabel = getEditorToolbarItemLabel(item, t);
+                  return (
+                    <Tooltip key={item.renderKey} label={itemLabel} shortcut={item.shortcut?.join(" + ")}>
+                      <ToolbarToggle
+                        aria-label={itemLabel}
+                        render={<button className="data-pressed:text-icon-secondary!" />}
+                        icon={<Icon icon={item.icon} />}
+                        pressed={!!activeStates[item.renderKey]}
+                        onMouseDown={preserveEditorFocus}
+                        onPressedChange={() => executeCommand(item)}
+                      />
+                    </Tooltip>
+                  );
+                })}
               </ToolbarGroup>
             ))}
           </Toolbar>
@@ -110,7 +114,7 @@ export function StickyEditorToolbar(props: Props) {
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Delete"
+            aria-label={t("common.delete")}
             icon={<Icon icon={DeleteOutline} />}
             onClick={handleDelete}
           />

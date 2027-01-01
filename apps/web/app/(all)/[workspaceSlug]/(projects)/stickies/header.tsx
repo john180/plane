@@ -34,7 +34,10 @@ export const WorkspaceStickyHeader = observer(function WorkspaceStickyHeader() {
             <Breadcrumbs>
               <Breadcrumbs.Item
                 component={
-                  <BreadcrumbLink label="Stickies" icon={<MultipleStickyOutline className="size-4 text-tertiary" />} />
+                  <BreadcrumbLink
+                    label={t("web_shell.stickies.title")}
+                    icon={<MultipleStickyOutline className="size-4 text-tertiary" />}
+                  />
                 }
               />
             </Breadcrumbs>

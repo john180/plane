@@ -17,18 +17,24 @@ type TPageTabNavigation = {
 };
 
 // pages tab options
-const pageTabs: { key: TPageNavigationTabs; label: string }[] = [
+const pageTabs: {
+  key: TPageNavigationTabs;
+  labelKey:
+    | "web_shell.pages.list.tabs.public"
+    | "web_shell.pages.list.tabs.private"
+    | "web_shell.pages.list.tabs.archived";
+}[] = [
   {
     key: "public",
-    label: "Public",
+    labelKey: "web_shell.pages.list.tabs.public",
   },
   {
     key: "private",
-    label: "Private",
+    labelKey: "web_shell.pages.list.tabs.private",
   },
   {
     key: "archived",
-    label: "Archived",
+    labelKey: "web_shell.pages.list.tabs.archived",
   },
 ];
 
@@ -48,7 +54,7 @@ export function PageTabNavigation(props: TPageTabNavigation) {
             <Tab
               key={tab.key}
               value={tab.key}
-              label={tab.label}
+              label={t(tab.labelKey)}
               nativeButton={false}
               render={
                 <Link

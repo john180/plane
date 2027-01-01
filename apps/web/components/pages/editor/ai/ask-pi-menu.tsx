@@ -64,7 +64,7 @@ export function AskPiMenu(props: Props) {
                 className="rounded-sm p-1 text-body-xs-medium text-tertiary outline-none hover:bg-layer-1"
                 onClick={() => handleInsertText(false)}
               >
-                Replace selection
+                {t("web_shell.pages.ai.replace_selection")}
               </button>
               <Tooltip label={t("editor.ai.add_to_next_line")}>
                 <button
@@ -109,7 +109,7 @@ export function AskPiMenu(props: Props) {
             className="w-full border-none bg-transparent text-body-xs-regular outline-none placeholder:text-placeholder"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tell AI what to do..."
+            placeholder={t("web_shell.pages.ai.tell_ai_placeholder")}
           />
           <span className="grid size-4 flex-shrink-0 place-items-center">
             <UpgradeOutline className="size-4 text-secondary" />

@@ -4,16 +4,18 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import Link from "next/link";
 // ui
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+// components
+import { PageHead } from "@/components/core/page-title";
 // types
 import type { Route } from "./+types/not-found";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "404 - Page Not Found" },
+  { title: i18nInstance.t("web_shell.app.not_found_title") },
   { name: "robots", content: "noindex, nofollow" },
 ];
 
@@ -21,6 +23,7 @@ function PageNotFound() {
   const { t } = useTranslation();
   return (
     <div className="h-screen w-full overflow-hidden bg-surface-1 p-4">
+      <PageHead title={t("web_shell.app.not_found_title")} />
       <EmptyStateDetailed
         align="center"
         assetKey="error-404"
