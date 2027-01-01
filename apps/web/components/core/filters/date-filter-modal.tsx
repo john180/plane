@@ -19,6 +19,7 @@ import {
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { CloseOutline } from "@makeplane/propel/icons";
+import { getCalendarLocaleProps } from "@plane/blocks/property-select";
 import { useTranslation } from "@plane/i18n";
 import { renderFormattedPayloadDate, renderFormattedDate, getDate } from "@plane/utils";
 import { DateFilterSelect } from "./date-filter-select";
@@ -43,7 +44,8 @@ const defaultValues: TFormValues = {
 
 export function DateFilterModal({ title, handleClose, isOpen, onSelect }: Props) {
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
+  const calendarLocaleProps = getCalendarLocaleProps(currentLocale, t);
   const { handleSubmit, watch, control } = useForm<TFormValues>({
     defaultValues,
   });
@@ -102,6 +104,7 @@ export function DateFilterModal({ title, handleClose, isOpen, onSelect }: Props)
                       const date2Value = getDate(watch("date2"));
                       return (
                         <Calendar
+                          {...calendarLocaleProps}
                           selected={dateValue}
                           defaultMonth={dateValue}
                           onSelect={(date: Date | undefined) => {
@@ -124,6 +127,7 @@ export function DateFilterModal({ title, handleClose, isOpen, onSelect }: Props)
                         const date1Value = getDate(watch("date1"));
                         return (
                           <Calendar
+                            {...calendarLocaleProps}
                             selected={dateValue}
                             defaultMonth={dateValue}
                             onSelect={(date: Date | undefined) => {
@@ -142,9 +146,9 @@ export function DateFilterModal({ title, handleClose, isOpen, onSelect }: Props)
                 {watch("filterType") === "range" && (
                   <h6 className="flex items-center gap-1 text-caption-sm-regular">
                     <span className="text-secondary">{t("reporting.filters.after_colon")}</span>
-                    <span>{renderFormattedDate(watch("date1"))}</span>
+                    <span>{renderFormattedDate(watch("date1"), undefined, currentLocale)}</span>
                     <span className="ml-1 text-secondary">{t("reporting.filters.before_colon")}</span>
-                    {!isInvalid && <span>{renderFormattedDate(watch("date2"))}</span>}
+                    {!isInvalid && <span>{renderFormattedDate(watch("date2"), undefined, currentLocale)}</span>}
                   </h6>
                 )}
               </div>

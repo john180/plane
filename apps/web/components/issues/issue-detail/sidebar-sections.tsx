@@ -18,7 +18,7 @@ import {
   UserOutline,
 } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
-import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
+import { calculateTimeAgo, cn, renderFormattedDateTime } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
@@ -47,8 +47,8 @@ type Props = {
 
 const AUDIT_DATE_FORMAT = "MMM d, yyyy h:mma";
 
-const formatAuditDate = (date: string | null | undefined) =>
-  date ? renderFormattedDate(new Date(date), AUDIT_DATE_FORMAT) : undefined;
+const formatAuditDate = (date: string | null | undefined, locale: string) =>
+  date ? renderFormattedDateTime(new Date(date), AUDIT_DATE_FORMAT, locale) : undefined;
 
 /**
  * Work item properties shared by the detail page sidebar and the peek overview: grouped into
@@ -57,7 +57,7 @@ const formatAuditDate = (date: string | null | undefined) =>
 export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSections(props: Props) {
   const { workspaceSlug, projectId, issueId, issueOperations, disabled, showUpdatedMeta = false } = props;
   // hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const { getProjectById } = useProject();
   const { areEstimateEnabledByProjectId } = useProjectEstimates();
   const {
@@ -74,27 +74,31 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
   const createdByName = createdByDetails?.display_name?.includes("-intake") ? "Plane" : createdByDetails?.display_name;
   const hasProjectStructureProperties = !!projectDetails?.cycle_view || !!projectDetails?.module_view;
 
+  const createdAtLabel = formatAuditDate(issue.created_at, currentLocale);
+  const updatedAtLabel = formatAuditDate(issue.updated_at, currentLocale);
+  const completedAtLabel = formatAuditDate(issue.completed_at, currentLocale);
+
   const auditRows = [
     createdByName ? { key: "created_by", icon: UserOutline, text: `${t("common.created_by")} ${createdByName}` } : null,
-    formatAuditDate(issue.created_at)
+    createdAtLabel
       ? {
           key: "created_on",
           icon: CreatedAtOutline,
-          text: `${t("common.created_on")} ${formatAuditDate(issue.created_at)}`,
+          text: `${t("common.created_on")} ${createdAtLabel}`,
         }
       : null,
-    formatAuditDate(issue.updated_at)
+    updatedAtLabel
       ? {
           key: "updated_on",
           icon: UpdatedAtOutline,
-          text: `${t("common.updated_on")} ${formatAuditDate(issue.updated_at)}`,
+          text: `${t("common.updated_on")} ${updatedAtLabel}`,
         }
       : null,
-    formatAuditDate(issue.completed_at)
+    completedAtLabel
       ? {
           key: "completed_on",
           icon: CompletedAtOutline,
-          text: `${t("common.completed_on")} ${formatAuditDate(issue.completed_at)}`,
+          text: `${t("common.completed_on")} ${completedAtLabel}`,
         }
       : null,
   ].filter((row) => row !== null);
@@ -105,7 +109,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
         <h5 className="text-body-sm-semibold text-primary">{t("common.properties")}</h5>
         {showUpdatedMeta && issue.updated_at && (
           <span className="truncate text-caption-sm-regular text-tertiary">
-            {t("issue.updated_time_ago", { time: calculateTimeAgo(issue.updated_at) })}
+            {t("issue.updated_time_ago", { time: calculateTimeAgo(issue.updated_at, currentLocale) })}
           </span>
         )}
       </div>

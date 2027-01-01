@@ -4,16 +4,33 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback } from "react";
-import { format } from "date-fns";
+import { useCallback, useMemo } from "react";
+import { useTranslation } from "@plane/i18n";
 import { useProject } from "@/hooks/store/use-project";
 import { useUser } from "@/hooks/store/user";
+import {
+  createTimeZonePartsFormatter,
+  formatDateRangeWithTimeZoneParts,
+  formatDateWithTimeZoneParts,
+  getTimeZoneUTCOffset,
+} from "./use-timezone-converter.utils";
+
+export {
+  createTimeZonePartsFormatter,
+  formatDateRangeWithTimeZoneParts,
+  formatDateWithTimeZoneParts,
+  getTimeZoneUTCOffset,
+} from "./use-timezone-converter.utils";
 
 export const useTimeZoneConverter = (projectId: string) => {
+  const { currentLocale } = useTranslation();
   const { data: user } = useUser();
   const { getProjectById } = useProject();
   const userTimezone = user?.user_timezone;
   const projectTimezone = getProjectById(projectId)?.timezone;
+
+  const userTimeZonePartsFormatter = useMemo(() => createTimeZonePartsFormatter(userTimezone), [userTimezone]);
+  const projectTimeZonePartsFormatter = useMemo(() => createTimeZonePartsFormatter(projectTimezone), [projectTimezone]);
 
   /**
    * Render a date in the user's timezone
@@ -22,42 +39,29 @@ export const useTimeZoneConverter = (projectId: string) => {
    * @returns The formatted date
    */
   const renderFormattedDateInUserTimezone = useCallback(
-    (date: string, formatToken: string = "MMM dd, yyyy") => {
-      // return if undefined
-      if (!date || !userTimezone) return;
-      // convert the date to the user's timezone
-      const convertedDate = new Date(date).toLocaleString("en-US", { timeZone: userTimezone });
-      // return the formatted date
-      return format(convertedDate, formatToken);
-    },
-    [userTimezone]
+    (date: string, formatToken: string = "MMM dd, yyyy") =>
+      formatDateWithTimeZoneParts(date, userTimeZonePartsFormatter, formatToken, currentLocale),
+    [userTimeZonePartsFormatter, currentLocale]
+  );
+
+  /**
+   * Render a start/end date range in the user's timezone
+   * Returns undefined if either date or the user's timezone is missing/invalid
+   */
+  const renderFormattedDateRangeInUserTimezone = useCallback(
+    (startDate: string | null | undefined, endDate: string | null | undefined, formatToken: string = "MMM dd, yyyy") =>
+      formatDateRangeWithTimeZoneParts(startDate, endDate, userTimeZonePartsFormatter, formatToken, currentLocale),
+    [userTimeZonePartsFormatter, currentLocale]
   );
 
   /**
    * Get the project's UTC offset
    * @returns The project's UTC offset
    */
-  const getProjectUTCOffset = useCallback(() => {
-    if (!projectTimezone) return;
-
-    // Get date in user's timezone
-    const projectDate = new Date(new Date().toLocaleString("en-US", { timeZone: projectTimezone }));
-    const utcDate = new Date(new Date().toLocaleString("en-US", { timeZone: "UTC" }));
-
-    // Calculate offset in minutes
-    const offsetInMinutes = (projectDate.getTime() - utcDate.getTime()) / 60000;
-
-    // return if undefined
-    if (!offsetInMinutes) return;
-
-    // Convert to hours and minutes
-    const hours = Math.floor(Math.abs(offsetInMinutes) / 60);
-    const minutes = Math.abs(offsetInMinutes) % 60;
-
-    // Format as +/-HH:mm
-    const sign = offsetInMinutes >= 0 ? "+" : "-";
-    return `UTC ${sign}${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
-  }, [projectTimezone]);
+  const getProjectUTCOffset = useCallback(
+    () => getTimeZoneUTCOffset(projectTimeZonePartsFormatter),
+    [projectTimeZonePartsFormatter]
+  );
 
   /**
    * Check if the project's timezone is different from the user's timezone
@@ -70,6 +74,7 @@ export const useTimeZoneConverter = (projectId: string) => {
 
   return {
     renderFormattedDateInUserTimezone,
+    renderFormattedDateRangeInUserTimezone,
     getProjectUTCOffset,
     isProjectTimeZoneDifferent,
   };

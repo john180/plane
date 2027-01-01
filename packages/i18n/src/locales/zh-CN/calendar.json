@@ -1,0 +1,16 @@
+{
+  "calendar": {
+    "previous_month": "前往上个月",
+    "next_month": "前往下个月",
+    "previous_year": "上一年",
+    "next_year": "下一年",
+    "previous_year_page": "前 12 年",
+    "next_year_page": "后 12 年",
+    "choose_month": "选择月份",
+    "choose_year": "选择年份",
+    "choose_month_for_year": "选择 {year} 年的月份",
+    "choose_year_range": "选择 {firstYear} 至 {lastYear} 年",
+    "today_label": "今天，{date}",
+    "selected_label": "{date}，已选择"
+  }
+}

@@ -7,8 +7,10 @@
 export const NAMESPACES = [
   "accessibility",
   "admin",
+  "app-metadata",
   "auth",
   "automation",
+  "calendar",
   "common",
   "cycle",
   "editor",
@@ -31,6 +33,7 @@ export const NAMESPACES = [
   "shared-errors",
   "space",
   "stickies",
+  "stickies-links-errors",
   "web-shell",
   "work-item",
   "work-item-activity",

@@ -67,7 +67,7 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
   // hooks
   const { isMobile } = usePlatformOS();
   const { t } = useTranslation();
-  const { isProjectTimeZoneDifferent, getProjectUTCOffset, renderFormattedDateInUserTimezone } =
+  const { isProjectTimeZoneDifferent, getProjectUTCOffset, renderFormattedDateRangeInUserTimezone } =
     useTimeZoneConverter(projectId);
   // router
   const router = useAppRouter();
@@ -103,6 +103,8 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
   const showTransferIssues = routerProjectId && transferableIssuesCount > 0 && cycleStatus === "completed";
 
   const projectUTCOffset = getProjectUTCOffset();
+  const userTimezoneDateRange = renderFormattedDateRangeInUserTimezone(cycleDetails.start_date, cycleDetails.end_date);
+  const showUserTimezoneTooltip = isProjectTimeZoneDifferent() && Boolean(userTimezoneDateRange);
 
   const isEditingAllowed = allowPermissions(
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
@@ -217,11 +219,9 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
           <div className="flex gap-2">
             {/* Duration */}
             <Tooltip
-              label={`${t("project_cycles.in_your_timezone")}: ${renderFormattedDateInUserTimezone(
-                cycleDetails.start_date ?? ""
-              )} → ${renderFormattedDateInUserTimezone(cycleDetails.end_date ?? "")}`}
+              label={userTimezoneDateRange ? `${t("project_cycles.in_your_timezone")}: ${userTimezoneDateRange}` : ""}
               layout="stacked"
-              disabled={!isProjectTimeZoneDifferent()}
+              disabled={!showUserTimezoneTooltip}
             >
               <div className="flex items-center gap-1 text-caption-sm-medium text-tertiary">
                 <CalendarOutline className="my-auto h-3 w-3 flex-shrink-0" />
@@ -250,11 +250,9 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
               }}
               onChange={() => {}}
               placeholder={`${t("project_cycles.start_date")} - ${t("project_cycles.end_date")}`}
-              showTooltip={isProjectTimeZoneDifferent()}
+              showTooltip={showUserTimezoneTooltip}
               tooltipHeading={t("project_cycles.in_your_timezone")}
-              tooltipContent={`${renderFormattedDateInUserTimezone(
-                cycleDetails.start_date ?? ""
-              )} → ${renderFormattedDateInUserTimezone(cycleDetails.end_date ?? "")}`}
+              tooltipContent={userTimezoneDateRange ?? ""}
               mergeDates
               disabled
               weekStartsOn={userProfile?.start_of_the_week}

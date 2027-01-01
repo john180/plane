@@ -14,6 +14,7 @@ import {
   hslToHex,
   renderFormattedDate,
   renderFormattedDateWithoutYear,
+  renderFormattedMonthYear,
 } from "@plane/utils";
 //
 
@@ -62,7 +63,12 @@ const getLocalizedCategoryLabel = (value: string, property: ChartXAxisProperty, 
   return capitalizeFirstLetter(value);
 };
 
-const getDateGroupingName = (date: string, dateGrouping: ChartXAxisDateGrouping, t?: TChartTranslator): string => {
+const getDateGroupingName = (
+  date: string,
+  dateGrouping: ChartXAxisDateGrouping,
+  t?: TChartTranslator,
+  locale?: string
+): string => {
   if (!date || ["none", "null"].includes(date.toLowerCase())) return t ? t("none") : "None";
 
   const formattedData = new Date(date);
@@ -79,18 +85,18 @@ const getDateGroupingName = (date: string, dateGrouping: ChartXAxisDateGrouping,
 
   switch (dateGrouping) {
     case ChartXAxisDateGrouping.DAY:
-      if (isCurrentYear) parsedName = renderFormattedDateWithoutYear(formattedData);
-      else parsedName = renderFormattedDate(formattedData);
+      if (isCurrentYear) parsedName = renderFormattedDateWithoutYear(formattedData, locale);
+      else parsedName = renderFormattedDate(formattedData, undefined, locale);
       break;
     case ChartXAxisDateGrouping.WEEK: {
-      const month = renderFormattedDate(formattedData, "MMM") ?? "";
+      const month = renderFormattedDate(formattedData, "MMM", locale) ?? "";
       const week = getWeekOfMonth(formattedData);
       parsedName = t ? t("reporting.analytics.month_week", { month, week }) : `${month}, Week ${week}`;
       break;
     }
     case ChartXAxisDateGrouping.MONTH:
-      if (isCurrentYear) parsedName = renderFormattedDate(formattedData, "MMM");
-      else parsedName = renderFormattedDate(formattedData, "MMM, yyyy");
+      if (isCurrentYear) parsedName = renderFormattedDate(formattedData, "MMM", locale);
+      else parsedName = renderFormattedMonthYear(formattedData, locale);
       break;
     case ChartXAxisDateGrouping.YEAR:
       parsedName = `${year}`;
@@ -107,7 +113,8 @@ export const parseChartData = (
   xAxisProperty: ChartXAxisProperty | null | undefined,
   groupByProperty: ChartXAxisProperty | null | undefined,
   xAxisDateGrouping: ChartXAxisDateGrouping | null | undefined,
-  t?: TChartTranslator
+  t?: TChartTranslator,
+  locale?: string
 ): TChart => {
   if (!data) {
     return {
@@ -129,7 +136,7 @@ export const parseChartData = (
         datum.name = getLocalizedCategoryLabel(datum.name, xAxisProperty, t);
       } else if (CHART_X_AXIS_DATE_PROPERTIES.includes(xAxisProperty)) {
         // parse timestamp to visual date if xAxisProperty is in WIDGET_X_AXIS_DATE_PROPERTIES
-        datum.name = getDateGroupingName(datum.name, xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY, t);
+        datum.name = getDateGroupingName(datum.name, xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY, t, locale);
       } else if (isNullSentinelKey(datum.key)) {
         // Backend build_chart.py emits key="None"/"none" for NULL SQL buckets (e.g., unassigned work items or missing labels/cycles).
         // Real entities use UUID or numeric keys, so checking datum.key never overwrites user-defined names.
@@ -152,7 +159,8 @@ export const parseChartData = (
         updatedSchema[key] = getDateGroupingName(
           updatedSchema[key],
           xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY,
-          t
+          t,
+          locale
         );
       });
     } else {

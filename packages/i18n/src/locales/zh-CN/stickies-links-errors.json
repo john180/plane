@@ -1,0 +1,22 @@
+{
+  "stickies_links_errors": {
+    "sticky": {
+      "placeholder": "点击此处输入"
+    },
+    "link": {
+      "duplicate_url": "此模块中已存在该链接。"
+    },
+    "module": {
+      "name_already_exists": "已存在同名模块。",
+      "archived_cannot_update": "无法更新已归档的模块。",
+      "not_found": "未找到该模块。",
+      "invalid_date_range": "开始日期不能晚于目标日期。",
+      "invalid_html": "描述内容无效。"
+    },
+    "quick_add": {
+      "create_error": "无法创建工作项，请重试。",
+      "epic_create_error": "无法创建史诗，请重试。",
+      "add_existing_error": "无法添加工作项，请重试。"
+    }
+  }
+}

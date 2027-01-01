@@ -1,0 +1,16 @@
+{
+  "calendar": {
+    "previous_month": "Go to the Previous Month",
+    "next_month": "Go to the Next Month",
+    "previous_year": "Previous year",
+    "next_year": "Next year",
+    "previous_year_page": "Previous 12 years",
+    "next_year_page": "Next 12 years",
+    "choose_month": "Choose the Month",
+    "choose_year": "Choose the Year",
+    "choose_month_for_year": "Choose month for {year}",
+    "choose_year_range": "Choose year from {firstYear} to {lastYear}",
+    "today_label": "Today, {date}",
+    "selected_label": "{date}, selected"
+  }
+}

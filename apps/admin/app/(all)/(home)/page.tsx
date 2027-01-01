@@ -5,11 +5,13 @@
  */
 
 import { observer } from "mobx-react";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { InstanceFailureView } from "@/components/instance/failure";
 import { InstanceSetupForm } from "@/components/instance/setup-form";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -19,7 +21,7 @@ import { InstanceSignInForm } from "./sign-in-form";
 
 function HomePage() {
   const { t } = useTranslation();
-  useDocumentTitle(t("admin.meta.home_title"));
+  useDocumentTitle(t("admin.meta.home_title"), t("admin.meta.home_description"));
   // store hooks
   const { instance, error } = useInstance();
 
@@ -49,6 +51,6 @@ function HomePage() {
 export default observer(HomePage);
 
 export const meta: Route.MetaFunction = () => [
-  { title: i18nInstance.t("admin.meta.home_title") },
-  { name: "description", content: i18nInstance.t("admin.meta.home_description") },
+  { title: resolveAdminMetaText("admin.meta.home_title") },
+  { name: "description", content: resolveAdminMetaText("admin.meta.home_description") },
 ];
