@@ -42,7 +42,9 @@ function WebhookDetailsPage({ params }: Route.ComponentProps) {
   // }, [clearSecretKey, isCreated]);
   // derived values
   const isAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
-  const pageTitle = currentWorkspace?.name ? `${currentWorkspace.name} - Webhook` : undefined;
+  const pageTitle = currentWorkspace?.name
+    ? t("management.page_titles.webhook", { name: currentWorkspace.name })
+    : undefined;
 
   useSWR(
     isAdmin ? `WEBHOOK_DETAILS_${workspaceSlug}_${webhookId}` : null,
@@ -66,15 +68,14 @@ function WebhookDetailsPage({ params }: Route.ComponentProps) {
       await updateWebhook(workspaceSlug, formData.id, payload);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Webhook updated successfully.",
+        title: t("success"),
+        message: t("management.webhooks.toasts.updated_success"),
       });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
+    } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error ?? "Something went wrong. Please try again.",
+        title: t("error"),
+        message: t("management.webhooks.toasts.update_error"),
       });
     }
   };

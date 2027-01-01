@@ -29,6 +29,7 @@ export const User = observer(function User(props: TUser) {
   return (
     <>
       {customUserName || actorDetail?.display_name?.includes("-intake") ? (
+        // i18n-ignore: Plane brand name
         <span className="font-medium text-primary">{customUserName || "Plane"}</span>
       ) : (
         <Link

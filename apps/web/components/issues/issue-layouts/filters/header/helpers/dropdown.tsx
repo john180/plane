@@ -16,6 +16,7 @@ import { FilterOutline, SelectedFilterOutline } from "@makeplane/propel/icons";
 import type { TPopoverMenuPlacement } from "@plane/blocks/common";
 import { toSideAndAlign } from "@plane/blocks/common";
 import type { IconElement } from "@plane/blocks/types";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // components
 import { DateFilterModalHost } from "@/components/common/filters/date-filter-modal-host";
@@ -43,11 +44,12 @@ const APPLIED_DOT = <span className="absolute -top-0.5 -right-0.5 size-2 rounded
  * outlive the menu popup that asks for it.
  */
 export function FiltersDropdown(props: Props) {
+  const { t } = useTranslation();
   const {
     children,
     miniIcon,
     icon,
-    title = "Dropdown",
+    title = t("work_item_activity.common.dropdown"),
     placement,
     disabled = false,
     tabIndex,

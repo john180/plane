@@ -19,6 +19,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/compo
 import { ColorSwatchPicker } from "@plane/blocks/common";
 import { setToast } from "@plane/blocks/toast";
 import type { IIssueLabel } from "@plane/types";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 
 // error codes
 const errorCodes = {
@@ -63,7 +65,7 @@ export const CreateUpdateLabelInline = observer(
       defaultValues,
     });
 
-    const { t } = useTranslation();
+    const { t, currentLocale } = useTranslation();
 
     const handleClose = () => {
       setLabelForm(false);
@@ -82,10 +84,14 @@ export const CreateUpdateLabelInline = observer(
 
       // Fallback to general error messages
       if (operation === "create") {
-        return errorData?.detail ?? errorData?.error ?? t("common.something_went_wrong");
+        return resolveLocalizedErrorMessage(
+          errorData?.detail ?? errorData?.error,
+          t("common.something_went_wrong"),
+          currentLocale
+        );
       }
 
-      return errorData?.error ?? t("project_settings.labels.toast.error");
+      return resolveLocalizedErrorMessage(errorData?.error, t("project_settings.labels.toast.error"), currentLocale);
     };
 
     const handleLabelCreate: SubmitHandler<IIssueLabel> = async (formData) => {
@@ -98,7 +104,7 @@ export const CreateUpdateLabelInline = observer(
       } catch (error) {
         const errorMessage = getErrorMessage(error, "create");
         setToast({
-          title: "Error!",
+          title: t("error"),
           type: "error",
           message: errorMessage,
         });
@@ -116,7 +122,7 @@ export const CreateUpdateLabelInline = observer(
       } catch (error) {
         const errorMessage = getErrorMessage(error, "update");
         setToast({
-          title: "Oops!",
+          title: t("error"),
           type: "error",
           message: errorMessage,
         });

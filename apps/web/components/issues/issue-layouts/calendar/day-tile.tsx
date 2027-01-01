@@ -16,9 +16,6 @@ import type { TGroupedIssues, TIssue, TIssueMap, TPaginationData, ICalendarDate 
 // components
 import { cn, renderFormattedPayloadDate } from "@plane/utils";
 import { highlightIssueOnDrop } from "@/components/issues/issue-layouts/utils";
-// helpers
-import { MONTHS_LIST } from "@plane/constants";
-// helpers
 // types
 import type { ICycleIssuesFilter } from "@/store/issue/cycle";
 import type { IModuleIssuesFilter } from "@/store/issue/module";
@@ -26,6 +23,7 @@ import type { IProjectIssuesFilter } from "@/store/issue/project";
 import type { IProjectViewIssuesFilter } from "@/store/issue/project-views";
 import type { TRenderQuickActions } from "../list/list-view-types";
 import { CalendarIssueBlocks } from "./issue-blocks";
+import { formatCalendarFullDate, getLocalizedCalendarMonth } from "./utils";
 import { useTranslation } from "@plane/i18n";
 
 type Props = {
@@ -159,7 +157,7 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
               : "font-medium" // if week layout, highlight all days
           } ${isWeekend ? "bg-layer-1" : "bg-layer-transparent"} `}
         >
-          {date.date.getDate() === 1 && <span>{MONTHS_LIST[date.date.getMonth() + 1].shortTitle}</span>}
+          {date.date.getDate() === 1 && <span>{getLocalizedCalendarMonth(t, date.date.getMonth() + 1, "short")}</span>}
           {isToday ? (
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-primary text-on-color">
               {date.date.getDate()}
@@ -201,6 +199,9 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
         {/* Mobile view content */}
         <button
           type="button"
+          aria-label={t("work_item_activity.calendar.formats.select_date_aria", {
+            date: formatCalendarFullDate(t, date.date),
+          })}
           onClick={() => setSelectedDate(date.date)}
           className={cn(
             "mx-auto flex h-full w-full cursor-pointer flex-col items-center justify-start py-2.5 text-body-xs-medium opacity-80 md:hidden",

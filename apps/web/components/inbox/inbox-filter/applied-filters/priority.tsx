@@ -15,6 +15,7 @@ import type { TIssuePriorities } from "@plane/types";
 // hooks
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 import { APPLIED_FILTER_GROUP_CLASSNAME, RemovableChip } from "@/components/common/removable-chip";
+import { getLocalizedPriorityLabel } from "@/components/issues/issue-layouts/filters/i18n-helpers";
 
 export const InboxIssueAppliedFiltersPriority = observer(function InboxIssueAppliedFiltersPriority() {
   // hooks
@@ -37,13 +38,14 @@ export const InboxIssueAppliedFiltersPriority = observer(function InboxIssueAppl
       {filteredValues.map((value) => {
         const optionDetail = currentOptionDetail(value);
         if (!optionDetail) return <></>;
+        const priorityLabel = getLocalizedPriorityLabel(t, optionDetail.key, optionDetail.title);
         return (
           <RemovableChip
             key={value}
             variant="soft"
             icon={<PriorityIcon priority={optionDetail.key} className="h-3 w-3" />}
-            label={optionDetail.title}
-            ariaLabel={optionDetail.title}
+            label={priorityLabel}
+            ariaLabel={priorityLabel}
             onRemove={() => handleInboxIssueFilters("priority", handleFilterValue(optionDetail?.key))}
           />
         );

@@ -114,7 +114,7 @@ export const AutoArchiveAutomation = observer(function AutoArchiveAutomation(pro
         />
         {currentProjectDetails ? (
           <AutomationPanel isOpen={autoArchiveStatus}>
-            <AutomationPanelRow label={t("project_settings.automations.auto-archive.duration")}>
+            <AutomationPanelRow label={t("management.automations.auto_archive.duration")}>
               <Select<TAutomationMonthOption>
                 getValues={() => monthOptions}
                 value={selectedMonthOption}

@@ -50,7 +50,9 @@ export const IssueAttachmentsUploadItem = observer(function IssueAttachmentsUplo
             aria-label={t("common.upload_progress")}
           />
         </span>
-        <div className="flex-shrink-0 text-body-xs-medium">{uploadStatus.progress}% done</div>
+        <div className="flex-shrink-0 text-body-xs-medium">
+          {t("work_item_activity.attachment.percent_done", { progress: uploadStatus.progress })}
+        </div>
       </div>
     </div>
   );

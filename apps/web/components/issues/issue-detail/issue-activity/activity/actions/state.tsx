@@ -7,9 +7,11 @@
 import { observer } from "mobx-react";
 // hooks
 import { StateOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent, IssueLink } from "./";
+import { makeSlotToken, renderLocalizedTemplate } from "./helpers/activity";
 // icons
 
 type TIssueStateActivity = { activityId: string; showIssue?: boolean; ends: "top" | "bottom" | undefined };
@@ -17,6 +19,7 @@ type TIssueStateActivity = { activityId: string; showIssue?: boolean; ends: "top
 export const IssueStateActivity = observer(function IssueStateActivity(props: TIssueStateActivity) {
   const { activityId, showIssue = true, ends } = props;
   // hooks
+  const { t } = useTranslation();
   const {
     activity: { getActivityById },
   } = useIssueDetail();
@@ -24,17 +27,25 @@ export const IssueStateActivity = observer(function IssueStateActivity(props: TI
   const activity = getActivityById(activityId);
 
   if (!activity) return <></>;
+
+  const valueNode = <span className="font-medium text-primary">{activity.new_value || t("none")}</span>;
+  const template = showIssue
+    ? t("work_item_activity.issue_activity.state_set_with_issue", {
+        value: makeSlotToken("value"),
+        issue: makeSlotToken("issue"),
+      })
+    : t("work_item_activity.issue_activity.state_set", { value: makeSlotToken("value") });
+
   return (
     <IssueActivityBlockComponent
       icon={<StateOutline className="h-4 w-4 flex-shrink-0 text-secondary" />}
       activityId={activityId}
       ends={ends}
     >
-      <>
-        set the state to <span className="font-medium text-primary">{activity.new_value}</span>
-        {showIssue ? ` for ` : ``}
-        {showIssue && <IssueLink activityId={activityId} />}.
-      </>
+      {renderLocalizedTemplate(template, {
+        value: valueNode,
+        issue: <IssueLink activityId={activityId} />,
+      })}
     </IssueActivityBlockComponent>
   );
 });

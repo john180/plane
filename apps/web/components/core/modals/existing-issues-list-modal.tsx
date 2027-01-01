@@ -28,6 +28,10 @@ import { ProjectService } from "@/services/project";
 // components
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 import {
+  makeSlotToken,
+  renderLocalizedTemplate,
+} from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
+import {
   SelectionDialogFooter,
   SelectionDialogList,
   SelectionDialogSearch,
@@ -236,16 +240,22 @@ export function ExistingIssuesListModal(props: Props) {
             </SelectionDialogSelected>
           )}
           <SelectionDialogList>
-            {/* TODO: Translate here */}
             {searchTerm !== "" && (
               <h5 className="px-3 py-1 text-body-xs-regular text-secondary">
-                Search results for{" "}
-                <span className="text-primary">
-                  {'"'}
-                  {searchTerm}
-                  {'"'}
-                </span>{" "}
-                in project:
+                {renderLocalizedTemplate(
+                  t("work_item_activity.search.results_in_project_rich", {
+                    query: makeSlotToken("query"),
+                  }),
+                  {
+                    query: (
+                      <span className="text-primary">
+                        {'"'}
+                        {searchTerm}
+                        {'"'}
+                      </span>
+                    ),
+                  }
+                )}
               </h5>
             )}
 
