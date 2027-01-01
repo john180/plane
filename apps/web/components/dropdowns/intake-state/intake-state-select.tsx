@@ -10,7 +10,7 @@ import { observer } from "mobx-react";
 import { IntakeStateSelect as IntakeStateSelectBlock } from "@plane/blocks/property-select";
 import type { IntakeStateOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectVariant } from "@plane/blocks/select";
-import { getLocalizedStateName, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import type { IIntakeState, TPaginatedResponse } from "@plane/types";
 // hooks
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -29,11 +29,12 @@ type IntakeStateSelectProps = {
   tabIndex?: number;
 };
 
-const mapIntakeStateToOption = (state: IIntakeState, t: (key: string) => string): IntakeStateOption => ({
+const mapIntakeStateToOption = (state: IIntakeState): IntakeStateOption => ({
   id: state.id,
-  name: getLocalizedStateName(t, state),
+  name: state.name,
   color: state.color,
   group: state.group,
+  default_state_key: state.default_state_key,
 });
 
 /**
@@ -67,14 +68,14 @@ export const IntakeStateSelect = observer(function IntakeStateSelect(props: Inta
     async (_params: SelectPaginationParams): Promise<TPaginatedResponse<IntakeStateOption[]>> => {
       if (!workspaceSlug || !projectId) return { results: [] };
       const state = getProjectIntakeState(projectId) ?? (await fetchProjectIntakeState(workspaceSlug, projectId));
-      return { results: state ? [mapIntakeStateToOption(state, t)] : [], next_page_results: false };
+      return { results: state ? [mapIntakeStateToOption(state)] : [], next_page_results: false };
     },
-    [workspaceSlug, projectId, getProjectIntakeState, fetchProjectIntakeState, t]
+    [workspaceSlug, projectId, getProjectIntakeState, fetchProjectIntakeState]
   );
 
   // Resolved in the observer render (not in a memo) so MobX re-renders when the state loads.
   const selectedState = (value ? getIntakeStateById(value) : undefined) ?? getProjectIntakeState(projectId);
-  const selected = selectedState ? mapIntakeStateToOption(selectedState, t) : null;
+  const selected = selectedState ? mapIntakeStateToOption(selectedState) : null;
 
   return (
     <IntakeStateSelectBlock

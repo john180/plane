@@ -9,7 +9,7 @@ import { observer } from "mobx-react";
 import { StateSelect } from "@plane/blocks/property-select";
 import type { StateOption } from "@plane/blocks/property-select";
 import type { SelectVariant } from "@plane/blocks/select";
-import { getLocalizedStateName, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // helpers
 import { READ_ONLY_SELECT_CLASSNAME, toSinglePage } from "@/helpers/select.helper";
@@ -35,20 +35,22 @@ export const IssueBlockState = observer(function IssueBlockState(props: Props) {
 
   const value: StateOption = {
     id: state.id,
-    name: getLocalizedStateName(t, state),
+    name: state.name,
     color: state.color,
     group: state.group,
+    default_state_key: state.default_state_key,
   };
-  const localizedStates: StateOption[] | undefined = sortedStates?.map((item) => ({
+  const stateOptions: StateOption[] | undefined = sortedStates?.map((item) => ({
     id: item.id,
-    name: getLocalizedStateName(t, item),
+    name: item.name,
     color: item.color,
     group: item.group,
+    default_state_key: item.default_state_key,
   }));
 
   return (
     <StateSelect
-      getValues={() => toSinglePage(localizedStates)}
+      getValues={() => toSinglePage(stateOptions)}
       value={value}
       onChange={() => {}}
       variant={variant}

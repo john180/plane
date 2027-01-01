@@ -4,8 +4,9 @@
  * See the LICENSE file for details.
  */
 
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { IntakeStateGroupIcon } from "../icons/state/intake-state-group-icon";
-import type { TPaginatedResponse, TIntakeStateGroups } from "@plane/types";
+import type { TDefaultStateKey, TPaginatedResponse, TIntakeStateGroups } from "@plane/types";
 import { Select } from "../select/select";
 import type { SelectPaginationParams, SelectVariant } from "../select/types";
 
@@ -15,6 +16,8 @@ export type IntakeStateOption = {
   name: string;
   color: string;
   group: TIntakeStateGroups;
+  /** Reliable server-provided marker for system default states so display labels derive from the live locale. */
+  readonly default_state_key?: TDefaultStateKey | null;
 };
 
 export type IntakeStateSelectProps = {
@@ -39,6 +42,7 @@ export type IntakeStateSelectProps = {
  * Intake state is a project singleton, so this block owns only the intake icon/label markup.
  */
 export function IntakeStateSelect(props: IntakeStateSelectProps) {
+  const { t } = useTranslation();
   const {
     getValues,
     value,
@@ -62,7 +66,7 @@ export function IntakeStateSelect(props: IntakeStateSelectProps) {
       showSearch={false}
       onClose={onClose}
       getOptionValue={(state) => state.id}
-      getOptionLabel={(state) => state.name}
+      getOptionLabel={(state) => getLocalizedStateName(t, state)}
       getOptionIcon={(state) => (
         <IntakeStateGroupIcon stateGroup={state.group} color={state.color} className="size-4 shrink-0" />
       )}
@@ -79,11 +83,11 @@ export function IntakeStateSelect(props: IntakeStateSelectProps) {
             size="md"
           />
         )}
-        label={(states) => states[0]?.name ?? placeholder}
+        label={(states) => (states[0] ? getLocalizedStateName(t, states[0]) : placeholder)}
       >
         {(states) => {
           const selected = states[0];
-          const label = selected?.name ?? placeholder;
+          const label = selected ? getLocalizedStateName(t, selected) : placeholder;
           return (
             <>{(!!selected || !!placeholder) && <span className="min-w-0 grow truncate text-left">{label}</span>}</>
           );

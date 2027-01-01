@@ -9,14 +9,19 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { initPromise, setLanguage } from "@plane/i18n";
-import type { IState } from "@plane/types";
+import type { IIntakeState, IState } from "@plane/types";
 
 type TMockProjectStateStore = {
   stateMap: Record<string, IState>;
   projectStateIdsMap: Record<string, string[] | undefined>;
+  intakeStateMap: Record<string, IIntakeState>;
+  projectIntakeStateIdMap: Record<string, string | undefined>;
   getStateById: (stateId: string | null | undefined) => IState | undefined;
   getProjectStateIds: (projectId: string | null | undefined) => string[] | undefined;
   fetchProjectStates: (workspaceSlug: string, projectId: string) => Promise<IState[]>;
+  getIntakeStateById: (stateId: string | null | undefined) => IIntakeState | undefined;
+  getProjectIntakeState: (projectId: string | null | undefined) => IIntakeState | undefined;
+  fetchProjectIntakeState: (workspaceSlug: string, projectId: string) => Promise<IIntakeState | undefined>;
 };
 
 let activeMockStore: TMockProjectStateStore;
@@ -25,6 +30,12 @@ vi.mock("@/hooks/store/use-project-state", () => ({
   useProjectState: () => activeMockStore,
 }));
 
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ workspaceSlug: "ws-1" }),
+}));
+
+import { IntakeStateSelect } from "../../../apps/web/components/dropdowns/intake-state/intake-state-select";
+import { StateSelect } from "../../../apps/web/components/dropdowns/state/state-select";
 import { StateForm } from "../../../apps/web/components/project-states/create-update/form";
 import { ReadonlyState } from "../../../apps/web/components/readonly/state";
 
@@ -55,14 +66,37 @@ function makeState(overrides: Partial<IState> = {}): IState {
   };
 }
 
+function makeIntakeState(overrides: Partial<IIntakeState> = {}): IIntakeState {
+  return {
+    id: "intake-triage",
+    name: "Triage",
+    color: "#60646C",
+    group: "triage",
+    default: true,
+    description: "",
+    sequence: 10000,
+    project_id: "proj-1",
+    workspace_id: "ws-1",
+    default_state_key: "triage",
+    ...overrides,
+  };
+}
+
 function createProjectStateStore(
-  fetchImpl: (workspaceSlug: string, projectId: string) => Promise<IState[]>
+  fetchImpl: (workspaceSlug: string, projectId: string) => Promise<IState[]>,
+  fetchIntakeImpl: (workspaceSlug: string, projectId: string) => Promise<IIntakeState | undefined> = vi.fn(
+    async () => undefined
+  )
 ): TMockProjectStateStore {
   const stateMap: Record<string, IState> = {};
   const projectStateIdsMap: Record<string, string[] | undefined> = {};
+  const intakeStateMap: Record<string, IIntakeState> = {};
+  const projectIntakeStateIdMap: Record<string, string | undefined> = {};
   return {
     stateMap,
     projectStateIdsMap,
+    intakeStateMap,
+    projectIntakeStateIdMap,
     getStateById: (stateId) => {
       if (!stateId) return undefined;
       return stateMap[stateId];
@@ -74,6 +108,16 @@ function createProjectStateStore(
       return ids === undefined ? undefined : [...ids];
     },
     fetchProjectStates: fetchImpl,
+    getIntakeStateById: (stateId) => {
+      if (!stateId) return undefined;
+      return intakeStateMap[stateId];
+    },
+    getProjectIntakeState: (projectId) => {
+      if (!projectId) return undefined;
+      const id = projectIntakeStateIdMap[projectId];
+      return id ? intakeStateMap[id] : undefined;
+    },
+    fetchProjectIntakeState: fetchIntakeImpl,
   };
 }
 
@@ -294,5 +338,251 @@ describe("StateForm read-only default_state_key stripping", () => {
 
     expect(submittedPayloads[0]?.name).toBe("已归档");
     expect(Object.prototype.hasOwnProperty.call(submittedPayloads[0], "default_state_key")).toBe(false);
+  });
+});
+
+describe("Web StateSelect and IntakeStateSelect live locale switching with useInfiniteOptions cache", () => {
+  const systemDone = makeState({
+    id: "sys-done",
+    name: "Done",
+    group: "completed",
+    default_state_key: "done",
+  });
+  const systemTodo = makeState({
+    id: "sys-todo",
+    name: "Todo",
+    group: "unstarted",
+    default_state_key: "todo",
+  });
+  const customDone = makeState({
+    id: "custom-done",
+    name: "Done",
+    group: "completed",
+    default_state_key: null,
+  });
+
+  function seedProjectStates(states: IState[], projectId = "proj-1") {
+    for (const state of states) {
+      activeMockStore.stateMap[state.id] = state;
+    }
+    activeMockStore.projectStateIdsMap[projectId] = states.map((s) => s.id);
+  }
+
+  beforeAll(async () => {
+    await initPromise;
+  });
+
+  afterEach(async () => {
+    await setLanguage("en");
+  });
+
+  it("updates open StateSelect menu rows, selected trigger, and placeholder when switching zh-CN -> en without closing or refetching", async () => {
+    await setLanguage("zh-CN");
+    const user = userEvent.setup();
+    const fetchSpy = vi.fn(async () => [systemDone, systemTodo, customDone]);
+    const onChange = vi.fn();
+
+    activeMockStore = createProjectStateStore(fetchSpy);
+    seedProjectStates([systemDone, systemTodo, customDone]);
+
+    render(
+      <StateSelect projectId="proj-1" value="sys-done" onChange={onChange} variant="pill-md" testId="state-btn" />
+    );
+
+    const trigger = screen.getByTestId("state-btn");
+    expect(trigger.textContent).toContain("已完成");
+
+    // Open dropdown in zh-CN: list should show 已完成, 未开始, Done
+    await user.click(trigger);
+    await waitFor(() => {
+      const options = screen.getAllByRole("option");
+      expect(options.map((el) => el.textContent)).toEqual(["已完成", "未开始", "Done"]);
+    });
+    expect(screen.getByPlaceholderText("搜索状态...")).toBeTruthy();
+
+    // Switch to en while keeping popup open
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("state-btn").textContent).toContain("Done");
+      expect(screen.getByPlaceholderText("Search states...")).toBeTruthy();
+      const options = screen.getAllByRole("option");
+      expect(options.map((el) => el.textContent)).toEqual(["Done", "Todo", "Done"]);
+    });
+    expect(screen.queryByText("已完成")).toBeNull();
+    expect(screen.queryByText("未开始")).toBeNull();
+    // Zero extra server fetches on locale switch
+    expect(fetchSpy).toHaveBeenCalledTimes(0);
+
+    // Selecting an option still emits the raw state id
+    await user.click(screen.getByRole("option", { name: "Todo" }));
+    expect(onChange).toHaveBeenCalledWith("sys-todo");
+  });
+
+  it("preserves search query and updates filtered results on en -> zh-CN -> en round-trip without closing or refetching", async () => {
+    await setLanguage("en");
+    const user = userEvent.setup();
+    const fetchSpy = vi.fn(async () => [systemDone, systemTodo, customDone]);
+
+    activeMockStore = createProjectStateStore(fetchSpy);
+    seedProjectStates([systemDone, systemTodo, customDone]);
+
+    render(<StateSelect projectId="proj-1" value="sys-done" onChange={vi.fn()} variant="pill-md" testId="state-btn" />);
+
+    await user.click(screen.getByTestId("state-btn"));
+    await waitFor(() => {
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["Done", "Todo", "Done"]);
+    });
+
+    // Search "Done" in English -> should match system Done + custom Done
+    const searchInput = screen.getByPlaceholderText("Search states...") as HTMLInputElement;
+    await user.type(searchInput, "Done");
+
+    await waitFor(() => {
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["Done", "Done"]);
+    });
+
+    // Switch to zh-CN while keeping popup open and query intact
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("state-btn").textContent).toContain("已完成");
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["已完成", "Done"]);
+    });
+    expect((screen.getByPlaceholderText("搜索状态...") as HTMLInputElement).value).toBe("Done");
+
+    // Round-trip back to en while still open
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("state-btn").textContent).toContain("Done");
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["Done", "Done"]);
+    });
+    expect((screen.getByPlaceholderText("Search states...") as HTMLInputElement).value).toBe("Done");
+    expect(fetchSpy).toHaveBeenCalledTimes(0);
+  });
+
+  it("prevents a late getValues response started in zh-CN from overwriting en labels after locale switch", async () => {
+    await setLanguage("zh-CN");
+    const user = userEvent.setup();
+    const deferred = createDeferred<IState[]>();
+    const fetchSpy = vi.fn(async (_ws: string, projectId: string) => {
+      const states = await deferred.promise;
+      seedProjectStates(states, projectId);
+      return states;
+    });
+
+    activeMockStore = createProjectStateStore(fetchSpy);
+
+    render(<StateSelect projectId="proj-1" value="sys-done" onChange={vi.fn()} variant="pill-md" testId="state-btn" />);
+
+    // Open menu while project states are not yet loaded -> triggers fetchProjectStates in zh-CN
+    await user.click(screen.getByTestId("state-btn"));
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    // Switch to en BEFORE the in-flight fetch resolves
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    // Late response resolves after locale has switched to en
+    await act(async () => {
+      deferred.resolve([systemDone, systemTodo, customDone]);
+      await deferred.promise;
+    });
+
+    await waitFor(() => {
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["Done", "Todo", "Done"]);
+    });
+    expect(screen.queryByText("已完成")).toBeNull();
+    expect(screen.queryByText("未开始")).toBeNull();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+
+    // Switching back to zh-CN updates the cached options immediately without refetching
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    await waitFor(() => {
+      expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["已完成", "未开始", "Done"]);
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("updates open IntakeStateSelect trigger and menu across zh-CN <-> en round-trip and late response without extra fetches", async () => {
+    await setLanguage("zh-CN");
+    const user = userEvent.setup();
+    const deferred = createDeferred<IIntakeState>();
+    const systemTriage = makeIntakeState({ id: "intake-triage", name: "Triage", default_state_key: "triage" });
+
+    const fetchIntakeSpy = vi.fn(async (_ws: string, projectId: string) => {
+      const state = await deferred.promise;
+      activeMockStore.intakeStateMap[state.id] = state;
+      activeMockStore.projectIntakeStateIdMap[projectId] = state.id;
+      return state;
+    });
+
+    activeMockStore = createProjectStateStore(
+      vi.fn(async () => []),
+      fetchIntakeSpy
+    );
+
+    const { rerender } = render(
+      <IntakeStateSelect workspaceSlug="ws-1" projectId="proj-1" value="intake-triage" onChange={vi.fn()} />
+    );
+
+    // Open intake select while unloaded -> fetch starts in zh-CN
+    await user.click(screen.getByRole("button"));
+    expect(fetchIntakeSpy).toHaveBeenCalledTimes(1);
+
+    // Switch to en while fetch is in flight, then resolve late
+    await act(async () => {
+      await setLanguage("en");
+    });
+    await act(async () => {
+      deferred.resolve(systemTriage);
+      await deferred.promise;
+    });
+
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Triage" })).toBeTruthy();
+    });
+    expect(screen.queryByRole("option", { name: "待分流" })).toBeNull();
+
+    // Switch to zh-CN while menu stays open
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "待分流" })).toBeTruthy();
+    });
+
+    // Switch back to en while menu stays open
+    await act(async () => {
+      await setLanguage("en");
+    });
+    await waitFor(() => {
+      expect(screen.getByRole("option", { name: "Triage" })).toBeTruthy();
+    });
+    expect(fetchIntakeSpy).toHaveBeenCalledTimes(1);
+
+    // Custom same-name intake state without default_state_key keeps raw "Triage" in zh-CN
+    const customTriage = makeIntakeState({ id: "intake-custom", name: "Triage", default_state_key: null });
+    activeMockStore.intakeStateMap[customTriage.id] = customTriage;
+    activeMockStore.projectIntakeStateIdMap["proj-custom"] = customTriage.id;
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+    rerender(
+      <IntakeStateSelect workspaceSlug="ws-1" projectId="proj-custom" value="intake-custom" onChange={vi.fn()} />
+    );
+    expect(screen.getByRole("combobox").textContent).toContain("Triage");
   });
 });

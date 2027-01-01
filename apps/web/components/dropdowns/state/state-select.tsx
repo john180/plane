@@ -12,7 +12,7 @@ import { useParams } from "next/navigation";
 import { StateSelect as StateSelectBlock } from "@plane/blocks/property-select";
 import type { StateOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
-import { getLocalizedStateName, matchesStateSearchQuery, useTranslation } from "@plane/i18n";
+import { matchesStateSearchQuery, useTranslation } from "@plane/i18n";
 import type { IState, TPaginatedResponse } from "@plane/types";
 // hooks
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -37,12 +37,13 @@ type StateSelectWebProps = {
   tabIndex?: number;
 };
 
-const toOption = (state: IState, t: (key: string) => string): StateOption => ({
+const toOption = (state: IState): StateOption => ({
   id: state.id,
-  name: getLocalizedStateName(t, state),
+  name: state.name,
   color: state.color,
   group: state.group,
   order: state.order,
+  default_state_key: state.default_state_key,
 });
 
 /**
@@ -96,7 +97,7 @@ export const StateSelect = observer(function StateSelect(props: StateSelectWebPr
         .map((stateId) => getStateById(stateId))
         .filter((state): state is IState => !!state)
         .filter((state) => matchesStateSearchQuery(t, state, search))
-        .map((state) => toOption(state, t));
+        .map((state) => toOption(state));
       return { results, next_page_results: false };
     },
     [workspaceSlug, projectId, getProjectStateIds, fetchProjectStates, getStateById, t]
@@ -104,7 +105,7 @@ export const StateSelect = observer(function StateSelect(props: StateSelectWebPr
 
   // Resolved in the observer render (not in a memo) so MobX re-renders when the state loads.
   const selectedState = value ? getStateById(value) : undefined;
-  const selected = selectedState ? toOption(selectedState, t) : null;
+  const selected = selectedState ? toOption(selectedState) : null;
 
   return (
     <StateSelectBlock
