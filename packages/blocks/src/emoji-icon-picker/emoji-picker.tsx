@@ -36,7 +36,6 @@ export type EmojiPickerProps = {
   side?: Side;
   align?: Align;
   showEmojiTab?: boolean;
-  emojibaseUrl?: string;
 };
 
 export function EmojiPicker(props: EmojiPickerProps) {
@@ -58,7 +57,6 @@ export function EmojiPicker(props: EmojiPickerProps) {
     side = "bottom",
     align = "start",
     showEmojiTab = true,
-    emojibaseUrl,
   } = props;
   // plane hooks
   const { t } = useTranslation();
@@ -118,7 +116,6 @@ export function EmojiPicker(props: EmojiPickerProps) {
                   searchDisabled={searchDisabled}
                   searchQuery={searchQuery}
                   onSearchQueryChange={setSearchQuery}
-                  emojibaseUrl={emojibaseUrl}
                 />
               ),
             }
@@ -148,7 +145,6 @@ export function EmojiPicker(props: EmojiPickerProps) {
       handleEmojiChange,
       handleIconChange,
       showEmojiTab,
-      emojibaseUrl,
       t,
     ]
   );

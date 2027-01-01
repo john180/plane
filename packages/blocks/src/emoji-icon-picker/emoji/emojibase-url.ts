@@ -6,6 +6,8 @@
 
 export const EMOJIBASE_ASSETS_SUBPATH = "emojibase";
 
+const SSR_SENTINEL_ORIGIN = "http://plane.local";
+
 type ReactRouterWindow = Window & {
   __reactRouterContext?: {
     basename?: string;
@@ -38,16 +40,53 @@ function stripLeadingAndTrailingSlashes(value: string): string {
   return value.slice(start, end);
 }
 
-function joinBasePath(basePath: string, subpath: string): string {
-  const trimmed = basePath.trim();
-  if (!trimmed || trimmed === "/") {
-    return `/${subpath}`;
+function getPageOrigin(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const { origin, protocol } = window.location;
+  if (!origin || origin === "null") return undefined;
+  if (protocol !== "http:" && protocol !== "https:") return undefined;
+  return origin;
+}
+
+function isDisallowedWithoutOrigin(value: string): boolean {
+  return (
+    /^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith("//") || value.startsWith("\\\\") || value.startsWith("/\\")
+  );
+}
+
+function resolveSameOriginPath(
+  rawBase: string | undefined,
+  pageOrigin: string | undefined,
+  mode: "prefix" | "baseHref"
+): string | undefined {
+  if (typeof rawBase !== "string") return undefined;
+  const trimmed = rawBase.trim();
+  if (!trimmed) return undefined;
+  if (!pageOrigin && isDisallowedWithoutOrigin(trimmed)) return undefined;
+
+  const referenceOrigin = pageOrigin ?? SSR_SENTINEL_ORIGIN;
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed, referenceOrigin);
+  } catch {
+    return undefined;
   }
-  if (/^https?:\/\//i.test(trimmed)) {
-    return `${stripTrailingSlashes(trimmed)}/${subpath}`;
+
+  if (parsed.origin !== referenceOrigin) return undefined;
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return undefined;
+
+  if (mode === "baseHref") {
+    try {
+      const resolved = new URL(EMOJIBASE_ASSETS_SUBPATH, parsed);
+      if (resolved.origin !== referenceOrigin) return undefined;
+      return stripTrailingSlashes(resolved.pathname) || `/${EMOJIBASE_ASSETS_SUBPATH}`;
+    } catch {
+      return undefined;
+    }
   }
-  const normalizedBase = stripLeadingAndTrailingSlashes(trimmed);
-  return normalizedBase ? `/${normalizedBase}/${subpath}` : `/${subpath}`;
+
+  const normalizedBase = stripLeadingAndTrailingSlashes(parsed.pathname);
+  return normalizedBase ? `/${normalizedBase}/${EMOJIBASE_ASSETS_SUBPATH}` : undefined;
 }
 
 function readReactRouterBasename(): string | undefined {
@@ -58,19 +97,12 @@ function readReactRouterBasename(): string | undefined {
   return trimmed && trimmed !== "/" ? trimmed : undefined;
 }
 
-function readDocumentBaseUrl(): string | undefined {
+function readDocumentBaseHref(): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const baseElement = document.querySelector("base[href]");
-  if (!baseElement) return undefined;
-  try {
-    const resolved = new URL(EMOJIBASE_ASSETS_SUBPATH, document.baseURI);
-    if (typeof window !== "undefined" && resolved.origin === window.location.origin) {
-      return stripTrailingSlashes(resolved.pathname);
-    }
-    return stripTrailingSlashes(resolved.href);
-  } catch {
-    return undefined;
-  }
+  const baseHref = document.querySelector("base[href]")?.getAttribute("href");
+  if (typeof baseHref !== "string") return undefined;
+  const trimmed = baseHref.trim();
+  return trimmed || undefined;
 }
 
 function readViteBaseUrl(): string | undefined {
@@ -81,30 +113,41 @@ function readViteBaseUrl(): string | undefined {
   return trimmed;
 }
 
+export type EmojibaseUrlSources = {
+  pageOrigin?: string;
+  routerBasename?: string;
+  documentBaseHref?: string;
+  viteBaseUrl?: string;
+};
+
 /**
- * Resolves the same-origin self-hosted base URL for frimousse emojibase JSON files
- * (`${url}/${locale}/data.json` and `${url}/${locale}/messages.json`), preserving
- * compatibility with non-root deployments (`basename`, `<base href>`, or Vite `base`).
+ * Pure resolver used by `resolveEmojibaseUrl()` to enforce strictly same-origin resolution
+ * across all candidate base sources (React Router `basename`, `<base href>`, Vite `BASE_URL`).
  */
-export function resolveEmojibaseUrl(overrideUrl?: string): string {
-  if (typeof overrideUrl === "string" && overrideUrl.trim().length > 0) {
-    return stripTrailingSlashes(overrideUrl.trim());
-  }
+export function resolveEmojibaseUrlFromSources(sources: EmojibaseUrlSources): string {
+  const { pageOrigin, routerBasename, documentBaseHref, viteBaseUrl } = sources;
 
-  const routerBasename = readReactRouterBasename();
-  if (routerBasename) {
-    return joinBasePath(routerBasename, EMOJIBASE_ASSETS_SUBPATH);
-  }
+  const targetPath =
+    resolveSameOriginPath(routerBasename, pageOrigin, "prefix") ??
+    resolveSameOriginPath(documentBaseHref, pageOrigin, "baseHref") ??
+    resolveSameOriginPath(viteBaseUrl, pageOrigin, "prefix") ??
+    `/${EMOJIBASE_ASSETS_SUBPATH}`;
 
-  const documentBaseUrl = readDocumentBaseUrl();
-  if (documentBaseUrl) {
-    return documentBaseUrl;
-  }
+  return pageOrigin ? `${pageOrigin}${targetPath}` : targetPath;
+}
 
-  const viteBaseUrl = readViteBaseUrl();
-  if (viteBaseUrl) {
-    return joinBasePath(viteBaseUrl, EMOJIBASE_ASSETS_SUBPATH);
-  }
-
-  return `/${EMOJIBASE_ASSETS_SUBPATH}`;
+/**
+ * Resolves the strictly same-origin self-hosted base URL for frimousse emojibase JSON files
+ * (`${url}/${locale}/data.json` and `${url}/${locale}/messages.json`), preserving
+ * compatibility with non-root deployments (`basename`, `<base href>`, or Vite `base`) while
+ * rejecting cross-origin configurations and anchoring to `window.location.origin` so an
+ * external `<base href>` cannot redirect requests off-origin.
+ */
+export function resolveEmojibaseUrl(): string {
+  return resolveEmojibaseUrlFromSources({
+    pageOrigin: getPageOrigin(),
+    routerBasename: readReactRouterBasename(),
+    documentBaseHref: readDocumentBaseHref(),
+    viteBaseUrl: readViteBaseUrl(),
+  });
 }

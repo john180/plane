@@ -277,14 +277,18 @@ describe("@plane/blocks localization and live en <-> zh-CN switching", () => {
     );
 
     expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("en");
-    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe("/emojibase");
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe(
+      `${window.location.origin}/emojibase`
+    );
 
     await act(async () => {
       await setLanguage("zh-CN");
     });
 
     expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("zh");
-    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe("/emojibase");
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe(
+      `${window.location.origin}/emojibase`
+    );
   });
 
   it("formats blocks.emoji_reaction.users_more unambiguously in en and zh-CN", async () => {

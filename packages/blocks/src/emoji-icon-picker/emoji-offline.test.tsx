@@ -15,7 +15,7 @@ import zhMessages from "emojibase-data/zh/messages.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TranslationProvider, i18nInstance, setLanguage } from "@plane/i18n";
 import { EmojiRoot } from "./emoji/emoji";
-import { resolveEmojibaseUrl } from "./emoji/emojibase-url";
+import { resolveEmojibaseUrl, resolveEmojibaseUrlFromSources } from "./emoji/emojibase-url";
 import { EmojiPicker } from "./emoji-picker";
 
 const LOCAL_EMOJIBASE_FILES = new Map<string, string>([
@@ -36,8 +36,12 @@ type RecordedRequest = {
   method: string;
 };
 
-function isSameOriginUrl(url: string): boolean {
-  return new URL(url, window.location.origin).origin === window.location.origin;
+function resolveFetchUrl(url: string): URL {
+  return new URL(url, document.baseURI);
+}
+
+function isSameOriginRequest(url: string): boolean {
+  return resolveFetchUrl(url).origin === window.location.origin;
 }
 
 function installLocalEmojibaseFetchInterceptor(allowedPrefix = "/emojibase") {
@@ -54,16 +58,14 @@ function installLocalEmojibaseFetchInterceptor(allowedPrefix = "/emojibase") {
     ).toUpperCase();
     requests.push({ url: rawUrl, method });
 
-    // Strictly reject any external URL (e.g. cdn.jsdelivr.net)
-    if (/^https?:\/\//i.test(rawUrl)) {
-      const parsed = new URL(rawUrl);
-      if (parsed.origin !== window.location.origin) {
-        throw new Error(`Unexpected external request during offline emoji test: ${rawUrl}`);
-      }
+    // Resolve against document.baseURI just like browsers do, so an external <base href>
+    // combined with a root-relative path is caught as a cross-origin leak.
+    const resolved = resolveFetchUrl(rawUrl);
+    if (resolved.origin !== window.location.origin) {
+      throw new Error(`Unexpected external request during offline emoji test: ${rawUrl} -> ${resolved.href}`);
     }
 
-    const pathname = rawUrl.startsWith("http") ? new URL(rawUrl).pathname : (rawUrl.split("?")[0] ?? "");
-    const match = assetRegex.exec(pathname);
+    const match = assetRegex.exec(resolved.pathname);
     if (!match) {
       return new Response("Not Found", { status: 404 });
     }
@@ -94,6 +96,7 @@ function installLocalEmojibaseFetchInterceptor(allowedPrefix = "/emojibase") {
 beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
+  vi.unstubAllEnvs();
   delete (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext;
   document.querySelectorAll("base").forEach((el) => el.remove());
 
@@ -134,6 +137,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
   delete (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext;
   document.querySelectorAll("base").forEach((el) => el.remove());
@@ -143,36 +147,103 @@ afterEach(async () => {
 });
 
 describe("resolveEmojibaseUrl", () => {
-  it("resolves default root path, explicit override, React Router basename, and <base href>", () => {
-    expect(resolveEmojibaseUrl()).toBe("/emojibase");
-    expect(resolveEmojibaseUrl("/custom/emojibase/")).toBe("/custom/emojibase");
+  it("resolves same-origin root, React Router basename, <base href>, and Vite BASE_URL", () => {
+    const origin = window.location.origin;
+
+    expect(resolveEmojibaseUrl()).toBe(`${origin}/emojibase`);
 
     (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext = {
-      basename: "/plane/",
+      basename: "/spaces/",
     };
-    expect(resolveEmojibaseUrl()).toBe("/plane/emojibase");
+    expect(resolveEmojibaseUrl()).toBe(`${origin}/spaces/emojibase`);
 
-    // Explicit override takes precedence over basename
-    expect(resolveEmojibaseUrl("/override/assets/")).toBe("/override/assets");
+    (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext = {
+      basename: `${origin}/plane/`,
+    };
+    expect(resolveEmojibaseUrl()).toBe(`${origin}/plane/emojibase`);
 
     delete (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext;
     const base = document.createElement("base");
     base.setAttribute("href", "/subpath/");
     document.head.appendChild(base);
-    expect(resolveEmojibaseUrl()).toBe("/subpath/emojibase");
+    expect(resolveEmojibaseUrl()).toBe(`${origin}/subpath/emojibase`);
+
+    base.remove();
+    expect(resolveEmojibaseUrlFromSources({ pageOrigin: origin, viteBaseUrl: "/spaces/" })).toBe(
+      `${origin}/spaces/emojibase`
+    );
+    expect(resolveEmojibaseUrlFromSources({ pageOrigin: origin, viteBaseUrl: `${origin}/spaces/` })).toBe(
+      `${origin}/spaces/emojibase`
+    );
+    expect(resolveEmojibaseUrlFromSources({ pageOrigin: undefined, viteBaseUrl: "/spaces/" })).toBe(
+      "/spaces/emojibase"
+    );
+  });
+
+  it("rejects cross-origin <base href>, Vite absolute/protocol-relative URLs, and router basenames and anchors to page origin", () => {
+    const origin = window.location.origin;
+
+    // External <base href>: must NOT return bare "/emojibase" (which would resolve to external.example)
+    const externalBase = document.createElement("base");
+    externalBase.setAttribute("href", "https://external.example/subpath/");
+    document.head.appendChild(externalBase);
+    const resolvedWithExternalBase = resolveEmojibaseUrl();
+    expect(resolvedWithExternalBase).toBe(`${origin}/emojibase`);
+    expect(new URL(`${resolvedWithExternalBase}/en/data.json`, document.baseURI).origin).toBe(origin);
+
+    // Protocol-relative <base href>
+    externalBase.setAttribute("href", "//external.example/subpath/");
+    const resolvedWithProtocolRelativeBase = resolveEmojibaseUrl();
+    expect(resolvedWithProtocolRelativeBase).toBe(`${origin}/emojibase`);
+    expect(new URL(`${resolvedWithProtocolRelativeBase}/en/data.json`, document.baseURI).origin).toBe(origin);
+
+    // External Vite BASE_URL (absolute and protocol-relative)
+    externalBase.remove();
+    expect(
+      resolveEmojibaseUrlFromSources({ pageOrigin: origin, viteBaseUrl: "https://cdn.external.example/assets/" })
+    ).toBe(`${origin}/emojibase`);
+    expect(resolveEmojibaseUrlFromSources({ pageOrigin: origin, viteBaseUrl: "//cdn.external.example/assets/" })).toBe(
+      `${origin}/emojibase`
+    );
+
+    // External router basename falls back to valid same-origin Vite BASE_URL (/spaces/) or root
+    expect(
+      resolveEmojibaseUrlFromSources({
+        pageOrigin: origin,
+        routerBasename: "https://external.example/evil",
+        viteBaseUrl: "/spaces/",
+      })
+    ).toBe(`${origin}/spaces/emojibase`);
+
+    expect(
+      resolveEmojibaseUrlFromSources({
+        pageOrigin: origin,
+        routerBasename: "//external.example/evil",
+        viteBaseUrl: "/spaces/",
+      })
+    ).toBe(`${origin}/spaces/emojibase`);
+
+    // Live window.__reactRouterContext.basename with external host safely falls back to page origin root
+    (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext = {
+      basename: "//external.example/evil",
+    };
+    expect(resolveEmojibaseUrl()).toBe(`${origin}/emojibase`);
+
+    // SSR (no pageOrigin) rejects absolute and protocol-relative URLs
+    expect(
+      resolveEmojibaseUrlFromSources({
+        pageOrigin: undefined,
+        routerBasename: "https://external.example/evil",
+        documentBaseHref: "//external.example/subpath/",
+        viteBaseUrl: "https://cdn.external.example/assets/",
+      })
+    ).toBe("/emojibase");
   });
 });
 
-function ControlledEmojiRoot({ onChange, emojibaseUrl }: { onChange: (emoji: string) => void; emojibaseUrl?: string }) {
+function ControlledEmojiRoot({ onChange }: { onChange: (emoji: string) => void }) {
   const [searchQuery, setSearchQuery] = useState("");
-  return (
-    <EmojiRoot
-      onChange={onChange}
-      searchQuery={searchQuery}
-      onSearchQueryChange={setSearchQuery}
-      emojibaseUrl={emojibaseUrl}
-    />
-  );
+  return <EmojiRoot onChange={onChange} searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />;
 }
 
 describe("EmojiRoot offline self-hosted emojibase-data", () => {
@@ -191,8 +262,8 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     });
 
     expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => r.url.startsWith("/emojibase/en/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
+    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/en/"))).toBe(true);
+    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "rocket" } });
@@ -201,6 +272,33 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     expect(rocketButton.textContent).toBe("🚀");
     fireEvent.click(rocketButton);
     expect(onChange).toHaveBeenCalledWith("🚀");
+  });
+
+  it("stays strictly same-origin even when document has an external <base href>", async () => {
+    const externalBase = document.createElement("base");
+    externalBase.setAttribute("href", "https://external.example/injected/");
+    document.head.appendChild(externalBase);
+
+    const { requests } = installLocalEmojibaseFetchInterceptor("/emojibase");
+    const onChange = vi.fn();
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    render(
+      <TranslationProvider>
+        <ControlledEmojiRoot onChange={onChange} />
+      </TranslationProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("笑脸")).toBeDefined();
+    });
+
+    expect(requests.length).toBeGreaterThan(0);
+    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
+    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/zh/"))).toBe(true);
   });
 
   it("loads Chinese categories and Chinese search offline via local /emojibase/zh/* while keeping app locale zh-CN", async () => {
@@ -224,8 +322,8 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     });
 
     expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => r.url.startsWith("/emojibase/zh/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
+    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/zh/"))).toBe(true);
+    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "火箭" } });
@@ -278,12 +376,17 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText(/Smileys & emotion/i)).toBeDefined();
     });
 
-    expect(requests.every((r) => r.url.startsWith("/emojibase/en/") || r.url.startsWith("/emojibase/zh/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
+    expect(
+      requests.every((r) => {
+        const pathname = resolveFetchUrl(r.url).pathname;
+        return pathname.startsWith("/emojibase/en/") || pathname.startsWith("/emojibase/zh/");
+      })
+    ).toBe(true);
+    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
   });
 
   it("supports non-root base paths via EmojiPicker and preserves icon tab switching", async () => {
-    const { requests } = installLocalEmojibaseFetchInterceptor("/plane/emojibase");
+    const { requests } = installLocalEmojibaseFetchInterceptor("/spaces/emojibase");
     const onChange = vi.fn();
 
     await act(async () => {
@@ -291,7 +394,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     });
 
     (window as Window & { __reactRouterContext?: { basename?: string } }).__reactRouterContext = {
-      basename: "/plane",
+      basename: "/spaces",
     };
 
     render(
@@ -305,8 +408,8 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     });
 
     expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => r.url.startsWith("/plane/emojibase/zh/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
+    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/spaces/emojibase/zh/"))).toBe(true);
+    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
 
     // Verify icon tab switching remains intact
     const iconsTab = screen.getByRole("tab", { name: "图标" });

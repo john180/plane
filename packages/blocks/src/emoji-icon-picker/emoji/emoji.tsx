@@ -22,15 +22,14 @@ type EmojiRootProps = {
   searchDisabled?: boolean;
   searchQuery?: string;
   onSearchQueryChange?: (query: string) => void;
-  emojibaseUrl?: string;
 };
 
 export function EmojiRoot(props: EmojiRootProps) {
-  const { onChange, searchPlaceholder, searchDisabled = false, searchQuery, onSearchQueryChange, emojibaseUrl } = props;
+  const { onChange, searchPlaceholder, searchDisabled = false, searchQuery, onSearchQueryChange } = props;
   const { t, currentLocale } = useTranslation();
   const searchLabel = searchPlaceholder ?? t("common.search.label");
   const frimousseLocale = currentLocale === "zh-CN" ? "zh" : "en";
-  const resolvedEmojibaseUrl = resolveEmojibaseUrl(emojibaseUrl);
+  const resolvedEmojibaseUrl = resolveEmojibaseUrl();
   const searchWrapperRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const focusInput = () => {

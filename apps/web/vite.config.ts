@@ -3,7 +3,7 @@ import * as dotenv from "dotenv";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
-import { emojibaseAssetsPlugin } from "./vite-plugins/emojibase-assets";
+import { emojibaseAssetsPlugin } from "@plane/blocks/vite/emojibase-assets";
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
@@ -23,7 +23,7 @@ export default defineConfig(() => ({
     assetsInlineLimit: 0,
   },
   plugins: [
-    emojibaseAssetsPlugin(),
+    emojibaseAssetsPlugin({ resolveFrom: import.meta.url }),
     reactRouter(),
     tsconfigPaths({ projects: [path.resolve(__dirname, "tsconfig.json")] }),
   ],

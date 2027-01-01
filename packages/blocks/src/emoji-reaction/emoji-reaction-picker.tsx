@@ -29,7 +29,6 @@ export type EmojiReactionPickerProps = {
   searchPlaceholder?: string;
   side?: Side;
   align?: Align;
-  emojibaseUrl?: string;
 };
 
 export function EmojiReactionPicker(props: EmojiReactionPickerProps) {
@@ -48,7 +47,6 @@ export function EmojiReactionPicker(props: EmojiReactionPickerProps) {
     searchPlaceholder,
     side = "bottom",
     align = "start",
-    emojibaseUrl,
   } = props;
   // plane hooks
   const { t } = useTranslation();
@@ -113,7 +111,6 @@ export function EmojiReactionPicker(props: EmojiReactionPickerProps) {
             searchDisabled={searchDisabled}
             searchQuery={searchQuery}
             onSearchQueryChange={setSearchQuery}
-            emojibaseUrl={emojibaseUrl}
           />
         </div>
       </PopoverContent>
