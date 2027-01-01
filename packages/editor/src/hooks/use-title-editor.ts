@@ -6,12 +6,13 @@
 
 import type { HocuspocusProvider } from "@hocuspocus/provider";
 import type { Extensions } from "@tiptap/core";
-import { Placeholder } from "@tiptap/extensions";
 import { useEditor } from "@tiptap/react";
 import { useImperativeHandle } from "react";
+import { translate } from "@plane/i18n";
 // constants
 import { CORE_EDITOR_META } from "@/constants/meta";
 // extensions
+import { LivePlaceholder } from "@/extensions/placeholder";
 import { TitleExtensions } from "@/extensions/title-extension";
 // helpers
 import { getEditorRefHelpers } from "@/helpers/editor-ref";
@@ -43,6 +44,7 @@ export const useTitleEditor = (props: TUseTitleEditorProps) => {
     id,
     initialValue = "",
     extensions,
+    placeholder,
     provider,
     updatePageProperties,
     titleRef,
@@ -63,8 +65,8 @@ export const useTitleEditor = (props: TUseTitleEditorProps) => {
       extensions: [
         ...TitleExtensions,
         ...(extensions ?? []),
-        Placeholder.configure({
-          placeholder: () => "Untitled",
+        LivePlaceholder.configure({
+          placeholder: () => placeholder ?? translate("editor_ui.placeholder.untitled"),
           includeChildren: true,
           showOnlyWhenEditable: false,
         }),

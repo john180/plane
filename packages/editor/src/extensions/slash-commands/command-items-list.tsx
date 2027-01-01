@@ -54,6 +54,17 @@ export type TSlashCommandSection = {
   items: ISlashCommandItem[];
 };
 
+const COLOR_ZH_SEARCH_ALIASES: Record<string, string[]> = {
+  gray: ["灰色", "灰"],
+  peach: ["桃色", "桃"],
+  pink: ["粉色", "粉"],
+  orange: ["橙色", "橙"],
+  green: ["绿色", "绿"],
+  "light-blue": ["浅蓝色", "浅蓝"],
+  "dark-blue": ["深蓝色", "深蓝"],
+  purple: ["紫色", "紫"],
+};
+
 export const getSlashCommandFilteredSections =
   (args: TExtensionProps) =>
   ({ query }: { query: string }): TSlashCommandSection[] => {
@@ -65,8 +76,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "text",
             key: "text",
-            title: translate("editor_ui.menu_items.text"),
-            description: translate("editor_ui.slash_commands.descriptions.text"),
+            get title() {
+              return translate("editor_ui.menu_items.text");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.text");
+            },
             searchTerms: ["text", "p", "paragraph", "正文", "文本", "段落"],
             icon: <TextOutline className="size-3.5" />,
             command: ({ editor, range }) => setText(editor, range),
@@ -74,8 +89,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h1",
             key: "h1",
-            title: translate("editor_ui.menu_items.heading_1"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_1"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_1");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_1");
+            },
             searchTerms: ["heading 1", "h1", "title", "big", "large", "一级标题", "标题1", "大标题"],
             icon: <H1Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 1, range),
@@ -83,8 +102,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h2",
             key: "h2",
-            title: translate("editor_ui.menu_items.heading_2"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_2"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_2");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_2");
+            },
             searchTerms: ["heading 2", "h2", "subtitle", "medium", "二级标题", "标题2", "副标题"],
             icon: <H2Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 2, range),
@@ -92,8 +115,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h3",
             key: "h3",
-            title: translate("editor_ui.menu_items.heading_3"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_3"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_3");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_3");
+            },
             searchTerms: ["heading 3", "h3", "subtitle", "small", "三级标题", "标题3", "小标题"],
             icon: <H3Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 3, range),
@@ -101,8 +128,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h4",
             key: "h4",
-            title: translate("editor_ui.menu_items.heading_4"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_4"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_4");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_4");
+            },
             searchTerms: ["heading 4", "h4", "subtitle", "small", "四级标题", "标题4", "小标题"],
             icon: <H4Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 4, range),
@@ -110,8 +141,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h5",
             key: "h5",
-            title: translate("editor_ui.menu_items.heading_5"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_5"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_5");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_5");
+            },
             searchTerms: ["heading 5", "h5", "subtitle", "small", "五级标题", "标题5", "小标题"],
             icon: <H5Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 5, range),
@@ -119,8 +154,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "h6",
             key: "h6",
-            title: translate("editor_ui.menu_items.heading_6"),
-            description: translate("editor_ui.slash_commands.descriptions.heading_6"),
+            get title() {
+              return translate("editor_ui.menu_items.heading_6");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.heading_6");
+            },
             searchTerms: ["heading 6", "h6", "subtitle", "small", "六级标题", "标题6", "小标题"],
             icon: <H6Outline className="size-3.5" />,
             command: ({ editor, range }) => toggleHeading(editor, 6, range),
@@ -129,8 +168,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "numbered-list",
             key: "numbered-list",
-            title: translate("editor_ui.menu_items.numbered_list"),
-            description: translate("editor_ui.slash_commands.descriptions.numbered_list"),
+            get title() {
+              return translate("editor_ui.menu_items.numbered_list");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.numbered_list");
+            },
             searchTerms: ["numbered list", "ordered", "有序列表", "编号列表", "数字列表"],
             icon: <NumberedListOutline className="size-3.5" />,
             command: ({ editor, range }) => toggleOrderedList(editor, range),
@@ -138,8 +181,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "bulleted-list",
             key: "bulleted-list",
-            title: translate("editor_ui.menu_items.bulleted_list"),
-            description: translate("editor_ui.slash_commands.descriptions.bulleted_list"),
+            get title() {
+              return translate("editor_ui.menu_items.bulleted_list");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.bulleted_list");
+            },
             searchTerms: ["bulleted list", "unordered", "point", "无序列表", "项目符号", "列表"],
             icon: <ListOutline className="size-3.5" />,
             command: ({ editor, range }) => toggleBulletList(editor, range),
@@ -147,8 +194,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "to-do-list",
             key: "to-do-list",
-            title: translate("editor_ui.menu_items.todo_list"),
-            description: translate("editor_ui.slash_commands.descriptions.todo_list"),
+            get title() {
+              return translate("editor_ui.menu_items.todo_list");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.todo_list");
+            },
             searchTerms: [
               "to-do list",
               "todo",
@@ -167,8 +218,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "table",
             key: "table",
-            title: translate("editor_ui.menu_items.table"),
-            description: translate("editor_ui.slash_commands.descriptions.table"),
+            get title() {
+              return translate("editor_ui.menu_items.table");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.table");
+            },
             searchTerms: ["table", "cell", "db", "data", "tabular", "表格", "单元格"],
             icon: <TableEditorOutline className="size-3.5" />,
             command: ({ editor, range }) => insertTableCommand(editor, range),
@@ -176,8 +231,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "quote",
             key: "quote",
-            title: translate("editor_ui.menu_items.quote"),
-            description: translate("editor_ui.slash_commands.descriptions.quote"),
+            get title() {
+              return translate("editor_ui.menu_items.quote");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.quote");
+            },
             searchTerms: ["quote", "blockquote", "引用"],
             icon: <QuoteOutline className="size-3.5" />,
             command: ({ editor, range }) => toggleBlockquote(editor, range),
@@ -185,8 +244,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "code",
             key: "code",
-            title: translate("editor_ui.menu_items.code"),
-            description: translate("editor_ui.slash_commands.descriptions.code"),
+            get title() {
+              return translate("editor_ui.menu_items.code");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.code");
+            },
             searchTerms: ["code", "codeblock", "代码", "代码块"],
             icon: <CodeOutline className="size-3.5" />,
             command: ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleCodeBlock().run(),
@@ -194,17 +257,25 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "callout",
             key: "callout",
-            title: translate("editor_ui.menu_items.callout"),
+            get title() {
+              return translate("editor_ui.menu_items.callout");
+            },
             icon: <ChatOutline className="size-3.5" />,
-            description: translate("editor_ui.slash_commands.descriptions.callout"),
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.callout");
+            },
             searchTerms: ["callout", "comment", "message", "info", "alert", "提示框", "提示", "高亮块"],
             command: ({ editor, range }: CommandProps) => insertCallout(editor, range),
           },
           {
             commandKey: "divider",
             key: "divider",
-            title: translate("editor_ui.menu_items.divider"),
-            description: translate("editor_ui.slash_commands.descriptions.divider"),
+            get title() {
+              return translate("editor_ui.menu_items.divider");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.divider");
+            },
             searchTerms: ["line", "divider", "horizontal", "rule", "separate", "分割线", "分隔线", "水平线"],
             icon: <MinusSquareOutline className="size-3.5" />,
             command: ({ editor, range }) => editor.chain().focus().deleteRange(range).setHorizontalRule().run(),
@@ -212,8 +283,12 @@ export const getSlashCommandFilteredSections =
           {
             commandKey: "emoji",
             key: "emoji",
-            title: translate("editor_ui.menu_items.emoji"),
-            description: translate("editor_ui.slash_commands.descriptions.emoji"),
+            get title() {
+              return translate("editor_ui.menu_items.emoji");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.emoji");
+            },
             searchTerms: ["emoji", "icons", "reaction", "emoticon", "emotags", "表情", "表情符号"],
             icon: <ReactionOutline className="size-3.5" />,
             command: ({ editor, range }) => {
@@ -224,13 +299,19 @@ export const getSlashCommandFilteredSections =
       },
       {
         key: "text-colors",
-        title: translate("editor_ui.slash_commands.sections.colors"),
+        get title() {
+          return translate("editor_ui.slash_commands.sections.colors");
+        },
         items: [
           {
             commandKey: "text-color",
             key: "text-color-default",
-            title: translate("editor_ui.colors.default"),
-            description: translate("editor_ui.slash_commands.descriptions.text_color"),
+            get title() {
+              return translate("editor_ui.colors.default");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.text_color");
+            },
             searchTerms: ["color", "text", "default", "默认", "颜色", "文字颜色"],
             icon: <TextOutline className="size-3.5 text-primary" />,
             command: ({ editor, range }) => toggleTextColor(undefined, editor, range),
@@ -240,14 +321,19 @@ export const getSlashCommandFilteredSections =
               ({
                 commandKey: "text-color",
                 key: `text-color-${color.key}`,
-                title: color.label,
-                description: translate("editor_ui.slash_commands.descriptions.text_color"),
+                get title() {
+                  return color.label;
+                },
+                get description() {
+                  return translate("editor_ui.slash_commands.descriptions.text_color");
+                },
                 searchTerms: [
                   "color",
                   "text",
                   color.key,
                   color.key.replace(/-/g, " "),
                   color.label,
+                  ...(COLOR_ZH_SEARCH_ALIASES[color.key] ?? []),
                   "颜色",
                   "文字颜色",
                 ],
@@ -268,13 +354,19 @@ export const getSlashCommandFilteredSections =
       },
       {
         key: "background-colors",
-        title: translate("editor_ui.slash_commands.sections.background_colors"),
+        get title() {
+          return translate("editor_ui.slash_commands.sections.background_colors");
+        },
         items: [
           {
             commandKey: "background-color",
             key: "background-color-default",
-            title: translate("editor_ui.colors.default_background"),
-            description: translate("editor_ui.slash_commands.descriptions.background_color"),
+            get title() {
+              return translate("editor_ui.colors.default_background");
+            },
+            get description() {
+              return translate("editor_ui.slash_commands.descriptions.background_color");
+            },
             searchTerms: ["color", "bg", "background", "default", "默认背景", "背景", "背景颜色"],
             icon: <TextOutline className="size-3.5" />,
             iconContainerStyle: {
@@ -289,8 +381,12 @@ export const getSlashCommandFilteredSections =
               ({
                 commandKey: "background-color",
                 key: `background-color-${color.key}`,
-                title: color.label,
-                description: translate("editor_ui.slash_commands.descriptions.background_color"),
+                get title() {
+                  return color.label;
+                },
+                get description() {
+                  return translate("editor_ui.slash_commands.descriptions.background_color");
+                },
                 searchTerms: [
                   "color",
                   "bg",
@@ -298,6 +394,7 @@ export const getSlashCommandFilteredSections =
                   color.key,
                   color.key.replace(/-/g, " "),
                   color.label,
+                  ...(COLOR_ZH_SEARCH_ALIASES[color.key] ?? []),
                   "背景",
                   "背景颜色",
                 ],
@@ -320,9 +417,13 @@ export const getSlashCommandFilteredSections =
       internalAdditionalOptions.push({
         commandKey: "image",
         key: "image",
-        title: translate("editor_ui.menu_items.image"),
+        get title() {
+          return translate("editor_ui.menu_items.image");
+        },
         icon: <ImageOutline className="size-3.5" />,
-        description: translate("editor_ui.slash_commands.descriptions.image"),
+        get description() {
+          return translate("editor_ui.slash_commands.descriptions.image");
+        },
         searchTerms: ["image", "img", "photo", "picture", "media", "upload", "图片", "照片", "图像"],
         command: ({ editor, range }: CommandProps) => insertImage({ editor, event: "insert", range }),
         section: "general",
@@ -347,19 +448,26 @@ export const getSlashCommandFilteredSections =
       }
     });
 
-    const filteredSlashSections = SLASH_COMMAND_SECTIONS.map((section) => ({
-      ...section,
-      items: section.items.filter((item) => {
-        if (typeof query !== "string") return;
+    const filteredSlashSections = SLASH_COMMAND_SECTIONS.map((section) => {
+      const titleDescriptor = Object.getOwnPropertyDescriptor(section, "title");
+      const filtered: TSlashCommandSection = {
+        key: section.key,
+        items: section.items.filter((item) => {
+          if (typeof query !== "string") return;
 
-        const lowercaseQuery = query.toLowerCase();
-        return (
-          item.title.toLowerCase().includes(lowercaseQuery) ||
-          item.description.toLowerCase().includes(lowercaseQuery) ||
-          item.searchTerms.some((t) => t.toLowerCase().includes(lowercaseQuery))
-        );
-      }),
-    }));
+          const lowercaseQuery = query.toLowerCase();
+          return (
+            item.title.toLowerCase().includes(lowercaseQuery) ||
+            item.description.toLowerCase().includes(lowercaseQuery) ||
+            item.searchTerms.some((t) => t.toLowerCase().includes(lowercaseQuery))
+          );
+        }),
+      };
+      if (titleDescriptor) {
+        Object.defineProperty(filtered, "title", titleDescriptor);
+      }
+      return filtered;
+    });
 
     return filteredSlashSections.filter((s) => s.items.length !== 0);
   };

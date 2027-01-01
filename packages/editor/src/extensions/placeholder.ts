@@ -24,7 +24,7 @@ const PLACEHOLDER_PLUGIN_KEY = new PluginKey("placeholder");
 // v3 builds placeholders in plugin state from the previous editor state and only rescans the blocks a
 // transaction touched, so focus- and document-dependent placeholders go stale. Build them from the current
 // view state on every update, as v2 did.
-const LivePlaceholder = Placeholder.extend({
+export const LivePlaceholder = Placeholder.extend({
   addProseMirrorPlugins() {
     return [
       new Plugin({

@@ -11,13 +11,60 @@ import { TranslationProvider, setLanguage } from "@plane/i18n";
 import { getStrengthInfo } from "../auth/password/helper";
 import { PasswordStrengthIndicator } from "../auth/password/indicator";
 import { PasswordInput } from "../auth/password/password-input";
+import { AreaChart } from "../charts/area-chart/root";
+import { EmojiRoot } from "../emoji-icon-picker/emoji/emoji";
+import { EstimateSelect } from "../property-select/estimate-select";
+import { MemberSelect } from "../property-select/member-select";
 import { ModuleSelect } from "../property-select/module-select";
 import { ProjectSelect } from "../property-select/project-select";
 import { Skeleton } from "../skeleton/root";
 import { Spinner } from "../spinner/circular-spinner";
 import { setToast, toastManager } from "../toast/toast-manager";
 
+const capturedLineNames: string[] = [];
+const capturedEmojiLocales: string[] = [];
+
+vi.mock("recharts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("recharts")>();
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: React.ReactNode }) => (
+      <div data-testid="responsive-container">{children}</div>
+    ),
+    ComposedChart: ({ children }: { children: React.ReactNode }) => <div data-testid="composed-chart">{children}</div>,
+    Line: (props: { name?: string }) => {
+      if (props.name) capturedLineNames.push(props.name);
+      return <div data-testid="comparison-line" data-name={props.name} />;
+    },
+    Area: () => null,
+    XAxis: () => null,
+    YAxis: () => null,
+    CartesianGrid: () => null,
+    Tooltip: () => null,
+    Legend: () => null,
+  };
+});
+
+vi.mock("frimousse", () => ({
+  EmojiPicker: {
+    Root: ({ locale, children }: { locale?: string; children: React.ReactNode }) => {
+      if (locale) capturedEmojiLocales.push(locale);
+      return (
+        <div data-testid="frimousse-root" data-locale={locale}>
+          {children}
+        </div>
+      );
+    },
+    Search: (props: React.InputHTMLAttributes<HTMLInputElement>) => <input {...props} />,
+    SkinToneSelector: () => <button type="button" />,
+    Viewport: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    List: () => <div />,
+  },
+}));
+
 afterEach(async () => {
+  capturedLineNames.length = 0;
+  capturedEmojiLocales.length = 0;
   await act(async () => {
     await setLanguage("en");
   });
@@ -132,5 +179,97 @@ describe("@plane/blocks localization and live en <-> zh-CN switching", () => {
     expect(addSpy).toHaveBeenLastCalledWith(expect.objectContaining({ title: "加载中..." }));
 
     addSpy.mockRestore();
+  });
+
+  it("localizes MemberSelect search placeholder, clear option, suspended badge, and count dynamically", async () => {
+    render(
+      <TranslationProvider>
+        <MemberSelect
+          multiple
+          variant="pill-sm"
+          getValues={() => Promise.resolve({ results: [] })}
+          value={[
+            { id: "u1", display_name: "Alice" },
+            { id: "u2", display_name: "Bob" },
+          ]}
+          onChange={vi.fn()}
+        />
+        <MemberSelect
+          variant="search-input"
+          clearable
+          getValues={() => Promise.resolve({ results: [{ id: "u3", display_name: "Charlie", suspended: true }] })}
+          value={null}
+          onChange={vi.fn()}
+        />
+      </TranslationProvider>
+    );
+
+    expect(screen.getByText("2 members")).toBeTruthy();
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    expect(screen.getByText("2 名成员")).toBeTruthy();
+  });
+
+  it("localizes EstimateSelect clear option and AreaChart comparison line dynamically", async () => {
+    render(
+      <TranslationProvider>
+        <EstimateSelect
+          variant="pill-sm"
+          clearable
+          getValues={() => Promise.resolve({ results: [] })}
+          value={null}
+          onChange={vi.fn()}
+        />
+        <AreaChart
+          data={[
+            { name: "Day 1", count: 1 },
+            { name: "Day 2", count: 4 },
+          ]}
+          areas={[
+            {
+              key: "count",
+              label: "Count",
+              fill: "#000",
+              fillOpacity: 0.2,
+              strokeOpacity: 1,
+              strokeColor: "#000",
+              stackId: "a",
+              showDot: false,
+              smoothCurves: false,
+            },
+          ]}
+          xAxis={{ key: "name", label: "Date" }}
+          yAxis={{ key: "count", label: "Issues" }}
+          comparisonLine={{ strokeColor: "#888", dashedLine: true }}
+        />
+      </TranslationProvider>
+    );
+
+    expect(screen.getByTestId("comparison-line").getAttribute("data-name")).toBe("Comparison line");
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    expect(screen.getByTestId("comparison-line").getAttribute("data-name")).toBe("对比线");
+  });
+
+  it("updates EmojiRoot frimousse locale prop dynamically between en and zh", async () => {
+    render(
+      <TranslationProvider>
+        <EmojiRoot onChange={vi.fn()} />
+      </TranslationProvider>
+    );
+
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("en");
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("zh");
   });
 });

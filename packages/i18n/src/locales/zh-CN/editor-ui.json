@@ -95,14 +95,17 @@
       "divider": "分割线",
       "callout": "提示框",
       "emoji": "表情",
-      "text_align": "文本对齐"
+      "text_align": "文本对齐",
+      "text_color": "颜色",
+      "background_color": "背景颜色"
     },
     "node_selector": {
       "multiple": "多项"
     },
     "placeholder": {
       "heading": "标题 {level}",
-      "commands": "按 \"/\" 唤起命令..."
+      "commands": "按 \"/\" 唤起命令...",
+      "untitled": "无标题"
     },
     "slash_commands": {
       "sections": {

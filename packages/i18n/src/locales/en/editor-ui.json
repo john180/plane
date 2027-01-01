@@ -95,14 +95,17 @@
       "divider": "Divider",
       "callout": "Callout",
       "emoji": "Emoji",
-      "text_align": "Text align"
+      "text_align": "Text align",
+      "text_color": "Color",
+      "background_color": "Background color"
     },
     "node_selector": {
       "multiple": "Multiple"
     },
     "placeholder": {
       "heading": "Heading {level}",
-      "commands": "Press '/' for commands..."
+      "commands": "Press '/' for commands...",
+      "untitled": "Untitled"
     },
     "slash_commands": {
       "sections": {

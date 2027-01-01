@@ -17,11 +17,19 @@ import {
   TYPOGRAPHY_ITEMS,
   USER_ACTION_ITEMS,
 } from "@/constants/common";
+import {
+  BackgroundColorItem,
+  HeadingOneItem,
+  TextColorItem,
+  TextItem,
+  getEditorMenuItems,
+} from "@/components/menus/menu-items";
 import { IMAGE_ALIGNMENT_OPTIONS } from "@/extensions/custom-image/utils";
-import { CustomPlaceholderExtension } from "@/extensions/placeholder";
+import { CustomPlaceholderExtension, LivePlaceholder } from "@/extensions/placeholder";
 import { getSlashCommandFilteredSections } from "@/extensions/slash-commands/command-items-list";
 import { createColumnInsertButton, createRowInsertButton } from "@/extensions/table/plugins/insert-handlers/utils";
 import { EFileError, isFileValid } from "@/helpers/file";
+import { translate } from "@plane/i18n";
 
 afterEach(async () => {
   await setLanguage("en");
@@ -183,5 +191,112 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     const zhRowBtn = createRowInsertButton(dummyEditor, dummyTableInfo);
     expect(zhColBtn.title).toBe("插入列");
     expect(zhRowBtn.title).toBe("插入行");
+  });
+
+  it("evaluates menu-items dynamically via getters even when cached and uses pre-bundled color keys", async () => {
+    const dummyEditor = {
+      isActive: () => false,
+      state: { selection: { from: 0 } },
+    } as unknown as Editor;
+
+    // Cache menu item instances while language is English
+    const textItem = TextItem(dummyEditor);
+    const headingOneItem = HeadingOneItem(dummyEditor);
+    const textColorItem = TextColorItem(dummyEditor);
+    const bgColorItem = BackgroundColorItem(dummyEditor);
+    const allItems = getEditorMenuItems(dummyEditor);
+
+    expect(textItem.name).toBe("Text");
+    expect(headingOneItem.name).toBe("Heading 1");
+    expect(textColorItem.name).toBe("Color");
+    expect(bgColorItem.name).toBe("Background color");
+    expect(allItems.some((item) => item.name.includes("."))).toBe(false);
+
+    await setLanguage("zh-CN");
+
+    // Existing cached objects reflect zh-CN immediately without re-invoking factory
+    expect(textItem.name).toBe("正文");
+    expect(headingOneItem.name).toBe("一级标题");
+    expect(textColorItem.name).toBe("颜色");
+    expect(bgColorItem.name).toBe("背景颜色");
+    expect(allItems.find((item) => item.key === "text-align")?.name).toBe("文本对齐");
+    expect(allItems.some((item) => item.name.includes("."))).toBe(false);
+  });
+
+  it("updates open slash command sections/items live via getters and supports Chinese color queries in en", async () => {
+    const getSections = getSlashCommandFilteredSections({
+      disabledExtensions: [],
+      flaggedExtensions: [],
+    });
+
+    // Chinese color query matches even when current locale is en
+    const zhColorInEn = getSections({ query: "浅蓝" }).flatMap((s) => s.items);
+    expect(zhColorInEn.some((i) => i.key === "text-color-light-blue")).toBe(true);
+
+    // Already-computed sections/items update dynamically when language changes
+    const openSections = getSections({ query: "" });
+    const generalSection = openSections.find((s) => s.key === "general");
+    const colorSection = openSections.find((s) => s.key === "text-colors");
+
+    expect(generalSection?.items.find((i) => i.commandKey === "h1")?.title).toBe("Heading 1");
+    expect(colorSection?.title).toBe("Colors");
+
+    await setLanguage("zh-CN");
+
+    expect(generalSection?.items.find((i) => i.commandKey === "h1")?.title).toBe("一级标题");
+    expect(colorSection?.title).toBe("颜色");
+  });
+
+  it("updates LivePlaceholder untitled title editor placeholder dynamically without recreating editor", async () => {
+    const editor = new Editor({
+      element: document.createElement("div"),
+      content: "<h1></h1>",
+      extensions: [
+        StarterKit,
+        LivePlaceholder.configure({
+          placeholder: () => translate("editor_ui.placeholder.untitled"),
+          includeChildren: true,
+          showOnlyWhenEditable: false,
+        }),
+      ],
+    });
+
+    const getPlaceholders = () =>
+      [...editor.view.dom.querySelectorAll("[data-placeholder]")].map((el) => el.getAttribute("data-placeholder"));
+
+    expect(getPlaceholders()).toEqual(["Untitled"]);
+
+    await setLanguage("zh-CN");
+    expect(getPlaceholders()).toEqual(["无标题"]);
+
+    await setLanguage("en");
+    expect(getPlaceholders()).toEqual(["Untitled"]);
+
+    editor.destroy();
+  });
+
+  it("localizes NO_FILE_SELECTED error in isFileValid dynamically", async () => {
+    const onError = vi.fn();
+
+    isFileValid({
+      acceptedMimeTypes: ["image/png"],
+      file: null as unknown as File,
+      maxFileSize: 2 * 1024 * 1024,
+      onError,
+    });
+    expect(onError).toHaveBeenLastCalledWith(
+      EFileError.NO_FILE_SELECTED,
+      "No file selected. Please select a file to upload."
+    );
+
+    await setLanguage("zh-CN");
+
+    isFileValid({
+      acceptedMimeTypes: ["image/png"],
+      file: null as unknown as File,
+      maxFileSize: 2 * 1024 * 1024,
+      onError,
+    });
+    expect(onError).toHaveBeenLastCalledWith(EFileError.NO_FILE_SELECTED, "未选择文件。请选择要上传的文件。");
   });
 });
