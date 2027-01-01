@@ -5,9 +5,9 @@
  */
 
 import type { Dispatch, SetStateAction } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
@@ -17,7 +17,16 @@ import { setToast } from "@plane/blocks/toast";
 import type { IWorkspace } from "@plane/types";
 // ui
 import { Select } from "@plane/blocks/select";
-import { SPECIAL_CHARACTERS, validateWorkspaceName, validateSlug } from "@plane/utils";
+import { validateWorkspaceName } from "@plane/utils";
+// helpers
+import type { TWorkspaceSlugValidationErrorState } from "@/helpers/workspace-slug.helper";
+import {
+  createWorkspaceSlugValidationError,
+  getActiveWorkspaceSlugValidationErrorKey,
+  translateWorkspaceNameError,
+  translateWorkspaceOrganizationSizeError,
+  translateWorkspaceSlugError,
+} from "@/helpers/workspace-slug.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -54,8 +63,9 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
     },
   } = props;
   // states
-  const [slugError, setSlugError] = useState(false);
-  const [invalidSlug, setInvalidSlug] = useState(false);
+  const [takenSlug, setTakenSlug] = useState<string | null>(null);
+  const [slugValidationError, setSlugValidationError] = useState<TWorkspaceSlugValidationErrorState>(null);
+  const slugCheckRequestIdRef = useRef(0);
   // router
   const router = useAppRouter();
   // store hooks
@@ -68,12 +78,30 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
     getValues,
     formState: { errors, isSubmitting, isValid },
   } = useForm<IWorkspace>({ defaultValues, mode: "onChange" });
+  const currentSlug = useWatch({ control, name: "slug" }) ?? "";
+  const activeSlugValidationErrorKey = getActiveWorkspaceSlugValidationErrorKey(slugValidationError, currentSlug);
+  const invalidSlug = Boolean(activeSlugValidationErrorKey);
+  const slugError = Boolean(takenSlug && currentSlug && takenSlug === currentSlug);
+
+  const slugValidationErrorMessage = translateWorkspaceSlugError(
+    t,
+    activeSlugValidationErrorKey,
+    errors.slug?.type,
+    errors.slug?.message
+  );
+  const nameValidationErrorMessage = translateWorkspaceNameError(t, errors.name);
+  const organizationSizeValidationErrorMessage = translateWorkspaceOrganizationSizeError(t, errors.organization_size);
 
   const handleCreateWorkspace = async (formData: IWorkspace) => {
+    const requestId = ++slugCheckRequestIdRef.current;
+    const checkedSlug = formData.slug;
     try {
-      const res = (await workspaceService.workspaceSlugCheck(formData.slug)) as { status: boolean };
-      if (res.status === true && !RESTRICTED_URLS.includes(formData.slug)) {
-        setSlugError(false);
+      const res = (await workspaceService.workspaceSlugCheck(checkedSlug)) as { status: boolean };
+      if (requestId !== slugCheckRequestIdRef.current || getValues("slug") !== checkedSlug) {
+        return;
+      }
+      if (res.status === true && !RESTRICTED_URLS.includes(checkedSlug)) {
+        setTakenSlug(null);
         try {
           const workspaceResponse = await createWorkspace(formData);
           setToast({
@@ -91,7 +119,7 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
           });
         }
       } else {
-        setSlugError(true);
+        setTakenSlug(checkedSlug);
       }
     } catch {
       setToast({
@@ -128,14 +156,11 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
               control={control}
               name="name"
               rules={{
-                required: t("common.errors.required"),
-                validate: (value) => {
-                  const result = validateWorkspaceName(value, true);
-                  return result === true || t(result, { characters: SPECIAL_CHARACTERS });
-                },
+                required: "common.errors.required",
+                validate: (value) => validateWorkspaceName(value, true),
                 maxLength: {
                   value: 80,
-                  message: t("workspace_creation.errors.validation.name_length"),
+                  message: "workspace_creation.errors.validation.name_length",
                 },
               }}
               render={({ field: { value, ref, onChange } }) => (
@@ -147,9 +172,13 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                       type="text"
                       value={value}
                       onChange={(e) => {
+                        const nextSlug = e.target.value.toLocaleLowerCase().trim().replace(/ /g, "-");
+                        slugCheckRequestIdRef.current += 1;
+                        setTakenSlug(null);
+                        setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
                         onChange(e.target.value);
                         setValue("name", e.target.value);
-                        setValue("slug", e.target.value.toLocaleLowerCase().trim().replace(/ /g, "-"), {
+                        setValue("slug", nextSlug, {
                           shouldValidate: true,
                         });
                       }}
@@ -160,7 +189,7 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                 </Field>
               )}
             />
-            <span className="text-caption-sm-regular text-danger-primary">{errors?.name?.message}</span>
+            <span className="text-caption-sm-regular text-danger-primary">{nameValidationErrorMessage}</span>
           </div>
         </div>
         <div className="flex flex-col gap-2 text-body-xs-regular">
@@ -172,10 +201,10 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
             control={control}
             name="slug"
             rules={{
-              required: t("common.errors.required"),
+              required: "validation.slug.required",
               maxLength: {
                 value: 48,
-                message: t("workspace_creation.errors.validation.url_length"),
+                message: "validation.slug.max_length",
               },
             }}
             render={({ field: { onChange, value, ref } }) => (
@@ -190,10 +219,11 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                     type="text"
                     value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
                     onChange={(e) => {
-                      const validation = validateSlug(e.target.value);
-                      if (validation === true) setInvalidSlug(false);
-                      else setInvalidSlug(true);
-                      onChange(e.target.value.toLowerCase());
+                      const nextSlug = e.target.value.toLowerCase();
+                      slugCheckRequestIdRef.current += 1;
+                      setTakenSlug(null);
+                      setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
+                      onChange(nextSlug);
                     }}
                     ref={ref}
                     placeholder={t("workspace_creation.form.url.placeholder")}
@@ -207,12 +237,9 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
               {t("workspace_creation.errors.validation.url_already_taken")}
             </p>
           )}
-          {invalidSlug && (
-            <p className="text-body-xs-regular text-danger-primary">
-              {t("workspace_creation.errors.validation.url_alphanumeric")}
-            </p>
+          {slugValidationErrorMessage && (
+            <p className="text-body-xs-regular text-danger-primary">{slugValidationErrorMessage}</p>
           )}
-          {errors.slug && <span className="text-caption-sm-regular text-danger-primary">{errors.slug.message}</span>}
         </div>
         <div className="flex flex-col gap-2 text-body-xs-regular">
           <span>
@@ -223,14 +250,16 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: t("common.errors.required") }}
+              rules={{ required: "common.errors.required" }}
               render={({ field: { value, onChange } }) => (
                 <Select<string>
                   value={ORGANIZATION_SIZE.find((item) => item === value) ?? null}
                   onChange={onChange}
                   getValues={() => ORGANIZATION_SIZE}
                   getOptionValue={(item) => item}
-                  getOptionLabel={(item) => item}
+                  getOptionLabel={(item) =>
+                    item === "Just myself" ? t("workspace_creation.form.organization_size.just_myself") : item
+                  }
                   showSearch={false}
                   pinSelected={false}
                   placeholder={t("workspace_creation.form.organization_size.placeholder")}
@@ -238,15 +267,19 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                   <Select.Trigger<string> variant="select-2xl">
                     {(selected) => (
                       <span className="grow truncate text-left">
-                        {selected[0] ?? t("workspace_creation.form.organization_size.placeholder")}
+                        {selected[0]
+                          ? selected[0] === "Just myself"
+                            ? t("workspace_creation.form.organization_size.just_myself")
+                            : selected[0]
+                          : t("workspace_creation.form.organization_size.placeholder")}
                       </span>
                     )}
                   </Select.Trigger>
                 </Select>
               )}
             />
-            {errors.organization_size && (
-              <span className="text-body-xs-regular text-danger-primary">{errors.organization_size.message}</span>
+            {organizationSizeValidationErrorMessage && (
+              <span className="text-body-xs-regular text-danger-primary">{organizationSizeValidationErrorMessage}</span>
             )}
           </div>
         </div>

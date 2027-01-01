@@ -30,9 +30,10 @@ const authContentMap = {
 
 type AuthHeaderProps = {
   type: EAuthModes;
+  pageTitle?: string;
 };
 
-export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps) {
+export const AuthHeader = observer(function AuthHeader({ type, pageTitle }: AuthHeaderProps) {
   const { t } = useTranslation();
   // store
   const { config } = useInstance();
@@ -41,7 +42,7 @@ export const AuthHeader = observer(function AuthHeader({ type }: AuthHeaderProps
 
   return (
     <AuthHeaderBase
-      pageTitle={t(authContentMap[type].pageTitle)}
+      pageTitle={pageTitle ?? t(authContentMap[type].pageTitle)}
       additionalAction={
         enableSignUpConfig && (
           <div className="flex flex-col items-end text-center text-body-xs-medium text-tertiary sm:flex-row sm:items-center sm:gap-2">
@@ -66,9 +67,10 @@ type TAuthHeaderBase = {
 
 export function AuthHeaderBase(props: TAuthHeaderBase) {
   const { pageTitle, additionalAction } = props;
+  const { t } = useTranslation();
   return (
     <>
-      <PageHead title={pageTitle + " - Plane"} />
+      <PageHead title={t("app_metadata.web.title_template", { title: pageTitle })} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
         {/* i18n-ignore: product name, matches the logo text */}
         <Link href="/" aria-label="Plane">

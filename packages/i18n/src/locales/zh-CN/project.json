@@ -12,7 +12,7 @@
     "update_cycle": "更新周期",
     "create_cycle": "创建周期",
     "no_matching_cycles": "没有匹配的周期",
-    "remove_filters_to_see_all_cycles": "移除筛选器以查看所有周期",
+    "remove_filters_to_see_all_cycles": "移除筛选条件以查看所有周期",
     "remove_search_criteria_to_see_all_cycles": "移除搜索条件以查看所有周期",
     "start_date": "开始日期",
     "end_date": "结束日期",
@@ -23,7 +23,7 @@
       "label": "活动周期",
       "progress": "进度",
       "priority_issue": "优先工作项",
-      "assignees": "受理人",
+      "assignees": "负责人",
       "issue_burndown": "工作项燃尽",
       "labels": "标签"
     },
@@ -147,8 +147,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "项目未启用收集功能。",
-        "description": "收集功能帮助您管理项目的传入请求，并将其添加为工作流中的工作项。从项目设置启用收集功能以管理请求。",
+        "title": "项目未启用 Intake。",
+        "description": "Intake 可帮助您管理项目的传入请求，并将其添加为工作流中的工作项。请在项目设置中启用 Intake 以管理请求。",
         "primary_button": {
           "text": "管理功能"
         }
@@ -224,10 +224,23 @@
   },
   "project": {
     "join_modal": {
-      "title": "加入项目？"
+      "title": "加入项目？",
+      "description_prefix": "您确定要加入项目 ",
+      "description_suffix": " 吗？请点击下方的“加入项目”按钮以继续。",
+      "join": "加入项目",
+      "joining": "正在加入..."
     },
     "applied_filters": {
       "match_count": "共有 {matched} / {total} 个项目符合所选筛选条件。"
+    },
+    "create": {
+      "cover_upload_error": "上传封面图片失败"
+    },
+    "members": {
+      "select_member_required": "请选择成员",
+      "toast": {
+        "added": "已成功添加成员。"
+      }
     }
   }
 }

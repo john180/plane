@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "How many people will use this workspace?",
-        "placeholder": "Select a range"
+        "placeholder": "Select a range",
+        "just_myself": "Just myself"
       }
     },
     "errors": {
@@ -25,7 +26,8 @@
       },
       "validation": {
         "name_length": "Limit your name to 80 characters.",
-        "url_alphanumeric": "URLs can contain only ('-') and alphanumeric characters.",
+        "url_alphanumeric": "URLs can contain only letters, numbers, hyphens ('-'), and underscores ('_').",
+        "url_no_spaces": "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead.",
         "url_length": "Limit your URL to 48 characters.",
         "url_already_taken": "Workspace URL is already taken!"
       }
@@ -199,7 +201,49 @@
           "message": "Profile setup failed. Please try again!"
         }
       },
-      "new_password_placeholder": "New password..."
+      "new_password_placeholder": "New password...",
+      "choose_image": "Choose image",
+      "first_name": {
+        "label": "First name",
+        "placeholder": "Wilbur",
+        "errors": {
+          "required": "First name is required",
+          "max_length": "First name must be within 50 characters."
+        }
+      },
+      "last_name": {
+        "label": "Last name",
+        "placeholder": "Wright",
+        "errors": {
+          "required": "Last name is required",
+          "max_length": "Last name must be within 50 characters."
+        }
+      },
+      "set_password_label": "Set a password",
+      "passwords_mismatch": "Passwords don't match",
+      "user_details_error": "User details update failed. Please try again!",
+      "role_question": "What role are you working on? Choose one.",
+      "role_options": {
+        "individual_contributor": "Individual contributor",
+        "senior_leader": "Senior Leader",
+        "manager": "Manager",
+        "executive": "Executive",
+        "freelancer": "Freelancer",
+        "student": "Student"
+      },
+      "domain_question": "What is your domain expertise? Choose one or more.",
+      "domain_options": {
+        "engineering": "Engineering",
+        "product": "Product",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "operations": "Operations",
+        "legal": "Legal",
+        "finance": "Finance",
+        "human_resources": "Human Resources",
+        "project": "Project",
+        "other": "Other"
+      }
     },
     "role": {
       "title": "What's your role?",
@@ -221,6 +265,13 @@
       "select_one_or_more": "Select one or more",
       "errors": {
         "required": "Please select at least one option"
+      },
+      "options": {
+        "roadmaps": "Plan and track product roadmaps",
+        "sprints": "Manage engineering sprints",
+        "cross_functional": "Coordinate cross-functional projects",
+        "replace_tool": "Replace our current tool",
+        "exploring": "Just exploring"
       }
     },
     "workspace": {
@@ -232,7 +283,8 @@
       "join_invites": {
         "title": "Join invites or create a workspace",
         "empty": "No invitations found"
-      }
+      },
+      "join_invited_workspaces": "I want to join invited workspaces"
     },
     "team": {
       "title": "Invite your teammates",
@@ -249,11 +301,19 @@
     "invitations": {
       "title": "You are invited!",
       "select_label": "Select workspace invitation",
-      "create_own_workspace": "Create your own workspace"
+      "create_own_workspace": "Create your own workspace",
+      "description": "Accept the invites to collaborate with your team.",
+      "continue_to_workspace": "Continue to workspace"
     },
     "switch_account": {
       "wrong_email": "Wrong e-mail address?",
-      "title": "Switch account"
+      "title": "Switch account",
+      "description_prefix": "If you have signed up via ",
+      "description_suffix": " un-intentionally, you can switch your account to a different one from here.",
+      "switching": "Switching..."
+    },
+    "toast": {
+      "finish_error": "Failed to finish onboarding. Please try again later."
     }
   },
   "workspace_invitation": {
@@ -273,6 +333,9 @@
       "title": "Workspace not found",
       "description": "No workspace found with the URL. It may not exist or you lack authorization to view it."
     },
-    "check_pending_invites": "Check pending invites"
+    "check_pending_invites": "Check pending invites",
+    "not_a_member": {
+      "description": "You're not a member of this workspace. Please contact the workspace admin to get an invitation or check your pending invitations."
+    }
   }
 }

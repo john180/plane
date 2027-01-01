@@ -38,7 +38,7 @@
       "description": "创建自定义标签以分类和组织您的工作项",
       "label_title": "标签标题",
       "label_title_is_required": "标签标题为必填项",
-      "label_max_char": "标签名称不应超过255个字符",
+      "label_max_char": "标签名称不应超过 255 个字符",
       "toast": {
         "error": "更新标签时出错"
       }
@@ -162,14 +162,14 @@
       "modules": {
         "title": "模块",
         "short_title": "模块",
-        "description": "将工作组织成具有专门负责人和受让人的子项目。",
+        "description": "将工作组织为子项目，并指定专门的负责人。",
         "toggle_title": "启用模块",
         "toggle_description": "项目成员将能够创建和编辑模块。"
       },
       "views": {
         "title": "视图",
         "short_title": "视图",
-        "description": "保存自定义排序、过滤器和显示选项，或与团队共享。",
+        "description": "保存自定义排序、筛选条件和显示选项，或与团队共享。",
         "toggle_title": "启用视图",
         "toggle_description": "项目成员将能够创建和编辑视图。"
       },
@@ -181,11 +181,11 @@
         "toggle_description": "项目成员将能够创建和编辑页面。"
       },
       "intake": {
-        "title": "接收",
-        "short_title": "接收",
+        "title": "Intake",
+        "short_title": "Intake",
         "description": "让非成员分享错误、反馈和建议；而不会中断您的工作流程。",
-        "toggle_title": "启用接收",
-        "toggle_description": "允许项目成员在应用中创建接收请求。"
+        "toggle_title": "启用 Intake",
+        "toggle_description": "允许项目成员在应用中创建 Intake 请求。"
       },
       "toggle": "切换项目功能"
     },

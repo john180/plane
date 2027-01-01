@@ -2,6 +2,7 @@
   "app_metadata": {
     "web": {
       "manifest_description": "Plane helps you plan your issues, cycles, and product modules.",
+      "title_template": "{title} - Plane",
       "routes": {
         "onboarding_title": "Onboarding",
         "create_workspace_title": "Create Workspace",

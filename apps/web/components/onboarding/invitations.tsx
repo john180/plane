@@ -7,7 +7,7 @@
 import { useTranslation } from "@plane/i18n";
 import { useState } from "react";
 // plane imports
-import { ROLE } from "@plane/constants";
+import { ROLE, ROLE_DETAILS } from "@plane/constants";
 // types
 import { Button } from "@makeplane/propel/components/button";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
@@ -69,7 +69,7 @@ export function Invitations(props: Props) {
     <div className="space-y-4">
       <div className="mx-auto space-y-1 py-4 text-center">
         <h3 className="text-h3-bold text-primary">{t("onboarding.invitations.title")}</h3>
-        <p className="font-medium text-placeholder">Accept the invites to collaborate with your team.</p>
+        <p className="font-medium text-placeholder">{t("onboarding.invitations.description")}</p>
       </div>
       <div>
         {invitations &&
@@ -92,7 +92,11 @@ export function Invitations(props: Props) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-body-xs-medium">{truncateText(invitedWorkspace?.name, 30)}</div>
-                  <p className="text-caption-sm-regular text-secondary">{ROLE[invitation.role]}</p>
+                  <p className="text-caption-sm-regular text-secondary">
+                    {ROLE_DETAILS[invitation.role]?.i18n_title
+                      ? t(ROLE_DETAILS[invitation.role].i18n_title)
+                      : ROLE[invitation.role]}
+                  </p>
                 </div>
                 <span className="pointer-events-none flex-shrink-0">
                   <Checkbox
@@ -112,7 +116,11 @@ export function Invitations(props: Props) {
         onClick={submitInvitations}
         disabled={isJoiningWorkspaces || !invitationsRespond.length}
       >
-        {isJoiningWorkspaces ? <Spinner height="20px" width="20px" /> : "Continue to workspace"}
+        {isJoiningWorkspaces ? (
+          <Spinner height="20px" width="20px" />
+        ) : (
+          t("onboarding.invitations.continue_to_workspace")
+        )}
       </ButtonElement>
       <div className="mx-auto mt-4 flex items-center sm:w-96">
         <hr className="w-full border-strong" />
@@ -132,6 +140,6 @@ export function Invitations(props: Props) {
       />
     </div>
   ) : (
-    <div>No Invitations found</div>
+    <div>{t("onboarding.workspace.join_invites.empty")}</div>
   );
 }

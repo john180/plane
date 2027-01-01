@@ -4,9 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { observer } from "mobx-react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 // plane imports
 import { ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
@@ -17,7 +17,16 @@ import { Toggle } from "@makeplane/propel/components/toggle";
 import { TickCircleOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import type { IUser, IWorkspace } from "@plane/types";
-import { SPECIAL_CHARACTERS, validateWorkspaceName, validateSlug } from "@plane/utils";
+import { validateWorkspaceName } from "@plane/utils";
+// helpers
+import type { TWorkspaceSlugValidationErrorState } from "@/helpers/workspace-slug.helper";
+import {
+  createWorkspaceSlugValidationError,
+  getActiveWorkspaceSlugValidationErrorKey,
+  translateWorkspaceNameError,
+  translateWorkspaceOrganizationSizeError,
+  translateWorkspaceSlugError,
+} from "@/helpers/workspace-slug.helper";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useWorkspace } from "@/hooks/store/use-workspace";
@@ -43,8 +52,9 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
   hasInvitations = false,
 }: Props) {
   // states
-  const [slugError, setSlugError] = useState(false);
-  const [invalidSlug, setInvalidSlug] = useState(false);
+  const [takenSlug, setTakenSlug] = useState<string | null>(null);
+  const [slugValidationError, setSlugValidationError] = useState<TWorkspaceSlugValidationErrorState>(null);
+  const slugCheckRequestIdRef = useRef(0);
   // plane hooks
   const { t } = useTranslation();
   // store hooks
@@ -60,6 +70,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
     handleSubmit,
     control,
     setValue,
+    getValues,
     formState: { errors, isSubmitting, isValid },
   } = useForm<IWorkspace>({
     defaultValues: {
@@ -69,14 +80,23 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
     },
     mode: "onChange",
   });
+  const currentSlug = useWatch({ control, name: "slug" }) ?? "";
+  const activeSlugValidationErrorKey = getActiveWorkspaceSlugValidationErrorKey(slugValidationError, currentSlug);
+  const invalidSlug = Boolean(activeSlugValidationErrorKey);
+  const slugError = Boolean(takenSlug && currentSlug && takenSlug === currentSlug);
 
   const handleCreateWorkspace = async (formData: IWorkspace) => {
     if (isSubmitting) return;
 
+    const requestId = ++slugCheckRequestIdRef.current;
+    const checkedSlug = formData.slug;
     try {
-      const res = (await workspaceService.workspaceSlugCheck(formData.slug)) as { status: boolean };
-      if (res.status === true && !RESTRICTED_URLS.includes(formData.slug)) {
-        setSlugError(false);
+      const res = (await workspaceService.workspaceSlugCheck(checkedSlug)) as { status: boolean };
+      if (requestId !== slugCheckRequestIdRef.current || getValues("slug") !== checkedSlug) {
+        return;
+      }
+      if (res.status === true && !RESTRICTED_URLS.includes(checkedSlug)) {
+        setTakenSlug(null);
         try {
           const workspaceResponse = await createWorkspace(formData);
           setToast({
@@ -95,7 +115,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
           });
         }
       } else {
-        setSlugError(true);
+        setTakenSlug(checkedSlug);
       }
     } catch {
       setToast({
@@ -115,6 +135,14 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
   };
 
   const isButtonDisabled = !isValid || invalidSlug || isSubmitting;
+  const slugValidationErrorMessage = translateWorkspaceSlugError(
+    t,
+    activeSlugValidationErrorKey,
+    errors.slug?.type,
+    errors.slug?.message
+  );
+  const nameValidationErrorMessage = translateWorkspaceNameError(t, errors.name);
+  const organizationSizeValidationErrorMessage = translateWorkspaceOrganizationSizeError(t, errors.organization_size);
 
   if (isWorkspaceCreationDisabled) {
     return (
@@ -141,14 +169,11 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
           control={control}
           name="name"
           rules={{
-            required: t("common.errors.required"),
-            validate: (value) => {
-              const result = validateWorkspaceName(value, true);
-              return result === true || t(result, { characters: SPECIAL_CHARACTERS });
-            },
+            required: "common.errors.required",
+            validate: (value) => validateWorkspaceName(value, true),
             maxLength: {
               value: 80,
-              message: t("workspace_creation.errors.validation.name_length"),
+              message: "workspace_creation.errors.validation.name_length",
             },
           }}
           render={({ field: { value, ref, onChange } }) => (
@@ -162,9 +187,13 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               type="text"
               value={value}
               onChange={(event) => {
+                const nextSlug = event.target.value.toLocaleLowerCase().trim().replace(/ /g, "-");
+                slugCheckRequestIdRef.current += 1;
+                setTakenSlug(null);
+                setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
                 onChange(event.target.value);
                 setValue("name", event.target.value);
-                setValue("slug", event.target.value.toLocaleLowerCase().trim().replace(/ /g, "-"), {
+                setValue("slug", nextSlug, {
                   shouldValidate: true,
                 });
               }}
@@ -172,7 +201,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               ref={ref}
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
-              error={errors.name?.message}
+              error={nameValidationErrorMessage}
             />
           )}
         />
@@ -180,10 +209,10 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
           control={control}
           name="slug"
           rules={{
-            required: t("common.errors.required"),
+            required: "validation.slug.required",
             maxLength: {
               value: 48,
-              message: t("workspace_creation.errors.validation.url_length"),
+              message: "validation.slug.max_length",
             },
           }}
           render={({ field: { value, ref, onChange } }) => (
@@ -197,10 +226,11 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               type="text"
               value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
               onChange={(e) => {
-                const validation = validateSlug(e.target.value);
-                if (validation === true) setInvalidSlug(false);
-                else setInvalidSlug(true);
-                onChange(e.target.value.toLowerCase());
+                const nextSlug = e.target.value.toLowerCase();
+                slugCheckRequestIdRef.current += 1;
+                setTakenSlug(null);
+                setSlugValidationError(createWorkspaceSlugValidationError(nextSlug));
+                onChange(nextSlug);
               }}
               ref={ref}
               placeholder={t("workspace_creation.form.url.placeholder")}
@@ -214,15 +244,12 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               }
               hint={t("workspace_creation.form.url.edit_slug")}
               error={
-                slugError || invalidSlug || errors.slug ? (
+                slugError || slugValidationErrorMessage ? (
                   <>
                     {slugError && (
                       <span className="block">{t("workspace_creation.errors.validation.url_already_taken")}</span>
                     )}
-                    {invalidSlug && (
-                      <span className="block">{t("workspace_creation.errors.validation.url_alphanumeric")}</span>
-                    )}
-                    {errors.slug && <span className="block">{errors.slug.message}</span>}
+                    {slugValidationErrorMessage && <span className="block">{slugValidationErrorMessage}</span>}
                   </>
                 ) : undefined
               }
@@ -237,13 +264,13 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: t("common.errors.required") }}
+              rules={{ required: "common.errors.required" }}
               render={({ field: { value, onChange } }) => (
                 <div className="flex flex-wrap gap-3">
                   {ORGANIZATION_SIZE.map((size) => (
                     <Toggle
                       key={size}
-                      label={size}
+                      label={size === "Just myself" ? t("workspace_creation.form.organization_size.just_myself") : size}
                       size="md"
                       startIcon={<Icon icon={TickCircleOutline} />}
                       pressed={value === size}
@@ -253,8 +280,8 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
                 </div>
               )}
             />
-            {errors.organization_size && (
-              <span className="text-body-xs-regular text-danger-primary">{errors.organization_size.message}</span>
+            {organizationSizeValidationErrorMessage && (
+              <span className="text-body-xs-regular text-danger-primary">{organizationSizeValidationErrorMessage}</span>
             )}
           </div>
         </fieldset>

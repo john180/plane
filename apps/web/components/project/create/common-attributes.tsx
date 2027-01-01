@@ -20,6 +20,8 @@ import type { TProject } from "@plane/types";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { projectIdentifierSanitizer, getTabIndex } from "@plane/utils";
 
+const PROJECT_IDENTIFIER_MAX_LENGTH = 10;
+
 type Props = {
   setValue: UseFormSetValue<TProject>;
   isMobile: boolean;
@@ -45,7 +47,8 @@ function ProjectCommonAttributes(props: Props) {
         return;
       }
       if (e.target.value === "") setValue("identifier", "");
-      else setValue("identifier", projectIdentifierSanitizer(e.target.value).substring(0, 10));
+      else
+        setValue("identifier", projectIdentifierSanitizer(e.target.value).substring(0, PROJECT_IDENTIFIER_MAX_LENGTH));
       onChange(e);
       handleFormOnChange?.();
     };
@@ -101,8 +104,8 @@ function ProjectCommonAttributes(props: Props) {
               message: t("project_id_min_char"),
             },
             maxLength: {
-              value: 10,
-              message: t("project_id_max_char"),
+              value: PROJECT_IDENTIFIER_MAX_LENGTH,
+              message: t("project_id_max_char", { max: PROJECT_IDENTIFIER_MAX_LENGTH }),
             },
           }}
           render={({ field: { value, onChange } }) => (
@@ -120,7 +123,7 @@ function ProjectCommonAttributes(props: Props) {
               tabIndex={getIndex("identifier")}
               endIcon={
                 <Tooltip
-                  label={t("project_id_tooltip_content")}
+                  label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
                   layout="stacked"
                   side="right"
                   align="start"
@@ -130,7 +133,7 @@ function ProjectCommonAttributes(props: Props) {
                     variant="ghost"
                     size="xs"
                     icon={<Icon icon={InfoOutline} size="sm" tint="placeholder" />}
-                    aria-label={t("project_id_tooltip_content")}
+                    aria-label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
                     showTooltip={false}
                   />
                 </Tooltip>

@@ -75,19 +75,19 @@ export function JoinProjectModal(props: TJoinProjectModalProps) {
           </DialogHeader>
           <DialogBody>
             <p>
-              Are you sure you want to join the project{" "}
-              <span className="font-semibold break-words">{project?.name}</span>? Please click the &apos;Join
-              Project&apos; button below to continue.
+              {t("project.join_modal.description_prefix")}
+              <span className="font-semibold break-words">{project?.name}</span>
+              {t("project.join_modal.description_suffix")}
             </p>
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={handleClose} />
           <Button
             variant="primary"
             size="md"
             stretch="auto"
-            label={isJoiningLoading ? "Joining..." : "Join Project"}
+            label={isJoiningLoading ? t("project.join_modal.joining") : t("project.join_modal.join")}
             onClick={handleJoin}
             loading={isJoiningLoading}
           />

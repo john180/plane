@@ -22,7 +22,7 @@
           "code": {
             "label": "验证码",
             "placeholder": "123456",
-            "helper_text": "验证码已发送至你的新邮箱。",
+            "helper_text": "验证码已发送至您的新邮箱。",
             "errors": {
               "required": "验证码为必填项",
               "invalid": "验证码无效，请重试。",
@@ -64,13 +64,13 @@
       "description": "及时了解您订阅的工作项。启用此功能以接收通知。"
     },
     "api_tokens": {
-      "title": "个人访问令牌",
+      "title": "个人 API 令牌",
       "description": "生成安全的 API 令牌，将您的数据与外部系统和应用程序集成。"
     }
   },
   "profile": {
     "label": "个人资料",
-    "page_label": "您的工作",
+    "page_label": "我的工作",
     "work": "工作",
     "details": {
       "joined_on": "加入时间",
@@ -99,7 +99,7 @@
       "security": "安全",
       "preferences": "偏好设置",
       "notifications": "通知",
-      "api-tokens": "个人访问令牌"
+      "api-tokens": "个人 API 令牌"
     },
     "tabs": {
       "summary": "摘要",

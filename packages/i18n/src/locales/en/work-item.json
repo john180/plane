@@ -290,7 +290,7 @@
     "description": {
       "generate": {
         "empty_title": "Work item title isn't informative enough to generate the description. Please try with a different title.",
-        "rate_limit": "You have reached the maximum number of requests of 50 requests per month per user."
+        "rate_limit": "Too many requests. Please try again later."
       }
     },
     "activity": {

@@ -105,7 +105,7 @@
   "page_create_modal": {
     "title": "创建页面",
     "errors": {
-      "name_max_length": "名称长度必须少于 255 个字符"
+      "name_max_length": "名称不能超过 255 个字符"
     },
     "submit": "创建页面",
     "toasts": {

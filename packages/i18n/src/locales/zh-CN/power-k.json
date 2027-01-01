@@ -76,7 +76,7 @@
     },
     "navigation_actions": {
       "open_workspace": "打开工作区",
-      "nav_home": "转到主页",
+      "nav_home": "转到首页",
       "nav_inbox": "转到收件箱",
       "nav_your_work": "转到我的工作",
       "nav_account_settings": "转到账号设置",
@@ -99,7 +99,7 @@
       "open_project_view": "打开项目视图",
       "nav_project_views": "转到项目视图",
       "nav_project_pages": "转到页面",
-      "nav_project_intake": "转到收集",
+      "nav_project_intake": "转到 Intake",
       "nav_project_archives": "转到项目归档",
       "open_project_setting": "打开项目设置",
       "nav_project_settings": "转到项目设置"

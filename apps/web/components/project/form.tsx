@@ -41,6 +41,7 @@ export interface IProjectDetailsForm {
   projectId: string;
   isAdmin: boolean;
 }
+const PROJECT_IDENTIFIER_MAX_LENGTH = 10;
 const projectService = new ProjectService();
 
 export function ProjectDetailsForm(props: IProjectDetailsForm) {
@@ -341,8 +342,8 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   message: t("project_id_min_char"),
                 },
                 maxLength: {
-                  value: 10,
-                  message: t("project_id_max_char", { max: 10 }),
+                  value: PROJECT_IDENTIFIER_MAX_LENGTH,
+                  message: t("project_id_max_char", { max: PROJECT_IDENTIFIER_MAX_LENGTH }),
                 },
               }}
               render={({ field: { value, ref } }) => (
@@ -361,13 +362,16 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   disabled={!isAdmin}
                   endIcon={
                     <Tooltip
-                      label={t("project_id_tooltip_content")}
+                      label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
                       layout="stacked"
                       side="right"
                       align="start"
                       disabled={isMobile}
                     >
-                      <span className="flex cursor-pointer items-center">
+                      <span
+                        className="flex cursor-pointer items-center"
+                        aria-label={t("project_id_tooltip_content", { max: PROJECT_IDENTIFIER_MAX_LENGTH })}
+                      >
                         <InfoOutline className="size-4 text-placeholder" />
                       </span>
                     </Tooltip>

@@ -8,6 +8,7 @@
 import { useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import { API_BASE_URL } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import type { TOAuthConfigs, TOAuthOption } from "@plane/types";
 // assets
 import giteaLogo from "@/app/assets/logos/gitea-logo.svg?url";
@@ -21,6 +22,7 @@ import { useInstance } from "@/hooks/store/use-instance";
 export type TOAuthButtonTextResolver = (provider: string) => string;
 
 export const useCoreOAuthConfig = (getOAuthButtonText: TOAuthButtonTextResolver): TOAuthConfigs => {
+  const { t } = useTranslation();
   //router
   const searchParams = useSearchParams();
   // query params
@@ -43,7 +45,7 @@ export const useCoreOAuthConfig = (getOAuthButtonText: TOAuthButtonTextResolver)
     {
       id: "google",
       text: getOAuthButtonText("Google"),
-      icon: <img src={googleLogo} height={18} width={18} alt="Google Logo" />,
+      icon: <img src={googleLogo} height={18} width={18} alt={t("auth.oauth.logo_alt", { provider: "Google" })} />,
       onClick: () => {
         window.location.assign(`${API_BASE_URL}/auth/google/${nextPathQuery}`);
       },
@@ -57,7 +59,7 @@ export const useCoreOAuthConfig = (getOAuthButtonText: TOAuthButtonTextResolver)
           src={resolvedTheme === "dark" ? GithubDarkLogo : GithubLightLogo}
           height={18}
           width={18}
-          alt="GitHub Logo"
+          alt={t("auth.oauth.logo_alt", { provider: "GitHub" })}
         />
       ),
       onClick: () => {
@@ -68,7 +70,7 @@ export const useCoreOAuthConfig = (getOAuthButtonText: TOAuthButtonTextResolver)
     {
       id: "gitlab",
       text: getOAuthButtonText("GitLab"),
-      icon: <img src={gitlabLogo} height={18} width={18} alt="GitLab Logo" />,
+      icon: <img src={gitlabLogo} height={18} width={18} alt={t("auth.oauth.logo_alt", { provider: "GitLab" })} />,
       onClick: () => {
         window.location.assign(`${API_BASE_URL}/auth/gitlab/${nextPathQuery}`);
       },
@@ -77,7 +79,7 @@ export const useCoreOAuthConfig = (getOAuthButtonText: TOAuthButtonTextResolver)
     {
       id: "gitea",
       text: getOAuthButtonText("Gitea"),
-      icon: <img src={giteaLogo} height={18} width={18} alt="Gitea Logo" />,
+      icon: <img src={giteaLogo} height={18} width={18} alt={t("auth.oauth.logo_alt", { provider: "Gitea" })} />,
       onClick: () => {
         window.location.assign(`${API_BASE_URL}/auth/gitea/${nextPathQuery}`);
       },

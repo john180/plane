@@ -69,7 +69,7 @@
         "export_separate_files": "将数据导出为单独的文件",
         "exporting_projects": "正在导出项目",
         "format": "格式",
-        "filters_info": "应用筛选器以根据您的条件导出特定工作项。",
+        "filters_info": "应用筛选条件以根据您的条件导出特定工作项。",
         "modal": {
           "title": "导出到",
           "toasts": {
@@ -86,12 +86,12 @@
       "webhooks": {
         "description": "在项目事件发生时自动向外部服务发送通知。",
         "title": "Webhooks",
-        "add_webhook": "添加 webhook",
+        "add_webhook": "添加 Webhook",
         "modal": {
-          "title": "创建 webhook",
+          "title": "创建 Webhook",
           "details": "Webhook 详情",
           "payload": "负载 URL",
-          "question": "您希望触发此 webhook 的事件有哪些？",
+          "question": "您希望触发此 Webhook 的事件有哪些？",
           "error": "URL 为必填项"
         },
         "options": {
@@ -105,20 +105,20 @@
           },
           "not_created": {
             "title": "Webhook 未创建",
-            "message": "无法创建 webhook"
+            "message": "无法创建 Webhook"
           },
           "not_updated": {
             "title": "Webhook 未更新",
-            "message": "无法更新 webhook"
+            "message": "无法更新 Webhook"
           }
         }
       },
       "api_tokens": {
         "title": "API 令牌",
-        "add_token": "添加访问令牌",
-        "create_token": "创建令牌",
+        "add_token": "添加 API 令牌",
+        "create_token": "创建 API 令牌",
         "never_expires": "永不过期",
-        "generate_token": "生成令牌",
+        "generate_token": "生成 API 令牌",
         "generating": "生成中",
         "delete": {
           "title": "删除 API 令牌",
@@ -144,7 +144,7 @@
   "api_token": {
     "empty_state": {
       "title": "暂无 API 令牌",
-      "add_token": "添加令牌"
+      "add_token": "添加 API 令牌"
     },
     "modal": {
       "set_expiration_date": "设置过期日期"

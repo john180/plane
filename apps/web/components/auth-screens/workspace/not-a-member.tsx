@@ -20,8 +20,7 @@ export function NotAWorkspaceMember() {
           <div className="space-y-2">
             <h3 className="text-h6-semibold">{t("common.errors.not_authorized.title")}</h3>
             <p className="mx-auto w-1/2 text-body-xs-regular text-secondary">
-              You{"'"}re not a member of this workspace. Please contact the workspace admin to get an invitation or
-              check your pending invitations.
+              {t("workspace.not_a_member.description")}
             </p>
           </div>
           <div className="flex items-center justify-center gap-2">

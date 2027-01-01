@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 // plane imports
 import { SUPPORT_EMAIL } from "@plane/constants";
-import type { TTranslationStore } from "@plane/i18n";
+import type { TTranslationKeys, TTranslationStore } from "@plane/i18n";
 
 export enum EPageTypes {
   PUBLIC = "PUBLIC",
@@ -124,397 +124,192 @@ export const withNextPath = (href: string): string => {
   if (!nextPath) return href;
   return `${href}${href.includes("?") ? "&" : "?"}next_path=${encodeURIComponent(nextPath)}`;
 };
-const errorCodeMessages: {
-  [key in EAuthenticationErrorCodes]: { title: string; message: string };
-} = {
-  // global
-  [EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED]: {
-    title: `Instance not configured`,
-    message: `Instance not configured. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_EMAIL]: {
-    title: `Invalid email`,
-    message: `Invalid email. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.EMAIL_REQUIRED]: {
-    title: `Email required`,
-    message: `Email required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.SIGNUP_DISABLED]: {
-    title: `Sign up disabled`,
-    message: `Sign up disabled. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.MAGIC_LINK_LOGIN_DISABLED]: {
-    title: `Magic link login disabled`,
-    message: `Magic link login disabled. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.PASSWORD_LOGIN_DISABLED]: {
-    title: `Password login disabled`,
-    message: `Password login disabled. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED]: {
-    title: `User account deactivated`,
-    message: `User account deactivated. Please contact {contact}.`,
-  },
-  [EAuthenticationErrorCodes.BOT_USER_LOGIN_FORBIDDEN]: {
-    title: `Sign in not allowed`,
-    message: `This account cannot be used to sign in. Please use a personal account.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_PASSWORD]: {
-    title: `Invalid password`,
-    message: `Invalid password. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.PASSWORD_TOO_WEAK]: {
-    title: `Password too weak`,
-    message: `Please use a stronger password.`,
-  },
-  [EAuthenticationErrorCodes.SMTP_NOT_CONFIGURED]: {
-    title: `SMTP not configured`,
-    message: `SMTP not configured. Please contact your administrator.`,
-  },
-
-  // sign up
-  [EAuthenticationErrorCodes.USER_ALREADY_EXIST]: {
-    title: `User already exists`,
-    message: `Your account is already registered. Sign In now.`,
-  },
-  [EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_UP]: {
-    title: `Email and password required`,
-    message: `Email and password required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_UP]: {
-    title: `Authentication failed`,
-    message: `Authentication failed. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_UP]: {
-    title: `Invalid email`,
-    message: `Invalid email. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.MAGIC_SIGN_UP_EMAIL_CODE_REQUIRED]: {
-    title: `Email and code required`,
-    message: `Email and code required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_UP]: {
-    title: `Invalid email`,
-    message: `Invalid email. Please try again.`,
-  },
-
-  [EAuthenticationErrorCodes.USER_DOES_NOT_EXIST]: {
-    title: `User does not exist`,
-    message: `No account found. Create one to get started.`,
-  },
-  [EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_IN]: {
-    title: `Email and password required`,
-    message: `Email and password required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN]: {
-    title: `Authentication failed`,
-    message: `Authentication failed. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
-    title: "",
-    // i18n-ignore: fallback when t is unavailable; translated via auth.errors.<code_id>
-    message: `Too many incorrect password attempts. Please try again later.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN]: {
-    title: `Invalid email`,
-    message: `Invalid email. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.MAGIC_SIGN_IN_EMAIL_CODE_REQUIRED]: {
-    title: `Email and code required`,
-    message: `Email and code required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_IN]: {
-    title: `Invalid email`,
-    message: `Invalid email. Please try again.`,
-  },
-
-  // Both Sign in and Sign up
-  [EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_IN]: {
-    title: `Authentication failed`,
-    message: `Invalid magic code. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_UP]: {
-    title: `Authentication failed`,
-    message: `Invalid magic code. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_IN]: {
-    title: `Expired magic code`,
-    message: `Expired magic code. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_UP]: {
-    title: `Expired magic code`,
-    message: `Expired magic code. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN]: {
-    title: `Expired magic code`,
-    message: `Expired magic code. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP]: {
-    title: `Expired magic code`,
-    message: `Expired magic code. Please try again.`,
-  },
-
-  // Oauth
-  [EAuthenticationErrorCodes.OAUTH_NOT_CONFIGURED]: {
-    title: `OAuth not configured`,
-    message: `OAuth not configured. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.GOOGLE_NOT_CONFIGURED]: {
-    title: `Google not configured`,
-    message: `Google not configured. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.GITHUB_NOT_CONFIGURED]: {
-    title: `GitHub not configured`,
-    message: `GitHub not configured. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.GITLAB_NOT_CONFIGURED]: {
-    title: `GitLab not configured`,
-    message: `GitLab not configured. Please contact your administrator.`,
-  },
-  [EAuthenticationErrorCodes.GOOGLE_OAUTH_PROVIDER_ERROR]: {
-    title: `Google OAuth provider error`,
-    message: `Google OAuth provider error. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.GITHUB_OAUTH_PROVIDER_ERROR]: {
-    title: `GitHub OAuth provider error`,
-    message: `GitHub OAuth provider error. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.GITLAB_OAUTH_PROVIDER_ERROR]: {
-    title: `GitLab OAuth provider error`,
-    message: `GitLab OAuth provider error. Please try again.`,
-  },
-
-  // Reset Password
-  [EAuthenticationErrorCodes.INVALID_PASSWORD_TOKEN]: {
-    title: `Invalid password token`,
-    message: `Invalid password token.`,
-  },
-  [EAuthenticationErrorCodes.EXPIRED_PASSWORD_TOKEN]: {
-    title: `Expired password token`,
-    message: `Expired password token. Please try again.`,
-  },
-
-  // Change password
-  [EAuthenticationErrorCodes.MISSING_PASSWORD]: {
-    title: `Password required`,
-    message: `Password required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INCORRECT_OLD_PASSWORD]: {
-    title: `Incorrect old password`,
-    message: `Incorrect old password. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_NEW_PASSWORD]: {
-    title: `Invalid new password`,
-    message: `Invalid new password. Please try again.`,
-  },
-
-  // set password
-  [EAuthenticationErrorCodes.PASSWORD_ALREADY_SET]: {
-    title: `Password already set`,
-    message: `Password already set. Please try again.`,
-  },
-
-  // admin
-  [EAuthenticationErrorCodes.ADMIN_ALREADY_EXIST]: {
-    title: `Admin already exists`,
-    message: `Admin already exists. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD_FIRST_NAME]: {
-    title: `Email, password and first name required`,
-    message: `Email, password and first name required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_ADMIN_EMAIL]: {
-    title: `Invalid admin email`,
-    message: `Invalid admin email. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.INVALID_ADMIN_PASSWORD]: {
-    title: `Invalid admin password`,
-    message: `Invalid admin password. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD]: {
-    title: `Email and password required`,
-    message: `Email and password required. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.ADMIN_AUTHENTICATION_FAILED]: {
-    title: `Authentication failed`,
-    message: `Authentication failed. Please try again.`,
-  },
-  [EAuthenticationErrorCodes.ADMIN_USER_ALREADY_EXIST]: {
-    title: `Admin user already exists`,
-    message: `Admin user already exists. Sign In now.`,
-  },
-  [EAuthenticationErrorCodes.ADMIN_USER_DOES_NOT_EXIST]: {
-    title: `Admin user does not exist`,
-    message: `Admin user does not exist. Sign In now.`,
-  },
-  [EAuthenticationErrorCodes.ADMIN_USER_DEACTIVATED]: {
-    title: `Admin user deactivated`,
-    message: `Your account is deactivated`,
-  },
-  [EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED]: {
-    title: "Error",
-    message: `Rate limit exceeded. Please try again later.`,
-  },
-};
+const BANNER_ALERT_ERROR_CODES = new Set<EAuthenticationErrorCodes>([
+  EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.INVALID_EMAIL,
+  EAuthenticationErrorCodes.EMAIL_REQUIRED,
+  EAuthenticationErrorCodes.SIGNUP_DISABLED,
+  EAuthenticationErrorCodes.MAGIC_LINK_LOGIN_DISABLED,
+  EAuthenticationErrorCodes.PASSWORD_LOGIN_DISABLED,
+  EAuthenticationErrorCodes.BOT_USER_LOGIN_FORBIDDEN,
+  EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED,
+  EAuthenticationErrorCodes.INVALID_PASSWORD,
+  EAuthenticationErrorCodes.SMTP_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.USER_ALREADY_EXIST,
+  EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_UP,
+  EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_UP,
+  EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_UP,
+  EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_UP,
+  EAuthenticationErrorCodes.MAGIC_SIGN_UP_EMAIL_CODE_REQUIRED,
+  EAuthenticationErrorCodes.USER_DOES_NOT_EXIST,
+  EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
+  EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
+  EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_IN,
+  EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN,
+  EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_IN,
+  EAuthenticationErrorCodes.MAGIC_SIGN_IN_EMAIL_CODE_REQUIRED,
+  EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_IN,
+  EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_UP,
+  EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_IN,
+  EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_UP,
+  EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN,
+  EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP,
+  EAuthenticationErrorCodes.OAUTH_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.GOOGLE_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.GITHUB_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.GITLAB_NOT_CONFIGURED,
+  EAuthenticationErrorCodes.GOOGLE_OAUTH_PROVIDER_ERROR,
+  EAuthenticationErrorCodes.GITHUB_OAUTH_PROVIDER_ERROR,
+  EAuthenticationErrorCodes.GITLAB_OAUTH_PROVIDER_ERROR,
+  EAuthenticationErrorCodes.INVALID_PASSWORD_TOKEN,
+  EAuthenticationErrorCodes.EXPIRED_PASSWORD_TOKEN,
+  EAuthenticationErrorCodes.INCORRECT_OLD_PASSWORD,
+  EAuthenticationErrorCodes.MISSING_PASSWORD,
+  EAuthenticationErrorCodes.INVALID_NEW_PASSWORD,
+  EAuthenticationErrorCodes.PASSWORD_ALREADY_SET,
+  EAuthenticationErrorCodes.ADMIN_ALREADY_EXIST,
+  EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD_FIRST_NAME,
+  EAuthenticationErrorCodes.INVALID_ADMIN_EMAIL,
+  EAuthenticationErrorCodes.INVALID_ADMIN_PASSWORD,
+  EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD,
+  EAuthenticationErrorCodes.ADMIN_AUTHENTICATION_FAILED,
+  EAuthenticationErrorCodes.ADMIN_USER_ALREADY_EXIST,
+  EAuthenticationErrorCodes.ADMIN_USER_DOES_NOT_EXIST,
+  EAuthenticationErrorCodes.ADMIN_USER_DEACTIVATED,
+  EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED,
+  EAuthenticationErrorCodes.PASSWORD_TOO_WEAK,
+]);
 
 const linkedErrorCodes: Partial<
   Record<
     EAuthenticationErrorCodes,
     {
       href: (email?: string) => string;
-      prefix: string;
-      link: string;
-      suffix: string;
+      prefixKey: TTranslationKeys;
+      linkKey: TTranslationKeys;
+      suffixKey: TTranslationKeys;
     }
   >
 > = {
   [EAuthenticationErrorCodes.USER_ALREADY_EXIST]: {
-    href: (email = undefined) => withNextPath(`/sign-in${email ? `?email=${encodeURIComponent(email)}` : ``}`),
-    prefix: "Your account is already registered. ",
-    link: "Sign In",
-    suffix: " now.",
+    href: (email = undefined) => withNextPath(`/sign-in${email ? `?email=${encodeURIComponent(email)}` : ""}`),
+    prefixKey: "auth.errors.5030.message.prefix",
+    linkKey: "auth.errors.5030.message.link",
+    suffixKey: "auth.errors.5030.message.suffix",
   },
   [EAuthenticationErrorCodes.USER_DOES_NOT_EXIST]: {
-    href: (email = undefined) => withNextPath(`/${email ? `?email=${encodeURIComponent(email)}` : ``}`),
-    prefix: "No account found. ",
-    link: "Create one",
-    suffix: " to get started.",
+    href: (email = undefined) => withNextPath(`/${email ? `?email=${encodeURIComponent(email)}` : ""}`),
+    prefixKey: "auth.errors.5060.message.prefix",
+    linkKey: "auth.errors.5060.message.link",
+    suffixKey: "auth.errors.5060.message.suffix",
   },
   [EAuthenticationErrorCodes.ADMIN_USER_ALREADY_EXIST]: {
     href: () => `/admin`,
-    prefix: "Admin user already exists. ",
-    link: "Sign In",
-    suffix: " now.",
+    prefixKey: "auth.errors.5180.message.prefix",
+    linkKey: "auth.errors.5180.message.link",
+    suffixKey: "auth.errors.5180.message.suffix",
   },
   [EAuthenticationErrorCodes.ADMIN_USER_DOES_NOT_EXIST]: {
     href: () => `/admin`,
-    prefix: "Admin user does not exist. ",
-    link: "Sign In",
-    suffix: " now.",
+    prefixKey: "auth.errors.5185.message.prefix",
+    linkKey: "auth.errors.5185.message.link",
+    suffixKey: "auth.errors.5185.message.suffix",
   },
 };
 
-const getAuthErrorText = (t: TTranslate | undefined, key: string, fallback: string, params?: Record<string, unknown>) =>
-  t ? t(key, params) : fallback;
+const translateWithFallback = (
+  t: TTranslate,
+  key: TTranslationKeys,
+  fallbackKey: TTranslationKeys,
+  params?: Record<string, unknown>
+): string => {
+  const translated = t(key, params);
+  return translated && translated !== key ? translated : t(fallbackKey);
+};
 
-const getSimpleAuthErrorMessage = (
-  errorCode: EAuthenticationErrorCodes,
-  fallback: string,
-  t: TTranslate | undefined
-) => {
+const getAuthErrorTitle = (errorCode: EAuthenticationErrorCodes, t: TTranslate): string => {
   if (errorCode === EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED) {
-    return getAuthErrorText(t, "auth.common.password.errors.too_many_wrong", fallback);
+    return "";
+  }
+  return translateWithFallback(t, `auth.errors.${errorCode}.title` as TTranslationKeys, "auth.errors.default.title");
+};
+
+const getSimpleAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, t: TTranslate): string => {
+  if (errorCode === EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED) {
+    return translateWithFallback(t, "auth.common.password.errors.too_many_wrong", "auth.errors.default.message");
   }
 
   if (errorCode === EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED) {
-    const contact = SUPPORT_EMAIL || getAuthErrorText(t, "auth.errors.contact.administrator", "administrator");
-    return getAuthErrorText(t, `auth.errors.${errorCode}.message`, fallback.replace("{contact}", contact), {
+    const contact = SUPPORT_EMAIL || t("auth.errors.contact.administrator");
+    return translateWithFallback(t, "auth.errors.5019.message", "auth.errors.default.message", {
       contact,
     });
   }
 
-  return getAuthErrorText(t, `auth.errors.${errorCode}.message`, fallback);
+  return translateWithFallback(
+    t,
+    `auth.errors.${errorCode}.message` as TTranslationKeys,
+    "auth.errors.default.message"
+  );
 };
 
-const getLinkedAuthErrorMessage = (
-  errorCode: EAuthenticationErrorCodes,
-  email: string | undefined,
-  t: TTranslate | undefined
-) => {
+const getLinkedAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email: string | undefined, t: TTranslate) => {
   const linkedErrorCode = linkedErrorCodes[errorCode];
   if (!linkedErrorCode) return undefined;
 
   return (
     <div>
-      {getAuthErrorText(t, `auth.errors.${errorCode}.message.prefix`, linkedErrorCode.prefix)}
+      {t(linkedErrorCode.prefixKey)}
       <Link
         className="font-medium underline underline-offset-4 transition-all hover:font-bold"
         href={linkedErrorCode.href(email)}
       >
-        {getAuthErrorText(t, `auth.errors.${errorCode}.message.link`, linkedErrorCode.link)}
+        {t(linkedErrorCode.linkKey)}
       </Link>
-      {getAuthErrorText(t, `auth.errors.${errorCode}.message.suffix`, linkedErrorCode.suffix)}
+      {t(linkedErrorCode.suffixKey)}
     </div>
   );
 };
 
 export const authErrorHandler = (
-  errorCode: EAuthenticationErrorCodes,
-  email?: string,
-  t?: TTranslate
+  errorCode: EAuthenticationErrorCodes | string | undefined,
+  email: string | undefined,
+  t: TTranslate
 ): TAuthErrorInfo | undefined => {
-  const bannerAlertErrorCodes = [
-    EAuthenticationErrorCodes.INSTANCE_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.INVALID_EMAIL,
-    EAuthenticationErrorCodes.EMAIL_REQUIRED,
-    EAuthenticationErrorCodes.SIGNUP_DISABLED,
-    EAuthenticationErrorCodes.MAGIC_LINK_LOGIN_DISABLED,
-    EAuthenticationErrorCodes.PASSWORD_LOGIN_DISABLED,
-    EAuthenticationErrorCodes.BOT_USER_LOGIN_FORBIDDEN,
-    EAuthenticationErrorCodes.USER_ACCOUNT_DEACTIVATED,
-    EAuthenticationErrorCodes.INVALID_PASSWORD,
-    EAuthenticationErrorCodes.SMTP_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.USER_ALREADY_EXIST,
-    EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_UP,
-    EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_UP,
-    EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_UP,
-    EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_UP,
-    EAuthenticationErrorCodes.MAGIC_SIGN_UP_EMAIL_CODE_REQUIRED,
-    EAuthenticationErrorCodes.USER_DOES_NOT_EXIST,
-    EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
-    EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
-    EAuthenticationErrorCodes.REQUIRED_EMAIL_PASSWORD_SIGN_IN,
-    EAuthenticationErrorCodes.INVALID_EMAIL_SIGN_IN,
-    EAuthenticationErrorCodes.INVALID_EMAIL_MAGIC_SIGN_IN,
-    EAuthenticationErrorCodes.MAGIC_SIGN_IN_EMAIL_CODE_REQUIRED,
-    EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_IN,
-    EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_UP,
-    EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_IN,
-    EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_UP,
-    EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN,
-    EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP,
-    EAuthenticationErrorCodes.OAUTH_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.GOOGLE_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.GITHUB_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.GITLAB_NOT_CONFIGURED,
-    EAuthenticationErrorCodes.GOOGLE_OAUTH_PROVIDER_ERROR,
-    EAuthenticationErrorCodes.GITHUB_OAUTH_PROVIDER_ERROR,
-    EAuthenticationErrorCodes.GITLAB_OAUTH_PROVIDER_ERROR,
-    EAuthenticationErrorCodes.INVALID_PASSWORD_TOKEN,
-    EAuthenticationErrorCodes.EXPIRED_PASSWORD_TOKEN,
-    EAuthenticationErrorCodes.INCORRECT_OLD_PASSWORD,
-    EAuthenticationErrorCodes.MISSING_PASSWORD,
-    EAuthenticationErrorCodes.INVALID_NEW_PASSWORD,
-    EAuthenticationErrorCodes.PASSWORD_ALREADY_SET,
-    EAuthenticationErrorCodes.ADMIN_ALREADY_EXIST,
-    EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD_FIRST_NAME,
-    EAuthenticationErrorCodes.INVALID_ADMIN_EMAIL,
-    EAuthenticationErrorCodes.INVALID_ADMIN_PASSWORD,
-    EAuthenticationErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD,
-    EAuthenticationErrorCodes.ADMIN_AUTHENTICATION_FAILED,
-    EAuthenticationErrorCodes.ADMIN_USER_ALREADY_EXIST,
-    EAuthenticationErrorCodes.ADMIN_USER_DOES_NOT_EXIST,
-    EAuthenticationErrorCodes.ADMIN_USER_DEACTIVATED,
-    EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED,
-    EAuthenticationErrorCodes.PASSWORD_TOO_WEAK,
-  ];
-
-  if (bannerAlertErrorCodes.includes(errorCode))
+  if (errorCode && BANNER_ALERT_ERROR_CODES.has(errorCode as EAuthenticationErrorCodes)) {
+    const knownCode = errorCode as EAuthenticationErrorCodes;
     return {
       type: EErrorAlertType.BANNER_ALERT,
-      code: errorCode,
-      title: getAuthErrorText(t, `auth.errors.${errorCode}.title`, errorCodeMessages[errorCode]?.title || "Error"),
-      message:
-        getLinkedAuthErrorMessage(errorCode, email, t) ||
-        getSimpleAuthErrorMessage(
-          errorCode,
-          errorCodeMessages[errorCode]?.message || "Something went wrong. Please try again.",
-          t
-        ),
+      code: knownCode,
+      title: getAuthErrorTitle(knownCode, t),
+      message: getLinkedAuthErrorMessage(knownCode, email, t) || getSimpleAuthErrorMessage(knownCode, t),
     };
+  }
 
   return undefined;
+};
+
+export const getLocalizedAuthToastErrorMessage = (error: unknown, t: TTranslate, fallbackKey: string): string => {
+  const errObj = error as {
+    error_code?: string | number;
+    data?: { error_code?: string | number };
+    response?: { data?: { error_code?: string | number } };
+  } | null;
+
+  const rawCode = errObj?.data?.error_code ?? errObj?.response?.data?.error_code ?? errObj?.error_code;
+
+  if (rawCode !== undefined && rawCode !== null) {
+    const errorCode = String(rawCode) as EAuthenticationErrorCodes;
+    if (BANNER_ALERT_ERROR_CODES.has(errorCode)) {
+      const linked = linkedErrorCodes[errorCode];
+      if (linked) {
+        return `${t(linked.prefixKey)}${t(linked.linkKey)}${t(linked.suffixKey)}`;
+      }
+      return getSimpleAuthErrorMessage(errorCode, t);
+    }
+  }
+
+  return t(fallbackKey);
 };
 
 export const passwordErrors = [

@@ -105,7 +105,7 @@
   "page_create_modal": {
     "title": "Create page",
     "errors": {
-      "name_max_length": "Max length of the name should be less than 255 characters"
+      "name_max_length": "Name cannot exceed 255 characters"
     },
     "submit": "Create page",
     "toasts": {
