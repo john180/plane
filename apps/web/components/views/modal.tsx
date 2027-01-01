@@ -7,6 +7,7 @@
 import { observer } from "mobx-react";
 // types
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { IProjectView } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 // ui
@@ -30,6 +31,7 @@ type Props = {
 
 export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjectViewModal(props: Props) {
   const { data, isOpen, onClose, preLoadedData, workspaceSlug, projectId } = props;
+  const { t } = useTranslation();
   // router
   const router = useAppRouter();
   // store hooks
@@ -50,14 +52,14 @@ export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjec
       router.push(`/${workspaceSlug}/projects/${projectId}/views/${res.id}`);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "View created successfully.",
+        title: t("common.success"),
+        message: t("reporting.views.created_success"),
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Failed to create view. Please try again.",
+        title: t("common.error.label"),
+        message: t("reporting.views.created_error"),
       });
     }
   };
@@ -71,8 +73,8 @@ export const CreateUpdateProjectViewModal = observer(function CreateUpdateProjec
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Failed to update view. Please try again.",
+        title: t("common.error.label"),
+        message: t("reporting.views.updated_error"),
       });
     }
   };

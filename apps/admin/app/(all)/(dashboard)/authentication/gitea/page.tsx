@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -19,6 +19,7 @@ import { Skeleton } from "@plane/blocks/skeleton";
 import { setPromiseToast } from "@plane/blocks/toast";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 // local
@@ -26,6 +27,7 @@ import { InstanceGiteaConfigForm } from "./form";
 
 const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthenticationPage() {
   const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.gitea_auth_title"));
   // store
   const { fetchInstanceConfigurations, formattedConfig, updateInstanceConfigurations } = useInstance();
   // state
@@ -44,14 +46,17 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
     const updateConfigPromise = updateInstanceConfigurations(payload);
 
     setPromiseToast(updateConfigPromise, {
-      loading: "Saving Configuration",
+      loading: t("admin.common.saving_configuration"),
       success: {
-        title: "Configuration saved",
-        message: () => `Gitea authentication is now ${value === "1" ? "active" : "disabled"}.`,
+        title: t("admin.common.configuration_saved"),
+        message: () =>
+          value === "1"
+            ? t("admin.authentication.provider_enabled", { provider: "Gitea" })
+            : t("admin.authentication.provider_disabled", { provider: "Gitea" }),
       },
       error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
+        title: t("admin.common.error"),
+        message: () => t("admin.common.configuration_save_failed"),
       },
     });
 
@@ -72,8 +77,10 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
       customHeader={
         <AuthenticationMethodCard
           name="Gitea"
-          description="Allow members to login or sign up to plane with their Gitea accounts."
-          icon={<img src={giteaLogo} height={24} width={24} alt="Gitea Logo" />}
+          description={t("admin.authentication.methods.gitea.description")}
+          icon={
+            <img src={giteaLogo} height={24} width={24} alt={t("admin.common.provider_logo", { provider: "Gitea" })} />
+          }
           config={
             <Switch
               aria-label={t("aria_labels.admin.enable_provider_auth", { provider: "Gitea" })}
@@ -104,6 +111,6 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
     </PageWrapper>
   );
 });
-export const meta: Route.MetaFunction = () => [{ title: "Gitea Authentication - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.gitea_auth_title") }];
 
 export default InstanceGiteaAuthenticationPage;

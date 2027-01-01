@@ -39,31 +39,42 @@ type Props = {
 const MENU_ITEMS: {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   key: AI_EDITOR_TASKS;
-  label: string;
+  labelKey: "web_shell.pages.ai.ask_plane_ai";
 }[] = [
   {
     key: AI_EDITOR_TASKS.ASK_ANYTHING,
     icon: AiStar1Outline,
-    label: "Ask Pi",
+    labelKey: "web_shell.pages.ai.ask_plane_ai",
   },
 ];
 
-const TONES_LIST = [
+const TONES_LIST: {
+  key: string;
+  emoji?: string;
+  labelKey:
+    | "web_shell.pages.ai.tones.default"
+    | "web_shell.pages.ai.tones.professional"
+    | "web_shell.pages.ai.tones.casual";
+  casual_score: number;
+  formal_score: number;
+}[] = [
   {
     key: "default",
-    label: "Default",
+    labelKey: "web_shell.pages.ai.tones.default",
     casual_score: 5,
     formal_score: 5,
   },
   {
     key: "professional",
-    label: "💼 Professional",
+    emoji: "💼",
+    labelKey: "web_shell.pages.ai.tones.professional",
     casual_score: 0,
     formal_score: 10,
   },
   {
     key: "casual",
-    label: "😃 Casual",
+    emoji: "😃",
+    labelKey: "web_shell.pages.ai.tones.casual",
     casual_score: 10,
     formal_score: 0,
   },
@@ -183,7 +194,7 @@ export function EditorAIMenu(props: Props) {
               >
                 <span className="flex flex-shrink-0 items-center gap-2 truncate">
                   <item.icon className="size-3 flex-shrink-0" />
-                  {item.label}
+                  {t(item.labelKey)}
                 </span>
                 <ChevronRightOutline
                   className={cn("pointer-events-none size-3 flex-shrink-0 opacity-0 transition-opacity", {
@@ -238,7 +249,7 @@ export function EditorAIMenu(props: Props) {
                         className="rounded-sm p-1 text-body-xs-medium text-tertiary outline-none hover:bg-layer-1"
                         onClick={() => handleInsertText(false)}
                       >
-                        Replace selection
+                        {t("web_shell.pages.ai.replace_selection")}
                       </button>
                       <Tooltip label={t("editor.ai.add_to_next_line")}>
                         <button
@@ -271,7 +282,7 @@ export function EditorAIMenu(props: Props) {
                   </div>
                 ) : (
                   <p className="text-body-xs-regular text-secondary">
-                    {activeTask ? LOADING_TEXTS[activeTask] : "Pi is writing"}...
+                    {activeTask ? LOADING_TEXTS[activeTask] : t("web_shell.pages.ai.plane_ai_writing")}...
                   </p>
                 )}
               </div>
@@ -292,7 +303,7 @@ export function EditorAIMenu(props: Props) {
                       handleToneChange(tone.key);
                     }}
                   >
-                    {tone.label}
+                    {tone.emoji ? `${tone.emoji} ${t(tone.labelKey)}` : t(tone.labelKey)}
                   </button>
                 ))}
               </div>
@@ -305,9 +316,7 @@ export function EditorAIMenu(props: Props) {
           <span className="grid size-4 flex-shrink-0 place-items-center">
             <WarningTriangleOutline className="size-3" />
           </span>
-          <p className="flex-shrink-0 text-caption-sm-medium">
-            By using this feature, you consent to sharing the message with a 3rd party service.
-          </p>
+          <p className="flex-shrink-0 text-caption-sm-medium">{t("common.gpt.third_party_consent")}</p>
         </div>
       )}
     </div>

@@ -59,7 +59,7 @@ export const AppRailRoot = observer(() => {
               <div className="mx-2 border-t border-strong" />
               <AppSidebarItem
                 item={{
-                  label: "Settings",
+                  label: t("web_shell.common.settings"),
                   icon: <SettingsOutline className="size-5" />,
                   href: `/${workspaceSlug}/settings`,
                   isActive: isWorkspaceSettingsPath,
@@ -81,7 +81,10 @@ export const AppRailRoot = observer(() => {
             selected={preferences.displayMode === "icon_with_label"}
           />
           <ContextMenuSeparator />
-          <ContextMenuItem onClick={toggleAppRail} label={isCollapsed ? "Dock App Rail" : "Undock App Rail"} />
+          <ContextMenuItem
+            onClick={toggleAppRail}
+            label={isCollapsed ? t("web_shell.navigation.app_rail.dock") : t("web_shell.navigation.app_rail.undock")}
+          />
         </ContextMenuContent>
       </ContextMenu>
     </div>

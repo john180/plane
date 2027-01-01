@@ -6,6 +6,7 @@
 
 import { useCallback, useMemo } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 import { GANTT_TIMELINE_TYPE } from "@plane/types";
 import type {
   IBaseLayoutsGanttItem,
@@ -21,6 +22,7 @@ import { BaseGanttSidebar } from "./sidebar";
 export const BaseGanttLayout = observer(function BaseGanttLayout<T extends IBaseLayoutsGanttItem>(
   props: IBaseLayoutsGanttProps<T>
 ) {
+  const { t } = useTranslation();
   const {
     items,
     groupedItemIds,
@@ -39,8 +41,8 @@ export const BaseGanttLayout = observer(function BaseGanttLayout<T extends IBase
     showAllBlocks = false,
     showToday = true,
     border = false,
-    title = "Items",
-    loaderTitle = "items",
+    title = t("web_shell.base_layouts.gantt_default_title"),
+    loaderTitle = t("web_shell.base_layouts.gantt_default_loader_title"),
     quickAdd,
     loadMoreItems,
     isLoading: _isLoading,

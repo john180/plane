@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { HideOutline, ShowOutline } from "@makeplane/propel/icons";
 // plane internal packages
 import { API_BASE_URL, E_PASSWORD_STRENGTH } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -41,6 +42,7 @@ const defaultFromData: TFormData = {
 };
 
 export function InstanceSetupForm() {
+  const { t } = useTranslation();
   // search params
   const searchParams = useSearchParams();
   const firstNameParam = searchParams?.get("first_name") || undefined;
@@ -92,10 +94,7 @@ export function InstanceSetupForm() {
       <AuthHeader />
       <div className="mt-10 flex w-full flex-grow flex-col items-center justify-center py-6">
         <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">
-          <FormHeader
-            heading="Setup your Plane Instance"
-            subHeading="Post setup you will be able to manage this Plane instance."
-          />
+          <FormHeader heading={t("admin.setup.heading")} subHeading={t("admin.setup.sub_heading")} />
           <form
             className="space-y-4"
             method="POST"
@@ -111,7 +110,7 @@ export function InstanceSetupForm() {
                   id="first_name"
                   name="first_name"
                   type="text"
-                  placeholder="Wilber"
+                  placeholder={t("admin.setup.first_name_placeholder")}
                   value={formData.first_name}
                   onChange={(e) => {
                     const validation = validatePersonName(e.target.value);
@@ -124,7 +123,7 @@ export function InstanceSetupForm() {
                   autoFocus
                   maxLength={50}
                   orientation="vertical"
-                  label="First name"
+                  label={t("admin.setup.first_name_label")}
                   required
                 />
               </div>
@@ -134,7 +133,7 @@ export function InstanceSetupForm() {
                   id="last_name"
                   name="last_name"
                   type="text"
-                  placeholder="Wright"
+                  placeholder={t("admin.setup.last_name_placeholder")}
                   value={formData.last_name}
                   onChange={(e) => {
                     const validation = validatePersonName(e.target.value);
@@ -145,7 +144,7 @@ export function InstanceSetupForm() {
                   autoComplete="off"
                   maxLength={50}
                   orientation="vertical"
-                  label="Last name"
+                  label={t("admin.setup.last_name_label")}
                   required
                 />
               </div>
@@ -161,7 +160,7 @@ export function InstanceSetupForm() {
               onChange={(e) => handleFormChange("email", e.target.value)}
               autoComplete="off"
               orientation="vertical"
-              label="Email"
+              label={t("admin.common.email")}
               required
             />
 
@@ -170,7 +169,7 @@ export function InstanceSetupForm() {
               id="company_name"
               name="company_name"
               type="text"
-              placeholder="Company name"
+              placeholder={t("admin.setup.company_name_placeholder")}
               value={formData.company_name}
               onChange={(e) => {
                 const validation = validateCompanyName(e.target.value, false);
@@ -180,7 +179,7 @@ export function InstanceSetupForm() {
               }}
               maxLength={80}
               orientation="vertical"
-              label="Company name"
+              label={t("admin.setup.company_name_label")}
               required
             />
 
@@ -190,21 +189,23 @@ export function InstanceSetupForm() {
                 id="password"
                 name="password"
                 type={showPassword.password ? "text" : "password"}
-                placeholder="New password"
+                placeholder={t("admin.setup.password_placeholder")}
                 value={formData.password}
                 onChange={(e) => handleFormChange("password", e.target.value)}
                 onFocus={() => setIsPasswordInputFocused(true)}
                 onBlur={() => setIsPasswordInputFocused(false)}
                 autoComplete="new-password"
                 orientation="vertical"
-                label="Set a password"
+                label={t("admin.setup.password_label")}
                 required
                 endIcon={
                   <IconButton
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label={showPassword.password ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword.password ? t("admin.common.hide_password") : t("admin.common.show_password")
+                    }
                     aria-pressed={showPassword.password}
                     icon={<Icon icon={showPassword.password ? HideOutline : ShowOutline} />}
                     onClick={() => handleShowPassword("password")}
@@ -222,19 +223,21 @@ export function InstanceSetupForm() {
                 name="confirm_password"
                 value={formData.confirm_password}
                 onChange={(e) => handleFormChange("confirm_password", e.target.value)}
-                placeholder="Confirm password"
+                placeholder={t("admin.setup.confirm_password_placeholder")}
                 onFocus={() => setIsRetryPasswordInputFocused(true)}
                 onBlur={() => setIsRetryPasswordInputFocused(false)}
                 autoComplete="new-password"
                 orientation="vertical"
-                label="Confirm password"
+                label={t("admin.setup.confirm_password_label")}
                 required
                 endIcon={
                   <IconButton
                     type="button"
                     variant="ghost"
                     size="sm"
-                    aria-label={showPassword.retypePassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword.retypePassword ? t("admin.common.hide_password") : t("admin.common.show_password")
+                    }
                     aria-pressed={showPassword.retypePassword}
                     icon={<Icon icon={showPassword.retypePassword ? HideOutline : ShowOutline} />}
                     onClick={() => handleShowPassword("retypePassword")}
@@ -244,7 +247,9 @@ export function InstanceSetupForm() {
               {!!formData.confirm_password &&
                 formData.password !== formData.confirm_password &&
                 renderPasswordMatchError && (
-                  <span className="text-body-xs-regular text-danger-primary">Passwords don{"'"}t match</span>
+                  <span className="text-body-xs-regular text-danger-primary">
+                    {t("admin.setup.passwords_mismatch")}
+                  </span>
                 )}
             </div>
 
@@ -256,7 +261,7 @@ export function InstanceSetupForm() {
                 stretch="full"
                 disabled={isButtonDisabled}
                 loading={isSubmitting}
-                label="Continue"
+                label={t("admin.common.continue")}
               />
             </div>
           </form>

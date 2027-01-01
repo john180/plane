@@ -5,11 +5,17 @@
  */
 
 import React from "react";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   emptyText?: string;
 };
 
-export function PowerKMenuEmptyState({ emptyText = "No results found" }: Props) {
-  return <div className="px-3 py-8 text-center text-body-xs-regular text-tertiary">{emptyText}</div>;
+export function PowerKMenuEmptyState({ emptyText }: Props) {
+  const { t } = useTranslation();
+  return (
+    <div className="px-3 py-8 text-center text-body-xs-regular text-tertiary">
+      {emptyText ?? t("web_shell.power_k.empty.no_results")}
+    </div>
+  );
 }

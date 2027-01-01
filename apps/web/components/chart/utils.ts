@@ -6,7 +6,8 @@
 
 import { getWeekOfMonth, isValid } from "date-fns";
 import { CHART_X_AXIS_DATE_PROPERTIES, ChartXAxisDateGrouping, TO_CAPITALIZE_PROPERTIES } from "@plane/constants";
-import type { ChartXAxisProperty, TChart, TChartDatum } from "@plane/types";
+import type { TChart, TChartDatum } from "@plane/types";
+import { ChartXAxisProperty } from "@plane/types";
 import {
   capitalizeFirstLetter,
   hexToHsl,
@@ -16,8 +17,42 @@ import {
 } from "@plane/utils";
 //
 
-const getDateGroupingName = (date: string, dateGrouping: ChartXAxisDateGrouping): string => {
-  if (!date || ["none", "null"].includes(date.toLowerCase())) return "None";
+export type TChartTranslator = (key: string, params?: Record<string, string | number>) => string;
+
+const PRIORITY_LABEL_KEYS: Record<string, string> = {
+  urgent: "urgent",
+  high: "high",
+  medium: "medium",
+  low: "low",
+  none: "none",
+};
+
+const STATE_GROUP_LABEL_KEYS: Record<string, string> = {
+  backlog: "workspace_projects.state.backlog",
+  unstarted: "workspace_projects.state.unstarted",
+  started: "workspace_projects.state.started",
+  completed: "workspace_projects.state.completed",
+  cancelled: "workspace_projects.state.cancelled",
+  canceled: "workspace_projects.state.cancelled",
+  none: "none",
+};
+
+const getLocalizedCategoryLabel = (value: string, property: ChartXAxisProperty, t?: TChartTranslator): string => {
+  if (!t || typeof value !== "string") return capitalizeFirstLetter(value);
+
+  const normalized = value.toLowerCase();
+  if (property === ChartXAxisProperty.PRIORITY && PRIORITY_LABEL_KEYS[normalized]) {
+    return t(PRIORITY_LABEL_KEYS[normalized]);
+  }
+  if (property === ChartXAxisProperty.STATE_GROUPS && STATE_GROUP_LABEL_KEYS[normalized]) {
+    return t(STATE_GROUP_LABEL_KEYS[normalized]);
+  }
+
+  return capitalizeFirstLetter(value);
+};
+
+const getDateGroupingName = (date: string, dateGrouping: ChartXAxisDateGrouping, t?: TChartTranslator): string => {
+  if (!date || ["none", "null"].includes(date.toLowerCase())) return t ? t("none") : "None";
 
   const formattedData = new Date(date);
   const isValidDate = isValid(formattedData);
@@ -37,8 +72,9 @@ const getDateGroupingName = (date: string, dateGrouping: ChartXAxisDateGrouping)
       else parsedName = renderFormattedDate(formattedData);
       break;
     case ChartXAxisDateGrouping.WEEK: {
-      const month = renderFormattedDate(formattedData, "MMM");
-      parsedName = `${month}, Week ${getWeekOfMonth(formattedData)}`;
+      const month = renderFormattedDate(formattedData, "MMM") ?? "";
+      const week = getWeekOfMonth(formattedData);
+      parsedName = t ? t("reporting.analytics.month_week", { month, week }) : `${month}, Week ${week}`;
       break;
     }
     case ChartXAxisDateGrouping.MONTH:
@@ -59,7 +95,8 @@ export const parseChartData = (
   data: TChart | null | undefined,
   xAxisProperty: ChartXAxisProperty | null | undefined,
   groupByProperty: ChartXAxisProperty | null | undefined,
-  xAxisDateGrouping: ChartXAxisDateGrouping | null | undefined
+  xAxisDateGrouping: ChartXAxisDateGrouping | null | undefined,
+  t?: TChartTranslator
 ): TChart => {
   if (!data) {
     return {
@@ -76,35 +113,36 @@ export const parseChartData = (
     const missingValues: Record<string, number> = Object.fromEntries(missingKeys.map((key) => [key, 0]));
 
     if (xAxisProperty) {
-      // capitalize first letter if xAxisProperty is in TO_CAPITALIZE_PROPERTIES and no groupByProperty is set
+      // localize known priority / state group labels (falling back to capitalizeFirstLetter)
       if (TO_CAPITALIZE_PROPERTIES.includes(xAxisProperty)) {
-        datum.name = capitalizeFirstLetter(datum.name);
+        datum.name = getLocalizedCategoryLabel(datum.name, xAxisProperty, t);
       }
 
       // parse timestamp to visual date if xAxisProperty is in WIDGET_X_AXIS_DATE_PROPERTIES
       if (CHART_X_AXIS_DATE_PROPERTIES.includes(xAxisProperty)) {
-        datum.name = getDateGroupingName(datum.name, xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY);
+        datum.name = getDateGroupingName(datum.name, xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY, t);
       }
     }
 
-    return {
-      ...datum,
-      ...missingValues,
-    };
+    return Object.assign(datum, missingValues);
   });
 
-  // capitalize first letter if groupByProperty is in TO_CAPITALIZE_PROPERTIES
+  // localize known priority / state group labels in groupBy schema
   const updatedSchema = schema;
   if (groupByProperty) {
     if (TO_CAPITALIZE_PROPERTIES.includes(groupByProperty)) {
       Object.keys(updatedSchema).forEach((key) => {
-        updatedSchema[key] = capitalizeFirstLetter(updatedSchema[key]);
+        updatedSchema[key] = getLocalizedCategoryLabel(updatedSchema[key], groupByProperty, t);
       });
     }
 
     if (CHART_X_AXIS_DATE_PROPERTIES.includes(groupByProperty)) {
       Object.keys(updatedSchema).forEach((key) => {
-        updatedSchema[key] = getDateGroupingName(updatedSchema[key], xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY);
+        updatedSchema[key] = getDateGroupingName(
+          updatedSchema[key],
+          xAxisDateGrouping ?? ChartXAxisDateGrouping.DAY,
+          t
+        );
       });
     }
   }
@@ -131,6 +169,7 @@ export const generateExtendedColors = (baseColorSet: string[], targetCount: numb
   const avgLight = baseHSL.reduce((sum, hsl) => sum + hsl.l, 0) / baseHSL.length;
 
   // Sort base colors by hue for better distribution
+  // oxlint-disable-next-line unicorn/no-array-sort
   const sortedBaseHSL = [...baseHSL].sort((a, b) => a.h - b.h);
 
   // Generate additional colors for each base color

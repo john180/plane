@@ -69,7 +69,7 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
       <MenuItem
         variant="danger"
         icon={<Icon icon={LogOutOutline} />}
-        label="Sign out"
+        label={t("admin.common.sign_out")}
         onClick={() => signOutFormRef.current?.requestSubmit()}
       />
     </MenuContent>
@@ -114,7 +114,9 @@ export const AdminSidebarDropdown = observer(function AdminSidebarDropdown() {
           <div className="grid size-8 shrink-0 place-items-center rounded-md bg-layer-1" aria-hidden="true">
             <UserCogOutline className="size-5 text-primary" />
           </div>
-          <h4 className="min-w-0 flex-1 truncate text-body-md-medium text-primary">Instance admin</h4>
+          <h4 className="min-w-0 flex-1 truncate text-body-md-medium text-primary">
+            {t("admin.sidebar.instance_admin")}
+          </h4>
           {currentUser && (
             <Menu>
               <MenuTrigger

@@ -5,12 +5,23 @@
  */
 
 import { observer } from "mobx-react";
-// icons
-import { DATE_BEFORE_FILTER_OPTIONS } from "@plane/constants";
 // plane constants
-import { renderFormattedDate, capitalizeFirstLetter } from "@plane/utils";
-import { RemovableChip } from "@/components/common/removable-chip";
+import {
+  DATE_AFTER_FILTER_OPTIONS,
+  DATE_BEFORE_FILTER_OPTIONS,
+  PROJECT_CREATED_AT_FILTER_OPTIONS,
+} from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 // helpers
+import { RemovableChip } from "@/components/common/removable-chip";
+import { getAppliedDateFilterLabel } from "./date-utils";
+
+const BUILT_IN_DATE_FILTER_OPTIONS = [
+  ...DATE_BEFORE_FILTER_OPTIONS,
+  ...DATE_AFTER_FILTER_OPTIONS,
+  ...PROJECT_CREATED_AT_FILTER_OPTIONS,
+];
+
 type Props = {
   editable: boolean | undefined;
   handleRemove: (val: string) => void;
@@ -19,30 +30,12 @@ type Props = {
 
 export const AppliedDateFilters = observer(function AppliedDateFilters(props: Props) {
   const { editable, handleRemove, values } = props;
-
-  const getDateLabel = (value: string): string => {
-    let dateLabel = "";
-
-    const dateDetails = DATE_BEFORE_FILTER_OPTIONS.find((d) => d.value === value);
-
-    if (dateDetails) dateLabel = dateDetails.name;
-    else {
-      const dateParts = value.split(";");
-
-      if (dateParts.length === 2) {
-        const [date, time] = dateParts;
-
-        dateLabel = `${capitalizeFirstLetter(time)} ${renderFormattedDate(date)}`;
-      }
-    }
-
-    return dateLabel;
-  };
+  const { t } = useTranslation();
 
   return (
     <>
       {values.map((date) => {
-        const dateLabel = getDateLabel(date);
+        const dateLabel = getAppliedDateFilterLabel(date, t, BUILT_IN_DATE_FILTER_OPTIONS);
 
         return (
           <RemovableChip

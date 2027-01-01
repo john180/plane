@@ -69,11 +69,11 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
         });
         return undefined;
       })
-      .catch((err) => {
+      .catch(() => {
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.detail ?? t("cycle_create_update.toasts.create_error"),
+          message: t("cycle_create_update.toasts.create_error"),
         });
         return undefined;
       });
@@ -92,11 +92,11 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
         });
         return undefined;
       })
-      .catch((err) => {
+      .catch(() => {
         setToast({
           type: "error",
           title: t("project_cycles.action.update.failed.title"),
-          message: err?.detail ?? t("project_cycles.action.update.failed.description"),
+          message: t("project_cycles.action.update.failed.description"),
         });
         return undefined;
       });

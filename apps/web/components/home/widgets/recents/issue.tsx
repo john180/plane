@@ -5,6 +5,7 @@
  */
 
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 // plane types
 import { PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -30,6 +31,7 @@ type BlockProps = {
 };
 export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
   const { activity, ref, workspaceSlug } = props;
+  const { t } = useTranslation();
   // hooks
   const { getStateById } = useProjectState();
   const { setPeekIssue } = useIssueDetail();
@@ -100,7 +102,7 @@ export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
       }
       quickActionElement={
         <div className="flex items-center gap-2">
-          <Tooltip label={state?.name ?? "State"}>
+          <Tooltip label={state?.name ?? t("common.state")}>
             <Icon
               size="md"
               icon={
@@ -108,7 +110,7 @@ export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
               }
             />
           </Tooltip>
-          <Tooltip label={issueDetails?.priority ?? "Priority"}>
+          <Tooltip label={issueDetails?.priority ?? t("common.priority")}>
             <Icon size="md" icon={<PriorityIcon priority={issueDetails?.priority} />} />
           </Tooltip>
           {issueDetails?.assignees?.length > 0 && (
