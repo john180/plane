@@ -62,9 +62,10 @@ describe("Batch P2 active-cycles-preview namespace and component rendering regre
   it("registers active-cycles-preview in NAMESPACES with strict en and zh-CN key parity", () => {
     expect(NAMESPACES).toContain("active-cycles-preview");
     expect(collectLeafKeys(zhActiveCyclesPreview)).toEqual(collectLeafKeys(enActiveCyclesPreview));
+    expect("status_todo" in zhActiveCyclesPreview.active_cycles_preview.high_priority).toBe(false);
   });
 
-  it("translates Active Cycles preview copy and reused keys across en -> zh-CN -> en", async () => {
+  it("translates Active Cycles preview and upgrade page copy consistently across en -> zh-CN -> en", async () => {
     expect(i18nInstance.t("active_cycles_preview.images.progress_and_burndown_alt")).toBe(
       "Active Cycles preview showing cycle progress breakdown and work item burndown chart"
     );
@@ -73,50 +74,68 @@ describe("Batch P2 active-cycles-preview namespace and component rendering regre
     );
     expect(i18nInstance.t("active_cycles_preview.days_left", { count: 1 })).toBe("1 day left");
     expect(i18nInstance.t("active_cycles_preview.days_left", { count: 5 })).toBe("5 days left");
-    expect(i18nInstance.t("active_cycles_preview.closed_ratio", { completed: 13, total: 39 })).toBe(
-      "13/39 work items closed"
+    expect(i18nInstance.t("active_cycles_preview.closed_ratio", { completed: 8, total: 20 })).toBe(
+      "8/20 work items closed"
     );
     expect(i18nInstance.t("active_cycles_preview.work_item_count", { count: 1 })).toBe("1 work item");
-    expect(i18nInstance.t("active_cycles_preview.work_item_count", { count: 13 })).toBe("13 work items");
-    expect(i18nInstance.t("active_cycles_preview.burndown.pending_count", { count: 2 })).toBe("Pending work items: 2");
+    expect(i18nInstance.t("active_cycles_preview.work_item_count", { count: 8 })).toBe("8 work items");
+    expect(i18nInstance.t("active_cycles_preview.burndown.pending_count", { count: 1 })).toBe("Pending: 1 work item");
+    expect(i18nInstance.t("active_cycles_preview.burndown.pending_count", { count: 12 })).toBe(
+      "Pending: 12 work items"
+    );
 
     await setLanguage("zh-CN");
 
     expect(i18nInstance.t("active_cycles_preview.images.progress_and_burndown_alt")).toBe(
-      "Active Cycles 预览，展示周期进度分布与工作项燃尽图"
+      "活动周期预览，展示周期进度分布与工作项燃尽图"
     );
     expect(i18nInstance.t("active_cycles_preview.images.high_priority_work_items_alt")).toBe(
-      "Active Cycles 预览，展示高优先级工作项列表"
+      "活动周期预览，展示高优先级工作项列表"
     );
-    expect(i18nInstance.t("active_cycles_preview.region_label")).toBe("Active Cycles 示例预览");
+    expect(i18nInstance.t("active_cycles_preview.region_label")).toBe("活动周期示例预览");
     expect(i18nInstance.t("active_cycles_preview.sample_badge")).toBe("示例预览");
     expect(i18nInstance.t("active_cycles_preview.days_left", { count: 5 })).toBe("剩余 5 天");
-    expect(i18nInstance.t("active_cycles_preview.closed_ratio", { completed: 13, total: 39 })).toBe(
-      "已完成 13/39 个工作项"
+    expect(i18nInstance.t("active_cycles_preview.closed_ratio", { completed: 8, total: 20 })).toBe(
+      "已完成 8/20 个工作项"
     );
-    expect(i18nInstance.t("active_cycles_preview.work_item_count", { count: 13 })).toBe("13 个工作项");
+    expect(i18nInstance.t("active_cycles_preview.work_item_count", { count: 8 })).toBe("8 个工作项");
+    expect(i18nInstance.t("active_cycles_preview.burndown.title")).toBe("工作项燃尽图");
     expect(i18nInstance.t("active_cycles_preview.burndown.ideal")).toBe("理想进度");
-    expect(i18nInstance.t("active_cycles_preview.burndown.pending_count", { count: 2 })).toBe("待处理工作项：2");
+    expect(i18nInstance.t("active_cycles_preview.burndown.pending_count", { count: 12 })).toBe("待处理：12 个工作项");
     expect(i18nInstance.t("active_cycles_preview.high_priority.title")).toBe("高优先级工作项");
     expect(i18nInstance.t("active_cycles_preview.high_priority.view_more")).toBe("查看更多");
     expect(i18nInstance.t("project_cycles.active_cycle.progress")).toBe("进度");
-    expect(i18nInstance.t("project_cycles.active_cycle.issue_burndown")).toBe("工作项燃尽");
+    expect(i18nInstance.t("workspace_projects.state.backlog")).toBe("待办");
+    expect(i18nInstance.t("workspace_projects.state.unstarted")).toBe("未开始");
+    expect(i18nInstance.t("workspace_projects.state.started")).toBe("进行中");
+    expect(i18nInstance.t("workspace_projects.state.completed")).toBe("已完成");
     expect(i18nInstance.t("reporting.cycles.cancelled_excluded", { count: 2 })).toBe(
       "已从本报告中排除 2 个已取消的工作项。"
     );
+
+    // Polished Active Cycles upgrade page copy in zh-CN
+    expect(i18nInstance.t("on_demand_snapshots_of_all_your_cycles")).toBe("随时查看所有周期的进展");
+    expect(i18nInstance.t("active_cycles_description")).toBe(
+      "集中查看各项目正在进行的周期，跟踪高优先级工作项，及时发现进度异常。"
+    );
+    expect(i18nInstance.t("10000_feet_view_description")).not.toContain("放大视角");
+    expect(i18nInstance.t("compare_burndowns_description")).toContain("燃尽图");
+    expect(i18nInstance.t("stay_ahead_of_blockers")).not.toContain("提前预防阻塞");
 
     await setLanguage("en");
 
     expect(i18nInstance.t("active_cycles_preview.sample_badge")).toBe("Sample preview");
     expect(i18nInstance.t("active_cycles_preview.high_priority.title")).toBe("High priority work items");
     expect(i18nInstance.t("project_cycles.active_cycle.progress")).toBe("Progress");
+    expect(i18nInstance.t("on_demand_snapshots_of_all_your_cycles")).toBe("On-demand snapshots of all your cycles");
   });
 
-  it("renders WorkspaceActiveCyclesPreview in zh-CN with sample badge, localized labels, theme variants, and zero interactive controls", async () => {
+  it("renders WorkspaceActiveCyclesPreview in zh-CN with consistent counts, unified state markers, theme variants, and zero interactive controls", async () => {
     const enHtml = await renderPreviewHtml(false);
     expect(enHtml).toContain('aria-label="Active Cycles sample preview"');
     expect(enHtml).toContain("Sample preview");
-    expect(enHtml).toContain("13/39 work items closed");
+    expect(enHtml).toContain("8/20 work items closed");
+    expect(enHtml).toContain("Pending: 12 work items");
     expect(enHtml).toContain("High priority work items");
 
     await setLanguage("zh-CN");
@@ -125,36 +144,46 @@ describe("Batch P2 active-cycles-preview namespace and component rendering regre
 
     for (const expected of [
       'role="region"',
-      'aria-label="Active Cycles 示例预览"',
+      'aria-label="活动周期示例预览"',
       "示例预览",
       "示例项目",
       "剩余 5 天",
       "进度",
-      "已完成 13/39 个工作项",
+      "已完成 8/20 个工作项",
       "已完成",
       "进行中",
       "未开始",
       "待办",
-      "13 个工作项",
-      "5 个工作项",
       "8 个工作项",
+      "6 个工作项",
+      "4 个工作项",
+      "2 个工作项",
       "已从本报告中排除 2 个已取消的工作项。",
-      "工作项燃尽",
+      "工作项燃尽图",
       "理想进度",
       "当前",
-      "待处理工作项：2",
+      "待处理：12 个工作项",
+      ">20</text>",
+      ">10</text>",
+      ">0</text>",
       "2月10日",
       "2月17日",
+      "2月19日",
       "2月24日",
       "高优先级工作项",
       "目录系统升级",
       "核心接口联调",
       "发布前回归验证",
-      "1月23日",
+      "2月22日",
       "查看更多",
     ]) {
       expect(zhLightHtml).toContain(expected);
     }
+
+    // Unified state dot colors: DEMO-1 (未开始) uses #f97316, DEMO-2 & DEMO-3 (进行中) both use #f59e0b
+    expect(zhLightHtml).not.toContain("#10b981");
+    expect(zhLightHtml).toContain("background-color:#f97316");
+    expect(zhLightHtml).toContain("background-color:#f59e0b");
 
     for (const forbidden of [
       "Progress",
@@ -169,6 +198,7 @@ describe("Batch P2 active-cycles-preview namespace and component rendering regre
       "In-progress",
       "View more",
       "days left",
+      ">0.5</text>",
     ]) {
       expect(zhLightHtml).not.toContain(forbidden);
     }
@@ -191,7 +221,7 @@ describe("Batch P2 active-cycles-preview namespace and component rendering regre
     await setLanguage("en");
     const roundTripEnHtml = await renderPreviewHtml(false);
     expect(roundTripEnHtml).toContain("Sample preview");
-    expect(roundTripEnHtml).toContain("13/39 work items closed");
+    expect(roundTripEnHtml).toContain("8/20 work items closed");
     expect(roundTripEnHtml).not.toContain("示例预览");
   }, 15_000);
 

@@ -11,17 +11,17 @@
     "closed_ratio": "{completed}/{total} work items closed",
     "work_item_count": "{count} {count, plural, one {work item} other {work items}}",
     "burndown": {
+      "title": "Work item burndown",
       "ideal": "Ideal",
-      "pending_count": "Pending work items: {count}",
+      "pending_count": "Pending: {count} {count, plural, one {work item} other {work items}}",
       "date_start": "10 Feb",
-      "date_highlight": "12 Feb",
+      "date_highlight": "19 Feb",
       "date_mid": "17 Feb",
       "date_end": "24 Feb"
     },
     "high_priority": {
       "title": "High priority work items",
-      "status_todo": "Todo",
-      "sample_date": "23 Jan",
+      "sample_date": "22 Feb",
       "view_more": "View more",
       "items": {
         "catalog_upgrade": "Catalog system upgrade",
