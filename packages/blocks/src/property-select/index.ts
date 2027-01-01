@@ -11,6 +11,7 @@ export type { DateSelectProps } from "./date-select";
 export { DateRangeSelect } from "./date-range-select";
 export type { DateRangeSelectProps, DateRangeValue } from "./date-range-select";
 export type { DateSelectCommonProps, WeekStart } from "./date-select-shell";
+export { getCalendarLocaleProps } from "./date-select.utils";
 export { EstimateSelect } from "./estimate-select";
 export type { EstimateOption, EstimateSelectProps } from "./estimate-select";
 export { IntakeStateSelect } from "./intake-state-select";

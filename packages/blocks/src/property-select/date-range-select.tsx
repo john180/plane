@@ -7,9 +7,18 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { Calendar } from "@makeplane/propel/components/calendar";
+import type { TLanguage } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import type { DateSelectCommonProps } from "./date-select-shell";
 import { DateSelectShell } from "./date-select-shell";
-import { buildDisabledMatchers, DEFAULT_DATE_FORMAT_TOKEN } from "./date-select.utils";
+import {
+  buildDisabledMatchers,
+  DEFAULT_DATE_FORMAT_TOKEN,
+  formatDateForLocale,
+  getCalendarLocaleProps,
+  getDateFnsLocale,
+  ZH_CN_DEFAULT_DATE_FORMAT_TOKEN,
+} from "./date-select.utils";
 
 /** Both ends of the picked range. Either end may be unset. */
 export type DateRangeValue = {
@@ -69,19 +78,35 @@ const MERGE_TOKENS: Record<string, { sameYear: MergeTokenPair; sameMonth: MergeT
   "yyyy/MM/dd": { sameYear: { from: "yyyy/MM/dd", to: "MM/dd" }, sameMonth: { from: "yyyy/MM/dd", to: "dd" } },
 };
 
+const ZH_CN_DEFAULT_MERGE_TOKENS: { sameYear: MergeTokenPair; sameMonth: MergeTokenPair } = {
+  sameYear: { from: ZH_CN_DEFAULT_DATE_FORMAT_TOKEN, to: "M月d日" },
+  sameMonth: { from: ZH_CN_DEFAULT_DATE_FORMAT_TOKEN, to: "d日" },
+};
+
 /**
  * The merged label: drop from one end whatever the other repeats. Two days in one month give
- * "Jun 10 - 24, 2025"; two months in one year give "Jan 24 - Feb 02, 2025"; anything wider — or any
+ * "Jun 10 - 24, 2025" (or "2025年6月10日 - 24日" in zh-CN); two months in one year give
+ * "Jan 24 - Feb 02, 2025" (or "2025年1月24日 - 2月2日" in zh-CN); anything wider — or any
  * `formatToken` outside {@link MERGE_TOKENS} — stays whole.
  */
-function mergeRangeLabel(range: DateRangeValue, from: string, to: string, formatToken: string): string {
+function mergeRangeLabel(
+  range: DateRangeValue,
+  from: string,
+  to: string,
+  formatToken: string,
+  locale: TLanguage
+): string {
   const joined = from && to ? `${from} - ${to}` : from || to;
   if (!range.from || !range.to || !from || !to) return joined;
   if (range.from.getFullYear() !== range.to.getFullYear()) return joined;
-  const tokens = MERGE_TOKENS[formatToken];
+  const tokens =
+    locale === "zh-CN" && formatToken === DEFAULT_DATE_FORMAT_TOKEN
+      ? ZH_CN_DEFAULT_MERGE_TOKENS
+      : MERGE_TOKENS[formatToken];
   if (!tokens) return joined;
+  const dateFnsLocale = getDateFnsLocale(locale);
   const pair = range.from.getMonth() === range.to.getMonth() ? tokens.sameMonth : tokens.sameYear;
-  return `${format(range.from, pair.from)} - ${format(range.to, pair.to)}`;
+  return `${format(range.from, pair.from, { locale: dateFnsLocale })} - ${format(range.to, pair.to, { locale: dateFnsLocale })}`;
 }
 
 /**
@@ -103,6 +128,8 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
     clearable = false,
     onClose,
   } = props;
+  // hooks
+  const { t, currentLocale } = useTranslation();
   // states
   const [isOpen, setIsOpen] = useState(props.defaultOpen ?? false);
   // react-day-picker answers the FIRST click of a range with `{ from: day, to: day }`, which is
@@ -118,16 +145,17 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
   const draft = draftState?.valueKey === valueKey ? draftState.range : null;
   const setDraft = (range: DateRangeValue | null) => setDraftState(range ? { range, valueKey } : null);
   // derived values
-  const from = value.from ? format(value.from, formatToken) : "";
-  const to = value.to ? format(value.to, formatToken) : "";
+  const from = value.from ? formatDateForLocale(value.from, formatToken, currentLocale) : "";
+  const to = value.to ? formatDateForLocale(value.to, formatToken, currentLocale) : "";
   const joined = from && to ? `${from} - ${to}` : from || to;
   const formatted = props.formatLabel
     ? props.formatLabel(value, { from, to })
     : props.mergeDates
-      ? mergeRangeLabel(value, from, to, formatToken)
+      ? mergeRangeLabel(value, from, to, formatToken, currentLocale)
       : joined;
   const isEmpty = !value.from && !value.to;
   const disabledMatchers = buildDisabledMatchers(minDate, maxDate);
+  const calendarLocaleProps = getCalendarLocaleProps(currentLocale, t);
   // The calendar shows the in-progress pick; the trigger keeps showing the committed value.
   const shown = draft ?? value;
 
@@ -152,6 +180,7 @@ export function DateRangeSelect(props: DateRangeSelectProps) {
       }}
     >
       <Calendar
+        {...calendarLocaleProps}
         mode="range"
         selected={shown.from ? { from: shown.from, to: shown.to ?? undefined } : undefined}
         defaultMonth={value.from ?? defaultMonth}

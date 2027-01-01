@@ -56,7 +56,8 @@ const getRelativeTimeParts = (time: string | number | Date | null) => {
  */
 export const renderFormattedDate = (
   date: string | Date | undefined | null,
-  formatToken?: string
+  formatToken?: string,
+  locale?: string
 ): string | undefined => {
   // Parse the date to check if it is valid
   const parsedDate = getDate(date);
@@ -64,18 +65,20 @@ export const renderFormattedDate = (
   if (!parsedDate) return;
   // Check if the parsed date is valid before formatting
   if (!isValid(parsedDate)) return; // Return null for invalid dates
+  const resolvedLocale = getDateTimeLocale(locale);
+  const useLocalizedDefault = !formatToken || (resolvedLocale === "zh-CN" && formatToken === "MMM dd, yyyy");
   let formattedDate;
   try {
-    formattedDate = formatToken
-      ? format(parsedDate, formatToken, { locale: getDateFnsLocale() })
-      : new Intl.DateTimeFormat(getDateTimeLocale(), {
+    formattedDate = useLocalizedDefault
+      ? new Intl.DateTimeFormat(resolvedLocale, {
           month: "short",
           day: "numeric",
           year: "numeric",
-        }).format(parsedDate);
+        }).format(parsedDate)
+      : format(parsedDate, formatToken, { locale: getDateFnsLocale(locale) });
   } catch (_e) {
-    // Format the date in English in case of any error
-    formattedDate = new Intl.DateTimeFormat("en-US", {
+    // Fall back to the active locale's default short date format on invalid tokens
+    formattedDate = new Intl.DateTimeFormat(resolvedLocale, {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -85,12 +88,69 @@ export const renderFormattedDate = (
 };
 
 /**
+ * Formats a date as localized month and year (e.g. "Jan, 2026" in en, "2026年1月" in zh-CN).
+ */
+export const renderFormattedMonthYear = (
+  date: string | Date | undefined | null,
+  locale?: string
+): string | undefined => {
+  const parsedDate = getDate(date);
+  if (!parsedDate || !isValid(parsedDate)) return;
+  const resolvedLocale = getDateTimeLocale(locale);
+  if (resolvedLocale === "zh-CN") {
+    return new Intl.DateTimeFormat("zh-CN", {
+      year: "numeric",
+      month: "short",
+    }).format(parsedDate);
+  }
+  return format(parsedDate, "MMM, yyyy", { locale: enUS });
+};
+
+/**
+ * Formats a date-time value in the active locale. Preserves the explicit English audit format
+ * ("MMM d, yyyy h:mma") while rendering natural Chinese date-time order ("2027年1月2日 下午3:05").
+ */
+export const renderFormattedDateTime = (
+  date: string | Date | undefined | null,
+  formatToken: string = "MMM d, yyyy h:mma",
+  locale?: string
+): string | undefined => {
+  if (!date) return;
+  const parsedDate = typeof date === "string" ? new Date(date) : date;
+  if (!isValid(parsedDate)) return;
+  const resolvedLocale = getDateTimeLocale(locale);
+  if (resolvedLocale === "zh-CN" && formatToken === "MMM d, yyyy h:mma") {
+    return new Intl.DateTimeFormat("zh-CN", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(parsedDate);
+  }
+  try {
+    return format(parsedDate, formatToken, { locale: getDateFnsLocale(locale) });
+  } catch (_e) {
+    return new Intl.DateTimeFormat(resolvedLocale, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(parsedDate);
+  }
+};
+
+/**
  * @returns {string} localized date without year
  * @description Returns date in the formatted format
  * @param {string | Date} date
+ * @param {string} locale (optional) explicit locale override
  * @example renderShortDateFormat("2024-01-01") // Jan 01
  */
-export const renderFormattedDateWithoutYear = (date: string | Date): string => {
+export const renderFormattedDateWithoutYear = (date: string | Date, locale?: string): string => {
   // Parse the date to check if it is valid
   const parsedDate = getDate(date);
   // return if undefined
@@ -98,7 +158,7 @@ export const renderFormattedDateWithoutYear = (date: string | Date): string => {
   // Check if the parsed date is valid before formatting
   if (!isValid(parsedDate)) return ""; // Return empty string for invalid dates
   // Format the date in short localized format
-  const formattedDate = new Intl.DateTimeFormat(getDateTimeLocale(), {
+  const formattedDate = new Intl.DateTimeFormat(getDateTimeLocale(locale), {
     month: "short",
     day: "numeric",
   }).format(parsedDate);
@@ -132,14 +192,18 @@ export const renderFormattedPayloadDate = (date: Date | string | undefined | nul
  * @example renderFormattedTime("2024-01-01 13:00:00") // 13:00
  * @example renderFormattedTime("2024-01-01 13:00:00", "12-hour") // 01:00 PM
  */
-export const renderFormattedTime = (date: string | Date, timeFormat: "12-hour" | "24-hour" = "24-hour"): string => {
+export const renderFormattedTime = (
+  date: string | Date,
+  timeFormat: "12-hour" | "24-hour" = "24-hour",
+  locale?: string
+): string => {
   // Parse the date to check if it is valid
   const parsedDate = new Date(date);
   // return if undefined
   if (!parsedDate) return "";
   // Check if the parsed date is valid
   if (!isValid(parsedDate)) return ""; // Return empty string for invalid dates
-  return new Intl.DateTimeFormat(getDateTimeLocale(), {
+  return new Intl.DateTimeFormat(getDateTimeLocale(locale), {
     hour: "2-digit",
     minute: "2-digit",
     hour12: timeFormat === "12-hour",
@@ -511,7 +575,8 @@ export const checkDateCriteria = (dateToCheck: Date | null, filterDate: Date, ty
  */
 export const formatDateRange = (
   parsedStartDate: Date | null | undefined,
-  parsedEndDate: Date | null | undefined
+  parsedEndDate: Date | null | undefined,
+  locale?: string
 ): string => {
   // If no dates are provided
   if (!parsedStartDate && !parsedEndDate) {
@@ -520,17 +585,38 @@ export const formatDateRange = (
 
   // If only start date is provided
   if (parsedStartDate && !parsedEndDate) {
-    return renderFormattedDate(parsedStartDate) ?? "";
+    return renderFormattedDate(parsedStartDate, undefined, locale) ?? "";
   }
 
   // If only end date is provided
   if (!parsedStartDate && parsedEndDate) {
-    return renderFormattedDate(parsedEndDate) ?? "";
+    return renderFormattedDate(parsedEndDate, undefined, locale) ?? "";
   }
 
   // If both dates are provided
   if (parsedStartDate && parsedEndDate) {
-    const formatter = new Intl.DateTimeFormat(getDateTimeLocale(), {
+    const resolvedLocale = getDateTimeLocale(locale);
+    if (resolvedLocale === "zh-CN") {
+      const startYear = parsedStartDate.getFullYear();
+      const endYear = parsedEndDate.getFullYear();
+      const startMonth = parsedStartDate.getMonth();
+      const endMonth = parsedEndDate.getMonth();
+      const startDay = parsedStartDate.getDate();
+      const endDay = parsedEndDate.getDate();
+      const startFull = format(parsedStartDate, "yyyy年M月d日", { locale: zhCN });
+      if (startYear === endYear && startMonth === endMonth && startDay === endDay) {
+        return startFull;
+      }
+      if (startYear === endYear && startMonth === endMonth) {
+        return `${startFull} - ${format(parsedEndDate, "d日", { locale: zhCN })}`;
+      }
+      if (startYear === endYear) {
+        return `${startFull} - ${format(parsedEndDate, "M月d日", { locale: zhCN })}`;
+      }
+      return `${startFull} - ${format(parsedEndDate, "yyyy年M月d日", { locale: zhCN })}`;
+    }
+
+    const formatter = new Intl.DateTimeFormat(resolvedLocale, {
       month: "short",
       day: "numeric",
       year: "numeric",
