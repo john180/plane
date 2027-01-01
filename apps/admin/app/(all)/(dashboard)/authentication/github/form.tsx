@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { isEmpty } from "lodash-es";
 // plane internal packages
 import { API_BASE_URL } from "@plane/constants";
@@ -25,10 +26,12 @@ type GithubConfigFormValues = Record<TInstanceGithubAuthenticationConfigurationK
 
 const GITHUB_FORM_SWITCH_FIELD: TControllerSwitchFormField<GithubConfigFormValues> = {
   name: "ENABLE_GITHUB_SYNC",
+  // i18n-ignore: third-party brand name
   label: "GitHub",
 };
 
 export function InstanceGithubConfigForm(props: Props) {
+  const { t } = useTranslation();
   const { config } = props;
   // form data
   const {
@@ -48,17 +51,17 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: t("admin.authentication.oauth.client_id_label"),
       description: (
         <>
-          You will get this from your{" "}
+          {t("admin.authentication.oauth.github.client_id_prefix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitHub OAuth application settings.
+            {t("admin.authentication.oauth.github.settings_link")}
           </a>
         </>
       ),
@@ -69,17 +72,17 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: t("admin.authentication.oauth.client_secret_label"),
       description: (
         <>
-          Your client secret is also found in your{" "}
+          {t("admin.authentication.oauth.github.client_secret_prefix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitHub OAuth application settings.
+            {t("admin.authentication.oauth.github.settings_link")}
           </a>
         </>
       ),
@@ -90,8 +93,8 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_ORGANIZATION_ID",
       type: "text",
-      label: "Organization ID",
-      description: <>The organization github ID.</>,
+      label: t("admin.authentication.oauth.github.organization_id_label"),
+      description: <>{t("admin.authentication.oauth.github.organization_id_description")}</>,
       placeholder: "123456789",
       error: Boolean(errors.GITHUB_ORGANIZATION_ID),
       required: false,
@@ -101,19 +104,21 @@ export function InstanceGithubConfigForm(props: Props) {
   const GITHUB_COMMON_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Origin_URL",
-      label: "Origin URL",
+      label: t("admin.authentication.oauth.origin_url_label"),
       url: originURL,
       description: (
         <>
-          We will auto-generate this. Paste this into the <CodeBlock darkerShade>Authorized origin URL</CodeBlock> field{" "}
+          {t("admin.authentication.oauth.auto_generate_the_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.github.origin_url_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.field_suffix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="GitHub OAuth application settings"
+            aria-label={t("admin.authentication.oauth.github.settings_aria")}
           >
-            here.
+            {t("admin.authentication.oauth.here_link")}
           </a>
         </>
       ),
@@ -123,20 +128,21 @@ export function InstanceGithubConfigForm(props: Props) {
   const GITHUB_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Callback_URI",
-      label: "Callback URI",
+      label: t("admin.authentication.oauth.callback_uri_label"),
       url: `${originURL}/auth/github/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Callback URI</CodeBlock>{" "}
-          field{" "}
+          {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.github.callback_uri_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.field_suffix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="GitHub OAuth application settings"
+            aria-label={t("admin.authentication.oauth.github.settings_aria")}
           >
-            here.
+            {t("admin.authentication.oauth.here_link")}
           </a>
         </>
       ),

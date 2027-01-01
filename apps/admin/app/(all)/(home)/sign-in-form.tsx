@@ -10,6 +10,7 @@ import { HideOutline, ShowOutline } from "@makeplane/propel/icons";
 // plane internal packages
 import type { EAdminAuthErrorCodes, TAdminAuthErrorInfo } from "@plane/constants";
 import { API_BASE_URL } from "@plane/constants";
+import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -34,6 +35,7 @@ const defaultFromData: TFormData = {
 };
 
 export function InstanceSignInForm() {
+  const { t } = useTranslation();
   // search params
   const searchParams = useSearchParams();
   const emailParam = searchParams.get("email") || undefined;
@@ -71,10 +73,7 @@ export function InstanceSignInForm() {
       <AuthHeader />
       <div className="mt-10 flex w-full flex-grow flex-col items-center justify-center py-6">
         <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">
-          <FormHeader
-            heading="Manage your Plane instance"
-            subHeading="Configure instance-wide settings to secure your instance"
-          />
+          <FormHeader heading={t("admin.auth.heading")} subHeading={t("admin.auth.sub_heading")} />
           <form
             className="space-y-4"
             method="POST"
@@ -98,7 +97,7 @@ export function InstanceSignInForm() {
               // oxlint-disable-next-line jsx-a11y/no-autofocus -- sole primary field of a dedicated sign-in page
               autoFocus
               orientation="vertical"
-              label="Email"
+              label={t("admin.common.email")}
               required
             />
 
@@ -107,19 +106,19 @@ export function InstanceSignInForm() {
               id="password"
               name="password"
               type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
+              placeholder={t("admin.auth.password_placeholder")}
               value={formData.password}
               onChange={(e) => handleFormChange("password", e.target.value)}
               autoComplete="off"
               orientation="vertical"
-              label="Password"
+              label={t("admin.common.password")}
               required
               endIcon={
                 <IconButton
                   type="button"
                   variant="ghost"
                   size="sm"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? t("admin.common.hide_password") : t("admin.common.show_password")}
                   aria-pressed={showPassword}
                   icon={<Icon icon={showPassword ? HideOutline : ShowOutline} />}
                   onClick={() => setShowPassword((visible) => !visible)}
@@ -134,7 +133,7 @@ export function InstanceSignInForm() {
                 stretch="full"
                 disabled={isButtonDisabled}
                 loading={isSubmitting}
-                label="Sign in"
+                label={t("admin.common.sign_in")}
               />
             </div>
           </form>

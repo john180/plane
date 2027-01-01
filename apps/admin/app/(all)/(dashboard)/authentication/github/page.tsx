@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
@@ -22,6 +22,7 @@ import { Skeleton } from "@plane/blocks/skeleton";
 import { setPromiseToast } from "@plane/blocks/toast";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 // local
@@ -31,6 +32,7 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
   _props: Route.ComponentProps
 ) {
   const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.github_auth_title"));
   // store
   const { fetchInstanceConfigurations, formattedConfig, updateInstanceConfigurations } = useInstance();
   // state
@@ -52,14 +54,17 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
     const updateConfigPromise = updateInstanceConfigurations(payload);
 
     setPromiseToast(updateConfigPromise, {
-      loading: "Saving Configuration",
+      loading: t("admin.common.saving_configuration"),
       success: {
-        title: "Configuration saved",
-        message: () => `GitHub authentication is now ${value === "1" ? "active" : "disabled"}.`,
+        title: t("admin.common.configuration_saved"),
+        message: () =>
+          value === "1"
+            ? t("admin.authentication.provider_enabled", { provider: "GitHub" })
+            : t("admin.authentication.provider_disabled", { provider: "GitHub" }),
       },
       error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
+        title: t("admin.common.error"),
+        message: () => t("admin.common.configuration_save_failed"),
       },
     });
 
@@ -80,13 +85,13 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
       customHeader={
         <AuthenticationMethodCard
           name="GitHub"
-          description="Allow members to login or sign up to plane with their GitHub accounts."
+          description={t("admin.authentication.methods.github.description")}
           icon={
             <img
               src={resolveGeneralTheme(resolvedTheme) === "dark" ? githubDarkModeImage : githubLightModeImage}
               height={24}
               width={24}
-              alt="GitHub Logo"
+              alt={t("admin.common.provider_logo", { provider: "GitHub" })}
             />
           }
           config={
@@ -120,6 +125,6 @@ const InstanceGithubAuthenticationPage = observer(function InstanceGithubAuthent
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "GitHub Authentication - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.github_auth_title") }];
 
 export default InstanceGithubAuthenticationPage;

@@ -6,17 +6,21 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 // local
 import { InstanceAIForm } from "./form";
 
 const InstanceAIPage = observer(function InstanceAIPage(_props: Route.ComponentProps) {
+  const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.ai_title"));
   // store
   const { fetchInstanceConfigurations, formattedConfig } = useInstance();
 
@@ -25,8 +29,8 @@ const InstanceAIPage = observer(function InstanceAIPage(_props: Route.ComponentP
   return (
     <PageWrapper
       header={{
-        title: "AI features for all your workspaces",
-        description: "Configure your AI API credentials so Plane AI features are turned on for all your workspaces.",
+        title: t("admin.ai.title"),
+        description: t("admin.ai.description"),
       }}
     >
       {formattedConfig ? (
@@ -45,6 +49,6 @@ const InstanceAIPage = observer(function InstanceAIPage(_props: Route.ComponentP
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Artificial Intelligence Settings - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.ai_title") }];
 
 export default InstanceAIPage;

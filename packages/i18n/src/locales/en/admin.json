@@ -1,0 +1,365 @@
+{
+  "admin": {
+    "meta": {
+      "app_title": "Plane | Simple, extensible, open-source project management tool.",
+      "app_description": "Open-source project management tool to manage work items, sprints, and product roadmaps with peace of mind.",
+      "home_title": "Admin – Instance Setup & Sign-In",
+      "home_description": "Configure your Plane instance or sign in to the admin portal.",
+      "general_title": "General Settings - God Mode",
+      "email_title": "Email Settings - God Mode",
+      "authentication_title": "Authentication Settings - Plane Web",
+      "google_auth_title": "Google Authentication - God Mode",
+      "github_auth_title": "GitHub Authentication - God Mode",
+      "gitlab_auth_title": "GitLab Authentication - God Mode",
+      "gitea_auth_title": "Gitea Authentication - God Mode",
+      "workspace_title": "Workspace Management - God Mode",
+      "workspace_create_title": "Create Workspace - God Mode",
+      "ai_title": "Artificial Intelligence Settings - God Mode",
+      "image_title": "Images Settings - God Mode"
+    },
+    "common": {
+      "success": "Success",
+      "success_exclamation": "Success!",
+      "error": "Error",
+      "error_exclamation": "Error!",
+      "done": "Done!",
+      "saving": "Saving",
+      "save_changes": "Save changes",
+      "saving_configuration": "Saving configuration",
+      "configuration_saved": "Configuration saved",
+      "configuration_saved_success": "Configuration saved successfully",
+      "configuration_save_failed": "Failed to save configuration",
+      "edit": "Edit",
+      "configure": "Configure",
+      "go_back": "Go back",
+      "cancel": "Cancel",
+      "close": "Close",
+      "continue": "Continue",
+      "retry": "Retry",
+      "load_more": "Load more",
+      "settings": "Settings",
+      "sign_out": "Sign out",
+      "sign_in": "Sign in",
+      "help": "Help",
+      "documentation": "Documentation",
+      "web": "Web",
+      "something_went_wrong": "Something went wrong.",
+      "something_went_wrong_retry": "Something went wrong. Please try again.",
+      "hide_password": "Hide password",
+      "show_password": "Show password",
+      "email": "Email",
+      "password": "Password",
+      "field_required": "{field} is required.",
+      "field_invalid": "{field} is invalid.",
+      "provider_logo": "{provider} logo",
+      "plane_icon": "Plane icon",
+      "loading_logo": "Plane logo",
+      "learn_more": "Learn more",
+      "learn_more_dot": "Learn more."
+    },
+    "sidebar": {
+      "instance_admin": "Instance admin",
+      "toggle_sidebar": "Toggle sidebar",
+      "menu": {
+        "general": {
+          "name": "General",
+          "description": "Identify your instances and get key details."
+        },
+        "email": {
+          "name": "Email",
+          "description": "Configure your SMTP controls."
+        },
+        "workspace": {
+          "name": "Workspaces",
+          "description": "Manage all workspaces on this instance."
+        },
+        "authentication": {
+          "name": "Authentication",
+          "description": "Configure authentication modes."
+        },
+        "ai": {
+          "name": "Artificial intelligence",
+          "description": "Configure your OpenAI creds."
+        },
+        "image": {
+          "name": "Images in Plane",
+          "description": "Allow third-party image libraries."
+        }
+      }
+    },
+    "header": {
+      "general": "General",
+      "ai": "Artificial Intelligence",
+      "email": "Email",
+      "authentication": "Authentication",
+      "image": "Image",
+      "workspace": "Workspace",
+      "create": "Create"
+    },
+    "auth": {
+      "heading": "Manage your Plane instance",
+      "sub_heading": "Configure instance-wide settings to secure your instance",
+      "password_placeholder": "Enter your password",
+      "dismiss_banner": "Dismiss banner",
+      "errors": {
+        "admin_already_exist": {
+          "title": "Admin already exists",
+          "message": "Admin already exists. Please try again."
+        },
+        "required_admin_email_password_first_name": {
+          "title": "Email, password and first name required",
+          "message": "Email, password and first name required. Please try again."
+        },
+        "invalid_admin_email": {
+          "title": "Invalid admin email",
+          "message": "Invalid admin email. Please try again."
+        },
+        "invalid_admin_password": {
+          "title": "Invalid admin password",
+          "message": "Invalid admin password. Please try again."
+        },
+        "required_admin_email_password": {
+          "title": "Email and password required",
+          "message": "Email and password required. Please try again."
+        },
+        "admin_authentication_failed": {
+          "title": "Authentication failed",
+          "message": "Authentication failed. Please try again."
+        },
+        "admin_user_already_exist": {
+          "title": "Admin user already exists",
+          "prefix": "Admin user already exists.",
+          "link": "Sign In",
+          "suffix": "now."
+        },
+        "admin_user_does_not_exist": {
+          "title": "Admin user does not exist",
+          "prefix": "Admin user does not exist.",
+          "link": "Sign In",
+          "suffix": "now."
+        },
+        "admin_user_deactivated": {
+          "title": "User account deactivated",
+          "message": "User account deactivated. Please contact {contact}.",
+          "administrator": "administrator"
+        }
+      }
+    },
+    "setup": {
+      "heading": "Setup your Plane Instance",
+      "sub_heading": "Post setup you will be able to manage this Plane instance.",
+      "first_name_label": "First name",
+      "first_name_placeholder": "Wilber",
+      "last_name_label": "Last name",
+      "last_name_placeholder": "Wright",
+      "company_name_label": "Company name",
+      "company_name_placeholder": "Company name",
+      "password_label": "Set a password",
+      "password_placeholder": "New password",
+      "confirm_password_label": "Confirm password",
+      "confirm_password_placeholder": "Confirm password",
+      "passwords_mismatch": "Passwords don't match"
+    },
+    "instance": {
+      "failure_illustration_alt": "Instance failure illustration",
+      "failure_title": "Unable to fetch instance details.",
+      "failure_description": "We were unable to fetch the details of the instance. Fret not, it might just be a connectivity issue.",
+      "fetch_error": "Failed to fetch the instance info"
+    },
+    "not_found": {
+      "title": "Oops! Something went wrong.",
+      "description": "Sorry, the page you are looking for cannot be found. It may have been removed, had its name changed, or is temporarily unavailable.",
+      "action": "Go to general settings"
+    },
+    "discard_modal": {
+      "title": "You have unsaved changes",
+      "content": "Changes you made will be lost if you go back. Do you wish to go back?",
+      "keep_editing": "Keep editing"
+    },
+    "new_user_popup": {
+      "title": "Create workspace",
+      "description": "Instance setup done! Welcome to Plane instance portal. Start your journey by creating your first workspace.",
+      "action": "Create workspace"
+    },
+    "general": {
+      "title": "General settings",
+      "description": "Change the name of your instance and instance admin e-mail addresses.",
+      "section_title": "Instance details",
+      "instance_name_label": "Name of instance",
+      "instance_name_placeholder": "Instance name",
+      "admin_email_placeholder": "Admin email",
+      "instance_id_label": "Instance ID",
+      "update_success": "Settings updated successfully"
+    },
+    "email": {
+      "title": "Secure emails from your own instance",
+      "description": "Plane can send useful emails to you and your users from your own instance without talking to the Internet.",
+      "setup_hint": "Set it up below and please test your settings before you save them.",
+      "misconfig_warning": "Misconfigs can lead to email bounces and errors.",
+      "disable_success_title": "Email feature disabled",
+      "disable_success_message": "Email feature has been disabled",
+      "disable_error_title": "Error disabling email",
+      "disable_error_message": "Failed to disable email feature. Please try again.",
+      "update_success": "Email Settings updated successfully",
+      "host_label": "Host",
+      "port_label": "Port",
+      "from_label": "Sender's email address",
+      "from_description": "This is the email address your users will see when getting emails from this instance. You will need to verify this address.",
+      "username_label": "Username",
+      "security_label": "Email security",
+      "security_none": "No email security",
+      "auth_section_title": "Authentication",
+      "auth_section_description": "This is optional, but we recommend setting up a username and a password for your SMTP server.",
+      "send_test_email": "Send test email",
+      "test_modal": {
+        "title_send": "Send test email",
+        "title_success": "Email sent",
+        "title_failed": "Failed",
+        "receiver_email_label": "Receiver email",
+        "success_sent": "We have sent the test email to {email}. Please check your spam folder if you cannot find it.",
+        "success_recheck": "If you still cannot find it, recheck your SMTP configuration and trigger a new test email.",
+        "send_failed_fallback": "Failed to send email",
+        "sending_button": "Sending email",
+        "send_button": "Send email"
+      }
+    },
+    "authentication": {
+      "title": "Manage authentication modes for your instance",
+      "description": "Configure authentication modes for your team and restrict sign-ups to be invite only.",
+      "allow_signup_title": "Allow anyone to sign up even without an invite",
+      "allow_signup_description": "Toggling this off will only let users sign up when they are invited.",
+      "available_modes_heading": "Available authentication modes",
+      "cannot_disable_title": "Cannot disable authentication",
+      "cannot_disable_message": "At least one authentication method must remain enabled. Please enable another method before disabling this one.",
+      "provider_enabled": "{provider} authentication is now active.",
+      "provider_disabled": "{provider} authentication is now disabled.",
+      "methods": {
+        "unique_codes": {
+          "name": "Unique codes",
+          "description": "Log in or sign up for Plane using codes sent via email. You need to have set up SMTP to use this method."
+        },
+        "passwords": {
+          "name": "Passwords",
+          "description": "Allow members to create accounts with passwords and use it with their email addresses to sign in."
+        },
+        "google": {
+          "description": "Allow members to log in or sign up for Plane with their Google accounts."
+        },
+        "github": {
+          "description": "Allow members to log in or sign up for Plane with their GitHub accounts."
+        },
+        "gitlab": {
+          "description": "Allow members to log in or sign up for Plane with their GitLab accounts."
+        },
+        "gitea": {
+          "description": "Allow members to log in or sign up for Plane with their Gitea accounts."
+        }
+      },
+      "oauth": {
+        "client_id_label": "Client ID",
+        "client_secret_label": "Client secret",
+        "origin_url_label": "Origin URL",
+        "callback_uri_label": "Callback URI",
+        "callback_url_label": "Callback URL",
+        "application_id_label": "Application ID",
+        "secret_label": "Secret",
+        "host_label": "Host",
+        "refresh_user_attributes": "Refresh user attributes from {provider} during sign in",
+        "auto_generate_prefix": "We will auto-generate this. Paste this into your",
+        "auto_generate_the_prefix": "We will auto-generate this. Paste this into the",
+        "field_suffix": "field",
+        "here_link": "here.",
+        "google": {
+          "client_id_description": "Your client ID lives in your Google API Console.",
+          "client_id_aria": "Google OAuth client ID documentation",
+          "client_secret_description": "Your client secret should also be in your Google API Console.",
+          "client_secret_aria": "Google OAuth client secret documentation",
+          "origin_url_field": "Authorized JavaScript origins",
+          "callback_uri_field": "Authorized Redirect URI",
+          "oauth_client_suffix": "field. For this OAuth client",
+          "credentials_aria": "Google Cloud Console OAuth client credentials"
+        },
+        "github": {
+          "client_id_prefix": "You will get this from your",
+          "client_secret_prefix": "Your client secret is also found in your",
+          "settings_link": "GitHub OAuth application settings.",
+          "settings_aria": "GitHub OAuth application settings",
+          "organization_id_label": "Organization ID",
+          "organization_id_description": "The organization GitHub ID.",
+          "origin_url_field": "Authorized origin URL",
+          "callback_uri_field": "Authorized Callback URI"
+        },
+        "gitlab": {
+          "host_prefix": "This is either https://gitlab.com or the",
+          "host_suffix": "where you host GitLab.",
+          "application_id_prefix": "Get this from your",
+          "secret_prefix": "The client secret is also found in your",
+          "settings_link": "GitLab OAuth application settings",
+          "callback_field": "Redirect URI",
+          "callback_middle": "field of your",
+          "application_link": "GitLab OAuth application"
+        },
+        "gitea": {
+          "host_label": "Gitea Host",
+          "host_description": "Use the URL of your Gitea instance. For the official Gitea instance, use \"https://gitea.com\".",
+          "client_id_prefix": "You will get this from your",
+          "client_secret_prefix": "Your client secret is also found in your",
+          "settings_link": "Gitea OAuth application settings.",
+          "settings_aria": "Gitea OAuth application settings",
+          "callback_uri_field": "Authorized Callback URI"
+        }
+      }
+    },
+    "workspace": {
+      "title": "Workspaces on this instance",
+      "description": "See all workspaces and control who can create them.",
+      "prevent_creation_title": "Prevent anyone else from creating a workspace.",
+      "prevent_creation_description": "Toggling this on will let only you create workspaces. You will have to invite users to new workspaces.",
+      "all_workspaces_heading": "All workspaces on this instance",
+      "delete_notice": "You can't yet delete workspaces and you can only go to the workspace if you are an Admin or a Member.",
+      "create_button": "Create workspace",
+      "list_item": {
+        "unique_url_tooltip": "The unique URL of your workspace",
+        "owned_by": "Owned by:",
+        "total_projects": "Total projects:",
+        "total_members": "Total members:"
+      },
+      "create": {
+        "title": "Create a new workspace on this instance.",
+        "description": "You will need to invite users from Workspace Settings after you create this workspace.",
+        "name_placeholder": "Something familiar and recognizable is always best.",
+        "url_taken": "This URL is taken. Try something else.",
+        "url_invalid": "URLs can contain only ( - ), ( _ ) and alphanumeric characters.",
+        "required_field": "This is a required field.",
+        "organization_size_just_myself": "Just myself",
+        "creating_button": "Creating workspace",
+        "success_message": "Workspace created successfully.",
+        "create_failed_message": "Workspace could not be created. Please try again.",
+        "generic_error_message": "Some error occurred while creating workspace. Please try again."
+      }
+    },
+    "ai": {
+      "title": "AI features for all your workspaces",
+      "description": "Configure your AI API credentials so Plane AI features are turned on for all your workspaces.",
+      "openai_description": "If you use ChatGPT, this is for you.",
+      "llm_model_label": "LLM Model",
+      "llm_model_description": "Choose an OpenAI engine.",
+      "llm_model_link": "Learn more about OpenAI models",
+      "llm_model_aria": "OpenAI models documentation",
+      "api_key_label": "API key",
+      "api_key_description": "You will find your API key in",
+      "api_key_link": "OpenAI API keys.",
+      "api_key_aria": "OpenAI API keys page",
+      "update_success": "AI Settings updated successfully",
+      "vendor_notice": "If you have a preferred AI models vendor, configure it here or contact your administrator."
+    },
+    "image": {
+      "title": "Third-party image libraries",
+      "description": "Let your users search and choose images from third-party libraries",
+      "unsplash_key_label": "Access key from your Unsplash account",
+      "unsplash_key_description": "You will find your access key in your Unsplash developer console.",
+      "unsplash_docs_aria": "Unsplash developer account documentation",
+      "update_success": "Image Configuration Settings updated successfully"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import { observable, action, computed, makeObservable, runInAction } from "mobx"
 // plane internal packages
 import type { TInstanceStatus } from "@plane/constants";
 import { EInstanceStatus } from "@plane/constants";
+import { i18nInstance } from "@plane/i18n";
 import { InstanceService } from "@plane/services";
 import type {
   IInstance,
@@ -117,7 +118,7 @@ export class InstanceStore implements IInstanceStore {
     } catch (error) {
       console.error("Error fetching the instance info");
       this.isLoading = false;
-      this.error = { message: "Failed to fetch the instance info" };
+      this.error = { message: i18nInstance.t("admin.instance.fetch_error") };
       this.instanceStatus = {
         status: EInstanceStatus.ERROR,
       };

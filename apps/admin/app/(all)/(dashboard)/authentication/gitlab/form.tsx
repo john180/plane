@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { isEmpty } from "lodash-es";
 // plane internal packages
 import { API_BASE_URL } from "@plane/constants";
@@ -25,10 +26,12 @@ type GitlabConfigFormValues = Record<TInstanceGitlabAuthenticationConfigurationK
 
 const GITLAB_FORM_SWITCH_FIELD: TControllerSwitchFormField<GitlabConfigFormValues> = {
   name: "ENABLE_GITLAB_SYNC",
+  // i18n-ignore: third-party brand name
   label: "GitLab",
 };
 
 export function InstanceGitlabConfigForm(props: Props) {
+  const { t } = useTranslation();
   const { config } = props;
   // form data
   const {
@@ -48,10 +51,11 @@ export function InstanceGitlabConfigForm(props: Props) {
     {
       key: "GITLAB_HOST",
       type: "text",
-      label: "Host",
+      label: t("admin.authentication.oauth.host_label"),
       description: (
         <>
-          This is either https://gitlab.com or the <CodeBlock>domain.tld</CodeBlock> where you host GitLab.
+          {t("admin.authentication.oauth.gitlab.host_prefix")} <CodeBlock>domain.tld</CodeBlock>{" "}
+          {t("admin.authentication.oauth.gitlab.host_suffix")}
         </>
       ),
       placeholder: "https://gitlab.com",
@@ -61,17 +65,17 @@ export function InstanceGitlabConfigForm(props: Props) {
     {
       key: "GITLAB_CLIENT_ID",
       type: "text",
-      label: "Application ID",
+      label: t("admin.authentication.oauth.application_id_label"),
       description: (
         <>
-          Get this from your{" "}
+          {t("admin.authentication.oauth.gitlab.application_id_prefix")}{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application settings
+            {t("admin.authentication.oauth.gitlab.settings_link")}
           </a>
           .
         </>
@@ -83,17 +87,17 @@ export function InstanceGitlabConfigForm(props: Props) {
     {
       key: "GITLAB_CLIENT_SECRET",
       type: "password",
-      label: "Secret",
+      label: t("admin.authentication.oauth.secret_label"),
       description: (
         <>
-          The client secret is also found in your{" "}
+          {t("admin.authentication.oauth.gitlab.secret_prefix")}{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application settings
+            {t("admin.authentication.oauth.gitlab.settings_link")}
           </a>
           .
         </>
@@ -107,18 +111,20 @@ export function InstanceGitlabConfigForm(props: Props) {
   const GITLAB_SERVICE_FIELD: TCopyField[] = [
     {
       key: "Callback_URL",
-      label: "Callback URL",
+      label: t("admin.authentication.oauth.callback_url_label"),
       url: `${originURL}/auth/gitlab/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into the <CodeBlock darkerShade>Redirect URI</CodeBlock> field of your{" "}
+          {t("admin.authentication.oauth.auto_generate_the_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.gitlab.callback_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.gitlab.callback_middle")}{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application
+            {t("admin.authentication.oauth.gitlab.application_link")}
           </a>
           .
         </>
