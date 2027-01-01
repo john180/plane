@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/compo
 import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { Button } from "@makeplane/propel/components/button";
 import { ColorSwatchPicker } from "@plane/blocks/common";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import type { IState, TStateGroups } from "@plane/types";
 
@@ -57,7 +57,7 @@ export function StateForm(props: TStateForm) {
     const name = formData?.name || undefined;
     if (!formData || !name) {
       let currentErrors: Partial<Record<keyof IState, string>> = {};
-      if (!name) currentErrors = { ...currentErrors, name: t("management.states.form.name_required") };
+      if (!name) currentErrors = { ...currentErrors, name: createFormError("management.states.form.name_required") };
       setErrors(currentErrors);
       return;
     }
@@ -106,7 +106,7 @@ export function StateForm(props: TStateForm) {
               onChange={(e) => handleFormData("name", e.target.value)}
               maxLength={100}
               autoFocus
-              error={errors?.name || undefined}
+              error={resolveFormErrorMessage(errors?.name, t)}
             />
           </div>
         </div>
@@ -123,7 +123,7 @@ export function StateForm(props: TStateForm) {
           placeholder={t("project_settings.states.describe_placeholder")}
           value={formData?.description ?? ""}
           onChange={(e) => handleFormData("description", e.target.value)}
-          error={errors?.description || undefined}
+          error={resolveFormErrorMessage(errors?.description, t)}
         />
       </div>
       <div className="flex items-center justify-end gap-3 border-t border-subtle-1 px-4 py-3">

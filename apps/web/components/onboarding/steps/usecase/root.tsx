@@ -8,7 +8,7 @@ import { observer } from "mobx-react";
 import { Controller, useForm } from "react-hook-form";
 // plane imports
 import { USE_CASES } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { TickOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
@@ -100,8 +100,8 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
           control={control}
           name="use_case"
           rules={{
-            required: t("onboarding.use_case.errors.required"),
-            validate: (value) => (value && value.length > 0) || t("onboarding.use_case.errors.required"),
+            required: createFormError("onboarding.use_case.errors.required"),
+            validate: (value) => (value && value.length > 0) || createFormError("onboarding.use_case.errors.required"),
           }}
           render={({ field: { value, onChange } }) => (
             <div className="flex flex-col gap-3">
@@ -159,7 +159,11 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
             </div>
           )}
         />
-        {errors.use_case && <span className="text-body-xs-regular text-danger-primary">{errors.use_case.message}</span>}
+        {errors.use_case && (
+          <span className="text-body-xs-regular text-danger-primary">
+            {resolveFormErrorMessage(errors.use_case, t)}
+          </span>
+        )}
       </fieldset>
 
       {/* Action Buttons */}

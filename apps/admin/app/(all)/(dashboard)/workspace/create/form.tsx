@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 // plane imports
 import { WEB_BASE_URL, ORGANIZATION_SIZE, RESTRICTED_URLS } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Select, SelectContent, SelectItem, SelectList, SelectTrigger } from "@makeplane/propel/components/select";
@@ -119,7 +119,7 @@ export function WorkspaceCreateForm() {
           rules={{
             validate: (value) => {
               const result = validateWorkspaceName(value, true);
-              return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+              return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
             },
           }}
           render={({ field: { value, ref, onChange } }) => (
@@ -140,7 +140,7 @@ export function WorkspaceCreateForm() {
               }}
               ref={ref}
               placeholder={t("admin.workspace.create.name_placeholder")}
-              error={errors.name?.message}
+              error={resolveFormErrorMessage(errors.name, t)}
             />
           )}
         />
@@ -150,7 +150,7 @@ export function WorkspaceCreateForm() {
           rules={{
             validate: (value) => {
               const result = validateSlug(value);
-              return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+              return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
             },
           }}
           render={({ field: { onChange, value, ref } }) => (
@@ -177,7 +177,7 @@ export function WorkspaceCreateForm() {
                   ? t("admin.workspace.create.url_taken")
                   : invalidSlug
                     ? t("admin.workspace.create.url_invalid")
-                    : errors.slug?.message
+                    : resolveFormErrorMessage(errors.slug, t)
               }
             />
           )}
@@ -193,7 +193,7 @@ export function WorkspaceCreateForm() {
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: t("admin.workspace.create.required_field") }}
+              rules={{ required: createFormError("admin.workspace.create.required_field") }}
               render={({ field: { value, onChange } }) => (
                 <Select items={organizationSizeItems} value={value} onValueChange={onChange}>
                   <SelectTrigger
@@ -217,7 +217,7 @@ export function WorkspaceCreateForm() {
             />
             {errors.organization_size && (
               <span id={organizationSizeErrorId} className="text-body-xs-regular text-danger-primary">
-                {errors.organization_size.message}
+                {resolveFormErrorMessage(errors.organization_size, t)}
               </span>
             )}
           </div>

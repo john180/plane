@@ -19,7 +19,7 @@ import { InputField } from "@makeplane/propel/components/input-field";
 import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { ETabIndices } from "@plane/constants";
 // types
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { DateRangeSelect } from "@plane/blocks/property-select";
 import { Button } from "@makeplane/propel/components/button";
 import { CalendarOutline } from "@makeplane/propel/icons";
@@ -117,17 +117,17 @@ export function CycleForm(props: Props) {
                 name="name"
                 control={control}
                 rules={{
-                  required: t("title_is_required"),
+                  required: createFormError("title_is_required"),
                   maxLength: {
                     value: 255,
-                    message: t("title_should_be_less_than_255_characters"),
+                    message: createFormError("title_should_be_less_than_255_characters"),
                   },
                 }}
                 render={({ field: { value, onChange } }) => (
                   <InputField
                     size="xl"
                     orientation="vertical"
-                    error={errors?.name?.message}
+                    error={resolveFormErrorMessage(errors?.name, t)}
                     name="name"
                     type="text"
                     placeholder={t("title")}
@@ -149,7 +149,7 @@ export function CycleForm(props: Props) {
                     size="xl"
                     autoResize
                     maxRows={8}
-                    error={errors?.description?.message}
+                    error={resolveFormErrorMessage(errors?.description, t)}
                     name="description"
                     placeholder={t("description")}
                     aria-label={t("description")}

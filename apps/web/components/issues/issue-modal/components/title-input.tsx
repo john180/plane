@@ -13,7 +13,7 @@ import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { ETabIndices } from "@plane/constants";
 // types
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import type { TIssue } from "@plane/types";
 // ui
 
@@ -44,7 +44,7 @@ export const IssueTitleInput = observer(function IssueTitleInput(props: TIssueTi
 
   const validateWhitespace = (value: string) => {
     if (value.trim() === "") {
-      return t("title_is_required");
+      return createFormError("title_is_required");
     }
     return undefined;
   };
@@ -55,10 +55,10 @@ export const IssueTitleInput = observer(function IssueTitleInput(props: TIssueTi
         name="name"
         rules={{
           validate: validateWhitespace,
-          required: t("title_is_required"),
+          required: createFormError("title_is_required"),
           maxLength: {
             value: 255,
-            message: t("title_should_be_less_than_255_characters"),
+            message: createFormError("title_should_be_less_than_255_characters"),
           },
         }}
         render={({ field: { value, onChange, ref } }) => (
@@ -83,7 +83,7 @@ export const IssueTitleInput = observer(function IssueTitleInput(props: TIssueTi
           </Field>
         )}
       />
-      <span className="text-caption-sm-medium text-danger-primary">{errors?.name?.message}</span>
+      <span className="text-caption-sm-medium text-danger-primary">{resolveFormErrorMessage(errors?.name, t)}</span>
     </div>
   );
 });

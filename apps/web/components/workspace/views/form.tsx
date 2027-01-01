@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { ISSUE_DISPLAY_FILTERS_BY_PAGE } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import type { IIssueDisplayFilterOptions, IIssueDisplayProperties, IWorkspaceView, IIssueFilters } from "@plane/types";
 import { EViewAccess, EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
@@ -84,17 +84,17 @@ export const WorkspaceViewForm = observer(function WorkspaceViewForm(props: Prop
               control={control}
               name="name"
               rules={{
-                required: t("form.title.required"),
+                required: createFormError("form.title.required"),
                 maxLength: {
                   value: 255,
-                  message: t("form.title.max_length", { length: 255 }),
+                  message: createFormError("form.title.max_length", { length: 255 }),
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
                 <InputField
                   size="lg"
                   orientation="vertical"
-                  error={errors?.name?.message}
+                  error={resolveFormErrorMessage(errors?.name, t)}
                   id="name"
                   name="name"
                   type="name"
@@ -116,7 +116,7 @@ export const WorkspaceViewForm = observer(function WorkspaceViewForm(props: Prop
                   size="lg"
                   autoResize
                   maxRows={8}
-                  error={errors?.description?.message}
+                  error={resolveFormErrorMessage(errors?.description, t)}
                   id="description"
                   name="description"
                   value={value}

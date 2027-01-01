@@ -12,7 +12,7 @@ import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
 // types
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/elements/button";
 import { setToast } from "@plane/blocks/toast";
 import type { IUser, TUserProfile, TOnboardingSteps } from "@plane/types";
@@ -305,14 +305,14 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     control={control}
                     name="first_name"
                     rules={{
-                      required: "First name is required",
+                      required: createFormError("management.profile.general.validation.first_name_required"),
                       validate: (value) => {
                         const result = validatePersonName(value);
-                        return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                        return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                       },
                       maxLength: {
                         value: 50,
-                        message: "First name must be within 50 characters.",
+                        message: createFormError("form_validation.profile.first_name_max_length"),
                       },
                     }}
                     render={({ field: { value, onChange, ref } }) => (
@@ -335,7 +335,9 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     )}
                   />
                   {errors.first_name && (
-                    <span className="text-body-xs-regular text-danger-primary">{errors.first_name.message}</span>
+                    <span className="text-body-xs-regular text-danger-primary">
+                      {resolveFormErrorMessage(errors.first_name, t)}
+                    </span>
                   )}
                 </div>
                 <div className="space-y-1">
@@ -349,14 +351,14 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     control={control}
                     name="last_name"
                     rules={{
-                      required: "Last name is required",
+                      required: createFormError("form_validation.profile.last_name_required"),
                       validate: (value) => {
                         const result = validatePersonName(value);
-                        return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                        return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                       },
                       maxLength: {
                         value: 50,
-                        message: "Last name must be within 50 characters.",
+                        message: createFormError("form_validation.profile.last_name_max_length"),
                       },
                     }}
                     render={({ field: { value, onChange, ref } }) => (
@@ -378,7 +380,9 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     )}
                   />
                   {errors.last_name && (
-                    <span className="text-body-xs-regular text-danger-primary">{errors.last_name.message}</span>
+                    <span className="text-body-xs-regular text-danger-primary">
+                      {resolveFormErrorMessage(errors.last_name, t)}
+                    </span>
                   )}
                 </div>
               </div>
@@ -439,7 +443,11 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                       rules={{
                         required: watch("password") ? true : false,
                         validate: (value) =>
-                          watch("password") ? (value === watch("password") ? true : "Passwords don't match") : true,
+                          watch("password")
+                            ? value === watch("password")
+                              ? true
+                              : createFormError("auth.common.password.errors.match")
+                            : true,
                       }}
                       render={({ field: { value, onChange, ref } }) => (
                         <Field name="confirm_password" invalid={Boolean(errors.confirm_password)}>
@@ -472,7 +480,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     />
                     {errors.confirm_password && (
                       <span className="text-body-xs-regular text-danger-primary">
-                        {errors.confirm_password.message}
+                        {resolveFormErrorMessage(errors.confirm_password, t)}
                       </span>
                     )}
                   </div>
@@ -495,7 +503,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   control={control}
                   name="role"
                   rules={{
-                    required: "This field is required",
+                    required: createFormError("common.errors.required"),
                   }}
                   render={({ field: { value, onChange } }) => (
                     <div className="flex flex-wrap gap-2 overflow-auto py-2 break-all">
@@ -517,7 +525,11 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                     </div>
                   )}
                 />
-                {errors.role && <span className="text-body-xs-regular text-danger-primary">{errors.role.message}</span>}
+                {errors.role && (
+                  <span className="text-body-xs-regular text-danger-primary">
+                    {resolveFormErrorMessage(errors.role, t)}
+                  </span>
+                )}
               </div>
               <div className="space-y-1">
                 <label
@@ -530,8 +542,9 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   control={control}
                   name="use_case"
                   rules={{
-                    required: "Please select at least one option",
-                    validate: (value) => (value && value.length > 0) || "Please select at least one option",
+                    required: createFormError("onboarding.use_case.errors.required"),
+                    validate: (value) =>
+                      (value && value.length > 0) || createFormError("onboarding.use_case.errors.required"),
                   }}
                   render={({ field: { value, onChange } }) => (
                     <div className="flex flex-wrap gap-2 overflow-auto py-2 break-all">
@@ -560,7 +573,9 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   )}
                 />
                 {errors.use_case && (
-                  <span className="text-body-xs-regular text-danger-primary">{errors.use_case.message}</span>
+                  <span className="text-body-xs-regular text-danger-primary">
+                    {resolveFormErrorMessage(errors.use_case, t)}
+                  </span>
                 )}
               </div>
             </>

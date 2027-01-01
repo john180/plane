@@ -11,7 +11,7 @@ import type { Control } from "react-hook-form";
 // plane imports
 import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import {
   Dialog,
@@ -154,14 +154,22 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
   const getConfirmationErrorMessage = ({ error, message, field, reason }: TConfirmationError) => {
     switch (reason) {
       case "invalid":
-        return changeEmailT(
-          field === "current_password" ? "form.current_password.errors.invalid" : "form.code.errors.invalid"
+        return createFormError(
+          field === "current_password"
+            ? "account_settings.profile.change_email_modal.form.current_password.errors.invalid"
+            : "account_settings.profile.change_email_modal.form.code.errors.invalid"
         );
       case "expired":
+        return createFormError("account_settings.profile.change_email_modal.form.code.errors.expired");
       case "too_many_attempts":
-        return changeEmailT(`form.code.errors.${reason}`);
-      default:
-        return resolveLocalizedErrorMessage(error || message, changeEmailT("form.code.errors.invalid"), currentLocale);
+        return createFormError("account_settings.profile.change_email_modal.form.code.errors.too_many_attempts");
+      default: {
+        const fallback = changeEmailT("form.code.errors.invalid");
+        const resolved = resolveLocalizedErrorMessage(error || message, fallback, currentLocale);
+        return resolved === fallback
+          ? createFormError("account_settings.profile.change_email_modal.form.code.errors.invalid")
+          : resolved;
+      }
     }
   };
 
@@ -205,7 +213,10 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
 
       // Check if email already exists
       if (emailCheckResponse?.existing === true) {
-        setError("email", { type: "custom", message: changeEmailT("form.email.errors.exists") });
+        setError("email", {
+          type: "custom",
+          message: createFormError("account_settings.profile.change_email_modal.form.email.errors.exists"),
+        });
         return;
       }
 
@@ -224,15 +235,20 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
       const errorInfo = errorCode ? authErrorHandler(errorCode as EAuthenticationErrorCodes, undefined, t) : undefined;
 
       // Get error message from handler or fallback
-      const errorMessage = errorInfo
-        ? typeof errorInfo.message === "string"
-          ? errorInfo.message
-          : String(errorInfo.message)
-        : resolveLocalizedErrorMessage(
-            err?.error_message,
-            changeEmailT("form.email.errors.validation_failed"),
-            currentLocale
-          );
+      let errorMessage: string;
+      if (errorInfo) {
+        errorMessage =
+          typeof errorInfo.message === "string" && errorCode
+            ? createDynamicFormError(`auth.errors.${errorCode}.message`)
+            : String(errorInfo.message);
+      } else {
+        const fallback = changeEmailT("form.email.errors.validation_failed");
+        const resolved = resolveLocalizedErrorMessage(err?.error_message, fallback, currentLocale);
+        errorMessage =
+          resolved === fallback
+            ? createFormError("account_settings.profile.change_email_modal.form.email.errors.validation_failed")
+            : resolved;
+      }
 
       setError("email", { type: "custom", message: errorMessage });
     }
@@ -264,10 +280,14 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
                     control={control}
                     name="email"
                     rules={{
-                      required: changeEmailT("form.email.errors.required"),
+                      required: createFormError(
+                        "account_settings.profile.change_email_modal.form.email.errors.required"
+                      ),
                       pattern: {
                         value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                        message: changeEmailT("form.email.errors.invalid"),
+                        message: createFormError(
+                          "account_settings.profile.change_email_modal.form.email.errors.invalid"
+                        ),
                       },
                     }}
                     render={({ field: { value, onChange, ref } }) => (
@@ -291,7 +311,9 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
                     )}
                   />
                   {errors?.email && (
-                    <span className="text-caption-sm-regular text-danger-primary">{errors?.email?.message}</span>
+                    <span className="text-caption-sm-regular text-danger-primary">
+                      {resolveFormErrorMessage(errors?.email, t)}
+                    </span>
                   )}
                 </div>
 
@@ -303,8 +325,10 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
                       label={changeEmailT("form.code.label")}
                       helperText={changeEmailT("form.code.helper_text")}
                       placeholder={changeEmailT("form.code.placeholder")}
-                      requiredMessage={changeEmailT("form.code.errors.required")}
-                      error={errors.code?.message}
+                      requiredMessage={createFormError(
+                        "account_settings.profile.change_email_modal.form.code.errors.required"
+                      )}
+                      error={resolveFormErrorMessage(errors.code, t)}
                     />
                     {confirmWith === "password" ? (
                       <ConfirmationInput
@@ -313,8 +337,8 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
                         label={t("auth.common.password.current_password.label")}
                         helperText={changeEmailT("form.current_password.helper_text")}
                         placeholder={t("auth.common.password.placeholder")}
-                        requiredMessage={t("auth.common.password.errors.empty")}
-                        error={errors.current_password?.message}
+                        requiredMessage={createFormError("auth.common.password.errors.empty")}
+                        error={resolveFormErrorMessage(errors.current_password, t)}
                       />
                     ) : (
                       <ConfirmationInput
@@ -325,8 +349,10 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
                           email: currentUser?.email ?? "",
                         })}
                         placeholder={changeEmailT("form.code.placeholder")}
-                        requiredMessage={changeEmailT("form.code.errors.required")}
-                        error={errors.current_email_code?.message}
+                        requiredMessage={createFormError(
+                          "account_settings.profile.change_email_modal.form.code.errors.required"
+                        )}
+                        error={resolveFormErrorMessage(errors.current_email_code, t)}
                       />
                     )}
                   </>

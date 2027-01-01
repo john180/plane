@@ -11,7 +11,7 @@ import { Controller, useForm } from "react-hook-form";
 // icons
 import { TickCircleOutline } from "@makeplane/propel/icons";
 // plane imports
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { InputField } from "@makeplane/propel/components/input-field";
@@ -89,15 +89,15 @@ export const ForgotPasswordForm = observer(function ForgotPasswordForm() {
             control={control}
             name="email"
             rules={{
-              required: t("auth.common.email.errors.required"),
-              validate: (value) => checkEmailValidity(value) || t("auth.common.email.errors.invalid"),
+              required: createFormError("auth.common.email.errors.required"),
+              validate: (value) => checkEmailValidity(value) || createFormError("auth.common.email.errors.invalid"),
             }}
             render={({ field: { value, onChange, ref } }) => (
               <InputField
                 size="xl"
                 orientation="vertical"
                 label={t("auth.common.email.label")}
-                error={errors.email?.message}
+                error={resolveFormErrorMessage(errors.email, t)}
                 id="email"
                 name="email"
                 type="email"

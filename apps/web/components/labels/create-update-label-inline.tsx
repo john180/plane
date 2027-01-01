@@ -13,7 +13,7 @@ import { IconButton } from "@makeplane/propel/components/icon-button";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { LabelsFilled } from "@makeplane/propel/icons";
 import { getRandomLabelColor, LABEL_COLOR_OPTIONS } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/components/popover";
 import { ColorSwatchPicker } from "@plane/blocks/common";
@@ -197,10 +197,10 @@ export const CreateUpdateLabelInline = observer(
               control={control}
               name="name"
               rules={{
-                required: t("project_settings.labels.label_title_is_required"),
+                required: createFormError("project_settings.labels.label_title_is_required"),
                 maxLength: {
                   value: 255,
-                  message: t("project_settings.labels.label_max_char"),
+                  message: createFormError("project_settings.labels.label_max_char"),
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -216,7 +216,7 @@ export const CreateUpdateLabelInline = observer(
                   ref={ref}
                   aria-label={t("project_settings.labels.label_title")}
                   placeholder={t("project_settings.labels.label_title")}
-                  error={errors.name?.message}
+                  error={resolveFormErrorMessage(errors.name, t)}
                 />
               )}
             />

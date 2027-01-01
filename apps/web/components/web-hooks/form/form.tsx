@@ -7,7 +7,7 @@
 import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { Controller, useForm } from "react-hook-form";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import type { IWebhook, TWebhookEventTypes } from "@plane/types";
 // hooks
@@ -79,14 +79,14 @@ export const WebhookForm = observer(function WebhookForm(props: Props) {
               control={control}
               name="url"
               rules={{
-                required: t("workspace_settings.settings.webhooks.modal.error"),
+                required: createFormError("workspace_settings.settings.webhooks.modal.error"),
               }}
               render={({ field: { onChange, value } }) => (
                 <WebhookInput
                   value={value}
                   onChange={onChange}
                   hasError={Boolean(errors.url)}
-                  errorMessage={errors.url?.message}
+                  errorMessage={resolveFormErrorMessage(errors.url, t)}
                 />
               )}
             />

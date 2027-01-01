@@ -22,7 +22,7 @@ import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import type { EUserPermissions } from "@plane/constants";
 import { ROLE, ROLE_DETAILS } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, useTranslation } from "@plane/i18n";
 // types
 import { Button } from "@makeplane/propel/components/button";
 import { Button as ButtonElement } from "@makeplane/propel/elements/button";
@@ -146,7 +146,7 @@ const InviteMemberInput = observer(function InviteMemberInput(props: InviteMembe
             rules={{
               pattern: {
                 value: emailRegex,
-                message: "Invalid Email ID",
+                message: createFormError("auth.common.email.errors.invalid"),
               },
             }}
             render={({ field: { value, onChange, ref } }) => (
@@ -218,10 +218,7 @@ const InviteMemberInput = observer(function InviteMemberInput(props: InviteMembe
       </div>
       {email && !emailRegex.test(email) && (
         <div className="mx-8 my-1">
-          <span className="text-body-xs-regular">🤥</span>{" "}
-          <span className="mt-1 text-caption-sm-regular text-danger-primary">
-            That doesn{"'"}t look like an email address.
-          </span>
+          <span className="mt-1 text-caption-sm-regular text-danger-primary">{t("onboarding.team.invalid_email")}</span>
         </div>
       )}
     </div>

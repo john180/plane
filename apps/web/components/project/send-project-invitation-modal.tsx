@@ -9,7 +9,7 @@ import { observer } from "mobx-react";
 import { useForm, Controller, useFieldArray } from "react-hook-form";
 // plane imports
 import { ROLE, EUserPermissions } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { AddOutline, ChevronDownOutline, CloseOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
@@ -199,7 +199,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                       <Controller
                         control={control}
                         name={`members.${index}.member_id`}
-                        rules={{ required: "Please select a member" }}
+                        rules={{ required: createFormError("form_validation.project_invitation.member_required") }}
                         render={({ field: { value, onChange } }) => (
                           <MemberSelect
                             value={value || null}
@@ -212,7 +212,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                       />
                       {errors.members && errors.members[index]?.member_id && (
                         <span className="px-1 text-body-xs-regular text-danger-primary">
-                          {errors.members[index]?.member_id?.message}
+                          {resolveFormErrorMessage(errors.members[index]?.member_id, t)}
                         </span>
                       )}
                     </div>
@@ -222,7 +222,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                         <Controller
                           name={`members.${index}.role`}
                           control={control}
-                          rules={{ required: "Select Role" }}
+                          rules={{ required: createFormError("common.select_role") }}
                           render={({ field: { value, onChange } }) => {
                             const roleOptions = getRoleOptions(watch(`members.${index}.member_id`));
                             return (
@@ -253,7 +253,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                         />
                         {errors.members && errors.members[index]?.role && (
                           <span className="px-1 text-body-xs-regular text-danger-primary">
-                            {errors.members[index]?.role?.message}
+                            {resolveFormErrorMessage(errors.members[index]?.role, t)}
                           </span>
                         )}
                       </div>

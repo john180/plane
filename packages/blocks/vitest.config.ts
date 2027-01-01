@@ -13,7 +13,8 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "../../apps/web"),
       "next/link": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
       "next/navigation": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/navigation.ts"),
-      "@": path.resolve(import.meta.dirname, "../../apps/web"),
+      "react-hook-form": path.resolve(import.meta.dirname, "../../apps/web/node_modules/react-hook-form"),
+      "mobx-react": path.resolve(import.meta.dirname, "../../apps/web/node_modules/mobx-react"),
     },
   },
   test: {
