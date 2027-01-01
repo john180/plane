@@ -297,8 +297,8 @@
     "modal": {
       "url": {
         "text": "URL",
-        "required": "URL无效",
-        "placeholder": "输入或粘贴URL"
+        "required": "URL 为必填项",
+        "placeholder": "输入或粘贴 URL"
       },
       "title": {
         "text": "显示标题",
@@ -465,8 +465,8 @@
     "attach": "附加",
     "create_new": "创建新的",
     "add_existing": "添加现有",
-    "type_or_paste_a_url": "输入或粘贴URL",
-    "url_is_invalid": "URL无效",
+    "type_or_paste_a_url": "输入或粘贴 URL",
+    "url_is_invalid": "URL 无效",
     "display_title": "显示标题",
     "link_title_placeholder": "您希望如何显示此链接",
     "url": "URL",

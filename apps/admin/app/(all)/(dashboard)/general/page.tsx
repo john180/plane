@@ -5,9 +5,11 @@
  */
 
 import { observer } from "mobx-react";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -33,6 +35,6 @@ function GeneralPage() {
   );
 }
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.general_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.general_title") }];
 
 export default observer(GeneralPage);

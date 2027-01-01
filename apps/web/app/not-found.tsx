@@ -4,18 +4,19 @@
  * See the LICENSE file for details.
  */
 
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import Link from "next/link";
 // ui
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 // components
 import { PageHead } from "@/components/core/page-title";
+import { resolveWebMetaText } from "@/helpers/app-metadata.helper";
 // types
 import type { Route } from "./+types/not-found";
 
 export const meta: Route.MetaFunction = () => [
-  { title: i18nInstance.t("web_shell.app.not_found_title") },
+  { title: resolveWebMetaText("web_shell.app.not_found_title") },
   { name: "robots", content: "noindex, nofollow" },
 ];
 

@@ -76,11 +76,12 @@ export const shouldFilterView = (view: IProjectView, filters: TViewFilterProps |
 /**
  * @description returns the name of the project after checking for untitled view
  * @param {string | undefined} name
+ * @param {string} [untitledLabel="Untitled"] - Translated label for a view without a name
  * @returns {string}
  */
-export const getViewName = (name: string | undefined) => {
+export const getViewName = (name: string | undefined, untitledLabel: string = "Untitled") => {
   if (name === undefined) return "";
-  if (!name || name.trim() === "") return "Untitled";
+  if (!name || name.trim() === "") return untitledLabel;
   return name;
 };
 

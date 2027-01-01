@@ -21,6 +21,7 @@ import { AnalyticsService } from "@/services/analytics.service";
 import AnalyticsSectionWrapper from "../analytics-section-wrapper";
 import { ANALYTICS_CHART_HEIGHT_CLASSNAME } from "../constants";
 import { ProjectInsightsLoader } from "../loaders";
+import { getProjectInsightsRadars } from "./project-insights.helpers";
 
 const RadarChart = lazy(function RadarChart() {
   return import("@plane/blocks/charts/radar-chart").then((mod) => ({
@@ -76,19 +77,7 @@ const ProjectInsights = observer(function ProjectInsights() {
                 className={cn(ANALYTICS_CHART_HEIGHT_CLASSNAME, "w-full text-accent-primary xl:w-3/5")}
                 data={projectInsightsData}
                 dataKey="key"
-                radars={[
-                  {
-                    key: "count",
-                    name: "Count",
-                    fill: "var(--text-color-accent-primary)",
-                    stroke: "var(--text-color-accent-primary)",
-                    fillOpacity: 0.6,
-                    dot: {
-                      r: 4,
-                      fillOpacity: 1,
-                    },
-                  },
-                ]}
+                radars={getProjectInsightsRadars(t("reporting.analytics.count"))}
                 margin={{ top: 0, right: 40, bottom: 10, left: 40 }}
                 showTooltip
                 angleAxis={{

@@ -18,6 +18,7 @@ import { useIssueModal } from "@/hooks/context/use-issue-modal";
 import { useWorkspaceDraftIssues } from "@/hooks/store/workspace-draft";
 // local imports
 import { ConfirmIssueDiscard } from "../confirm-issue-discard";
+import { buildDraftIssuePayload } from "./draft-issue.helpers";
 import { IssueFormRoot } from "./form";
 import type { IssueFormProps } from "./form";
 
@@ -78,11 +79,7 @@ export const DraftIssueLayout = observer(function DraftIssueLayout(props: DraftI
   const handleCreateDraftIssue = async () => {
     if (!changesMade || !workspaceSlug || !projectId) return;
 
-    const payload = {
-      ...changesMade,
-      name: changesMade?.name && changesMade?.name?.trim() !== "" ? changesMade.name?.trim() : "Untitled",
-      project_id: projectId,
-    };
+    const payload = buildDraftIssuePayload(changesMade, projectId, t("untitled"));
 
     const response = await createIssue(workspaceSlug.toString(), payload)
       .then((res) => {

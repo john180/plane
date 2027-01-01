@@ -13,7 +13,7 @@ import { LoadingOutline as LoaderIcon } from "@makeplane/propel/icons";
 import { Button } from "@makeplane/propel/components/button";
 import { Switch } from "@makeplane/propel/components/switch";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import type { TInstanceConfigurationKeys } from "@plane/types";
 import { cn } from "@plane/utils";
 // components
@@ -21,6 +21,8 @@ import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
 import { WorkspaceListItem } from "@/components/workspace/list-item";
 import { setPromiseToast } from "@plane/blocks/toast";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance, useWorkspace } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -186,6 +188,6 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.workspace_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.workspace_title") }];
 
 export default WorkspaceManagementPage;
