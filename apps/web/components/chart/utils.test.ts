@@ -231,4 +231,32 @@ describe("Batch H runtime regression: applied date chips and analytics chart loc
     assert.equal(parsedCustom.data[0].name, "QA Review");
     assert.equal(parsedCustom.schema["label-1"], "Customer Bug");
   });
+
+  it("formats cross-year chart MONTH grouping naturally in zh-CN and preserves English format", () => {
+    const crossYearChart = {
+      data: [{ key: "2024-01-15", name: "2024-01-15", count: 3 }],
+      schema: {},
+    } as unknown as TChart;
+
+    setRuntimeLocale("zh-CN");
+    const zhParsed = parseChartData(
+      crossYearChart,
+      ChartXAxisProperty.CREATED_AT,
+      undefined,
+      ChartXAxisDateGrouping.MONTH,
+      translate
+    );
+    assert.equal(zhParsed.data[0].name, "2024年1月");
+
+    // Explicit locale override works even when document.lang differs
+    const explicitEn = parseChartData(
+      crossYearChart,
+      ChartXAxisProperty.CREATED_AT,
+      undefined,
+      ChartXAxisDateGrouping.MONTH,
+      translate,
+      "en"
+    );
+    assert.equal(explicitEn.data[0].name, "Jan, 2024");
+  });
 });

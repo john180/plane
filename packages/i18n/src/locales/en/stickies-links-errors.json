@@ -1,0 +1,22 @@
+{
+  "stickies_links_errors": {
+    "sticky": {
+      "placeholder": "Click to type here"
+    },
+    "link": {
+      "duplicate_url": "This URL already exists for this module."
+    },
+    "module": {
+      "name_already_exists": "A module with this name already exists.",
+      "archived_cannot_update": "Archived modules cannot be updated.",
+      "not_found": "Module not found.",
+      "invalid_date_range": "Start date cannot be later than target date.",
+      "invalid_html": "Description content is invalid."
+    },
+    "quick_add": {
+      "create_error": "Work item could not be created. Please try again.",
+      "epic_create_error": "Epic could not be created. Please try again.",
+      "add_existing_error": "Work items could not be added. Please try again."
+    }
+  }
+}
