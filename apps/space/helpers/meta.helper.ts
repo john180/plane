@@ -7,25 +7,61 @@
 import { FALLBACK_LANGUAGE, getMatchingSupportedLanguage, getPreferredLanguage } from "@plane/i18n";
 import type { TLanguage } from "@plane/i18n";
 
+interface IAcceptLanguageEntry {
+  tag: string;
+  q: number;
+  index: number;
+}
+
+const VALID_Q_VALUE_REGEX = /^(?:0(?:\.\d+)?|1(?:\.0+)?)$/;
+
+const parseQValue = (params: string[]): number | null => {
+  let matchedQValue: string | undefined;
+
+  for (const rawParam of params) {
+    const param = rawParam.trim();
+    if (!param) continue;
+
+    const eqIndex = param.indexOf("=");
+    if (eqIndex === -1) continue;
+
+    const key = param.slice(0, eqIndex).trim().toLowerCase();
+    if (key !== "q") continue;
+
+    if (matchedQValue !== undefined) return null;
+    matchedQValue = param.slice(eqIndex + 1).trim();
+  }
+
+  if (matchedQValue === undefined) return 1;
+  if (!VALID_Q_VALUE_REGEX.test(matchedQValue)) return null;
+
+  const q = Number(matchedQValue);
+  if (!Number.isFinite(q) || q <= 0 || q > 1) return null;
+
+  return q;
+};
+
 export const parseAcceptLanguageHeader = (header: string | null | undefined): string[] => {
   if (!header) return [];
 
+  const entries: IAcceptLanguageEntry[] = [];
+
+  header.split(",").forEach((part: string, index: number) => {
+    const [rawTag, ...params] = part.trim().split(";");
+    const tag = rawTag?.trim() ?? "";
+    if (!tag || tag === "*") return;
+
+    const q = parseQValue(params);
+    if (q === null) return;
+
+    entries.push({ tag, q, index });
+  });
+
   return (
-    header
-      .split(",")
-      .map((part) => {
-        const [tag, ...params] = part.trim().split(";");
-        const qParam = params.find((param) => param.trim().startsWith("q="));
-        const q = qParam ? Number.parseFloat(qParam.trim().slice(2)) : 1;
-        return {
-          tag: tag?.trim() ?? "",
-          q: Number.isFinite(q) ? q : 0,
-        };
-      })
-      .filter((entry) => entry.tag.length > 0 && entry.q > 0)
+    [...entries]
       // oxlint-disable-next-line unicorn/no-array-sort
-      .sort((a, b) => b.q - a.q)
-      .map((entry) => entry.tag)
+      .sort((a: IAcceptLanguageEntry, b: IAcceptLanguageEntry) => b.q - a.q || a.index - b.index)
+      .map((entry: IAcceptLanguageEntry) => entry.tag)
   );
 };
 
