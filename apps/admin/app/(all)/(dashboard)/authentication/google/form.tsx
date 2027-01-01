@@ -102,7 +102,7 @@ export function InstanceGoogleConfigForm(props: Props) {
         <p>
           {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
           <CodeBlock darkerShade>{t("admin.authentication.oauth.google.origin_url_field")}</CodeBlock>{" "}
-          {t("admin.authentication.oauth.google.oauth_client_suffix")}{" "}
+          {t("admin.authentication.oauth.google.origin_url_suffix")}{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"
@@ -126,7 +126,7 @@ export function InstanceGoogleConfigForm(props: Props) {
         <p>
           {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
           <CodeBlock darkerShade>{t("admin.authentication.oauth.google.callback_uri_field")}</CodeBlock>{" "}
-          {t("admin.authentication.oauth.google.oauth_client_suffix")}{" "}
+          {t("admin.authentication.oauth.google.callback_uri_suffix")}{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"

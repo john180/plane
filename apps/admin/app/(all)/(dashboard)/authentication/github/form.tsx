@@ -110,7 +110,7 @@ export function InstanceGithubConfigForm(props: Props) {
         <>
           {t("admin.authentication.oauth.auto_generate_the_prefix")}{" "}
           <CodeBlock darkerShade>{t("admin.authentication.oauth.github.origin_url_field")}</CodeBlock>{" "}
-          {t("admin.authentication.oauth.field_suffix")}{" "}
+          {t("admin.authentication.oauth.github.origin_url_suffix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
@@ -134,7 +134,7 @@ export function InstanceGithubConfigForm(props: Props) {
         <>
           {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
           <CodeBlock darkerShade>{t("admin.authentication.oauth.github.callback_uri_field")}</CodeBlock>{" "}
-          {t("admin.authentication.oauth.field_suffix")}{" "}
+          {t("admin.authentication.oauth.github.callback_uri_suffix")}{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"

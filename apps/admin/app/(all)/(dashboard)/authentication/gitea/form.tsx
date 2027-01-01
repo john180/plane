@@ -113,7 +113,7 @@ export function InstanceGiteaConfigForm(props: Props) {
         <>
           {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
           <CodeBlock darkerShade>{t("admin.authentication.oauth.gitea.callback_uri_field")}</CodeBlock>{" "}
-          {t("admin.authentication.oauth.field_suffix")}{" "}
+          {t("admin.authentication.oauth.gitea.callback_uri_suffix")}{" "}
           <a
             href={`${giteaHost || "https://gitea.com"}/user/settings/applications`}
             target="_blank"

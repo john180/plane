@@ -77,7 +77,6 @@ export function InstanceGitlabConfigForm(props: Props) {
           >
             {t("admin.authentication.oauth.gitlab.settings_link")}
           </a>
-          .
         </>
       ),
       placeholder: "c2ef2e7fc4e9d15aa7630f5637d59e8e4a27ff01dceebdb26b0d267b9adcf3c3",
@@ -99,7 +98,6 @@ export function InstanceGitlabConfigForm(props: Props) {
           >
             {t("admin.authentication.oauth.gitlab.settings_link")}
           </a>
-          .
         </>
       ),
       placeholder: "gloas-f79cfa9a03c97f6ffab303177a5a6778a53c61e3914ba093412f68a9298a1b28",
@@ -126,7 +124,6 @@ export function InstanceGitlabConfigForm(props: Props) {
           >
             {t("admin.authentication.oauth.gitlab.application_link")}
           </a>
-          .
         </>
       ),
     },

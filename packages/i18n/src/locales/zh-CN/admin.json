@@ -220,14 +220,14 @@
         "success_recheck": "如果仍未收到，请重新核对您的 SMTP 配置并再次发送测试邮件。",
         "send_failed_fallback": "发送邮件失败，请检查您的 SMTP 配置后重试。",
         "errors": {
-          "receiver_email_required": "请填写收件人邮箱。",
-          "invalid_email_header": "邮件头格式无效。",
+          "receiver_email_required": "请填写有效的收件人邮箱地址。",
+          "invalid_email_header": "邮件头格式无效，请检查发件人和收件人邮箱地址。",
           "invalid_credentials": "提供的 SMTP 凭据无效，请核对用户名和密码。",
           "smtp_connect_error": "无法连接到 SMTP 服务器，请检查主机、端口和加密方式设置。",
-          "invalid_from_address": "发件人邮箱地址无效或被服务器拒绝。",
+          "invalid_from_address": "发件人邮箱地址无效或被服务器拒绝，请检查发件人地址配置。",
           "smtp_disconnected": "SMTP 服务器意外断开连接，请检查端口和加密方式设置。",
-          "recipients_refused": "收件人邮箱地址被 SMTP 服务器拒绝。",
-          "smtp_timeout": "连接 SMTP 服务器超时。",
+          "recipients_refused": "收件人邮箱地址被 SMTP 服务器拒绝，请核对收件人邮箱是否正确。",
+          "smtp_timeout": "连接 SMTP 服务器超时，请检查主机、端口及网络防火墙设置。",
           "network_error": "网络连接错误，请检查网络连接后重试。",
           "send_failed_check_config": "无法发送邮件，请检查您的 SMTP 配置。"
         },
@@ -237,7 +237,7 @@
     },
     "authentication": {
       "title": "管理实例的认证方式",
-      "description": "为您的团队配置登录认证方式，并可限制仅限受邀用户注册。",
+      "description": "为您的团队配置登录认证方式，并可限制为仅受邀用户注册。",
       "allow_signup_title": "允许任何人无需邀请即可注册",
       "allow_signup_description": "关闭此开关后，仅受邀用户可以注册账户。",
       "available_modes_heading": "可用的认证方式",
@@ -268,57 +268,60 @@
         }
       },
       "oauth": {
-        "client_id_label": "Client ID",
-        "client_secret_label": "Client Secret",
+        "client_id_label": "客户端 ID",
+        "client_secret_label": "客户端密钥",
         "origin_url_label": "来源 URL",
         "callback_uri_label": "回调 URI",
         "callback_url_label": "回调 URL",
-        "application_id_label": "Application ID",
+        "application_id_label": "应用 ID",
         "secret_label": "密钥",
         "host_label": "主机地址",
         "refresh_user_attributes": "登录时从 {provider} 刷新用户属性",
         "auto_generate_prefix": "系统将自动生成此地址，请将其粘贴到您的",
         "auto_generate_the_prefix": "系统将自动生成此地址，请将其粘贴到",
-        "field_suffix": "字段中，前往",
         "here_link": "此处配置。",
         "google": {
-          "client_id_description": "您可在 Google API Console 中获取 Client ID。",
-          "client_id_aria": "Google OAuth Client ID 文档",
-          "client_secret_description": "您同样可在 Google API Console 中获取 Client Secret。",
-          "client_secret_aria": "Google OAuth Client Secret 文档",
+          "client_id_description": "您可在 Google API Console 中获取客户端 ID（Client ID）。",
+          "client_id_aria": "Google OAuth 客户端 ID 文档",
+          "client_secret_description": "您同样可在 Google API Console 中获取客户端密钥（Client Secret）。",
+          "client_secret_aria": "Google OAuth 客户端密钥文档",
           "origin_url_field": "Authorized JavaScript origins",
+          "origin_url_suffix": "（已获授权的 JavaScript 来源）字段中，在 Google Cloud Console 中前往",
           "callback_uri_field": "Authorized Redirect URI",
-          "oauth_client_suffix": "字段中，此 OAuth 客户端可在",
+          "callback_uri_suffix": "（已获授权的重定向 URI）字段中，在 Google Cloud Console 中前往",
           "credentials_aria": "Google Cloud Console OAuth 客户端凭据"
         },
         "github": {
-          "client_id_prefix": "您可从以下页面获取：",
-          "client_secret_prefix": "Client Secret 同样位于您的",
+          "client_id_prefix": "您可在以下页面获取客户端 ID：",
+          "client_secret_prefix": "客户端密钥同样位于您的",
           "settings_link": "GitHub OAuth 应用设置。",
           "settings_aria": "GitHub OAuth 应用设置",
           "organization_id_label": "组织 ID",
           "organization_id_description": "组织的 GitHub ID。",
           "origin_url_field": "Authorized origin URL",
-          "callback_uri_field": "Authorized Callback URI"
+          "origin_url_suffix": "（已授权的来源 URL）字段中，可前往",
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "（已授权的回调 URI）字段中，可前往"
         },
         "gitlab": {
-          "host_prefix": "填写 https://gitlab.com 或您自托管 GitLab 的",
-          "host_suffix": "。",
-          "application_id_prefix": "您可从以下页面获取：",
-          "secret_prefix": "密钥同样位于您的",
-          "settings_link": "GitLab OAuth 应用设置",
+          "host_prefix": "填写 https://gitlab.com 或您自托管 GitLab 实例的",
+          "host_suffix": "域名。",
+          "application_id_prefix": "您可在以下页面获取应用 ID：",
+          "secret_prefix": "客户端密钥同样位于您的",
+          "settings_link": "GitLab OAuth 应用设置。",
           "callback_field": "Redirect URI",
-          "callback_middle": "字段，位于您的",
-          "application_link": "GitLab OAuth 应用"
+          "callback_middle": "（重定向 URI）字段中，位置在您的",
+          "application_link": "GitLab OAuth 应用。"
         },
         "gitea": {
           "host_label": "Gitea 主机地址",
           "host_description": "填写您的 Gitea 实例 URL。如需使用官方 Gitea 实例，请填写 \"https://gitea.com\"。",
-          "client_id_prefix": "您可从以下页面获取：",
-          "client_secret_prefix": "Client Secret 同样位于您的",
+          "client_id_prefix": "您可在以下页面获取客户端 ID：",
+          "client_secret_prefix": "客户端密钥同样位于您的",
           "settings_link": "Gitea OAuth 应用设置。",
           "settings_aria": "Gitea OAuth 应用设置",
-          "callback_uri_field": "Authorized Callback URI"
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "（已授权的回调 URI）字段中，可前往"
         }
       }
     },
@@ -371,7 +374,7 @@
       "unsplash_key_label": "Unsplash 账户访问密钥",
       "unsplash_key_description": "您可在 Unsplash 开发者控制台中获取访问密钥。",
       "unsplash_docs_aria": "Unsplash 开发者账户文档",
-      "update_success": "图片库配置设置已更新"
+      "update_success": "图片库设置已更新"
     }
   }
 }

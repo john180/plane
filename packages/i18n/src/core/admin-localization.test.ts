@@ -192,23 +192,69 @@ describe("admin namespace localization & bilingual switching regression", () => 
 
     for (const [rawError, expectedKey] of knownBackendErrors) {
       expect(resolveTestEmailErrorKey({ error: rawError })).toBe(expectedKey);
+      expect(resolveTestEmailErrorKey({ data: { error: rawError } })).toBe(expectedKey);
+      expect(resolveTestEmailErrorKey({ response: { data: { error: `  ${rawError.toUpperCase()}...  ` } } })).toBe(
+        expectedKey
+      );
     }
 
-    // Unknown or sensitive backend errors must never echo raw text
-    const unknownSensitiveError = "Internal traceback: password=super-secret-value host=10.0.0.12";
-    expect(resolveTestEmailErrorKey({ error: unknownSensitiveError })).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    // Unknown or sensitive backend errors must never echo raw text or falsely match unrelated keywords
+    const unknownSensitiveErrors = [
+      "Internal traceback: password=super-secret-value host=10.0.0.12",
+      "Unhandled exception in sender_worker: token=secret-123",
+      "Unexpected database timeout on internal replica",
+    ];
+    for (const unknownError of unknownSensitiveErrors) {
+      expect(resolveTestEmailErrorKey({ error: unknownError })).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    }
     expect(resolveTestEmailErrorKey(null)).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    expect(resolveTestEmailErrorKey(undefined)).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
     expect(resolveTestEmailErrorKey({})).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    expect(resolveTestEmailErrorKey({ error: "" })).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+
+    // Verify runtime language switching between en and zh-CN for all 10 error keys and safe fallback
+    await setLanguage("en");
+    for (const [, expectedKey] of knownBackendErrors) {
+      const renderedEn = i18nInstance.t(expectedKey as never) as unknown as string;
+      expect(renderedEn).not.toBe(expectedKey);
+      expect(renderedEn.trim().length).toBeGreaterThan(0);
+      expect(renderedEn).not.toMatch(/[\u4e00-\u9fff]/);
+    }
+    const fallbackEn = i18nInstance.t(TEST_EMAIL_FALLBACK_ERROR_KEY as never) as unknown as string;
+    expect(fallbackEn).not.toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+    expect(fallbackEn).not.toContain("super-secret-value");
 
     await setLanguage("zh-CN");
     for (const [, expectedKey] of knownBackendErrors) {
-      const rendered = i18nInstance.t(expectedKey as never);
-      expect(rendered).not.toBe(expectedKey);
-      expect(rendered).toMatch(/[\u4e00-\u9fff]/);
+      const renderedZh = i18nInstance.t(expectedKey as never) as unknown as string;
+      expect(renderedZh).not.toBe(expectedKey);
+      expect(renderedZh).toMatch(/[\u4e00-\u9fff]/);
     }
-    const fallbackZh = i18nInstance.t(TEST_EMAIL_FALLBACK_ERROR_KEY as never);
+    const fallbackZh = i18nInstance.t(TEST_EMAIL_FALLBACK_ERROR_KEY as never) as unknown as string;
     expect(fallbackZh).toMatch(/[\u4e00-\u9fff]/);
     expect(fallbackZh).not.toContain("super-secret-value");
+  });
+
+  it("uses unified Simplified Chinese terminology for OAuth form labels, descriptions, aria labels, and image settings", async () => {
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t("admin.authentication.oauth.client_id_label" as never)).toBe("客户端 ID");
+    expect(i18nInstance.t("admin.authentication.oauth.client_secret_label" as never)).toBe("客户端密钥");
+    expect(i18nInstance.t("admin.authentication.oauth.application_id_label" as never)).toBe("应用 ID");
+    expect(i18nInstance.t("admin.authentication.oauth.google.client_id_aria" as never)).toBe(
+      "Google OAuth 客户端 ID 文档"
+    );
+    expect(i18nInstance.t("admin.authentication.oauth.google.client_secret_aria" as never)).toBe(
+      "Google OAuth 客户端密钥文档"
+    );
+    expect(i18nInstance.t("admin.authentication.oauth.github.client_secret_prefix" as never)).toContain("客户端密钥");
+    expect(i18nInstance.t("admin.authentication.oauth.gitea.client_secret_prefix" as never)).toContain("客户端密钥");
+    expect(i18nInstance.t("admin.authentication.oauth.gitlab.application_id_prefix" as never)).toContain("应用 ID");
+    expect(i18nInstance.t("admin.image.update_success" as never)).toBe("图片库设置已更新");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("admin.authentication.oauth.client_id_label" as never)).toBe("Client ID");
+    expect(i18nInstance.t("admin.authentication.oauth.client_secret_label" as never)).toBe("Client secret");
+    expect(i18nInstance.t("admin.authentication.oauth.application_id_label" as never)).toBe("Application ID");
   });
 
   it("covers workspace validation, OAuth async toasts, auth helpers, header segments, and OAuth method labels in en and zh-CN", async () => {

@@ -220,14 +220,14 @@
         "success_recheck": "If you still cannot find it, recheck your SMTP configuration and trigger a new test email.",
         "send_failed_fallback": "Failed to send email. Please check your SMTP configuration and try again.",
         "errors": {
-          "receiver_email_required": "Receiver email is required.",
-          "invalid_email_header": "Invalid email header.",
+          "receiver_email_required": "Receiver email is required. Please enter a valid email address.",
+          "invalid_email_header": "Invalid email header. Please check your sender and recipient email addresses.",
           "invalid_credentials": "Invalid SMTP credentials provided. Please verify your username and password.",
           "smtp_connect_error": "Could not connect to the SMTP server. Please check the host, port, and security settings.",
           "invalid_from_address": "Sender's email address is invalid or refused by the server.",
           "smtp_disconnected": "SMTP server disconnected unexpectedly. Please check your port and security settings.",
-          "recipients_refused": "The recipient email address was refused by the SMTP server.",
-          "smtp_timeout": "Timed out while trying to connect to the SMTP server.",
+          "recipients_refused": "All recipient email addresses were refused by the SMTP server. Please verify the recipient address.",
+          "smtp_timeout": "Timed out while trying to connect to the SMTP server. Please check the host, port, and network firewall settings.",
           "network_error": "Network connection error. Please check your network connection and try again.",
           "send_failed_check_config": "Could not send email. Please check your SMTP configuration."
         },
@@ -279,7 +279,6 @@
         "refresh_user_attributes": "Refresh user attributes from {provider} during sign in",
         "auto_generate_prefix": "We will auto-generate this. Paste this into your",
         "auto_generate_the_prefix": "We will auto-generate this. Paste this into the",
-        "field_suffix": "field",
         "here_link": "here.",
         "google": {
           "client_id_description": "Your client ID lives in your Google API Console.",
@@ -287,8 +286,9 @@
           "client_secret_description": "Your client secret should also be in your Google API Console.",
           "client_secret_aria": "Google OAuth client secret documentation",
           "origin_url_field": "Authorized JavaScript origins",
+          "origin_url_suffix": "field. For this OAuth client",
           "callback_uri_field": "Authorized Redirect URI",
-          "oauth_client_suffix": "field. For this OAuth client",
+          "callback_uri_suffix": "field. For this OAuth client",
           "credentials_aria": "Google Cloud Console OAuth client credentials"
         },
         "github": {
@@ -299,17 +299,19 @@
           "organization_id_label": "Organization ID",
           "organization_id_description": "The organization GitHub ID.",
           "origin_url_field": "Authorized origin URL",
-          "callback_uri_field": "Authorized Callback URI"
+          "origin_url_suffix": "field",
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "field"
         },
         "gitlab": {
           "host_prefix": "This is either https://gitlab.com or the",
           "host_suffix": "where you host GitLab.",
           "application_id_prefix": "Get this from your",
           "secret_prefix": "The client secret is also found in your",
-          "settings_link": "GitLab OAuth application settings",
+          "settings_link": "GitLab OAuth application settings.",
           "callback_field": "Redirect URI",
           "callback_middle": "field of your",
-          "application_link": "GitLab OAuth application"
+          "application_link": "GitLab OAuth application."
         },
         "gitea": {
           "host_label": "Gitea Host",
@@ -318,7 +320,8 @@
           "client_secret_prefix": "Your client secret is also found in your",
           "settings_link": "Gitea OAuth application settings.",
           "settings_aria": "Gitea OAuth application settings",
-          "callback_uri_field": "Authorized Callback URI"
+          "callback_uri_field": "Authorized Callback URI",
+          "callback_uri_suffix": "field"
         }
       }
     },
