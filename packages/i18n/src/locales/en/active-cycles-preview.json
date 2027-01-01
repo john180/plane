@@ -1,0 +1,33 @@
+{
+  "active_cycles_preview": {
+    "images": {
+      "progress_and_burndown_alt": "Active Cycles preview showing cycle progress breakdown and work item burndown chart",
+      "high_priority_work_items_alt": "Active Cycles preview showing high-priority work items list"
+    },
+    "region_label": "Active Cycles sample preview",
+    "sample_badge": "Sample preview",
+    "sample_project_name": "Sample project",
+    "days_left": "{count} {count, plural, one {day} other {days}} left",
+    "closed_ratio": "{completed}/{total} work items closed",
+    "work_item_count": "{count} {count, plural, one {work item} other {work items}}",
+    "burndown": {
+      "ideal": "Ideal",
+      "pending_count": "Pending work items: {count}",
+      "date_start": "10 Feb",
+      "date_highlight": "12 Feb",
+      "date_mid": "17 Feb",
+      "date_end": "24 Feb"
+    },
+    "high_priority": {
+      "title": "High priority work items",
+      "status_todo": "Todo",
+      "sample_date": "23 Jan",
+      "view_more": "View more",
+      "items": {
+        "catalog_upgrade": "Catalog system upgrade",
+        "api_integration": "Core API integration",
+        "release_regression": "Pre-release regression check"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "active_cycles_preview": {
+    "images": {
+      "progress_and_burndown_alt": "Active Cycles 预览，展示周期进度分布与工作项燃尽图",
+      "high_priority_work_items_alt": "Active Cycles 预览，展示高优先级工作项列表"
+    },
+    "region_label": "Active Cycles 示例预览",
+    "sample_badge": "示例预览",
+    "sample_project_name": "示例项目",
+    "days_left": "剩余 {count} 天",
+    "closed_ratio": "已完成 {completed}/{total} 个工作项",
+    "work_item_count": "{count} 个工作项",
+    "burndown": {
+      "ideal": "理想进度",
+      "pending_count": "待处理工作项：{count}",
+      "date_start": "2月10日",
+      "date_highlight": "2月12日",
+      "date_mid": "2月17日",
+      "date_end": "2月24日"
+    },
+    "high_priority": {
+      "title": "高优先级工作项",
+      "status_todo": "待办",
+      "sample_date": "1月23日",
+      "view_more": "查看更多",
+      "items": {
+        "catalog_upgrade": "目录系统升级",
+        "api_integration": "核心接口联调",
+        "release_regression": "发布前回归验证"
+      }
+    }
+  }
+}
