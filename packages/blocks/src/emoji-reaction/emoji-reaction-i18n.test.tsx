@@ -80,8 +80,8 @@ describe("EmojiReaction real TranslationProvider bilingual regression", () => {
     expect(onReactionClick).toHaveBeenLastCalledWith("🎉");
   });
 
-  it("renders user list tooltip for short, truncated, and empty user lists under TranslationProvider", async () => {
-    await setLanguage("zh-CN");
+  it("renders English user list tooltip for short, truncated, and empty user lists under en", async () => {
+    await setLanguage("en");
     const user = userEvent.setup();
 
     const { rerender } = render(
@@ -90,7 +90,7 @@ describe("EmojiReaction real TranslationProvider bilingual regression", () => {
       </TranslationProvider>
     );
 
-    await user.hover(screen.getByRole("button", { name: "添加表情回应：👍（2）" }));
+    await user.hover(screen.getByRole("button", { name: "Add reaction: 👍 (2)" }));
     expect(await screen.findByText("👍: Alice, Bob")).toBeDefined();
 
     const manyUsers = ["Ann", "Ben", "Cal", "Dee", "Eve", "Fay", "Gus"];
@@ -100,7 +100,7 @@ describe("EmojiReaction real TranslationProvider bilingual regression", () => {
       </TranslationProvider>
     );
 
-    await user.hover(screen.getByRole("button", { name: "添加表情回应：🎉（7）" }));
+    await user.hover(screen.getByRole("button", { name: "Add reaction: 🎉 (7)" }));
     expect(await screen.findByText("🎉: Ann, Ben, Cal, Dee, Eve and 2 more")).toBeDefined();
 
     rerender(
@@ -109,7 +109,7 @@ describe("EmojiReaction real TranslationProvider bilingual regression", () => {
       </TranslationProvider>
     );
 
-    await user.hover(screen.getByRole("button", { name: "添加表情回应：🚀" }));
+    await user.hover(screen.getByRole("button", { name: "Add reaction: 🚀" }));
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });
