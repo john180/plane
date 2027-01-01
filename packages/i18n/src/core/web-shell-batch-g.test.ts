@@ -234,9 +234,15 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
       "utf-8"
     );
 
-    const editorItems = Array.from(editorConstantsSource.matchAll(/renderKey:\s*"([^"]+)",\s*name:\s*"([^"]+)"/g)).map(
-      (m) => ({ renderKey: m[1], name: m[2] })
-    );
+    await setLanguage("en");
+    const editorItems = Array.from(
+      editorConstantsSource.matchAll(
+        /renderKey:\s*"([^"]+)",\s*(?:name:\s*"([^"]+)"|get name\(\)\s*\{\s*return translate\("([^"]+)"\);\s*\})/g
+      )
+    ).map((m) => ({
+      renderKey: m[1],
+      name: m[2] ?? i18nInstance.t(m[3]),
+    }));
 
     expect(editorItems.length).toBe(21);
 
