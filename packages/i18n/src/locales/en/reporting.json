@@ -20,6 +20,7 @@
       "resolved": "Resolved",
       "created": "Created",
       "count": "Count",
+      "month_week": "{month}, Week {week}",
       "analytics_for": "Analytics for {title}",
       "analytics_for_in_scope": "Analytics for {title} in {scope}",
       "x_axis": {

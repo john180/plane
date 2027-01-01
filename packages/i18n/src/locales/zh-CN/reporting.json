@@ -20,6 +20,7 @@
       "resolved": "已解决",
       "created": "已创建",
       "count": "数量",
+      "month_week": "{month}，第 {week} 周",
       "analytics_for": "{title} 分析",
       "analytics_for_in_scope": "{scope} 中的 {title} 分析",
       "x_axis": {

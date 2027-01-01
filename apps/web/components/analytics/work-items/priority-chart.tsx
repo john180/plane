@@ -52,7 +52,7 @@ interface Props {
 const analyticsService = new AnalyticsService();
 const PriorityChart = observer(function PriorityChart(props: Props) {
   const { x_axis, y_axis, group_by } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store hooks
   const { selectedDuration, selectedProjects, selectedCycle, selectedModule, isPeekView, isEpic } = useAnalytics();
   const { workspaceStates } = useProjectState();
@@ -79,11 +79,14 @@ const PriorityChart = observer(function PriorityChart(props: Props) {
         isPeekView
       )
   );
-  const parsedData = useMemo(
-    () =>
-      priorityChartData && parseChartData(priorityChartData, props.x_axis, props.group_by, props.x_axis_date_grouping),
-    [priorityChartData, props.x_axis, props.group_by, props.x_axis_date_grouping]
-  );
+  const parsedData = useMemo(() => {
+    // Recompute date/category display labels whenever the active locale changes.
+    void currentLocale;
+    return (
+      priorityChartData &&
+      parseChartData(priorityChartData, props.x_axis, props.group_by, props.x_axis_date_grouping, t)
+    );
+  }, [priorityChartData, props.x_axis, props.group_by, props.x_axis_date_grouping, t, currentLocale]);
   const chart_model = props.group_by ? EChartModels.STACKED : EChartModels.BASIC;
 
   const bars: TBarItem<string>[] = useMemo(() => {

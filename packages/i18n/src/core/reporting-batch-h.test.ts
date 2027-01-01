@@ -196,7 +196,56 @@ describe("Batch H: reporting namespace (views, filters, analytics, cycles, gantt
     );
     expect(zhCnProject.project_cycles.action.update.failed.description).toBe("更新周期时出错。请重试。");
 
+    expect(enProject.project_cycles.action.update.error.already_exists).toBe(
+      "You already have a cycle on the given dates, if you want to create a draft cycle, you can do that by removing both the dates."
+    );
+    expect(zhCnProject.project_cycles.action.update.error.already_exists).toBe(
+      "在给定日期范围内已存在周期，如果您想创建草稿周期，可以通过移除两个日期来实现。"
+    );
+
     expect(enCycle.cycle_transfer.toasts.fetch_error).toBe("Unable to fetch cycle details.");
     expect(zhCnCycle.cycle_transfer.toasts.fetch_error).toBe("无法获取周期详情。");
+
+    // Ensure modal catch blocks do not leak raw backend err.detail / error.error over localized messages
+    const currentDir = dirname(fileURLToPath(import.meta.url));
+    const cycleModalSource = readFileSync(
+      resolve(currentDir, "../../../../apps/web/components/cycles/modal.tsx"),
+      "utf8"
+    );
+    const transferModalSource = readFileSync(
+      resolve(currentDir, "../../../../apps/web/components/cycles/transfer-issues-modal.tsx"),
+      "utf8"
+    );
+
+    expect(cycleModalSource).not.toMatch(/err\??\.detail/);
+    expect(transferModalSource).not.toMatch(/error\??\.error/);
+  });
+
+  it("localizes analytics month-week labels and enforces locale-aware applied date chips and chart memoization", async () => {
+    const i18n = await createIcuReportingI18n("en");
+    expect(i18n.t("reporting.analytics.month_week", { month: "Mar", week: 3 })).toBe("Mar, Week 3");
+
+    await i18n.changeLanguage("zh-CN");
+    expect(i18n.t("reporting.analytics.month_week", { month: "3月", week: 3 })).toBe("3月，第 3 周");
+
+    const currentDir = dirname(fileURLToPath(import.meta.url));
+    const commonAppliedDateSource = readFileSync(
+      resolve(currentDir, "../../../../apps/web/components/common/applied-filters/date.tsx"),
+      "utf8"
+    );
+    const projectAppliedDateSource = readFileSync(
+      resolve(currentDir, "../../../../apps/web/components/project/applied-filters/date.tsx"),
+      "utf8"
+    );
+    const priorityChartSource = readFileSync(
+      resolve(currentDir, "../../../../apps/web/components/analytics/work-items/priority-chart.tsx"),
+      "utf8"
+    );
+
+    expect(commonAppliedDateSource).not.toContain("dateDetails.name");
+    expect(projectAppliedDateSource).not.toContain("dateDetails.name");
+    expect(projectAppliedDateSource).toContain("useTranslation");
+    expect(priorityChartSource).toContain("currentLocale");
+    expect(priorityChartSource).toMatch(/parseChartData\([^)]*,\s*t\)/);
   });
 });

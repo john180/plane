@@ -16,6 +16,11 @@ import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
 import type { IMonthView } from "../../views";
 import { getNumberOfDaysBetweenTwoDates } from "../../views/helpers";
 
+const MONTH_YEAR_FORMATTERS = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", { month: "long", year: "numeric", timeZone: "UTC" }),
+  "en-US": new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }),
+} as const;
+
 export const MonthChartView = observer(function MonthChartView(_props: any) {
   const { t, currentLocale } = useTranslation();
   // chart hook
@@ -24,8 +29,7 @@ export const MonthChartView = observer(function MonthChartView(_props: any) {
 
   if (!monthView) return <></>;
 
-  const intlLocale = currentLocale === "zh-CN" ? "zh-CN" : "en-US";
-  const monthYearFormatter = new Intl.DateTimeFormat(intlLocale, { month: "long", year: "numeric" });
+  const monthYearFormatter = MONTH_YEAR_FORMATTERS[currentLocale === "zh-CN" ? "zh-CN" : "en-US"];
 
   const { months, weeks } = monthView;
 
@@ -59,7 +63,7 @@ export const MonthChartView = observer(function MonthChartView(_props: any) {
                       left: `${SIDEBAR_WIDTH}px`,
                     }}
                   >
-                    {monthYearFormatter.format(new Date(monthBlock.year, monthBlock.month, 1))}
+                    {monthYearFormatter.format(new Date(Date.UTC(monthBlock.year, monthBlock.month, 1)))}
                     {monthBlock.today && (
                       <span
                         className={cn("ml-2 rounded-sm bg-accent-primary px-1 text-caption-2xs-medium text-on-color")}
