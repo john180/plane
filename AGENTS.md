@@ -9,6 +9,7 @@ This fork tracks upstream Plane while preserving a privacy-first, self-hostable 
 - Keep local deployment safe by default: `deployments/local-aio`, Dockerfiles, and env examples should route to local services or empty same-origin defaults unless an operator explicitly configures an integration.
 - When syncing upstream, audit new env vars, dependencies, background jobs, frontend scripts, and external links for telemetry or privacy-reporting behavior, then remove or gate them behind explicit opt-in settings.
 - Operator-configured integrations such as SMTP, S3-compatible storage, LLM providers, Unsplash, webhooks, or update checks must stay opt-in and make any outbound data flow obvious in configuration.
+- Keep product UI localization limited to English (`en`) and Simplified Chinese (`zh-CN`), as detailed in [Translations](#translations).
 
 ## Commands
 
@@ -79,7 +80,13 @@ See `apps/api/tests/RUNNING_TESTS.md` for the full walkthrough and troubleshooti
 
 ## Translations
 
-Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`; `en` is the source of truth and every locale must have the same keys. Use the `translate` skill when changing locale files, and run `pnpm --filter=@plane/i18n sync:check` (CI runs it with `--ci`).
+Product UI localization supports only English (`en`, source of truth and final fallback) and Simplified Chinese (`zh-CN`). Strings live in `packages/i18n/src/locales/<lang>/<namespace>.json`, and both locales must share the same keys and placeholders.
+
+- Restrict locale bundles, locale registries and type definitions, language selectors, automatic language detection, frontend and backend language preferences, and locale-aware formatting to `en` and `zh-CN`. Legacy preferences and unsupported inputs must normalize safely or fall back (for example, to `en`).
+- When syncing upstream, keep new feature copy for `en` and `zh-CN`. Exclude other locales' resources, options, detection mappings, and generation logic.
+- Use the `translate` skill when changing locale files. All translation tools, scripts, and the `translate` skill must enforce this two-locale limit.
+- When changing localization files or language handling, verify that supported locales are strictly `en` and `zh-CN`, keys and placeholders match, and language selection and auto-detection have no regressions. Run existing i18n checks (`pnpm --filter=@plane/i18n sync:check`, with `--ci` in CI, `pnpm --filter=@plane/i18n check:hardcoded`, and relevant package tests).
+- This rule applies only to product UI localization. It does not affect user content, country/timezone settings, or code syntax-highlighting languages.
 
 ### Hardcoded strings
 
