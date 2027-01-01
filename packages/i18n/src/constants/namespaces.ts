@@ -43,6 +43,7 @@ export const NAMESPACES = [
   "work-item",
   "work-item-activity",
   "workspace",
+  "workspace-notifications",
   "workspace-settings",
 ] as const;
 
