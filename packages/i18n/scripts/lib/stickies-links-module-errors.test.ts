@@ -13,17 +13,27 @@ import {
 } from "../../../../apps/web/helpers/module-quick-add-error.helper";
 import { i18nInstance, initPromise, setLanguage } from "../../src/core/index";
 
+const isEmptyHtml = (html?: string | null): boolean => {
+  if (!html) return true;
+  let inTag = false;
+  for (let i = 0; i < html.length; i += 1) {
+    const ch = html[i];
+    if (ch === "<") {
+      inTag = true;
+    } else if (ch === ">") {
+      inTag = false;
+    } else if (!inTag && !/\s/.test(ch)) {
+      return false;
+    }
+  }
+  return true;
+};
+
 vi.mock("@plane/utils", () => ({
   capitalizeFirstLetter: (value: string) => (value ? `${value[0].toUpperCase()}${value.slice(1)}` : value),
   renderFormattedDate: (value: string) => value,
-  isCommentEmpty: (html?: string | null) => {
-    if (!html) return true;
-    const stripped = html.replace(/<[^>]*>/g, "").trim();
-    return stripped.length === 0;
-  },
+  isCommentEmpty: (html?: string | null) => isEmptyHtml(html),
 }));
-
-const isEmptyHtml = (html: string) => html.replace(/<[^>]*>/g, "").trim().length === 0;
 
 describe("apps/web date-order error helpers and open Sticky editor live placeholder regression", () => {
   beforeAll(async () => {
