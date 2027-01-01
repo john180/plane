@@ -39,6 +39,7 @@ export const NAMESPACES = [
   "space",
   "stickies",
   "stickies-links-errors",
+  "timezone",
   "ui-a11y",
   "ui-copy",
   "web-shell",

@@ -42,3 +42,6 @@ export {
   matchesStateSearchQuery,
 } from "./core/default-states";
 export type { TDefaultStateKey, TLocalizableState } from "./core/default-states";
+
+// Timezone bilingual search index
+export { getTimezoneSearchAliases } from "./core/timezone-search-index";
