@@ -7,7 +7,7 @@
 import { observer } from "mobx-react";
 import { EIconSize } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { CloseOutline } from "@makeplane/propel/icons";
@@ -37,13 +37,14 @@ export const InboxIssueAppliedFiltersState = observer(function InboxIssueApplied
       {filteredValues.map((value) => {
         const optionDetail = currentOptionDetail(value);
         if (!optionDetail) return <></>;
+        const stateLabel = getLocalizedStateName(t, optionDetail);
         return (
           <RemovableChip
             key={value}
             variant="soft"
             icon={<StateGroupIcon color={optionDetail.color} stateGroup={optionDetail.group} size={EIconSize.SM} />}
-            label={optionDetail.name}
-            ariaLabel={optionDetail.name}
+            label={stateLabel}
+            ariaLabel={stateLabel}
             onRemove={() => handleInboxIssueFilters("state", handleFilterValue(optionDetail?.id))}
           />
         );

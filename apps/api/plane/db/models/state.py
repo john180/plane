@@ -61,6 +61,55 @@ DEFAULT_STATES = [
     },
 ]
 
+DEFAULT_STATE_KEYS = {
+    ("Backlog", StateGroup.BACKLOG.value): "backlog",
+    ("Todo", StateGroup.UNSTARTED.value): "todo",
+    ("In Progress", StateGroup.STARTED.value): "in_progress",
+    ("Done", StateGroup.COMPLETED.value): "done",
+    ("Cancelled", StateGroup.CANCELLED.value): "cancelled",
+}
+
+
+def resolve_default_state_key(
+    *,
+    name: str | None,
+    group: str | None,
+    slug: str | None,
+    description: str | None = None,
+    external_source: str | None = None,
+    external_id: str | None = None,
+) -> str | None:
+    """Return a stable system default state key only when provenance is provably system-initialized.
+
+    - Project initialization creates `DEFAULT_STATES` via `State.objects.bulk_create`, which skips
+      `State.save()` and leaves `slug` empty (`""`).
+    - Any manual creation or update via `State.save()` runs `slugify(self.name)`, producing a
+      non-empty ASCII slug for all five non-triage default names and therefore returning `None`.
+    - `triage` is system-maintained exclusively (rejected by app/public serializers and excluded
+      from `State.objects`); only an exact `"Triage"` state in the `triage` group with no external
+      provenance or custom description resolves to `"triage"`.
+    """
+    if external_source or external_id or description:
+        return None
+    if group == StateGroup.TRIAGE.value:
+        return "triage" if name == "Triage" else None
+    if slug:
+        return None
+    return DEFAULT_STATE_KEYS.get((name, group))
+
+
+def get_default_state_key(state: "State | None") -> str | None:
+    if state is None:
+        return None
+    return resolve_default_state_key(
+        name=state.name,
+        group=state.group,
+        slug=state.slug,
+        description=state.description,
+        external_source=state.external_source,
+        external_id=state.external_id,
+    )
+
 
 class StateManager(SoftDeletionManager):
     """Default manager - excludes triage states"""

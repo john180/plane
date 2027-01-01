@@ -5,7 +5,7 @@
  */
 
 import { observer } from "mobx-react";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 // plane types
 import { PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -102,7 +102,7 @@ export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
       }
       quickActionElement={
         <div className="flex items-center gap-2">
-          <Tooltip label={state?.name ?? t("common.state")}>
+          <Tooltip label={state ? getLocalizedStateName(t, state) : t("common.state")}>
             <Icon
               size="md"
               icon={

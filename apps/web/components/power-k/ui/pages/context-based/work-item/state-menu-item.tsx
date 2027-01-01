@@ -6,6 +6,7 @@
 
 import { observer } from "mobx-react";
 import { StateGroupIcon } from "@plane/blocks/icons";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import type { IState } from "@plane/types";
 // components
 import { PowerKModalCommandItem } from "@/components/power-k/ui/modal/command-item";
@@ -22,18 +23,23 @@ export const PowerKProjectStatesMenuItems = observer(function PowerKProjectState
   props: TPowerKProjectStatesMenuItemsProps
 ) {
   const { handleSelect, selectedStateId, states } = props;
+  const { t } = useTranslation();
 
   return (
     <>
-      {states.map((state) => (
-        <PowerKModalCommandItem
-          key={state.id}
-          iconNode={<StateGroupIcon stateGroup={state.group} color={state.color} className="size-3.5 shrink-0" />}
-          label={state.name}
-          isSelected={state.id === selectedStateId}
-          onSelect={() => handleSelect(state.id)}
-        />
-      ))}
+      {states.map((state) => {
+        const displayName = getLocalizedStateName(t, state);
+        return (
+          <PowerKModalCommandItem
+            key={state.id}
+            iconNode={<StateGroupIcon stateGroup={state.group} color={state.color} className="size-3.5 shrink-0" />}
+            label={displayName}
+            keywords={displayName !== state.name ? [state.name] : undefined}
+            isSelected={state.id === selectedStateId}
+            onSelect={() => handleSelect(state.id)}
+          />
+        );
+      })}
     </>
   );
 });

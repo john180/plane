@@ -8,7 +8,7 @@ import React, { useState } from "react";
 import { observer } from "mobx-react";
 // ui
 import { EIconSize } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, matchesStateSearchQuery, useTranslation } from "@plane/i18n";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import { Loader } from "@plane/blocks/skeleton";
 // hooks
@@ -34,7 +34,7 @@ export const FilterState = observer(function FilterState(props: Props) {
 
   const appliedFiltersCount = appliedFilters?.length ?? 0;
 
-  const filteredOptions = states?.filter((s) => s.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredOptions = states?.filter((s) => matchesStateSearchQuery(t, s, searchQuery));
 
   const handleViewToggle = () => {
     if (!filteredOptions) return;
@@ -61,7 +61,7 @@ export const FilterState = observer(function FilterState(props: Props) {
                     isChecked={Boolean(appliedFilters?.includes(state.id))}
                     onClick={() => handleUpdate(state.id)}
                     icon={<StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.MD} />}
-                    title={state.name}
+                    title={getLocalizedStateName(t, state)}
                   />
                 ))}
                 {filteredOptions.length > 5 && (

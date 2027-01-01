@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+import type { TDefaultStateKey } from "../state";
+
 export type TIntakeStateGroups = "triage";
 
 export interface IIntakeState {
@@ -16,4 +18,5 @@ export interface IIntakeState {
   project_id: string;
   sequence: number;
   workspace_id: string;
+  readonly default_state_key?: TDefaultStateKey | null | undefined;
 }

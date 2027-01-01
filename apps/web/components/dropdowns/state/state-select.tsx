@@ -12,7 +12,7 @@ import { useParams } from "next/navigation";
 import { StateSelect as StateSelectBlock } from "@plane/blocks/property-select";
 import type { StateOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, matchesStateSearchQuery, useTranslation } from "@plane/i18n";
 import type { IState, TPaginatedResponse } from "@plane/types";
 // hooks
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -37,9 +37,9 @@ type StateSelectWebProps = {
   tabIndex?: number;
 };
 
-const toOption = (state: IState): StateOption => ({
+const toOption = (state: IState, t: (key: string) => string): StateOption => ({
   id: state.id,
-  name: state.name,
+  name: getLocalizedStateName(t, state),
   color: state.color,
   group: state.group,
   order: state.order,
@@ -92,20 +92,19 @@ export const StateSelect = observer(function StateSelect(props: StateSelectWebPr
         await fetchProjectStates(workspaceSlug.toString(), projectId);
         stateIds = getProjectStateIds(projectId);
       }
-      const query = search?.trim().toLowerCase();
       const results = (stateIds ?? [])
         .map((stateId) => getStateById(stateId))
         .filter((state): state is IState => !!state)
-        .filter((state) => !query || state.name.toLowerCase().includes(query))
-        .map(toOption);
+        .filter((state) => matchesStateSearchQuery(t, state, search))
+        .map((state) => toOption(state, t));
       return { results, next_page_results: false };
     },
-    [workspaceSlug, projectId, getProjectStateIds, fetchProjectStates, getStateById]
+    [workspaceSlug, projectId, getProjectStateIds, fetchProjectStates, getStateById, t]
   );
 
   // Resolved in the observer render (not in a memo) so MobX re-renders when the state loads.
   const selectedState = value ? getStateById(value) : undefined;
-  const selected = selectedState ? toOption(selectedState) : null;
+  const selected = selectedState ? toOption(selectedState, t) : null;
 
   return (
     <StateSelectBlock

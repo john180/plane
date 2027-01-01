@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import { Loader } from "@plane/blocks/skeleton";
 import { cn } from "@plane/utils";
@@ -34,21 +34,20 @@ export const ReadonlyState = observer(function ReadonlyState(props: TReadonlySta
   const stateIds = getProjectStateIds(projectId);
   const state = getStateById(value);
 
-  // fetch states if not provided
-  const fetchStates = async () => {
-    if ((stateIds === undefined || stateIds.length === 0) && projectId) {
-      setStateLoader(true);
-      try {
-        await fetchProjectStates(workspaceSlug, projectId);
-      } finally {
-        setStateLoader(false);
-      }
-    }
-  };
-
   useEffect(() => {
-    fetchStates();
-  }, [projectId, workspaceSlug]);
+    const fetchStates = async () => {
+      if ((stateIds === undefined || stateIds.length === 0) && projectId) {
+        setStateLoader(true);
+        try {
+          await fetchProjectStates(workspaceSlug, projectId);
+        } finally {
+          setStateLoader(false);
+        }
+      }
+    };
+
+    void fetchStates();
+  }, [fetchProjectStates, projectId, stateIds, workspaceSlug]);
 
   if (stateLoader) {
     return (
@@ -68,7 +67,9 @@ export const ReadonlyState = observer(function ReadonlyState(props: TReadonlySta
           color={state?.color}
         />
       )}
-      <span className="flex-grow truncate">{state?.name ?? placeholder ?? t("common.none")}</span>
+      <span className="flex-grow truncate">
+        {state ? getLocalizedStateName(t, state) : (placeholder ?? t("common.none"))}
+      </span>
     </div>
   );
 });

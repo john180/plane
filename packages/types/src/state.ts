@@ -6,6 +6,8 @@
 
 export type TStateGroups = "backlog" | "unstarted" | "started" | "completed" | "cancelled";
 
+export type TDefaultStateKey = "backlog" | "todo" | "in_progress" | "done" | "cancelled" | "triage";
+
 export interface IState {
   readonly id: string;
   color: string;
@@ -17,6 +19,7 @@ export interface IState {
   sequence: number;
   workspace_id: string;
   order: number;
+  readonly default_state_key?: TDefaultStateKey | null | undefined;
 }
 
 export interface IStateLite {
@@ -24,6 +27,7 @@ export interface IStateLite {
   group: TStateGroups;
   id: string;
   name: string;
+  readonly default_state_key?: TDefaultStateKey | null | undefined;
 }
 
 export interface IStateResponse {
