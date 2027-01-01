@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
-import { i18nInstance, setLanguage } from "./index";
+import { i18nInstance, initPromise, setLanguage } from "./index";
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
 
@@ -114,15 +114,26 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     // Onboarding & invitations
     { key: "onboarding.page_title", expectedZhContains: "新手引导" },
     { key: "onboarding.profile.role_options.individual_contributor", expectedZhContains: "个人贡献者" },
+    { key: "onboarding.profile.role_options.senior_leader", expectedZhContains: "高级管理者" },
+    { key: "onboarding.profile.role_options.manager", expectedZhContains: "经理" },
+    { key: "onboarding.profile.role_options.executive", expectedZhContains: "高管" },
+    { key: "onboarding.profile.role_options.freelancer", expectedZhContains: "自由职业者" },
+    { key: "onboarding.profile.role_options.student", expectedZhContains: "学生" },
     { key: "onboarding.profile.domain_options.engineering", expectedZhContains: "工程" },
     { key: "onboarding.use_case.options.roadmaps", expectedZhContains: "路线图" },
+    { key: "onboarding.switch_account.wrong_email", expectedZhContains: "邮箱" },
     { key: "onboarding.switch_account.title", expectedZhContains: "切换账户" },
+    { key: "onboarding.switch_account.description_prefix", expectedZhContains: "通过" },
+    { key: "onboarding.switch_account.description_suffix", expectedZhContains: "切换" },
+    { key: "onboarding.switch_account.switching", expectedZhContains: "正在切换" },
+    { key: "auth.sign_out.toast.error.message", expectedZhContains: "退出登录" },
     { key: "workspace_invitation.page_title", expectedZhContains: "邀请" },
     { key: "invitations.page_title", expectedZhContains: "邀请" },
     // Create workspace
     { key: "workspace_creation.page_title", expectedZhContains: "工作区" },
     { key: "workspace_creation.form.organization_size.just_myself", expectedZhContains: "我" },
     // Create project & features & member invitations
+    { key: "project_id_max_char", params: { max: 10 }, expectedZhContains: "项目 ID 最多只能有 10 个字符" },
     { key: "project.create.cover_upload_error", expectedZhContains: "封面" },
     { key: "project.features.toast.loading", expectedZhContains: "更新" },
     { key: "project.features.toast.success", expectedZhContains: "成功" },
@@ -132,12 +143,16 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
   ];
 
   it("resolves all critical flow keys in zh-CN and switches cleanly to en", async () => {
+    await initPromise;
     await setLanguage("zh-CN");
 
     for (const { key, params, expectedZhContains } of flowKeyChecks) {
       const zhValue = params ? i18nInstance.t(key, params) : i18nInstance.t(key);
       expect(zhValue, `zh-CN key ${key} should not return raw key`).not.toBe(key);
       expect(zhValue, `zh-CN key ${key} should contain ${expectedZhContains}`).toContain(expectedZhContains);
+      if (params) {
+        expect(zhValue, `zh-CN key ${key} should not leak raw placeholders`).not.toMatch(/\{[a-zA-Z0-9_]+\}/);
+      }
     }
 
     await setLanguage("en");
@@ -145,6 +160,58 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       const enValue = params ? i18nInstance.t(key, params) : i18nInstance.t(key);
       expect(enValue, `en key ${key} should not return raw key`).not.toBe(key);
       expect(enValue.trim().length, `en key ${key} should be non-empty`).toBeGreaterThan(0);
+      if (params) {
+        expect(enValue, `en key ${key} should not leak raw placeholders`).not.toMatch(/\{[a-zA-Z0-9_]+\}/);
+      }
     }
+  });
+
+  it("verifies project_id_max_char interpolation, profile-setup backend role values, and switch-account modal localization", () => {
+    const repoRoot = path.resolve(__dirname, "../../../..");
+
+    // 1. Both project create & edit forms must pass { max: 10 } to project_id_max_char
+    for (const relPath of [
+      "apps/web/components/project/create/common-attributes.tsx",
+      "apps/web/components/project/form.tsx",
+    ]) {
+      const src = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
+      expect(src, `${relPath} should pass { max: 10 } to project_id_max_char`).toContain(
+        't("project_id_max_char", { max: 10 })'
+      );
+      expect(src, `${relPath} should not call project_id_max_char without params`).not.toContain(
+        't("project_id_max_char")'
+      );
+    }
+
+    // 2. profile-setup.tsx must preserve backend USER_ROLE values while localizing display labels
+    const profileSetupSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/onboarding/profile-setup.tsx"),
+      "utf-8"
+    );
+    const expectedRoleMappings: Array<[string, string]> = [
+      ["Individual contributor", "onboarding.profile.role_options.individual_contributor"],
+      ["Senior Leader", "onboarding.profile.role_options.senior_leader"],
+      ["Manager", "onboarding.profile.role_options.manager"],
+      ["Executive", "onboarding.profile.role_options.executive"],
+      ["Freelancer", "onboarding.profile.role_options.freelancer"],
+      ["Student", "onboarding.profile.role_options.student"],
+    ];
+    for (const [backendValue, i18nKey] of expectedRoleMappings) {
+      expect(profileSetupSrc).toContain(`value: "${backendValue}", i18nKey: "${i18nKey}"`);
+    }
+    expect(profileSetupSrc).toContain("onClick={() => onChange(userRole.value)}");
+    expect(profileSetupSrc).toContain("{t(userRole.i18nKey)}");
+
+    // 3. switch-account-modal.tsx must localize modal copy and error toast
+    const switchAccountSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/onboarding/switch-account-modal.tsx"),
+      "utf-8"
+    );
+    expect(switchAccountSrc).toContain('t("onboarding.switch_account.title")');
+    expect(switchAccountSrc).toContain('t("onboarding.switch_account.description_prefix")');
+    expect(switchAccountSrc).toContain('t("onboarding.switch_account.description_suffix")');
+    expect(switchAccountSrc).toContain('t("onboarding.switch_account.switching")');
+    expect(switchAccountSrc).toContain('t("common.cancel")');
+    expect(switchAccountSrc).toContain('t("auth.sign_out.toast.error.message")');
   });
 });
