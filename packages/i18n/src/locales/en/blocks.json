@@ -20,6 +20,9 @@
         "emoji": "Emoji",
         "icon": "Icon"
       },
+      "emoji": {
+        "change_skin_tone": "Change skin tone"
+      },
       "icon": {
         "contrast_notice": "Colors will be adjusted to ensure sufficient contrast."
       }

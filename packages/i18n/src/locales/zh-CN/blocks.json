@@ -20,6 +20,9 @@
         "emoji": "表情",
         "icon": "图标"
       },
+      "emoji": {
+        "change_skin_tone": "切换肤色"
+      },
       "icon": {
         "contrast_notice": "颜色将自动调整以确保足够的对比度。"
       }

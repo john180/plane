@@ -68,7 +68,7 @@ vi.mock("frimousse", () => ({
       );
     },
     Search: (props: React.InputHTMLAttributes<HTMLInputElement>) => <input {...props} />,
-    SkinToneSelector: () => <button type="button" />,
+    SkinToneSelector: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button type="button" {...props} />,
     Viewport: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
     List: () => <div />,
   },

@@ -74,6 +74,7 @@ export function EmojiRoot(props: EmojiRootProps) {
         </div>
         <EmojiPicker.SkinToneSelector
           data-slot="emoji-picker-skin-tone-selector"
+          aria-label={t("blocks.emoji_icon_picker.emoji.change_skin_tone")}
           className="grid size-7 flex-shrink-0 place-items-center rounded-md bg-layer-3 text-body-md-regular hover:bg-layer-3-hover"
         />
       </div>

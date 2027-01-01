@@ -8,6 +8,7 @@
 
 import { useState } from "react";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import enData from "emojibase-data/en/data.json";
 import enMessages from "emojibase-data/en/messages.json";
 import zhData from "emojibase-data/zh/data.json";
@@ -452,5 +453,113 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       type: "emoji",
       value: "128640",
     });
+  });
+
+  it("localizes SkinToneSelector aria-label across zh-CN -> en -> zh-CN while preserving next tone, current value, keyboard activation, and zero external requests", async () => {
+    const user = userEvent.setup();
+    const { requests } = installLocalEmojibaseFetchInterceptor("/emojibase");
+    const onChange = vi.fn();
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    const { container } = render(
+      <TranslationProvider>
+        <ControlledEmojiRoot onChange={onChange} />
+      </TranslationProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("笑脸")).toBeDefined();
+    });
+
+    const skinToneButton = container.querySelector<HTMLButtonElement>('[data-slot="emoji-picker-skin-tone-selector"]');
+    expect(skinToneButton).not.toBeNull();
+    if (!skinToneButton) return;
+
+    // Initial state in zh-CN: localized label + frimousse-appended next skin tone, no aria-valuetext
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (浅肤色)");
+    });
+    expect(skinToneButton.getAttribute("aria-valuetext")).toBeNull();
+    expect(skinToneButton.getAttribute("aria-live")).toBe("polite");
+    expect(skinToneButton.getAttribute("type")).toBe("button");
+    expect(skinToneButton.textContent).toBe("✋");
+
+    // Click switches to light skin tone: current value + next skin tone updated in Chinese
+    await user.click(skinToneButton);
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (中光肤色)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("浅肤色");
+    });
+    expect(skinToneButton.textContent).toBe("✋🏻");
+
+    // Keyboard activation (Enter) switches to medium-light skin tone
+    skinToneButton.focus();
+    await user.keyboard("{Enter}");
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (中等肤色)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("中光肤色");
+    });
+    expect(skinToneButton.textContent).toBe("✋🏼");
+
+    // Switch live from zh-CN to en: label and aria-valuetext update to English while keeping current skin tone
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("Change skin tone (Medium skin tone)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("Medium-light skin tone");
+    });
+    expect(skinToneButton.textContent).toBe("✋🏼");
+
+    // Keyboard activation (Space) in English advances to medium skin tone
+    skinToneButton.focus();
+    await user.keyboard(" ");
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("Change skin tone (Medium-dark skin tone)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("Medium skin tone");
+    });
+    expect(skinToneButton.textContent).toBe("✋🏽");
+
+    // Switch live back from en to zh-CN: label and aria-valuetext update back to Chinese while keeping current skin tone
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (中深色肤色)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("中等肤色");
+    });
+    expect(skinToneButton.textContent).toBe("✋🏽");
+
+    // Cycle through medium-dark -> dark (next is none, so no parenthetical suffix) -> none
+    await user.click(skinToneButton);
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (深色肤色)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("中深色肤色");
+    });
+
+    await user.click(skinToneButton);
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBe("深色肤色");
+    });
+
+    await user.click(skinToneButton);
+    await waitFor(() => {
+      expect(skinToneButton.getAttribute("aria-label")).toBe("切换肤色 (浅肤色)");
+      expect(skinToneButton.getAttribute("aria-valuetext")).toBeNull();
+    });
+    expect(skinToneButton.textContent).toBe("✋");
+
+    expectStrictLocalEmojiRequests(requests, [
+      "/emojibase/zh/data.json",
+      "/emojibase/zh/messages.json",
+      "/emojibase/en/data.json",
+      "/emojibase/en/messages.json",
+    ]);
   });
 });
