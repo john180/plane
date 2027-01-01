@@ -1,0 +1,48 @@
+{
+  "ui_copy": {
+    "list_separator": "、",
+    "aria": {
+      "remove_item": "移除：{label}"
+    },
+    "cycles": {
+      "in_your_timezone_range": "在您的时区：{range}",
+      "date_range_placeholder": "开始日期 - 结束日期"
+    },
+    "project_card": {
+      "members_count": "成员：{count}"
+    },
+    "instance": {
+      "version_label": "版本：{version}"
+    },
+    "labels": {
+      "summary": "标签：{labels}"
+    },
+    "emoji_reaction": {
+      "aria_label": "添加表情回应：{emoji}",
+      "aria_label_with_count": "添加表情回应：{emoji}（{count}）"
+    },
+    "api_token": {
+      "generated": {
+        "title": "API 令牌已创建",
+        "description": "请复制并妥善保存此 API 令牌用于接口鉴权。关闭此弹窗后将无法再次查看该令牌，系统已尝试为您下载包含该令牌的 CSV 备份文件。",
+        "copy_action": "复制 API 令牌",
+        "copied_message": "API 令牌已复制到剪贴板。"
+      }
+    },
+    "webhook_secret_key": {
+      "generated": {
+        "title": "Webhook 密钥已创建",
+        "description": "请复制并妥善保存此 Webhook 密钥用于校验 Webhook 负载签名。关闭此弹窗后将无法再次查看该密钥，系统已尝试为您下载包含该密钥的 CSV 备份文件。"
+      },
+      "label": "Webhook 密钥",
+      "signing_description": "使用此密钥对 Webhook 负载进行签名和校验。",
+      "copy_action": "复制 Webhook 密钥",
+      "view_action": "查看 Webhook 密钥",
+      "hide_action": "隐藏 Webhook 密钥",
+      "regenerate_action": "重新生成 Webhook 密钥",
+      "regenerating_action": "正在重新生成 Webhook 密钥…",
+      "copied_message": "Webhook 密钥已复制到剪贴板。",
+      "copy_failed_message": "无法复制 Webhook 密钥。"
+    }
+  }
+}

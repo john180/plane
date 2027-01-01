@@ -74,12 +74,18 @@ const EmojiReaction = React.forwardRef(function EmojiReaction(
     return [emoji, `${displayUsers.join(", ")}${remainingCount > 0 ? ` and ${remainingCount} more` : ""}`].join(": ");
   }, [emoji, users]);
 
+  const ariaLabelKey =
+    showCount && count > 0 ? "ui_copy.emoji_reaction.aria_label_with_count" : "ui_copy.emoji_reaction.aria_label";
+  const translatedAriaLabel = t(ariaLabelKey, showCount && count > 0 ? { emoji, count } : { emoji });
+  const ariaLabel =
+    translatedAriaLabel !== ariaLabelKey ? translatedAriaLabel : showCount && count > 0 ? `${emoji} (${count})` : emoji;
+
   const button = (
     <button
       ref={ref}
       type="button"
       onClick={handleClick}
-      aria-label={`${t("common.actions.add_reaction")}: ${emoji}${showCount && count > 0 ? ` (${count})` : ""}`}
+      aria-label={ariaLabel}
       aria-pressed={reacted}
       className={cn(
         "inline-flex items-center gap-0.5 rounded-full border px-1.5 text-caption-sm-regular transition-all duration-200",

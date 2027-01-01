@@ -65,7 +65,7 @@ export function RemovableChip(props: Props) {
           type="button"
           variant="ghost"
           size="xs"
-          aria-label={ariaLabel ? `${t("aria_labels.common.remove")}: ${ariaLabel}` : t("aria_labels.common.remove")}
+          aria-label={ariaLabel ? t("ui_copy.aria.remove_item", { label: ariaLabel }) : t("aria_labels.common.remove")}
           onClick={onRemove}
           icon={<Icon icon={CloseOutline} />}
         />

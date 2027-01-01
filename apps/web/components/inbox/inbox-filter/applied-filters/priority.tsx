@@ -55,7 +55,7 @@ export const InboxIssueAppliedFiltersPriority = observer(function InboxIssueAppl
         type="button"
         variant="ghost"
         size="xs"
-        aria-label={`${t("aria_labels.common.remove")}: ${t("common.priority")}`}
+        aria-label={t("ui_copy.aria.remove_item", { label: t("common.priority") })}
         onClick={clearFilter}
         icon={<Icon icon={CloseOutline} />}
       />

@@ -16,8 +16,23 @@ import type { i18n as I18nInstance } from "i18next";
 
 export const i18nInstance: I18nInstance = createInstance();
 
+const icuPlugin = new ICU({
+  parseErrorHandler: (err, _key, res, options) => {
+    if (err instanceof TypeError && options && typeof res === "string") {
+      const params = options as Record<string, unknown>;
+      return res.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, token: string) => {
+        if (Object.prototype.hasOwnProperty.call(params, token) && params[token] !== undefined) {
+          return String(params[token]);
+        }
+        return match;
+      });
+    }
+    return res;
+  },
+});
+
 i18nInstance
-  .use(ICU)
+  .use(icuPlugin)
   .use(initReactI18next)
   .use(
     resourcesToBackend((language: string, namespace: string) => {
