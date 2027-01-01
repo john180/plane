@@ -25,6 +25,7 @@ import { CycleAppliedFiltersList } from "@/components/cycles/applied-filters";
 import { CyclesView } from "@/components/cycles/cycles-view";
 import { CycleCreateUpdateModal } from "@/components/cycles/modal";
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
 import { CycleModuleListLayoutLoader } from "@/components/ui/loader/cycle-module-list-loader";
 // hooks
 import { useCycle } from "@/hooks/store/use-cycle";
@@ -46,7 +47,7 @@ function ProjectCyclesPage({ params }: Route.ComponentProps) {
   // theme hook
   const { resolvedTheme } = useTheme();
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // cycle filters hook
   const { clearAllFilters, currentProjectFilters, updateFilters } = useCycleFilter();
   const { allowPermissions } = useUserPermissions();
@@ -78,6 +79,11 @@ function ProjectCyclesPage({ params }: Route.ComponentProps) {
           title={t("disabled_project.empty_state.cycle.title")}
           description={t("disabled_project.empty_state.cycle.description")}
           assetPath={resolvedEmptyState}
+          assetNode={
+            currentLocale === "zh-CN" ? (
+              <ProductFeaturePreview feature="cycles" variant="empty-state" isDark={resolvedTheme === "dark"} />
+            ) : undefined
+          }
           primaryButton={{
             text: t("disabled_project.empty_state.cycle.primary_button.text"),
             onClick: () => {

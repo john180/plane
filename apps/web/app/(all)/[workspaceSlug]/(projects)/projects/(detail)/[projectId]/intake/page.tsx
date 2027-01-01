@@ -18,6 +18,7 @@ import lightIntakeAsset from "@/app/assets/empty-state/disabled-feature/intake-l
 import { PageHead } from "@/components/core/page-title";
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
 import { InboxIssueRoot } from "@/components/inbox";
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -34,7 +35,7 @@ function ProjectInboxPage({ params }: Route.ComponentProps) {
   // theme hook
   const { resolvedTheme } = useTheme();
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // hooks
   const { currentProjectDetails } = useProject();
   const { allowPermissions } = useUserPermissions();
@@ -50,6 +51,11 @@ function ProjectInboxPage({ params }: Route.ComponentProps) {
           title={t("disabled_project.empty_state.inbox.title")}
           description={t("disabled_project.empty_state.inbox.description")}
           assetPath={resolvedPath}
+          assetNode={
+            currentLocale === "zh-CN" ? (
+              <ProductFeaturePreview feature="intake" variant="empty-state" isDark={resolvedTheme === "dark"} />
+            ) : undefined
+          }
           primaryButton={{
             text: t("disabled_project.empty_state.inbox.primary_button.text"),
             onClick: () => {

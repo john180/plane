@@ -20,6 +20,7 @@ import lightModulesAsset from "@/app/assets/empty-state/disabled-feature/modules
 import { PageHead } from "@/components/core/page-title";
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
 import { ModuleAppliedFiltersList, ModulesListView } from "@/components/modules";
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
 // hooks
 import { useModuleFilter } from "@/hooks/store/use-module-filter";
 import { useProject } from "@/hooks/store/use-project";
@@ -34,7 +35,7 @@ function ProjectModulesPage({ params }: Route.ComponentProps) {
   // theme hook
   const { resolvedTheme } = useTheme();
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store
   const { getProjectById, currentProjectDetails } = useProject();
   const {
@@ -71,6 +72,11 @@ function ProjectModulesPage({ params }: Route.ComponentProps) {
           title={t("disabled_project.empty_state.module.title")}
           description={t("disabled_project.empty_state.module.description")}
           assetPath={resolvedPath}
+          assetNode={
+            currentLocale === "zh-CN" ? (
+              <ProductFeaturePreview feature="modules" variant="empty-state" isDark={resolvedTheme === "dark"} />
+            ) : undefined
+          }
           primaryButton={{
             text: t("disabled_project.empty_state.module.primary_button.text"),
             onClick: () => {

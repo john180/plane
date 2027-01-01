@@ -1,0 +1,92 @@
+{
+  "product_previews": {
+    "demo_badge": "示例预览",
+    "project_name": "示例产品路线图",
+    "aria": {
+      "work_items": "工作项看板与列表示例预览",
+      "cycles": "项目周期与进度示例预览",
+      "modules": "项目模块与阶段里程碑示例预览",
+      "views": "自定义视图与筛选条件示例预览",
+      "pages": "项目协作页面文档示例预览",
+      "intake": "Intake 请求分流队列与属性示例预览",
+      "no_projects": "首个项目示例卡片预览"
+    },
+    "work_items": {
+      "column_idea": "待规划",
+      "column_todo": "待办",
+      "item_one_title": "预设自定义主题配色",
+      "item_two_title": "在线状态标识",
+      "item_three_title": "消息检索优化",
+      "item_four_title": "主题样式定制",
+      "label_q2": "Q2",
+      "label_q3": "Q3",
+      "date_one": "1 月 17 日 - 2 月 2 日",
+      "date_two": "5 月 16 日 - 5 月 22 日"
+    },
+    "cycles": {
+      "tab_active": "进行中",
+      "tab_upcoming": "即将开始",
+      "tab_drafts": "草稿",
+      "days_left": "{count, plural, one {剩余 # 天} other {剩余 # 天}}",
+      "work_items_ratio": "{completed}/{total} 个工作项",
+      "cycle_one_name": "十月迭代 0.14",
+      "cycle_two_name": "九月迭代 0.13",
+      "cycle_three_name": "十二月迭代",
+      "detail_summary": "在同一视图中跟踪迭代范围、目标日期与工作项完成进度。",
+      "date_range_short": "7 月 24 日 - 8 月 12 日",
+      "start_date_value": "7 月 24 日",
+      "due_date_value": "8 月 12 日",
+      "no_due_date": "未设置截止日期"
+    },
+    "modules": {
+      "new_module": "+ 新建模块",
+      "module_one_name": "自托管缺陷修复",
+      "module_two_name": "v0.14 发布清单",
+      "module_three_name": "反馈与需求整理",
+      "detail_summary": "将相关工作项按里程碑归组，清晰跟踪各阶段交付进度。",
+      "date_range_short": "7 月 22 日 - 8 月 18 日",
+      "start_date_value": "7 月 22 日",
+      "due_date_value": "8 月 18 日"
+    },
+    "views": {
+      "new_view": "+ 新建视图",
+      "filters_count": "{count, plural, one {# 项筛选} other {# 项筛选}}",
+      "view_one_title": "我负责的工作项",
+      "view_one_desc": "当前成员负责推进的工作项集合。",
+      "view_two_title": "发布缺陷清单",
+      "view_two_desc": "最新版本的待修复功能缺陷。",
+      "view_three_title": "待办工作项",
+      "view_three_desc": "已规划但尚未开始的工作项。",
+      "label_bugs": "缺陷",
+      "label_improvements": "体验优化",
+      "sample_member": "示例成员"
+    },
+    "pages": {
+      "heading": "全新页面体验",
+      "lead": "与工作项联动记录会议纪要、需求说明和团队文档。",
+      "subheading": "什么是页面？",
+      "body": "在开放的文档空间中整理思路、待办清单与项目计划，随时协作编辑。",
+      "todo_one": "梳理本期发布范围与验收清单",
+      "todo_two": "在文档中关联核心工作项",
+      "recent_one": "全新页面体验",
+      "recent_two": "周会同步纪要",
+      "recent_three": "设计系统规划方案",
+      "recent_time_one": "10:25",
+      "recent_time_two": "3 月 20 日",
+      "recent_time_three": "3 月 18 日"
+    },
+    "intake": {
+      "title": "Intake",
+      "item_heading": "季度预算与资源评估",
+      "item_summary": "结合历史项目数据评估下阶段预算与人力投入，确认后转入项目工作项。",
+      "queue_one": "DEMO-145 · 完善需求评审清单",
+      "queue_two": "DEMO-146 · 创建季度预算与资源评估",
+      "due_date_value": "6 月 28 日",
+      "queue_date": "12 月 12 日"
+    },
+    "no_projects": {
+      "card_title": "即将开启精彩项目",
+      "card_code": "DEMO-01 · 示例项目"
+    }
+  }
+}
