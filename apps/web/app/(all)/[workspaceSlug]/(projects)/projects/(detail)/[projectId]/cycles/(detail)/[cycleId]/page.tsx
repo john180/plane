@@ -6,12 +6,9 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { useTranslation } from "@plane/i18n";
+import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 import { cn } from "@plane/utils";
-// assets
-import emptyCycle from "@/app/assets/empty-state/cycle.svg?url";
 // components
-import { EmptyState } from "@/components/common/empty-state";
 import { PageHead } from "@/components/core/page-title";
 import useCyclesDetails from "@/components/cycles/active-cycle/use-cycles-details";
 import { CycleDetailsSidebar } from "@/components/cycles/analytics-sidebar";
@@ -22,6 +19,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { useAppRouter } from "@/hooks/use-app-router";
 import useLocalStorage from "@/hooks/use-local-storage";
 import type { Route } from "./+types/page";
+import { useTranslation } from "@plane/i18n";
 
 function CycleDetailPage({ params }: Route.ComponentProps) {
   // plane hooks
@@ -57,14 +55,19 @@ function CycleDetailPage({ params }: Route.ComponentProps) {
     <>
       <PageHead title={pageTitle} />
       {!cycle && !loader ? (
-        <EmptyState
-          image={emptyCycle}
+        <EmptyStateDetailed
+          align="center"
+          assetKey="cycle"
+          assetClassName="size-40"
           title={t("cycle_detail.empty_state.not_found.title")}
           description={t("cycle_detail.empty_state.not_found.description")}
-          primaryButton={{
-            text: t("cycle_detail.empty_state.not_found.primary_button"),
-            onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/cycles`),
-          }}
+          actions={[
+            {
+              label: t("cycle_detail.empty_state.not_found.primary_button"),
+              variant: "primary",
+              onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/cycles`),
+            },
+          ]}
         />
       ) : (
         <>
@@ -75,7 +78,7 @@ function CycleDetailPage({ params }: Route.ComponentProps) {
             {!isSidebarCollapsed && (
               <div
                 className={cn(
-                  "vertical-scrollbar absolute right-0 z-13 flex scrollbar-sm h-full w-[21.5rem] flex-shrink-0 flex-col gap-3.5 overflow-y-auto border-l border-subtle bg-surface-1 px-4 shadow-raised-200 duration-300"
+                  "absolute right-0 z-13 flex h-full w-[21.5rem] flex-shrink-0 flex-col gap-6 border-l border-subtle bg-surface-1 p-4 shadow-raised-200"
                 )}
               >
                 <CycleDetailsSidebar

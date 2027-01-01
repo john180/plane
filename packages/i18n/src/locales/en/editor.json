@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Drop files here or click to upload"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "File too large.",
-        "description": "Maximum size per file is {maxFileSize}MB"
-      },
-      "unsupported_file_type": {
-        "title": "Unsupported file type.",
-        "description": "See supported formats"
-      },
-      "default": {
-        "title": "Upload failed.",
-        "description": "Something went wrong. Please try again."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Click to upload attachment"
-    }
+  "formatting_toolbar": {
+    "label": "Formatting"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Convert to Embed",
-      "convert_to_link": "Convert to Link",
-      "convert_to_richcard": "Convert to Rich Card"
+  "editor": {
+    "link": {
+      "edit": "Edit link",
+      "remove": "Remove link",
+      "url": "Link URL",
+      "apply": "Apply link"
     },
-    "placeholder": {
-      "insert_embed": "Insert your preferred embed link here, such as YouTube video, Figma design, etc.",
-      "link": "Enter or paste a link"
+    "alignment": {
+      "left": "Align left",
+      "center": "Align center",
+      "right": "Align right",
+      "text": "Text alignment"
     },
-    "input_modal": {
-      "embed": "Embed",
-      "works_with_links": "Works with YouTube, Figma, Google Docs and more"
+    "color": {
+      "text_colors": "Text colors",
+      "text_color_option": "{color} text color",
+      "clear_text_color": "Clear text color",
+      "background_colors": "Background colors",
+      "background_color_option": "{color} background color",
+      "clear_background_color": "Clear background color",
+      "label": "Color",
+      "background_color": "Background color"
     },
-    "error": {
-      "not_valid_link": "Please enter a valid URL."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Describe the content of this block",
-      "generated_here": "Your AI content will be generated here"
+    "toolbar": {
+      "formatting": "Formatting toolbar",
+      "text_formatting": "Text formatting"
     },
-    "block_types": {
-      "placeholder": "Select block type",
-      "summarize_page": "Summarize Page",
-      "custom_prompt": "Custom Prompt"
+    "code": {
+      "copied": "Copied code",
+      "copy": "Copy code"
     },
-    "actions": {
-      "discard": "Discard",
-      "generate": "Generate",
-      "generating": "Generating",
-      "rewriting": "Rewriting",
-      "rewrite": "Rewrite",
-      "use_this": "Use this",
-      "refine": "Refine"
+    "image": {
+      "align": "Align image",
+      "alignment": "Image alignment",
+      "align_option": "Align image {alignment}",
+      "preview": "Preview",
+      "viewer_controls": "Image viewer controls",
+      "zoom": "Image zoom",
+      "controls": "Image controls",
+      "choose": "Choose image"
+    },
+    "table": {
+      "column_options": "Column options",
+      "row_options": "Row options"
+    },
+    "ai": {
+      "add_to_next_line": "Add to next line",
+      "regenerate_response": "Re-generate response",
+      "answering": "AI is answering..."
     }
   }
 }

@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nenašli sa žiadne výsledky"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Viac",
+    "hide": "Skryť",
     "stickies": "Poznámky",
     "your_work": "Vaša práca",
     "projects": "Projekty",
@@ -14,16 +9,27 @@
     "new_work_item": "Nová pracovná položka",
     "home": "Domov",
     "inbox": "Doručená pošta",
-    "workspace": "Pracovný priestor",
     "views": "Pohľady",
     "analytics": "Analytika",
     "work_items": "Pracovné položky",
     "cycles": "Cykly",
     "modules": "Moduly",
     "intake": "Príjem",
-    "drafts": "Koncepty",
-    "favorites": "Obľúbené",
-    "pi_chat": "AI Čet",
-    "epics": "Epiky"
+    "drafts": "Koncepty"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Iba ikona",
+      "icon_with_name": "Ikona s názvom"
+    },
+    "customize": {
+      "accordion_description": "Karty funkcií sa zobrazia ako vnorené položky pod projektom vo forme harmoniky.",
+      "horizontal_description": "Karty funkcií sa zobrazia ako vodorovné karty v projekte.",
+      "min_value_1": "Minimálna hodnota je 1",
+      "selected_items_hint": "Vybrané položky zostanú vždy viditeľné na bočnom paneli. Ostatné vždy nájdete v ponuke Viac. Tieto zmeny sú osobné a neovplyvnia nikoho iného v pracovnom priestore."
+    },
+    "tabs": {
+      "hide_in_more": "Skryť v ponuke Viac"
+    }
   }
 }

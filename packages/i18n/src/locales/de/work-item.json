@@ -1,8 +1,11 @@
 {
   "issue": {
-    "label": "{count, plural, one {Arbeitselement} few {Arbeitselemente} other {Arbeitselemente}}",
-    "all": "Alle Arbeitselemente",
+    "label": "{count, plural, one {Arbeitselement} other {Arbeitselemente}}",
     "edit": "Arbeitselement bearbeiten",
+    "properties_overflow": {
+      "trigger_aria_label": "{count, plural, one {# weitere Eigenschaft} other {# weitere Eigenschaften}}",
+      "label_overflow_indicator": "{count, plural, one {+# Label} other {+# Labels}}"
+    },
     "title": {
       "label": "Titel des Arbeitselements",
       "required": "Ein Titel für das Arbeitselement ist erforderlich."
@@ -12,15 +15,11 @@
       "label": "Arbeitselement hinzufügen",
       "cycle": {
         "failed": "Hinzufügen des Arbeitselements zum Zyklus fehlgeschlagen. Bitte versuchen Sie es erneut.",
-        "success": "{count, plural, one {Arbeitselement} few {Arbeitselemente} other {Arbeitselemente}} zum Zyklus hinzugefügt.",
-        "loading": "{count, plural, one {Arbeitselement} other {Arbeitselemente}} werden zum Zyklus hinzugefügt"
+        "success": "{count, plural, one {Arbeitselement} other {Arbeitselemente}} erfolgreich zum Zyklus hinzugefügt."
       },
       "assignee": "Zugewiesene hinzufügen",
-      "start_date": "Startdatum hinzufügen",
-      "due_date": "Fälligkeitsdatum hinzufügen",
       "parent": "Übergeordnetes Arbeitselement hinzufügen",
       "sub_issue": "Untergeordnetes Arbeitselement hinzufügen",
-      "dependency": "Abhängigkeit hinzufügen",
       "relation": "Beziehung hinzufügen",
       "link": "Link hinzufügen",
       "existing": "Vorhandenes Arbeitselement hinzufügen",
@@ -48,8 +47,8 @@
     "new": "Neues Arbeitselement",
     "adding": "Arbeitselement wird hinzugefügt",
     "create": {
-      "label": "Create work item",
-      "success": "Arbeitselement erfolgreich erstellt"
+      "success": "Arbeitselement erfolgreich erstellt",
+      "label": "Create work item"
     },
     "priority": {
       "urgent": "Dringend",
@@ -61,28 +60,29 @@
       "properties": {
         "label": "Anzuzeigende Eigenschaften",
         "id": "ID",
-        "issue_type": "Typ des Arbeitselements",
         "sub_issue_count": "Anzahl untergeordneter Elemente",
         "attachment_count": "Anzahl Anhänge",
-        "created_on": "Erstellt am",
         "sub_issue": "Untergeordnetes Element",
         "work_item_count": "Anzahl Arbeitselemente"
       },
       "extra": {
         "show_sub_issues": "Untergeordnete Elemente anzeigen",
         "show_empty_groups": "Leere Gruppen anzeigen"
-      }
+      },
+      "sub_group_by": "Untergruppieren nach"
     },
     "layouts": {
       "ordered_by_label": "Dieses Layout wird sortiert nach",
       "list": "Liste",
       "kanban": "Kanban",
       "calendar": {
+        "label": "Kalender",
         "action_failed": "Failed to perform this action",
         "due_before_start": "Due date cannot be before the start date of the work item."
       },
       "spreadsheet": "Tabellenansicht",
       "gantt": {
+        "label": "Zeitachsenansicht",
         "update_dates_error": "Error while updating work item dates. Please try again later."
       },
       "title": {
@@ -98,10 +98,6 @@
         "grouping_disabled": "Drag and drop is disabled for the current grouping",
         "completed_cycle": "Work item cannot be moved to completed cycles"
       }
-    },
-    "states": {
-      "active": "Aktiv",
-      "backlog": "Backlog"
     },
     "comments": {
       "placeholder": "Kommentar hinzufügen",
@@ -128,43 +124,6 @@
         "success": "Kommentar-Link in die Zwischenablage kopiert",
         "error": "Fehler beim Kopieren des Kommentar-Links. Bitte versuchen Sie es später erneut."
       },
-      "replies": {
-        "create": {
-          "submit_button": "Antwort hinzufügen",
-          "placeholder": "Antwort hinzufügen"
-        },
-        "toast": {
-          "fetch": {
-            "error": {
-              "message": "Antworten konnten nicht geladen werden"
-            }
-          },
-          "create": {
-            "success": {
-              "message": "Antwort erfolgreich erstellt"
-            },
-            "error": {
-              "message": "Antwort konnte nicht erstellt werden"
-            }
-          },
-          "update": {
-            "success": {
-              "message": "Antwort erfolgreich aktualisiert"
-            },
-            "error": {
-              "message": "Antwort konnte nicht aktualisiert werden"
-            }
-          },
-          "delete": {
-            "success": {
-              "message": "Antwort erfolgreich gelöscht"
-            },
-            "error": {
-              "message": "Antwort konnte nicht gelöscht werden"
-            }
-          }
-        }
-      },
       "duplicate": {
         "error": "Asset duplication failed. Please try again later."
       }
@@ -176,6 +135,10 @@
         "primary_button": {
           "text": "Weitere Arbeitselemente anzeigen"
         }
+      },
+      "no_access": {
+        "title": "Sie haben keinen Zugriff auf dieses Arbeitselement",
+        "description": "Wenden Sie sich an einen Projektadministrator, um Zugriff anzufordern."
       }
     },
     "sibling": {
@@ -192,7 +155,9 @@
       },
       "failed": {
         "message": "Archivierung des Arbeitselements fehlgeschlagen. Bitte versuchen Sie es erneut."
-      }
+      },
+      "banner_message": "Dieses Arbeitselement wurde archiviert. Rufen Sie den Bereich „Archive“ auf, um es wiederherzustellen.",
+      "go_to_archives": "Zu den Archiven"
     },
     "restore": {
       "success": {
@@ -203,22 +168,32 @@
         "message": "Wiederherstellung des Arbeitselements fehlgeschlagen. Bitte versuchen Sie es erneut."
       }
     },
+    "archived_banner": "Dieses Arbeitselement ist archiviert. Zum Bearbeiten muss es wiederhergestellt werden.",
+    "updated_time_ago": "Aktualisiert {time}",
+    "description_load_failed": "Die Beschreibung konnte nicht geladen werden.",
+    "assignee_count": "{count, plural, one {# zugewiesene Person} other {# zugewiesene Personen}}",
     "relation": {
       "relates_to": "Steht in Beziehung zu",
       "duplicate": "Duplikat",
       "blocked_by": "Blockiert durch",
       "blocking": "Blockiert",
-      "start_before": "Beginnt Vor",
-      "start_after": "Beginnt Nach",
-      "finish_before": "Endet Vor",
-      "finish_after": "Endet Nach",
-      "implements": "Implementiert",
-      "implemented_by": "Implementiert von"
+      "select_at_least_one": "Bitte wählen Sie mindestens ein Arbeitselement aus."
     },
     "copy_link": "Link zum Arbeitselement kopieren",
     "delete": {
       "label": "Arbeitselement löschen",
-      "error": "Fehler beim Löschen des Arbeitselements"
+      "confirm": {
+        "work_item": {
+          "prefix": "Möchten Sie das Arbeitselement ",
+          "suffix": " wirklich löschen?"
+        },
+        "epic": {
+          "prefix": "Möchten Sie das Epic ",
+          "suffix": " wirklich löschen?"
+        },
+        "removes_all": "Kommentare, Anhänge und untergeordnete Arbeitselemente werden ebenfalls dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.",
+        "removes_own": "Kommentare, Anhänge und die von Ihnen erstellten untergeordneten Arbeitselemente werden ebenfalls dauerhaft gelöscht. Von anderen erstellte untergeordnete Arbeitselemente bleiben samt allem, was darunter liegt, erhalten. Dieser Vorgang kann nicht rückgängig gemacht werden."
+      }
     },
     "subscription": {
       "actions": {
@@ -235,58 +210,16 @@
       "current_project_only": "Only work items within the current project can be selected."
     },
     "open_in_full_screen": "Arbeitselement im Vollbild öffnen",
-    "duplicate": {
-      "modal": {
-        "title": "Eine Kopie in ein anderes Projekt erstellen",
-        "description1": "Dies erstellt eine Kopie des Arbeitselements.",
-        "description2": "Alle Eigenschaftsdaten werden beim Duplizieren entfernt.",
-        "placeholder": "Projekt auswählen"
-      }
-    },
-    "toast": {
-      "duplicate": {
-        "success": {
-          "message": "Arbeitselement erfolgreich dupliziert"
-        },
-        "error": {
-          "message": "Arbeitselement konnte nicht dupliziert werden"
-        }
-      }
-    },
-    "pages": {
-      "link_pages": "Seiten verknüpfen",
-      "show_wiki_pages": "Wiki-Seiten anzeigen",
-      "link_pages_to": "Seiten verknüpfen mit",
-      "linked_pages": "Verknüpfte Seiten",
-      "no_description": "Diese Seite ist leer. Schreiben Sie etwas hinein und sehen Sie es hier anstelle dieses Platzhalters",
-      "toasts": {
-        "link": {
-          "success": {
-            "title": "Seiten aktualisiert",
-            "message": "Seiten wurden erfolgreich aktualisiert"
-          },
-          "error": {
-            "title": "Seiten nicht aktualisiert",
-            "message": "Seiten konnten nicht aktualisiert werden"
-          }
-        },
-        "remove": {
-          "success": {
-            "title": "Seite entfernt",
-            "message": "Seite wurde erfolgreich entfernt"
-          },
-          "error": {
-            "title": "Seite nicht entfernt",
-            "message": "Seite konnte nicht entfernt werden"
-          }
-        }
-      }
-    },
     "vote": {
       "click_to_upvote": "Klicken zum Hochstimmen",
       "click_to_downvote": "Klicken zum Runterstimmen",
       "click_to_view_upvotes": "Klicken um Hochstimmen anzuzeigen",
-      "click_to_view_downvotes": "Klicken um Runterstimmen anzuzeigen"
+      "click_to_view_downvotes": "Klicken um Runterstimmen anzuzeigen",
+      "title": "Stimmen",
+      "upvotes_count": "{count, plural, one {# Hochstimme} other {# Hochstimmen}}",
+      "downvotes_count": "{count, plural, one {# Runterstimme} other {# Runterstimmen}}",
+      "no_upvotes": "Noch keine Hochstimmen",
+      "no_downvotes": "Noch keine Runterstimmen"
     },
     "layout": {
       "link_copied_to_clipboard": "{entity} link copied to clipboard."
@@ -316,9 +249,6 @@
     "identifier": {
       "copy_tooltip": "Click to copy",
       "copy_success": "Work item ID copied to clipboard"
-    },
-    "peek": {
-      "close_tooltip": "Close the peek view"
     },
     "links": {
       "label": "Links",
@@ -365,6 +295,19 @@
     },
     "activity": {
       "deleted_work_item": "This work item has been deleted"
+    },
+    "bulk_delete": {
+      "select_title": "Zu löschende Arbeitselemente auswählen"
+    },
+    "draft": {
+      "save_description": "Sie können dieses Arbeitselement in den Entwürfen speichern, um später darauf zurückzukommen.",
+      "save_title": "Diesen Entwurf speichern?"
+    },
+    "editor": {
+      "still_processing": "Der Editor verarbeitet noch Änderungen. Bitte warten Sie, bevor Sie fortfahren."
+    },
+    "kanban": {
+      "drop_to_delete": "Hier ablegen, um das Arbeitselement zu löschen."
     }
   },
   "sub_work_item": {
@@ -372,15 +315,10 @@
       "success": "Untergeordnetes Arbeitselement erfolgreich aktualisiert",
       "error": "Fehler beim Aktualisieren des untergeordneten Elements"
     },
-    "remove": {
-      "success": "Untergeordnetes Arbeitselement erfolgreich entfernt",
-      "error": "Fehler beim Entfernen des untergeordneten Elements"
-    },
     "empty_state": {
       "sub_list_filters": {
         "title": "Sie haben keine untergeordneten Arbeitselemente, die den von Ihnen angewendeten Filtern entsprechen.",
-        "description": "Um alle untergeordneten Arbeitselemente anzuzeigen, entfernen Sie alle angewendeten Filter.",
-        "action": "Filter entfernen"
+        "description": "Um alle untergeordneten Arbeitselemente anzuzeigen, entfernen Sie alle angewendeten Filter."
       },
       "list_filters": {
         "title": "Sie haben keine Arbeitselemente, die den von Ihnen angewendeten Filtern entsprechen.",
@@ -399,107 +337,10 @@
       }
     }
   },
-  "issue_comment": {
-    "empty_state": {
-      "general": {
-        "title": "Keine Kommentare",
-        "description": "Kommentare dienen der Diskussion und der Nachverfolgung von Elementen."
-      }
-    }
-  },
   "bulk_operations": {
-    "error_details": {
-      "invalid_archive_state_group": {
-        "title": "Arbeitsaufgaben können nicht archiviert werden",
-        "message": "Nur Arbeitsaufgaben, die zu den Statusgruppen Abgeschlossen oder Abgebrochen gehören, können archiviert werden."
-      },
-      "invalid_issue_start_date": {
-        "title": "Arbeitsaufgaben können nicht aktualisiert werden",
-        "message": "Das ausgewählte Startdatum liegt nach dem Fälligkeitsdatum für einige Arbeitsaufgaben. Stellen Sie sicher, dass das Startdatum vor dem Fälligkeitsdatum liegt."
-      },
-      "invalid_issue_target_date": {
-        "title": "Arbeitsaufgaben können nicht aktualisiert werden",
-        "message": "Das ausgewählte Fälligkeitsdatum liegt vor dem Startdatum für einige Arbeitsaufgaben. Stellen Sie sicher, dass das Fälligkeitsdatum nach dem Startdatum liegt."
-      },
-      "invalid_state_transition": {
-        "title": "Arbeitsaufgaben können nicht aktualisiert werden",
-        "message": "Statusänderung ist für einige Arbeitsaufgaben nicht erlaubt. Stellen Sie sicher, dass die Statusänderung zulässig ist."
-      }
-    }
-  },
-  "recurring_work_items": {
-    "settings": {
-      "heading": "Wiederkehrende Arbeitsaufgaben",
-      "description": "Setzen Sie Ihre wiederkehrende Arbeit einmalig und wir kümmern uns um die Wiederholungen. Sie sehen alles hier, wenn es Zeit ist.",
-      "new_recurring_work_item": "Neue wiederkehrende Arbeitsaufgabe",
-      "update_recurring_work_item": "Wiederkehrende Arbeitsaufgabe aktualisieren",
-      "form": {
-        "interval": {
-          "title": "Zeitplan",
-          "start_date": {
-            "validation": {
-              "required": "Startdatum ist erforderlich"
-            }
-          },
-          "interval_type": {
-            "validation": {
-              "required": "Intervalltyp ist erforderlich"
-            }
-          }
-        },
-        "button": {
-          "create": "Wiederkehrende Arbeitsaufgabe erstellen",
-          "update": "Wiederkehrende Arbeitsaufgabe aktualisieren"
-        }
-      },
-      "create_button": {
-        "label": "Wiederkehrende Arbeitsaufgabe erstellen",
-        "no_permission": "Wenden Sie sich an Ihren Projektadministrator, um wiederkehrende Arbeitsaufgaben zu erstellen"
-      }
-    },
-    "empty_state": {
-      "no_templates": {
-        "button": "Erstellen Sie Ihre erste wiederkehrende Arbeitsaufgabe"
-      }
-    },
-    "toasts": {
-      "create": {
-        "success": {
-          "title": "Wiederkehrende Arbeitsaufgabe erstellt",
-          "message": "{name}, die wiederkehrende Arbeitsaufgabe, ist jetzt für Ihren Arbeitsbereich verfügbar."
-        },
-        "error": {
-          "title": "Wir konnten diese wiederkehrende Arbeitsaufgabe diesmal nicht erstellen.",
-          "message": "Versuchen Sie, Ihre Angaben erneut zu speichern oder kopieren Sie sie in eine neue wiederkehrende Arbeitsaufgabe, vorzugsweise in einem anderen Tab."
-        }
-      },
-      "update": {
-        "success": {
-          "title": "Wiederkehrende Arbeitsaufgabe geändert",
-          "message": "{name}, die wiederkehrende Arbeitsaufgabe, wurde geändert."
-        },
-        "error": {
-          "title": "Wir konnten die Änderungen an dieser wiederkehrenden Arbeitsaufgabe nicht speichern.",
-          "message": "Versuchen Sie, Ihre Angaben erneut zu speichern oder kommen Sie später zu dieser wiederkehrenden Arbeitsaufgabe zurück. Wenn weiterhin Probleme auftreten, kontaktieren Sie uns."
-        }
-      },
-      "delete": {
-        "success": {
-          "title": "Wiederkehrende Arbeitsaufgabe gelöscht",
-          "message": "{name}, die wiederkehrende Arbeitsaufgabe, wurde aus Ihrem Arbeitsbereich gelöscht."
-        },
-        "error": {
-          "title": "Wir konnten diese wiederkehrende Arbeitsaufgabe nicht löschen.",
-          "message": "Versuchen Sie es erneut oder kommen Sie später darauf zurück. Wenn Sie sie dann immer noch nicht löschen können, kontaktieren Sie uns."
-        }
-      }
-    },
-    "delete_confirmation": {
-      "title": "Wiederkehrende Arbeitsaufgabe löschen",
-      "description": {
-        "prefix": "Sind Sie sicher, dass Sie die wiederkehrende Arbeitsaufgabe löschen möchten-",
-        "suffix": "? Alle mit der wiederkehrenden Arbeitsaufgabe verbundenen Daten werden dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
-      }
+    "upgrade_banner": {
+      "message": "Status, Priorität und mehr für mehrere Arbeitselemente gleichzeitig ändern. Im Schnitt drei Minuten pro Vorgang sparen.",
+      "cta": "Upgrade auf One"
     }
   },
   "epic": {

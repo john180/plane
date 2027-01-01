@@ -32,31 +32,6 @@
     },
     "work_items_count_tooltip": "There are {count} work items in this cycle"
   },
-  "active_cycle_analytics": {
-    "empty_state": {
-      "progress": {
-        "title": "Pridajte pracovné položky do cyklu, aby ste videli jeho\n pokrok"
-      },
-      "priority": {
-        "title": "Sledujte pracovné položky s vysokou prioritou riešené v\n cykle na prvý pohľad."
-      },
-      "assignee": {
-        "title": "Pridajte priradeným osobám pracovné položky, aby ste videli\n rozdelenie práce podľa priradených osôb."
-      },
-      "label": {
-        "title": "Pridajte štítky k pracovným položkám, aby ste videli\n rozdelenie práce podľa štítkov."
-      }
-    }
-  },
-  "archived_cycles": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching cycles",
-        "description_filters": "Remove the filters to see all cycles",
-        "description_search": "Remove the search criteria to see all cycles"
-      }
-    }
-  },
   "cycle_delete_modal": {
     "title": "Delete cycle",
     "content": "Are you sure you want to delete cycle \"{name}\"? All of the data related to the cycle will be permanently removed. This action cannot be undone.",
@@ -93,10 +68,12 @@
   "cycle_create_update": {
     "toasts": {
       "created": "Cycle created successfully.",
-      "create_error": "Error in creating cycle. Please try again.",
-      "updated": "Cycle updated successfully.",
-      "update_error": "Error in updating cycle. Please try again.",
-      "date_conflict": "You already have a cycle on the given dates. To create a draft cycle, remove the dates."
+      "create_error": "Error in creating cycle. Please try again."
     }
+  },
+  "cycle_stats": {
+    "target_date_label": "Cieľový dátum: {date}",
+    "title_label": "Názov: {title}",
+    "work_items_axis": "pracovné položky"
   }
 }

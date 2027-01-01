@@ -1,0 +1,56 @@
+{
+  "formatting_toolbar": {
+    "label": "Форматиране"
+  },
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Добавяне на следващ ред",
+      "answering": "AI отговаря...",
+      "regenerate_response": "Повторно генериране на отговор"
+    },
+    "alignment": {
+      "center": "Центриране",
+      "left": "Подравняване вляво",
+      "right": "Подравняване вдясно",
+      "text": "Подравняване на текста"
+    },
+    "code": {
+      "copied": "Кодът е копиран",
+      "copy": "Копиране на кода"
+    },
+    "color": {
+      "background_color": "Цвят на фона",
+      "background_color_option": "Цвят на фона {color}",
+      "background_colors": "Цветове на фона",
+      "clear_background_color": "Изчистване на цвета на фона",
+      "clear_text_color": "Изчистване на цвета на текста",
+      "label": "Цвят",
+      "text_color_option": "Цвят на текста {color}",
+      "text_colors": "Цветове на текста"
+    },
+    "image": {
+      "align": "Подравняване на изображение",
+      "align_option": "Подравняване на изображението: {alignment}",
+      "alignment": "Подравняване на изображението",
+      "choose": "Избор на изображение",
+      "controls": "Контроли за изображение",
+      "preview": "Преглед",
+      "viewer_controls": "Контроли на визуализатора на изображения",
+      "zoom": "Мащабиране на изображение"
+    },
+    "link": {
+      "apply": "Прилагане на връзка",
+      "edit": "Редактиране на връзка",
+      "remove": "Премахване на връзка",
+      "url": "URL адрес на връзката"
+    },
+    "table": {
+      "column_options": "Опции за колона",
+      "row_options": "Опции за ред"
+    },
+    "toolbar": {
+      "formatting": "Лента за форматиране",
+      "text_formatting": "Форматиране на текст"
+    }
+  }
+}

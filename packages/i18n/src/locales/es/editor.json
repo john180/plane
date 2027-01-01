@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Arrastra y suelta para subir archivos externos"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Archivo demasiado grande.",
-        "description": "El tamaño máximo por archivo es {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Tipo de archivo no compatible.",
-        "description": "Ver formatos compatibles"
-      },
-      "default": {
-        "title": "Error al subir.",
-        "description": "Algo salió mal. Por favor, inténtelo de nuevo."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Haga clic para subir archivo adjunto"
-    }
+  "formatting_toolbar": {
+    "label": "Formato"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Convertir a incrustación",
-      "convert_to_link": "Convertir a enlace",
-      "convert_to_richcard": "Convertir a tarjeta enriquecida"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Agregar a la siguiente línea",
+      "answering": "La IA está respondiendo...",
+      "regenerate_response": "Volver a generar respuesta"
     },
-    "placeholder": {
-      "insert_embed": "Inserte aquí su enlace de incrustación preferido, como video de YouTube, diseño de Figma, etc.",
-      "link": "Ingrese o pegue un enlace"
+    "alignment": {
+      "center": "Centrar",
+      "left": "Alinear a la izquierda",
+      "right": "Alinear a la derecha",
+      "text": "Alineación del texto"
     },
-    "input_modal": {
-      "embed": "Incrustar",
-      "works_with_links": "Funciona con YouTube, Figma, Google Docs y más"
+    "code": {
+      "copied": "Código copiado",
+      "copy": "Copiar código"
     },
-    "error": {
-      "not_valid_link": "Por favor, ingrese una URL válida."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Describe el contenido de este bloque",
-      "generated_here": "Tu contenido de IA se generará aquí"
+    "color": {
+      "background_color": "Color de fondo",
+      "background_color_option": "Color de fondo {color}",
+      "background_colors": "Colores de fondo",
+      "clear_background_color": "Quitar color de fondo",
+      "clear_text_color": "Quitar color de texto",
+      "label": "Color",
+      "text_color_option": "Color de texto {color}",
+      "text_colors": "Colores de texto"
     },
-    "block_types": {
-      "placeholder": "Seleccionar tipo de bloque",
-      "summarize_page": "Resumir página",
-      "custom_prompt": "Indicación personalizada"
+    "image": {
+      "align": "Alinear imagen",
+      "align_option": "Alinear imagen: {alignment}",
+      "alignment": "Alineación de imagen",
+      "choose": "Elegir imagen",
+      "controls": "Controles de imagen",
+      "preview": "Vista previa",
+      "viewer_controls": "Controles del visor de imágenes",
+      "zoom": "Zoom de imagen"
     },
-    "actions": {
-      "discard": "Descartar",
-      "generate": "Generar",
-      "generating": "Generando",
-      "rewriting": "Reescribiendo",
-      "rewrite": "Reescribir",
-      "use_this": "Usar esto",
-      "refine": "Refinar"
+    "link": {
+      "apply": "Aplicar enlace",
+      "edit": "Editar enlace",
+      "remove": "Eliminar enlace",
+      "url": "URL del enlace"
+    },
+    "table": {
+      "column_options": "Opciones de columna",
+      "row_options": "Opciones de fila"
+    },
+    "toolbar": {
+      "formatting": "Barra de formato",
+      "text_formatting": "Formato de texto"
     }
   }
 }

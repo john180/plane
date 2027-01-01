@@ -25,80 +25,67 @@
     "modals": {
       "decline": {
         "title": "Decline work item",
-        "content": "Are you sure you want to decline work item {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Delete work item",
-        "content": "Are you sure you want to delete work item {value}?",
         "success": "Work item deleted successfully",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Work item removed from Intake",
+        "confirm": {
+          "prefix": "Are you sure you want to delete work item ",
+          "suffix": "?",
+          "deletes_work_item": "The work item will be permanently deleted. This can't be undone.",
+          "removes_from_intake": "It will be removed from Intake but stays in the project. This can't be undone."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Only project admins can snooze/Un-snooze work items",
+      "duplicate_permission": "Only project admins can mark work items as duplicate",
       "accept_permission": "Only project admins can accept work items",
       "decline_permission": "Only project admins can deny work items",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Accept",
       "decline": "Decline",
       "snooze": "Snooze",
-      "unsnooze": "Un snooze",
+      "unsnooze": "Un-snooze",
       "copy": "Copy work item link",
       "delete": "Delete",
       "open": "Open work item",
       "mark_as_duplicate": "Mark as duplicate",
-      "move": "Move {value} to project work items"
-    },
-    "source": {
-      "in-app": "in-app",
-      "forms_user": "Intake Form user"
+      "move": "Move {value} to project work items",
+      "add_due_date": "Add due date"
     },
     "order_by": {
       "created_at": "Created at",
       "updated_at": "Updated at",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Intake",
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Create intake work item",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Open",
       "closed": "Closed"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "No open work items",
-        "description": "Find open work items here. Create new work item."
-      },
-      "sidebar_closed_tab": {
-        "title": "No closed work items",
-        "description": "All the work items whether accepted or declined can be found here."
-      },
-      "sidebar_filter": {
-        "title": "No matching work items",
-        "description": "No work item matches filter applied in intake. Create a new work item."
-      },
-      "detail": {
-        "title": "Select a work item to view its details."
-      }
+    "source": {
+      "in-app": "in-app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Label",
+      "state_with_name": "{name}: State"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "No closed work items",
+        "description": "All the work items whether accepted or declined can be found here."
+      }
     }
   }
 }

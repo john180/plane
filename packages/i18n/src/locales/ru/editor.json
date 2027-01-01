@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Перетащите для загрузки внешних файлов"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Файл слишком большой.",
-        "description": "Максимальный размер файла {maxFileSize} МБ"
-      },
-      "unsupported_file_type": {
-        "title": "Неподдерживаемый тип файла.",
-        "description": "Посмотреть поддерживаемые форматы"
-      },
-      "default": {
-        "title": "Загрузка не удалась.",
-        "description": "Что-то пошло не так. Попробуйте еще раз."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Нажмите для загрузки вложения"
-    }
+  "formatting_toolbar": {
+    "label": "Форматирование"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Преобразовать во встраиваемый контент",
-      "convert_to_link": "Преобразовать в ссылку",
-      "convert_to_richcard": "Преобразовать в rich-карточку"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Добавить на следующую строку",
+      "answering": "ИИ отвечает...",
+      "regenerate_response": "Сгенерировать ответ повторно"
     },
-    "placeholder": {
-      "insert_embed": "Вставьте здесь предпочитаемую ссылку для встраивания, например, видео YouTube, дизайн Figma и т.д.",
-      "link": "Введите или вставьте ссылку"
+    "alignment": {
+      "center": "По центру",
+      "left": "По левому краю",
+      "right": "По правому краю",
+      "text": "Выравнивание текста"
     },
-    "input_modal": {
-      "embed": "Встроить",
-      "works_with_links": "Работает с YouTube, Figma, Google Docs и другими"
+    "code": {
+      "copied": "Код скопирован",
+      "copy": "Копировать код"
     },
-    "error": {
-      "not_valid_link": "Пожалуйста, введите действительный URL."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Опишите содержимое этого блока",
-      "generated_here": "Ваш AI-контент будет сгенерирован здесь"
+    "color": {
+      "background_color": "Цвет фона",
+      "background_color_option": "Цвет фона: {color}",
+      "background_colors": "Цвета фона",
+      "clear_background_color": "Очистить цвет фона",
+      "clear_text_color": "Очистить цвет текста",
+      "label": "Цвет",
+      "text_color_option": "Цвет текста: {color}",
+      "text_colors": "Цвета текста"
     },
-    "block_types": {
-      "placeholder": "Выберите тип блока",
-      "summarize_page": "Суммировать страницу",
-      "custom_prompt": "Пользовательский запрос"
+    "image": {
+      "align": "Выровнять изображение",
+      "align_option": "Выравнивание изображения: {alignment}",
+      "alignment": "Выравнивание изображения",
+      "choose": "Выбрать изображение",
+      "controls": "Управление изображением",
+      "preview": "Предпросмотр",
+      "viewer_controls": "Управление просмотрщиком изображений",
+      "zoom": "Масштаб изображения"
     },
-    "actions": {
-      "discard": "Отменить",
-      "generate": "Сгенерировать",
-      "generating": "Генерация",
-      "rewriting": "Переписывание",
-      "rewrite": "Переписать",
-      "use_this": "Использовать это",
-      "refine": "Уточнить"
+    "link": {
+      "apply": "Применить ссылку",
+      "edit": "Редактировать ссылку",
+      "remove": "Удалить ссылку",
+      "url": "URL ссылки"
+    },
+    "table": {
+      "column_options": "Параметры столбца",
+      "row_options": "Параметры строки"
+    },
+    "toolbar": {
+      "formatting": "Панель форматирования",
+      "text_formatting": "Форматирование текста"
     }
   }
 }

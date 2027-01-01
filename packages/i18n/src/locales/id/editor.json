@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Seret dan lepas untuk mengunggah file eksternal"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "File terlalu besar.",
-        "description": "Ukuran maksimum per file adalah {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Jenis file tidak didukung.",
-        "description": "Lihat format yang didukung"
-      },
-      "default": {
-        "title": "Upload gagal.",
-        "description": "Terjadi kesalahan. Silakan coba lagi."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Klik untuk mengunggah lampiran"
-    }
+  "formatting_toolbar": {
+    "label": "Pemformatan"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Ubah menjadi konten tertanam",
-      "convert_to_link": "Ubah menjadi tautan",
-      "convert_to_richcard": "Ubah menjadi kartu kaya"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Tambahkan ke baris berikutnya",
+      "answering": "AI sedang menjawab...",
+      "regenerate_response": "Buat ulang respons"
     },
-    "placeholder": {
-      "insert_embed": "Masukkan tautan tertanam pilihan Anda di sini, seperti video YouTube, desain Figma, dll.",
-      "link": "Masukkan atau tempel tautan"
+    "alignment": {
+      "center": "Rata tengah",
+      "left": "Rata kiri",
+      "right": "Rata kanan",
+      "text": "Perataan teks"
     },
-    "input_modal": {
-      "embed": "Tanam",
-      "works_with_links": "Bekerja dengan YouTube, Figma, Google Docs dan lainnya"
+    "code": {
+      "copied": "Kode disalin",
+      "copy": "Salin kode"
     },
-    "error": {
-      "not_valid_link": "Silakan masukkan URL yang valid."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Deskripsikan konten blok ini",
-      "generated_here": "Konten AI Anda akan dihasilkan di sini"
+    "color": {
+      "background_color": "Warna latar belakang",
+      "background_color_option": "Warna latar belakang {color}",
+      "background_colors": "Warna latar belakang",
+      "clear_background_color": "Hapus warna latar belakang",
+      "clear_text_color": "Hapus warna teks",
+      "label": "Warna",
+      "text_color_option": "Warna teks {color}",
+      "text_colors": "Warna teks"
     },
-    "block_types": {
-      "placeholder": "Pilih jenis blok",
-      "summarize_page": "Ringkas Halaman",
-      "custom_prompt": "Prompt Kustom"
+    "image": {
+      "align": "Ratakan gambar",
+      "align_option": "Ratakan gambar: {alignment}",
+      "alignment": "Perataan gambar",
+      "choose": "Pilih gambar",
+      "controls": "Kontrol gambar",
+      "preview": "Pratinjau",
+      "viewer_controls": "Kontrol penampil gambar",
+      "zoom": "Perbesaran gambar"
     },
-    "actions": {
-      "discard": "Buang",
-      "generate": "Hasilkan",
-      "generating": "Menghasilkan",
-      "rewriting": "Menulis ulang",
-      "rewrite": "Tulis ulang",
-      "use_this": "Gunakan ini",
-      "refine": "Perbaiki"
+    "link": {
+      "apply": "Terapkan tautan",
+      "edit": "Edit tautan",
+      "remove": "Hapus tautan",
+      "url": "URL tautan"
+    },
+    "table": {
+      "column_options": "Opsi kolom",
+      "row_options": "Opsi baris"
+    },
+    "toolbar": {
+      "formatting": "Bilah alat pemformatan",
+      "text_formatting": "Pemformatan teks"
     }
   }
 }

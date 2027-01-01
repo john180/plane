@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Historial de versiones",
-          "current_version": "Versión actual",
-          "highlight_changes": "Resaltar cambios"
+          "current_version": "Versión actual"
         }
+      },
+      "version_history": {
+        "view_only": "Solo lectura",
+        "loading_details": "Cargando detalles de la versión",
+        "load_error_description": "No se pudo cargar la versión. Por favor, inténtalo de nuevo.",
+        "list_error_description": "No se pudo cargar el historial de versiones.",
+        "try_again": "Intentar de nuevo",
+        "restoring": "Restaurando",
+        "restore_success": "Versión de la página restaurada.",
+        "restore_failed": "No se pudo restaurar la versión de la página."
       },
       "assets": {
         "label": "Recursos",
@@ -42,84 +42,25 @@
           "title": "Faltan imágenes",
           "description": "Añade imágenes para verlas aquí."
         }
-      },
-      "comments": {
-        "label": "Comentarios",
-        "empty_state": {
-          "title": "Sin comentarios",
-          "description": "Agrega comentarios para verlos aquí."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "El nombre de la nota adhesiva no puede tener más de 100 caracteres.",
-        "already_exists": "Ya existe una nota adhesiva sin descripción"
-      },
-      "created": {
-        "title": "Nota adhesiva creada",
-        "message": "La nota adhesiva se ha creado correctamente"
-      },
-      "not_created": {
-        "title": "Nota adhesiva no creada",
-        "message": "No se pudo crear la nota adhesiva"
-      },
-      "updated": {
-        "title": "Nota adhesiva actualizada",
-        "message": "La nota adhesiva se ha actualizado correctamente"
-      },
-      "not_updated": {
-        "title": "Nota adhesiva no actualizada",
-        "message": "No se pudo actualizar la nota adhesiva"
-      },
-      "removed": {
-        "title": "Nota adhesiva eliminada",
-        "message": "La nota adhesiva se ha eliminado correctamente"
-      },
-      "not_removed": {
-        "title": "Nota adhesiva no eliminada",
-        "message": "No se pudo eliminar la nota adhesiva"
       }
     },
     "open_button": "Abrir panel de navegación",
     "close_button": "Cerrar panel de navegación",
     "outline_floating_button": "Abrir esquema"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Mover",
-        "loading": "Moviendo"
-      },
-      "cannot_move_to_teamspace": "Las páginas privadas y compartidas no se pueden mover a un espacio de equipo.",
-      "placeholders": {
-        "workspace_to_all": "Buscar proyectos y espacios de equipo",
-        "workspace_to_project": "Buscar proyectos",
-        "project_to_all": "Buscar proyectos y espacios de equipo",
-        "project_to_project": "Buscar proyectos",
-        "project_to_all_with_wiki": "Buscar colecciones de wiki, proyectos y espacios de equipo",
-        "project_to_project_with_wiki": "Buscar colecciones de wiki y proyectos"
-      },
-      "toasts": {
-        "success": {
-          "title": "¡Éxito!",
-          "message": "Página movida correctamente."
-        },
-        "error": {
-          "title": "¡Error!",
-          "message": "No se pudo mover la página. Por favor, inténtalo de nuevo más tarde."
-        },
-        "collection_error": {
-          "title": "Movida al wiki",
-          "message": "La página se movió al wiki, pero no pudo añadirse a la colección seleccionada. Permanece en General."
-        }
+  "page_content_limit_banner": {
+    "message": "Se alcanzó el límite de contenido y la sincronización en vivo está desactivada. Cree una página nueva o utilice páginas anidadas para continuar sincronizando."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "Quitar de la colección",
-      "success_message": "Página quitada de la colección.",
-      "error_message": "No se pudo quitar la página de la colección. Inténtalo de nuevo."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Archivado el {date}",
+    "owned_by": "Propietario: {name}",
+    "unlock": "Desbloquear"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

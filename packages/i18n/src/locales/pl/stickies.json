@@ -1,9 +1,6 @@
 {
   "stickies": {
     "title": "Twoje notatki",
-    "placeholder": "kliknij, aby zacząć pisać",
-    "all": "Wszystkie notatki",
-    "no-data": "Zapisuj pomysły i myśli. Dodaj pierwszą notatkę.",
     "add": "Dodaj notatkę",
     "search_placeholder": "Szukaj według nazwy",
     "delete": "Usuń notatkę",
@@ -19,10 +16,7 @@
       },
       "search": {
         "title": "Nie znaleziono żadnych notatek.",
-        "description": "Spróbuj innego wyrażenia lub utwórz nową notatkę.",
-        "primary_button": {
-          "text": "Dodaj notatkę"
-        }
+        "description": "Spróbuj innego wyrażenia lub utwórz nową notatkę."
       }
     },
     "toasts": {
@@ -38,10 +32,6 @@
         "title": "Nie udało się utworzyć",
         "message": "Nie można utworzyć notatki"
       },
-      "updated": {
-        "title": "Notatkę zaktualizowano",
-        "message": "Notatkę zaktualizowano pomyślnie"
-      },
       "not_updated": {
         "title": "Aktualizacja się nie powiodła",
         "message": "Nie można zaktualizować notatki"
@@ -54,6 +44,7 @@
         "title": "Usunięcie się nie powiodło",
         "message": "Nie można usunąć notatki"
       }
-    }
+    },
+    "all": "Wszystkie notatki"
   }
 }

@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Niciun rezultat găsit"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Mai multe",
+    "hide": "Ascunde",
     "stickies": "Notițe",
     "your_work": "Munca ta",
     "projects": "Proiecte",
@@ -14,16 +9,27 @@
     "new_work_item": "Activitate nouă",
     "home": "Acasă",
     "inbox": "Căsuță de mesaje",
-    "workspace": "Spațiu de lucru",
     "views": "Perspective",
     "analytics": "Statistici",
     "work_items": "Activități",
     "cycles": "Cicluri",
     "modules": "Module",
     "intake": "Cereri",
-    "drafts": "Schițe",
-    "favorites": "Favorite",
-    "pi_chat": "Plane AI",
-    "epics": "Epice"
+    "drafts": "Schițe"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Doar pictogramă",
+      "icon_with_name": "Pictogramă cu nume"
+    },
+    "customize": {
+      "accordion_description": "Filele de funcționalități vor apărea ca elemente imbricate sub proiect, sub formă de acordeon.",
+      "horizontal_description": "Filele de funcționalități vor apărea ca file orizontale în interiorul unui proiect.",
+      "min_value_1": "Valoarea minimă este 1",
+      "selected_items_hint": "Elementele selectate vor rămâne mereu vizibile în bara laterală. Pe celelalte le poți găsi oricând în meniul Mai multe. Aceste modificări sunt personale și nu afectează pe nimeni altcineva din spațiul de lucru."
+    },
+    "tabs": {
+      "hide_in_more": "Ascunde în meniul Mai multe"
+    }
   }
 }

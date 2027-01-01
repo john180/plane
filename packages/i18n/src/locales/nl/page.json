@@ -1,0 +1,123 @@
+{
+  "page_navigation_pane": {
+    "tabs": {
+      "outline": {
+        "label": "Overzicht",
+        "empty_state": {
+          "title": "Ontbrekende koppen",
+          "description": "Laten we wat koppen op deze pagina zetten om ze hier te zien."
+        }
+      },
+      "info": {
+        "label": "Info",
+        "document_info": {
+          "words": "Woorden",
+          "characters": "Tekens",
+          "paragraphs": "Alinea's",
+          "read_time": "Leestijd"
+        },
+        "actors_info": {
+          "edited_by": "Bewerkt door",
+          "created_by": "Aangemaakt door"
+        },
+        "version_history": {
+          "label": "Versiegeschiedenis",
+          "current_version": "Huidige versie"
+        }
+      },
+      "version_history": {
+        "view_only": "Alleen bekijken",
+        "loading_details": "Versiegegevens laden",
+        "load_error_description": "De versie kon niet worden geladen. Probeer het opnieuw.",
+        "list_error_description": "De versiegeschiedenis kon niet worden geladen.",
+        "try_again": "Opnieuw proberen",
+        "restoring": "Herstellen",
+        "restore_success": "Paginaversie hersteld.",
+        "restore_failed": "Paginaversie kon niet worden hersteld."
+      },
+      "assets": {
+        "label": "Assets",
+        "download_button": "Downloaden",
+        "empty_state": {
+          "title": "Ontbrekende afbeeldingen",
+          "description": "Voeg afbeeldingen toe om ze hier te zien."
+        }
+      }
+    },
+    "open_button": "Navigatievenster openen",
+    "close_button": "Navigatievenster sluiten",
+    "outline_floating_button": "Overzicht openen"
+  },
+  "page_content_limit_banner": {
+    "message": "Inhoudslimiet bereikt en live-synchronisatie staat uit. Maak een nieuwe pagina aan of gebruik geneste pagina's om te blijven synchroniseren."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Pagina niet gevonden",
+        "description": "De pagina die je probeert te openen bestaat niet of je hebt geen toestemming om deze te bekijken.",
+        "primary_button": "Andere pagina's bekijken"
+      }
+    }
+  },
+  "page_actions": {
+    "menu": {
+      "lock": "Vergrendelen",
+      "unlock": "Ontgrendelen",
+      "make_private": "Privé maken",
+      "make_public": "Openbaar maken",
+      "move": "Verplaatsen"
+    }
+  },
+  "page_list": {
+    "search_placeholder": "Pagina's zoeken"
+  },
+  "page_editor": {
+    "offline": {
+      "tooltip_content": "Je kunt wijzigingen blijven aanbrengen. Ze worden gesynchroniseerd zodra je weer online bent.",
+      "label": "Offline"
+    },
+    "toolbar": {
+      "full_width": "Volledige breedte",
+      "sticky_toolbar": "Vastgezette werkbalk",
+      "copy_markdown": "Markdown kopiëren",
+      "toasts": {
+        "markdown_copied": "Markdown gekopieerd naar klembord."
+      }
+    },
+    "archived_at": "Gearchiveerd op {date}",
+    "owned_by": "Eigenaar: {name}",
+    "unlock": "Ontgrendelen"
+  },
+  "page_export": {
+    "title": "Pagina exporteren",
+    "fields": {
+      "export_format": "Exportindeling",
+      "include_content": "Inhoud opnemen",
+      "page_format": "Paginaformaat"
+    },
+    "exporting": "Exporteren",
+    "toasts": {
+      "success": "Pagina succesvol geëxporteerd.",
+      "error": "Pagina kon niet worden geëxporteerd. Probeer het later opnieuw."
+    }
+  },
+  "page_create_modal": {
+    "title": "Pagina aanmaken",
+    "errors": {
+      "name_max_length": "De maximale lengte van de naam is minder dan 255 tekens"
+    },
+    "submit": "Pagina aanmaken",
+    "toasts": {
+      "error": "Pagina kon niet worden aangemaakt. Probeer het opnieuw."
+    }
+  },
+  "page_delete_modal": {
+    "title": "Pagina verwijderen",
+    "content": "Weet je zeker dat je pagina \"{name}\" wilt verwijderen? De pagina wordt permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.",
+    "toasts": {
+      "success": "Pagina succesvol verwijderd.",
+      "error": "Pagina kon niet worden verwijderd. Probeer het opnieuw."
+    }
+  }
+}

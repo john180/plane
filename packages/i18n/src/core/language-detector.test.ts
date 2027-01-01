@@ -13,7 +13,7 @@ describe("getPreferredLanguage", () => {
   });
 
   it("ignores an invalid stored language", () => {
-    expect(getPreferredLanguage({ storedLanguage: "nl", browserLanguages: ["fr-CA"] })).toBe("fr");
+    expect(getPreferredLanguage({ storedLanguage: "xx", browserLanguages: ["fr-CA"] })).toBe("fr");
   });
 
   it("falls back regional language tags to supported base locales", () => {
@@ -51,6 +51,6 @@ describe("getPreferredLanguage", () => {
   });
 
   it("falls back to English for unsupported browser languages", () => {
-    expect(getPreferredLanguage({ browserLanguages: ["nl-NL"] })).toBe("en");
+    expect(getPreferredLanguage({ browserLanguages: ["xx-XX"] })).toBe("en");
   });
 });

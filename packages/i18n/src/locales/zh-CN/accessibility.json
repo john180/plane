@@ -1,21 +1,19 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "主侧边栏",
+      "resize_sidebar": "调整侧边栏大小",
+      "sidebar_peek_view": "侧边栏预览",
       "workspace_logo": "工作空间徽标",
       "open_workspace_switcher": "打开工作空间切换器",
       "open_user_menu": "打开用户菜单",
-      "open_command_palette": "打开命令面板",
       "open_extended_sidebar": "打开扩展侧边栏",
       "close_extended_sidebar": "关闭扩展侧边栏",
       "create_favorites_folder": "创建收藏夹文件夹",
       "open_folder": "打开文件夹",
       "close_folder": "关闭文件夹",
-      "open_favorites_menu": "打开收藏夹菜单",
-      "close_favorites_menu": "关闭收藏夹菜单",
       "enter_folder_name": "输入文件夹名称",
       "create_new_project": "创建新项目",
-      "open_projects_menu": "打开项目菜单",
-      "close_projects_menu": "关闭项目菜单",
       "toggle_quick_actions_menu": "切换快速操作菜单",
       "open_project_menu": "打开项目菜单",
       "close_project_menu": "关闭项目菜单",
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "清除邮箱",
       "show_password": "显示密码",
-      "hide_password": "隐藏密码",
-      "close_alert": "关闭警告",
-      "close_popover": "关闭弹出框"
+      "hide_password": "隐藏密码"
+    },
+    "breadcrumb": {
+      "trail": "面包屑导航",
+      "show_more": "显示更多面包屑导航"
+    },
+    "common": {
+      "more_actions": "更多操作",
+      "remove": "移除"
+    },
+    "color_picker": {
+      "open": "打开颜色选择器",
+      "swatches": "预设颜色",
+      "hex_input": "十六进制颜色"
+    },
+    "project_board": {
+      "collapse_group": "折叠分组"
+    },
+    "pagination": {
+      "root": "分页",
+      "previous_page": "转到上一页",
+      "next_page": "转到下一页",
+      "go_to_page": "转到第 {page} 页"
+    },
+    "theme": {
+      "switch_to_dark": "切换到深色主题",
+      "switch_to_light": "切换到浅色主题",
+      "switch_to_mode": "切换到{mode}模式"
+    },
+    "admin": {
+      "instance_admin": "实例管理",
+      "instance_admin_menu": "实例管理菜单",
+      "account_menu": "账户菜单",
+      "admin_user": "管理员用户",
+      "instance_settings": "实例设置",
+      "redirect_to_plane": "跳转到 Plane",
+      "enable_provider_auth": "启用 {provider} 认证",
+      "enable_provider": "启用 {provider}",
+      "allow_signup_without_invite": "允许任何人无需邀请即可注册",
+      "select_email_security": "选择邮件安全协议",
+      "enable_smtp_email": "启用 SMTP 邮件",
+      "receiver_email": "收件人邮箱",
+      "prevent_workspace_creation": "禁止其他人创建工作区",
+      "enable_email_code_login": "启用邮箱验证码登录",
+      "enable_password_login": "启用密码登录",
+      "provider_provided_details": "{provider} 提供给 Plane 的配置详情",
+      "plane_provided_details": "Plane 提供给 {provider} 的配置详情",
+      "oauth_configured_message": "您的 {provider} 认证已配置完成，建议立即测试。"
     }
   }
 }

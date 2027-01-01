@@ -1,8 +1,13 @@
 {
   "module": {
-    "label": "{count, plural, one {模組} other {模組}}",
     "no_module": "無模組",
-    "select": "新增模組",
+    "details_drawer": {
+      "progress": {
+        "done": "已完成 {completed}/{scope, plural, one {# 個工作事項} other {# 個工作事項}}",
+        "points_done": "已完成 {completed}/{scope, plural, one {# 點} other {# 點}}",
+        "empty": "將工作事項加入模組以追蹤進度。"
+      }
+    },
     "links": {
       "modal": {
         "add_title": "新增連結",
@@ -15,8 +20,8 @@
         "updated": "模組連結更新成功。",
         "deleted": "模組連結刪除成功。"
       },
-      "added_time": "新增於 {time}",
-      "added_by": "由 {name} 新增"
+      "added_by": "由 {name} 新增",
+      "added": "已新增"
     },
     "quick_actions": {
       "toasts": {
@@ -44,7 +49,8 @@
       }
     },
     "estimate_points_count": "{count} 個點數",
-    "completed_estimate_points_count": "{completed}/{total} 個點數"
+    "completed_estimate_points_count": "{completed}/{total} 個點數",
+    "zero_work_items": "0 個工作項目"
   },
   "module_detail": {
     "empty_state": {
@@ -55,15 +61,6 @@
       }
     },
     "work_items_count_tooltip": "此模組中有 {count} 個工作事項"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "沒有相符的模組",
-        "description_filters": "移除篩選條件以查看所有模組",
-        "description_search": "移除搜尋條件以查看所有模組"
-      }
-    }
   },
   "module_create_update": {
     "toasts": {

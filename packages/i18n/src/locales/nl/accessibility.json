@@ -1,0 +1,77 @@
+{
+  "aria_labels": {
+    "projects_sidebar": {
+      "main_sidebar": "Hoofdzijbalk",
+      "resize_sidebar": "Formaat zijbalk wijzigen",
+      "sidebar_peek_view": "Zijbalkvoorbeeld",
+      "workspace_logo": "Logo van werkruimte",
+      "open_workspace_switcher": "Werkruimtewisselaar openen",
+      "open_user_menu": "Gebruikersmenu openen",
+      "open_extended_sidebar": "Uitgebreide zijbalk openen",
+      "close_extended_sidebar": "Uitgebreide zijbalk sluiten",
+      "create_favorites_folder": "Favorietenmap aanmaken",
+      "open_folder": "Map openen",
+      "close_folder": "Map sluiten",
+      "enter_folder_name": "Mapnaam invoeren",
+      "create_new_project": "Nieuw project aanmaken",
+      "toggle_quick_actions_menu": "Menu met snelle acties in-/uitschakelen",
+      "open_project_menu": "Projectmenu openen",
+      "close_project_menu": "Projectmenu sluiten",
+      "collapse_sidebar": "Zijbalk inklappen",
+      "expand_sidebar": "Zijbalk uitklappen",
+      "edition_badge": "Venster met betaalde abonnementen openen"
+    },
+    "auth_forms": {
+      "clear_email": "E-mail wissen",
+      "show_password": "Wachtwoord tonen",
+      "hide_password": "Wachtwoord verbergen"
+    },
+    "breadcrumb": {
+      "trail": "Kruimelpad",
+      "show_more": "Meer items in kruimelpad tonen"
+    },
+    "common": {
+      "more_actions": "Meer acties",
+      "remove": "Verwijderen"
+    },
+    "color_picker": {
+      "open": "Kleurkiezer openen",
+      "swatches": "Vooraf ingestelde kleuren",
+      "hex_input": "Hexkleur"
+    },
+    "project_board": {
+      "collapse_group": "Groep samenvouwen"
+    },
+    "pagination": {
+      "root": "Paginering",
+      "previous_page": "Ga naar de vorige pagina",
+      "next_page": "Ga naar de volgende pagina",
+      "go_to_page": "Ga naar pagina {page}"
+    },
+    "admin": {
+      "account_menu": "Accountmenu",
+      "admin_user": "Beheerder",
+      "allow_signup_without_invite": "Iedereen toestaan zich aan te melden zonder uitnodiging",
+      "enable_email_code_login": "Inloggen met e-mailcodes inschakelen",
+      "enable_password_login": "Inloggen met wachtwoord inschakelen",
+      "enable_provider": "{provider} inschakelen",
+      "enable_provider_auth": "{provider}-authenticatie inschakelen",
+      "enable_smtp_email": "SMTP-e-mail inschakelen",
+      "instance_admin": "Instantiebeheerder",
+      "instance_admin_menu": "Menu voor instantiebeheerder",
+      "instance_settings": "Instantie-instellingen",
+      "oauth_configured_message": "Je {provider}-authenticatie is geconfigureerd. Test deze nu.",
+      "plane_provided_details": "Door Plane verstrekte gegevens voor {provider}",
+      "prevent_workspace_creation": "Voorkomen dat anderen een werkruimte aanmaken",
+      "provider_provided_details": "Door {provider} verstrekte gegevens voor Plane",
+      "receiver_email": "E-mailadres ontvanger",
+      "redirect_to_plane": "Doorsturen naar Plane",
+      "select_email_security": "E-mailbeveiliging selecteren"
+    },
+    "theme": {
+      "switch_to_dark": "Overschakelen naar donker thema",
+      "switch_to_light": "Overschakelen naar licht thema",
+      "switch_to_mode": "Overschakelen naar {mode}-modus"
+    }
+  }
+}

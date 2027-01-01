@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Історія версій",
-          "current_version": "Поточна версія",
-          "highlight_changes": "Виділити зміни"
+          "current_version": "Поточна версія"
         }
+      },
+      "version_history": {
+        "view_only": "Лише перегляд",
+        "loading_details": "Завантаження відомостей про версію",
+        "load_error_description": "Не вдалося завантажити версію. Будь ласка, спробуйте ще раз.",
+        "list_error_description": "Не вдалося завантажити історію версій.",
+        "try_again": "Спробувати ще раз",
+        "restoring": "Відновлення",
+        "restore_success": "Версію сторінки відновлено.",
+        "restore_failed": "Не вдалося відновити версію сторінки."
       },
       "assets": {
         "label": "Ресурси",
@@ -42,84 +42,25 @@
           "title": "Відсутні зображення",
           "description": "Додайте зображення, щоб побачити їх тут."
         }
-      },
-      "comments": {
-        "label": "Коментарі",
-        "empty_state": {
-          "title": "Немає коментарів",
-          "description": "Додайте коментарі, щоб побачити їх тут."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Назва стікі не може перевищувати 100 символів.",
-        "already_exists": "Вже існує стікі без опису"
-      },
-      "created": {
-        "title": "Стікі створено",
-        "message": "Стікі успішно створено"
-      },
-      "not_created": {
-        "title": "Стікі не створено",
-        "message": "Не вдалося створити стікі"
-      },
-      "updated": {
-        "title": "Стікі оновлено",
-        "message": "Стікі успішно оновлено"
-      },
-      "not_updated": {
-        "title": "Стікі не оновлено",
-        "message": "Не вдалося оновити стікі"
-      },
-      "removed": {
-        "title": "Стікі видалено",
-        "message": "Стікі успішно видалено"
-      },
-      "not_removed": {
-        "title": "Стікі не видалено",
-        "message": "Не вдалося видалити стікі"
       }
     },
     "open_button": "Відкрити панель навігації",
     "close_button": "Закрити панель навігації",
     "outline_floating_button": "Відкрити структуру"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Перемістити",
-        "loading": "Переміщення"
-      },
-      "cannot_move_to_teamspace": "Приватні та спільні сторінки не можна перемістити до командного простору.",
-      "placeholders": {
-        "workspace_to_all": "Шукати проєкти та командні простори",
-        "workspace_to_project": "Шукати проєкти",
-        "project_to_all": "Шукати проєкти та командні простори",
-        "project_to_project": "Шукати проєкти",
-        "project_to_all_with_wiki": "Шукати колекції wiki, проєкти та командні простори",
-        "project_to_project_with_wiki": "Шукати колекції wiki та проєкти"
-      },
-      "toasts": {
-        "success": {
-          "title": "Успіх!",
-          "message": "Сторінку успішно переміщено."
-        },
-        "error": {
-          "title": "Помилка!",
-          "message": "Не вдалося перемістити сторінку. Спробуйте ще раз пізніше."
-        },
-        "collection_error": {
-          "title": "Переміщено до wiki",
-          "message": "Сторінку було переміщено до wiki, але не вдалося додати її до вибраної колекції. Вона залишається в General."
-        }
+  "page_content_limit_banner": {
+    "message": "Досягнуто ліміту вмісту, і живу синхронізацію вимкнено. Створіть нову сторінку або використайте вкладені сторінки, щоб продовжити синхронізацію."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "Видалити з колекції",
-      "success_message": "Сторінку видалено з колекції.",
-      "error_message": "Не вдалося видалити сторінку з колекції. Спробуйте ще раз."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Архівовано {date}",
+    "owned_by": "Власник: {name}",
+    "unlock": "Розблокувати"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

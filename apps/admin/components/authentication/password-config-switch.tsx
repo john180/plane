@@ -4,11 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import React from "react";
 import { observer } from "mobx-react";
 // hooks
+import { Switch } from "@makeplane/propel/components/switch";
 import type { TInstanceAuthenticationMethodKeys } from "@plane/types";
-import { ToggleSwitch } from "@plane/ui";
 import { useInstance } from "@/hooks/store";
 // ui
 // types
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export const PasswordLoginConfiguration = observer(function PasswordLoginConfiguration(props: Props) {
+  const { t } = useTranslation();
   const { disabled, updateConfig } = props;
   // store
   const { formattedConfig } = useInstance();
@@ -26,13 +28,14 @@ export const PasswordLoginConfiguration = observer(function PasswordLoginConfigu
   const enableEmailPassword = formattedConfig?.ENABLE_EMAIL_PASSWORD ?? "";
 
   return (
-    <ToggleSwitch
-      value={Boolean(parseInt(enableEmailPassword))}
-      onChange={() => {
+    <Switch
+      checked={Boolean(parseInt(enableEmailPassword))}
+      onCheckedChange={() => {
         const newEnableEmailPassword = Boolean(parseInt(enableEmailPassword)) === true ? "0" : "1";
         updateConfig("ENABLE_EMAIL_PASSWORD", newEnableEmailPassword);
       }}
       size="sm"
+      aria-label={t("aria_labels.admin.enable_password_login")}
       disabled={disabled}
     />
   );

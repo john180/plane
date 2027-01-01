@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Sürüm geçmişi",
-          "current_version": "Mevcut sürüm",
-          "highlight_changes": "Değişiklikleri vurgula"
+          "current_version": "Mevcut sürüm"
         }
+      },
+      "version_history": {
+        "view_only": "Yalnızca görüntüleme",
+        "loading_details": "Sürüm ayrıntıları yükleniyor",
+        "load_error_description": "Sürüm yüklenemedi. Lütfen tekrar deneyin.",
+        "list_error_description": "Sürüm geçmişi yüklenemedi.",
+        "try_again": "Tekrar dene",
+        "restoring": "Geri yükleniyor",
+        "restore_success": "Sayfa sürümü geri yüklendi.",
+        "restore_failed": "Sayfa sürümü geri yüklenemedi."
       },
       "assets": {
         "label": "Varlıklar",
@@ -42,84 +42,25 @@
           "title": "Eksik görseller",
           "description": "Burada görmek için görseller ekleyin."
         }
-      },
-      "comments": {
-        "label": "Yorumlar",
-        "empty_state": {
-          "title": "Yorum yok",
-          "description": "Burada görmek için yorum ekleyin."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Yapışkan not adı 100 karakterden uzun olamaz.",
-        "already_exists": "Açıklaması olmayan bir yapışkan not zaten mevcut"
-      },
-      "created": {
-        "title": "Yapışkan not oluşturuldu",
-        "message": "Yapışkan not başarıyla oluşturuldu"
-      },
-      "not_created": {
-        "title": "Yapışkan not oluşturulamadı",
-        "message": "Yapışkan not oluşturulamadı"
-      },
-      "updated": {
-        "title": "Yapışkan not güncellendi",
-        "message": "Yapışkan not başarıyla güncellendi"
-      },
-      "not_updated": {
-        "title": "Yapışkan not güncellenemedi",
-        "message": "Yapışkan not güncellenemedi"
-      },
-      "removed": {
-        "title": "Yapışkan not kaldırıldı",
-        "message": "Yapışkan not başarıyla kaldırıldı"
-      },
-      "not_removed": {
-        "title": "Yapışkan not kaldırılamadı",
-        "message": "Yapışkan not kaldırılamadı"
       }
     },
     "open_button": "Navigasyon panelini aç",
     "close_button": "Navigasyon panelini kapat",
     "outline_floating_button": "Ana hatları aç"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Taşı",
-        "loading": "Taşınıyor"
-      },
-      "cannot_move_to_teamspace": "Özel ve paylaşılan sayfalar takım alanına taşınamaz.",
-      "placeholders": {
-        "workspace_to_all": "Projeleri ve takım alanlarını ara",
-        "workspace_to_project": "Projeleri ara",
-        "project_to_all": "Projeleri ve takım alanlarını ara",
-        "project_to_project": "Projeleri ara",
-        "project_to_all_with_wiki": "Wiki koleksiyonlarını, projeleri ve takım alanlarını ara",
-        "project_to_project_with_wiki": "Wiki koleksiyonlarını ve projeleri ara"
-      },
-      "toasts": {
-        "success": {
-          "title": "Başarılı!",
-          "message": "Sayfa başarıyla taşındı."
-        },
-        "error": {
-          "title": "Hata!",
-          "message": "Sayfa taşınamadı. Lütfen daha sonra tekrar deneyin."
-        },
-        "collection_error": {
-          "title": "Wiki'ye taşındı",
-          "message": "Sayfa wiki'ye taşındı, ancak seçilen koleksiyona eklenemedi. General içinde kalır."
-        }
+  "page_content_limit_banner": {
+    "message": "İçerik sınırına ulaşıldı ve canlı senkronizasyon kapalı. Senkronizasyona devam etmek için yeni bir sayfa oluşturun veya iç içe sayfalar kullanın."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "Koleksiyondan kaldır",
-      "success_message": "Sayfa koleksiyondan kaldırıldı.",
-      "error_message": "Sayfa koleksiyondan kaldırılamadı. Lütfen tekrar deneyin."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "{date} tarihinde arşivlendi",
+    "owned_by": "Sahibi: {name}",
+    "unlock": "Kilidi aç"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

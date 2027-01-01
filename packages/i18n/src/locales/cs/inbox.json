@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "Odmítnout pracovní položku",
-        "content": "Opravdu chcete odmítnout pracovní položku {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Smazat pracovní položku",
-        "content": "Opravdu chcete smazat pracovní položku {value}?",
         "success": "Pracovní položka úspěšně smazána",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Pracovní položka odebrána z Intake",
+        "confirm": {
+          "prefix": "Opravdu chcete smazat pracovní položku ",
+          "suffix": "?",
+          "deletes_work_item": "Pracovní položka bude trvale smazána. Tuto akci nelze vrátit zpět.",
+          "removes_from_intake": "Bude odebrána z Intake, ale zůstane v projektu. Tuto akci nelze vrátit zpět."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Pouze správci projektu mohou odkládat/zrušit odložení pracovních položek",
+      "duplicate_permission": "Pouze správci projektu mohou označovat pracovní položky jako duplicitní",
       "accept_permission": "Pouze správci projektu mohou přijímat pracovní položky",
       "decline_permission": "Pouze správci projektu mohou odmítnout pracovní položky",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Přijmout",
@@ -51,54 +55,37 @@
       "delete": "Smazat",
       "open": "Otevřít pracovní položku",
       "mark_as_duplicate": "Označit jako duplikát",
-      "move": "Přesunout {value} do pracovních položek projektu"
-    },
-    "source": {
-      "in-app": "v aplikaci",
-      "forms_user": "Intake Form user"
+      "move": "Přesunout {value} do pracovních položek projektu",
+      "add_due_date": "Přidat termín"
     },
     "order_by": {
       "created_at": "Vytvořeno dne",
       "updated_at": "Aktualizováno dne",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Příjem",
     "page_label": "{workspace} - Příjem",
     "modal": {
       "title": "Vytvořit přijatou pracovní položku",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Otevřené",
       "closed": "Uzavřené"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Žádné otevřené pracovní položky",
-        "description": "Zde najdete otevřené pracovní položky. Vytvořte novou."
-      },
-      "sidebar_closed_tab": {
-        "title": "Žádné uzavřené pracovní položky",
-        "description": "Všechny přijaté nebo odmítnuté pracovní položky najdete zde."
-      },
-      "sidebar_filter": {
-        "title": "Žádné odpovídající pracovní položky",
-        "description": "Žádná položka neodpovídá filtru v příjmu. Vytvořte novou."
-      },
-      "detail": {
-        "title": "Vyberte pracovní položku pro zobrazení podrobností."
-      }
+    "source": {
+      "in-app": "v aplikaci",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Štítek",
+      "state_with_name": "{name}: Stav"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Žádné uzavřené pracovní položky",
+        "description": "Všechny přijaté nebo odmítnuté pracovní položky najdete zde."
+      }
     }
   }
 }

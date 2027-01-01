@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "Rifiuta elemento di lavoro",
-        "content": "Sei sicuro di voler rifiutare l'elemento di lavoro {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Elimina elemento di lavoro",
-        "content": "Sei sicuro di voler eliminare l'elemento di lavoro {value}?",
         "success": "Elemento di lavoro eliminato con successo",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Elemento di lavoro rimosso da Intake",
+        "confirm": {
+          "prefix": "Vuole davvero eliminare l'elemento di lavoro ",
+          "suffix": "?",
+          "deletes_work_item": "L'elemento di lavoro verrà eliminato definitivamente. Questa azione non può essere annullata.",
+          "removes_from_intake": "Verrà rimosso da Intake ma resterà nel progetto. Questa azione non può essere annullata."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Solo gli amministratori del progetto possono snoozare/non snoozare gli elementi di lavoro",
+      "duplicate_permission": "Solo gli amministratori del progetto possono contrassegnare gli elementi di lavoro come duplicati",
       "accept_permission": "Solo gli amministratori del progetto possono accettare gli elementi di lavoro",
       "decline_permission": "Solo gli amministratori del progetto possono rifiutare gli elementi di lavoro",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Accetta",
@@ -51,54 +55,37 @@
       "delete": "Elimina",
       "open": "Apri elemento di lavoro",
       "mark_as_duplicate": "Segna come duplicato",
-      "move": "Sposta {value} negli elementi di lavoro del progetto"
-    },
-    "source": {
-      "in-app": "nell'app",
-      "forms_user": "Intake Form user"
+      "move": "Sposta {value} negli elementi di lavoro del progetto",
+      "add_due_date": "Aggiungi data di scadenza"
     },
     "order_by": {
       "created_at": "Creato il",
       "updated_at": "Aggiornato il",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Accoglienza",
     "page_label": "{workspace} - Accoglienza",
     "modal": {
       "title": "Crea elemento di lavoro per l'accoglienza",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Aperto",
       "closed": "Chiuso"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Nessun elemento di lavoro aperto",
-        "description": "Trova qui gli elementi di lavoro aperti. Crea un nuovo elemento di lavoro."
-      },
-      "sidebar_closed_tab": {
-        "title": "Nessun elemento di lavoro chiuso",
-        "description": "Tutti gli elementi di lavoro, siano essi accettati o rifiutati, possono essere trovati qui."
-      },
-      "sidebar_filter": {
-        "title": "Nessun elemento di lavoro corrispondente",
-        "description": "Nessun elemento di lavoro corrisponde al filtro applicato in accoglienza. Crea un nuovo elemento di lavoro."
-      },
-      "detail": {
-        "title": "Seleziona un elemento di lavoro per visualizzarne i dettagli."
-      }
+    "source": {
+      "in-app": "nell'app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etichetta",
+      "state_with_name": "{name}: Stato"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Nessun elemento di lavoro chiuso",
+        "description": "Tutti gli elementi di lavoro, siano essi accettati o rifiutati, possono essere trovati qui."
+      }
     }
   }
 }

@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "找不到結果"
-      }
-    }
-  },
   "sidebar": {
+    "more": "更多",
+    "hide": "隱藏",
     "stickies": "便利貼",
     "your_work": "你的工作",
     "projects": "專案",
@@ -14,16 +9,27 @@
     "new_work_item": "新工作項目",
     "home": "首頁",
     "inbox": "收件匣",
-    "workspace": "工作區",
-    "views": "視圖",
+    "views": "檢視",
     "analytics": "分析",
     "work_items": "工作項目",
     "cycles": "週期",
     "modules": "模組",
     "intake": "接收",
-    "drafts": "草稿",
-    "favorites": "收藏",
-    "pi_chat": "AI 聊天",
-    "epics": "史詩"
+    "drafts": "草稿"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "僅顯示圖示",
+      "icon_with_name": "圖示與名稱"
+    },
+    "customize": {
+      "accordion_description": "功能分頁將以摺疊式巢狀項目顯示於專案下方。",
+      "horizontal_description": "功能分頁將以水平分頁顯示於專案內。",
+      "min_value_1": "最小值為 1",
+      "selected_items_hint": "選取的項目將始終顯示在側邊欄中。您仍可隨時從「更多」選單找到其他項目。這些變更僅對您個人生效，不會影響工作區中的其他人。"
+    },
+    "tabs": {
+      "hide_in_more": "隱藏至「更多」選單"
+    }
   }
 }

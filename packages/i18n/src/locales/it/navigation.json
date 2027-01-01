@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nessun risultato trovato"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Altro",
+    "hide": "Nascondi",
     "stickies": "Stickies",
     "your_work": "Il tuo lavoro",
     "projects": "Progetti",
@@ -14,16 +9,27 @@
     "new_work_item": "Nuovo elemento di lavoro",
     "home": "Home",
     "inbox": "Posta in arrivo",
-    "workspace": "workspace",
     "views": "Visualizzazioni",
     "analytics": "Analisi",
     "work_items": "Elementi di lavoro",
     "cycles": "Cicli",
     "modules": "Moduli",
     "intake": "Intake",
-    "drafts": "Bozze",
-    "favorites": "Preferiti",
-    "pi_chat": "Plane AI",
-    "epics": "Epiche"
+    "drafts": "Bozze"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Solo icona",
+      "icon_with_name": "Icona con nome"
+    },
+    "customize": {
+      "accordion_description": "Le schede delle funzionalità appariranno come elementi nidificati sotto il progetto a fisarmonica.",
+      "horizontal_description": "Le schede delle funzionalità appariranno come schede orizzontali all'interno di un progetto.",
+      "min_value_1": "Il valore minimo è 1",
+      "selected_items_hint": "Gli elementi selezionati rimarranno sempre visibili nella barra laterale. Puoi comunque trovare gli altri nel menu Altro. Queste modifiche sono personali e non influiscono sugli altri membri dello spazio di lavoro."
+    },
+    "tabs": {
+      "hide_in_more": "Nascondi nel menu Altro"
+    }
   }
 }

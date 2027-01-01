@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Riwayat versi",
-          "current_version": "Versi saat ini",
-          "highlight_changes": "Sorot perubahan"
+          "current_version": "Versi saat ini"
         }
+      },
+      "version_history": {
+        "view_only": "Hanya lihat",
+        "loading_details": "Memuat detail versi",
+        "load_error_description": "Versi tidak dapat dimuat. Silakan coba lagi.",
+        "list_error_description": "Riwayat versi tidak dapat dimuat.",
+        "try_again": "Coba lagi",
+        "restoring": "Memulihkan",
+        "restore_success": "Versi halaman dipulihkan.",
+        "restore_failed": "Gagal memulihkan versi halaman."
       },
       "assets": {
         "label": "Aset",
@@ -42,84 +42,25 @@
           "title": "Gambar hilang",
           "description": "Tambahkan gambar untuk melihatnya di sini."
         }
-      },
-      "comments": {
-        "label": "Komentar",
-        "empty_state": {
-          "title": "Tidak ada komentar",
-          "description": "Tambahkan komentar untuk melihatnya di sini."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Nama sticky tidak boleh lebih dari 100 karakter.",
-        "already_exists": "Sudah ada sticky tanpa deskripsi"
-      },
-      "created": {
-        "title": "Sticky dibuat",
-        "message": "Sticky berhasil dibuat"
-      },
-      "not_created": {
-        "title": "Sticky tidak dibuat",
-        "message": "Sticky tidak dapat dibuat"
-      },
-      "updated": {
-        "title": "Sticky diperbarui",
-        "message": "Sticky berhasil diperbarui"
-      },
-      "not_updated": {
-        "title": "Sticky tidak diperbarui",
-        "message": "Sticky tidak dapat diperbarui"
-      },
-      "removed": {
-        "title": "Sticky dihapus",
-        "message": "Sticky berhasil dihapus"
-      },
-      "not_removed": {
-        "title": "Sticky tidak dihapus",
-        "message": "Sticky tidak dapat dihapus"
       }
     },
     "open_button": "Buka panel navigasi",
     "close_button": "Tutup panel navigasi",
     "outline_floating_button": "Buka garis besar"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Pindahkan",
-        "loading": "Memindahkan"
-      },
-      "cannot_move_to_teamspace": "Halaman pribadi dan yang dibagikan tidak dapat dipindahkan ke teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Cari proyek dan teamspace",
-        "workspace_to_project": "Cari proyek",
-        "project_to_all": "Cari proyek dan teamspace",
-        "project_to_project": "Cari proyek",
-        "project_to_all_with_wiki": "Cari koleksi wiki, proyek, dan teamspace",
-        "project_to_project_with_wiki": "Cari koleksi wiki dan proyek"
-      },
-      "toasts": {
-        "success": {
-          "title": "Berhasil!",
-          "message": "Halaman berhasil dipindahkan."
-        },
-        "error": {
-          "title": "Error!",
-          "message": "Halaman tidak dapat dipindahkan. Silakan coba lagi nanti."
-        },
-        "collection_error": {
-          "title": "Dipindahkan ke wiki",
-          "message": "Halaman dipindahkan ke wiki, tetapi tidak dapat ditambahkan ke koleksi yang dipilih. Halaman tetap berada di General."
-        }
+  "page_content_limit_banner": {
+    "message": "Batas konten tercapai dan sinkronisasi langsung nonaktif. Buat halaman baru atau gunakan halaman bertingkat untuk melanjutkan sinkronisasi."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "Hapus dari koleksi",
-      "success_message": "Halaman dihapus dari koleksi.",
-      "error_message": "Halaman tidak dapat dihapus dari koleksi. Silakan coba lagi."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Diarsipkan pada {date}",
+    "owned_by": "Dimiliki oleh: {name}",
+    "unlock": "Buka kunci"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

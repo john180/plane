@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nie znaleziono wyników"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Więcej",
+    "hide": "Ukryj",
     "stickies": "Karteczki",
     "your_work": "Twoja praca",
     "projects": "Projekty",
@@ -14,16 +9,27 @@
     "new_work_item": "Nowy element pracy",
     "home": "Strona główna",
     "inbox": "Skrzynka odbiorcza",
-    "workspace": "Przestrzeń robocza",
     "views": "Widoki",
     "analytics": "Analizy",
     "work_items": "Elementy pracy",
     "cycles": "Cykle",
     "modules": "Moduły",
     "intake": "Zgłoszenia",
-    "drafts": "Szkice",
-    "favorites": "Ulubione",
-    "pi_chat": "AI Czat",
-    "epics": "Epiki"
+    "drafts": "Szkice"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Tylko ikona",
+      "icon_with_name": "Ikona z nazwą"
+    },
+    "customize": {
+      "accordion_description": "Karty funkcji będą wyświetlane jako zagnieżdżone elementy pod projektem w formie akordeonu.",
+      "horizontal_description": "Karty funkcji będą wyświetlane jako poziome karty w projekcie.",
+      "min_value_1": "Minimalna wartość to 1",
+      "selected_items_hint": "Wybrane elementy pozostaną zawsze widoczne na pasku bocznym. Pozostałe zawsze znajdziesz w menu Więcej. Te ustawienia są osobiste i nie wpływają na innych użytkowników przestrzeni roboczej."
+    },
+    "tabs": {
+      "hide_in_more": "Ukryj w menu Więcej"
+    }
   }
 }

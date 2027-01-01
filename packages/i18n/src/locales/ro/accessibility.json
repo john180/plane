@@ -1,21 +1,19 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "Bara laterală principală",
+      "resize_sidebar": "Redimensionează bara laterală",
+      "sidebar_peek_view": "Previzualizarea barei laterale",
       "workspace_logo": "Logo spațiu de lucru",
       "open_workspace_switcher": "Deschide comutator spațiu de lucru",
       "open_user_menu": "Deschide meniul utilizatorului",
-      "open_command_palette": "Deschide paleta de comenzi",
       "open_extended_sidebar": "Deschide bara laterală extinsă",
       "close_extended_sidebar": "Închide bara laterală extinsă",
       "create_favorites_folder": "Creează folder de favorite",
       "open_folder": "Deschide folderul",
       "close_folder": "Închide folderul",
-      "open_favorites_menu": "Deschide meniul de favorite",
-      "close_favorites_menu": "Închide meniul de favorite",
       "enter_folder_name": "Introduceți numele folderului",
       "create_new_project": "Creează proiect nou",
-      "open_projects_menu": "Deschide meniul de proiecte",
-      "close_projects_menu": "Închide meniul de proiecte",
       "toggle_quick_actions_menu": "Comută meniul de acțiuni rapide",
       "open_project_menu": "Deschide meniul proiectului",
       "close_project_menu": "Închide meniul proiectului",
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "Șterge e-mailul",
       "show_password": "Afișează parola",
-      "hide_password": "Ascunde parola",
-      "close_alert": "Închide alerta",
-      "close_popover": "Închide popover-ul"
+      "hide_password": "Ascunde parola"
+    },
+    "breadcrumb": {
+      "trail": "Traseu de navigare",
+      "show_more": "Afișați mai multe elemente din traseul de navigare"
+    },
+    "common": {
+      "more_actions": "Mai multe acțiuni",
+      "remove": "Elimină"
+    },
+    "color_picker": {
+      "open": "Deschide selectorul de culoare",
+      "swatches": "Culori predefinite",
+      "hex_input": "Culoare hexazecimală"
+    },
+    "project_board": {
+      "collapse_group": "Restrângeți grupul"
+    },
+    "pagination": {
+      "root": "Paginare",
+      "previous_page": "Mergeți la pagina anterioară",
+      "next_page": "Mergeți la pagina următoare",
+      "go_to_page": "Mergeți la pagina {page}"
+    },
+    "admin": {
+      "account_menu": "Meniu cont",
+      "admin_user": "Utilizator administrator",
+      "allow_signup_without_invite": "Permite oricui să se înregistreze chiar și fără invitație",
+      "enable_email_code_login": "Activează autentificarea cu coduri pe e-mail",
+      "enable_password_login": "Activează autentificarea cu parolă",
+      "enable_provider": "Activează {provider}",
+      "enable_provider_auth": "Activează autentificarea {provider}",
+      "enable_smtp_email": "Activează e-mailul SMTP",
+      "instance_admin": "Administrator de instanță",
+      "instance_admin_menu": "Meniul administratorului de instanță",
+      "instance_settings": "Setările instanței",
+      "oauth_configured_message": "Autentificarea {provider} este configurată. Ar trebui să o testezi acum.",
+      "plane_provided_details": "Detalii furnizate de Plane pentru {provider}",
+      "prevent_workspace_creation": "Împiedică alte persoane să creeze un spațiu de lucru",
+      "provider_provided_details": "Detalii furnizate de {provider} pentru Plane",
+      "receiver_email": "E-mail destinatar",
+      "redirect_to_plane": "Redirecționează către Plane",
+      "select_email_security": "Selectează securitatea e-mailului"
+    },
+    "theme": {
+      "switch_to_dark": "Comută la tema întunecată",
+      "switch_to_light": "Comută la tema luminoasă",
+      "switch_to_mode": "Comută la modul {mode}"
     }
   }
 }

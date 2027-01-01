@@ -1,8 +1,13 @@
 {
   "module": {
-    "label": "{count, plural, one {Modul} other {Modul}}",
     "no_module": "Tidak ada modul",
-    "select": "Tambah modul",
+    "details_drawer": {
+      "progress": {
+        "done": "{completed} dari {scope, plural, one {# item kerja} other {# item kerja}} selesai",
+        "points_done": "{completed} dari {scope, plural, one {# poin} other {# poin}} selesai",
+        "empty": "Tambahkan item kerja ke modul untuk melacak progres."
+      }
+    },
     "links": {
       "modal": {
         "add_title": "Add link",
@@ -15,8 +20,8 @@
         "updated": "Module link updated successfully.",
         "deleted": "Module link deleted successfully."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "by {name}",
+      "added": "Ditambahkan"
     },
     "quick_actions": {
       "toasts": {
@@ -44,7 +49,8 @@
       }
     },
     "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "completed_estimate_points_count": "{completed}/{total} points",
+    "zero_work_items": "0 item kerja"
   },
   "module_detail": {
     "empty_state": {
@@ -55,15 +61,6 @@
       }
     },
     "work_items_count_tooltip": "There are {count} work items in this module"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
   },
   "module_create_update": {
     "toasts": {

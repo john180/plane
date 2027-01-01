@@ -1,0 +1,77 @@
+{
+  "aria_labels": {
+    "projects_sidebar": {
+      "main_sidebar": "Основна странична лента",
+      "resize_sidebar": "Преоразмеряване на страничната лента",
+      "sidebar_peek_view": "Предварителен изглед на страничната лента",
+      "workspace_logo": "Лого на работното пространство",
+      "open_workspace_switcher": "Отвори превключвателя на работни пространства",
+      "open_user_menu": "Отвори потребителското меню",
+      "open_extended_sidebar": "Отвори разширената странична лента",
+      "close_extended_sidebar": "Затвори разширената странична лента",
+      "create_favorites_folder": "Създай папка с любими",
+      "open_folder": "Отвори папката",
+      "close_folder": "Затвори папката",
+      "enter_folder_name": "Въведете име на папката",
+      "create_new_project": "Създай нов проект",
+      "toggle_quick_actions_menu": "Превключи менюто с бързи действия",
+      "open_project_menu": "Отвори менюто на проекта",
+      "close_project_menu": "Затвори менюто на проекта",
+      "collapse_sidebar": "Свий страничната лента",
+      "expand_sidebar": "Разгъни страничната лента",
+      "edition_badge": "Отвори прозореца с платените планове"
+    },
+    "auth_forms": {
+      "clear_email": "Изчисти имейла",
+      "show_password": "Покажи паролата",
+      "hide_password": "Скрий паролата"
+    },
+    "breadcrumb": {
+      "trail": "Навигационна пътека",
+      "show_more": "Покажи още от навигационната пътека"
+    },
+    "common": {
+      "more_actions": "Още действия",
+      "remove": "Премахни"
+    },
+    "color_picker": {
+      "open": "Отвори инструмента за избор на цвят",
+      "swatches": "Предварително зададени цветове",
+      "hex_input": "Шестнадесетичен цвят"
+    },
+    "project_board": {
+      "collapse_group": "Свиване на групата"
+    },
+    "pagination": {
+      "root": "Страниране",
+      "previous_page": "Към предишната страница",
+      "next_page": "Към следващата страница",
+      "go_to_page": "Към страница {page}"
+    },
+    "admin": {
+      "account_menu": "Меню на акаунта",
+      "admin_user": "Администратор",
+      "allow_signup_without_invite": "Позволяване на регистрация без покана",
+      "enable_email_code_login": "Активиране на вход с код по имейл",
+      "enable_password_login": "Активиране на вход с парола",
+      "enable_provider": "Активиране на {provider}",
+      "enable_provider_auth": "Активиране на удостоверяване чрез {provider}",
+      "enable_smtp_email": "Активиране на SMTP имейл",
+      "instance_admin": "Администратор на инстанцията",
+      "instance_admin_menu": "Меню на администратора на инстанцията",
+      "instance_settings": "Настройки на инстанцията",
+      "oauth_configured_message": "Удостоверяването чрез {provider} е конфигурирано. Препоръчително е да го тествате сега.",
+      "plane_provided_details": "Данни, предоставени от Plane за {provider}",
+      "prevent_workspace_creation": "Забрана за създаване на работно пространство от други потребители",
+      "provider_provided_details": "Данни, предоставени от {provider} за Plane",
+      "receiver_email": "Имейл на получателя",
+      "redirect_to_plane": "Пренасочване към Plane",
+      "select_email_security": "Избор на сигурност на имейла"
+    },
+    "theme": {
+      "switch_to_dark": "Превключване към тъмна тема",
+      "switch_to_light": "Превключване към светла тема",
+      "switch_to_mode": "Превключване към режим {mode}"
+    }
+  }
+}

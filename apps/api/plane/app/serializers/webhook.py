@@ -33,7 +33,8 @@ class WebhookSerializer(DynamicBaseSerializer):
                 allowed_hosts=settings.WEBHOOK_ALLOWED_HOSTS,
             )
         except ValueError as e:
-            logger.warning("Webhook URL validation failed for %s: %s", url, e)
+            # Host only: the rest of a webhook URL is a credential, and this logger is exported over OTLP.
+            logger.warning("Webhook URL validation failed for host %s: %s", urlparse(url).hostname, e)
             raise serializers.ValidationError({"url": "Invalid or disallowed webhook URL."})
 
         hostname = (urlparse(url).hostname or "").rstrip(".").lower()
@@ -54,6 +55,18 @@ class WebhookSerializer(DynamicBaseSerializer):
         if any(hostname == domain or hostname.endswith("." + domain) for domain in disallowed_domains):
             raise serializers.ValidationError({"url": "URL domain or its subdomain is not allowed."})
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        # secret_key is the HMAC signing secret. It is only revealed on creation
+        # and secret regeneration (opt-in via the show_secret_key context flag),
+        # never on list/retrieve/update.
+        #
+        # This context flag is the enforcement point for secret_key; the fields=
+        # allowlists in views/webhook/base.py are defence in depth.
+        if not self.context.get("show_secret_key"):
+            data.pop("secret_key", None)
+        return data
+
     def create(self, validated_data):
         url = validated_data.get("url", None)
         self._validate_webhook_url(url)
@@ -68,7 +81,7 @@ class WebhookSerializer(DynamicBaseSerializer):
     class Meta:
         model = Webhook
         fields = "__all__"
-        read_only_fields = ["workspace", "secret_key", "deleted_at"]
+        read_only_fields = ["workspace", "secret_key", "deleted_at", "created_by", "updated_by", "is_internal"]
 
 
 class WebhookLogSerializer(DynamicBaseSerializer):

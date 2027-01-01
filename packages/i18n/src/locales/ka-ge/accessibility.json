@@ -1,0 +1,77 @@
+{
+  "aria_labels": {
+    "projects_sidebar": {
+      "main_sidebar": "მთავარი გვერდითი პანელი",
+      "resize_sidebar": "გვერდითი პანელის ზომის შეცვლა",
+      "sidebar_peek_view": "გვერდითი პანელის წინასწარი ხედი",
+      "workspace_logo": "სამუშაო სივრცის ლოგო",
+      "open_workspace_switcher": "სამუშაო სივრცის გადამრთველის გახსნა",
+      "open_user_menu": "მომხმარებლის მენიუს გახსნა",
+      "open_extended_sidebar": "გაფართოებული გვერდითი მენიუს გახსნა",
+      "close_extended_sidebar": "გაფართოებული გვერდითი მენიუს დახურვა",
+      "create_favorites_folder": "ფავორიტების საქაღალდის შექმნა",
+      "open_folder": "საქაღალდის გახსნა",
+      "close_folder": "საქაღალდის დახურვა",
+      "enter_folder_name": "შეიყვანეთ საქაღალდის სახელი",
+      "create_new_project": "ახალი პროექტის შექმნა",
+      "toggle_quick_actions_menu": "სწრაფი ქმედებების მენიუს ჩართვა/გამორთვა",
+      "open_project_menu": "პროექტის მენიუს გახსნა",
+      "close_project_menu": "პროექტის მენიუს დახურვა",
+      "collapse_sidebar": "გვერდითი მენიუს ჩაკეცვა",
+      "expand_sidebar": "გვერდითი მენიუს გაშლა",
+      "edition_badge": "გადახდილი გეგმის ფანჯრის გახსნა"
+    },
+    "auth_forms": {
+      "clear_email": "ელფოსტის გასუფთავება",
+      "show_password": "პაროლის ჩვენება",
+      "hide_password": "პაროლის დამალვა"
+    },
+    "breadcrumb": {
+      "trail": "ნავიგაციის ჯაჭვი",
+      "show_more": "ნავიგაციის ჯაჭვის მეტი ელემენტის ჩვენება"
+    },
+    "common": {
+      "more_actions": "მეტი ქმედება",
+      "remove": "ამოღება"
+    },
+    "color_picker": {
+      "open": "ფერის ამომრჩევის გახსნა",
+      "swatches": "წინასწარ განსაზღვრული ფერები",
+      "hex_input": "HEX ფერი"
+    },
+    "project_board": {
+      "collapse_group": "ჯგუფის ჩაკეცვა"
+    },
+    "pagination": {
+      "root": "გვერდების ნავიგაცია",
+      "previous_page": "წინა გვერდზე გადასვლა",
+      "next_page": "შემდეგ გვერდზე გადასვლა",
+      "go_to_page": "{page} გვერდზე გადასვლა"
+    },
+    "admin": {
+      "account_menu": "ანგარიშის მენიუ",
+      "admin_user": "ადმინისტრატორი",
+      "allow_signup_without_invite": "ნებისმიერს მიეცეს რეგისტრაციის უფლება მოწვევის გარეშეც",
+      "enable_email_code_login": "ელფოსტის კოდით შესვლის ჩართვა",
+      "enable_password_login": "პაროლით შესვლის ჩართვა",
+      "enable_provider": "{provider}-ის ჩართვა",
+      "enable_provider_auth": "{provider} ავთენტიფიკაციის ჩართვა",
+      "enable_smtp_email": "SMTP ელფოსტის ჩართვა",
+      "instance_admin": "ინსტანციის ადმინისტრატორი",
+      "instance_admin_menu": "ინსტანციის ადმინისტრატორის მენიუ",
+      "instance_settings": "ინსტანციის პარამეტრები",
+      "oauth_configured_message": "თქვენი {provider} ავთენტიფიკაცია დაყენებულია. გირჩევთ ახლავე შეამოწმოთ.",
+      "plane_provided_details": "Plane-ის მიერ მოწოდებული მონაცემები {provider}-სთვის",
+      "prevent_workspace_creation": "სხვა მომხმარებლებისთვის სამუშაო სივრცის შექმნის შეზღუდვა",
+      "provider_provided_details": "{provider}-ის მიერ მოწოდებული მონაცემები Plane-სთვის",
+      "receiver_email": "მიმღების ელფოსტა",
+      "redirect_to_plane": "Plane-ზე გადამისამართება",
+      "select_email_security": "ელფოსტის უსაფრთხოების არჩევა"
+    },
+    "theme": {
+      "switch_to_dark": "მუქ თემაზე გადართვა",
+      "switch_to_light": "ღია თემაზე გადართვა",
+      "switch_to_mode": "{mode} რეჟიმზე გადართვა"
+    }
+  }
+}

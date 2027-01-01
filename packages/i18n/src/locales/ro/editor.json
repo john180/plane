@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Trageți și plasați pentru a încărca fișiere externe"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Fișier prea mare.",
-        "description": "Dimensiunea maximă per fișier este {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Tip de fișier neacceptat.",
-        "description": "Vezi formatele acceptate"
-      },
-      "default": {
-        "title": "Încărcarea a eșuat.",
-        "description": "Ceva a mers prost. Vă rugăm să încercați din nou."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Faceți clic pentru a încărca atașamentul"
-    }
+  "formatting_toolbar": {
+    "label": "Formatare"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Convertește în încorporare",
-      "convert_to_link": "Convertește în link",
-      "convert_to_richcard": "Convertește în card bogat"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Adaugă pe linia următoare",
+      "answering": "AI răspunde...",
+      "regenerate_response": "Regenerează răspunsul"
     },
-    "placeholder": {
-      "insert_embed": "Introduceți aici linkul preferat pentru încorporare, cum ar fi video YouTube, design Figma etc.",
-      "link": "Introduceți sau lipiți un link"
+    "alignment": {
+      "center": "Aliniază la centru",
+      "left": "Aliniază la stânga",
+      "right": "Aliniază la dreapta",
+      "text": "Aliniere text"
     },
-    "input_modal": {
-      "embed": "Încorporează",
-      "works_with_links": "Funcționează cu YouTube, Figma, Google Docs și altele"
+    "code": {
+      "copied": "Cod copiat",
+      "copy": "Copiază codul"
     },
-    "error": {
-      "not_valid_link": "Vă rugăm să introduceți o adresă URL validă."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Descrie conținutul acestui bloc",
-      "generated_here": "Conținutul tău AI va fi generat aici"
+    "color": {
+      "background_color": "Culoare de fundal",
+      "background_color_option": "Culoare de fundal {color}",
+      "background_colors": "Culori de fundal",
+      "clear_background_color": "Șterge culoarea de fundal",
+      "clear_text_color": "Șterge culoarea textului",
+      "label": "Culoare",
+      "text_color_option": "Culoare text {color}",
+      "text_colors": "Culori text"
     },
-    "block_types": {
-      "placeholder": "Selectează tipul blocului",
-      "summarize_page": "Rezumă pagina",
-      "custom_prompt": "Prompt personalizat"
+    "image": {
+      "align": "Aliniază imaginea",
+      "align_option": "Aliniază imaginea: {alignment}",
+      "alignment": "Aliniere imagine",
+      "choose": "Alege imaginea",
+      "controls": "Controale imagine",
+      "preview": "Previzualizare",
+      "viewer_controls": "Controale vizualizator imagini",
+      "zoom": "Zoom imagine"
     },
-    "actions": {
-      "discard": "Renunță",
-      "generate": "Generează",
-      "generating": "Se generează",
-      "rewriting": "Se rescrie",
-      "rewrite": "Rescrie",
-      "use_this": "Folosește aceasta",
-      "refine": "Rafinează"
+    "link": {
+      "apply": "Aplică linkul",
+      "edit": "Editează linkul",
+      "remove": "Elimină linkul",
+      "url": "URL link"
+    },
+    "table": {
+      "column_options": "Opțiuni coloană",
+      "row_options": "Opțiuni rând"
+    },
+    "toolbar": {
+      "formatting": "Bară de formatare",
+      "text_formatting": "Formatare text"
     }
   }
 }

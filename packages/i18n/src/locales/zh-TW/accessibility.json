@@ -1,24 +1,22 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "主側邊欄",
+      "resize_sidebar": "調整側邊欄大小",
+      "sidebar_peek_view": "側邊欄預覽",
       "workspace_logo": "工作空間標誌",
       "open_workspace_switcher": "打開工作空間切換器",
       "open_user_menu": "打開用戶選單",
-      "open_command_palette": "打開命令面板",
       "open_extended_sidebar": "打開擴展側邊欄",
       "close_extended_sidebar": "關閉擴展側邊欄",
-      "create_favorites_folder": "創建收藏夾文件夾",
-      "open_folder": "打開文件夾",
-      "close_folder": "關閉文件夾",
-      "open_favorites_menu": "打開收藏夾選單",
-      "close_favorites_menu": "關閉收藏夾選單",
-      "enter_folder_name": "輸入文件夾名稱",
-      "create_new_project": "創建新項目",
-      "open_projects_menu": "打開項目選單",
-      "close_projects_menu": "關閉項目選單",
+      "create_favorites_folder": "建立我的最愛資料夾",
+      "open_folder": "打開資料夾",
+      "close_folder": "關閉資料夾",
+      "enter_folder_name": "輸入資料夾名稱",
+      "create_new_project": "建立新專案",
       "toggle_quick_actions_menu": "切換快速操作選單",
-      "open_project_menu": "打開項目選單",
-      "close_project_menu": "關閉項目選單",
+      "open_project_menu": "打開專案選單",
+      "close_project_menu": "關閉專案選單",
       "collapse_sidebar": "摺疊側邊欄",
       "expand_sidebar": "展開側邊欄",
       "edition_badge": "Community 版本"
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "清除電子郵件",
       "show_password": "顯示密碼",
-      "hide_password": "隱藏密碼",
-      "close_alert": "關閉警告",
-      "close_popover": "關閉彈出框"
+      "hide_password": "隱藏密碼"
+    },
+    "breadcrumb": {
+      "trail": "麵包屑導覽",
+      "show_more": "顯示更多麵包屑導覽"
+    },
+    "common": {
+      "more_actions": "更多操作",
+      "remove": "移除"
+    },
+    "color_picker": {
+      "open": "開啟色彩選擇器",
+      "swatches": "預設色彩",
+      "hex_input": "十六進位色彩"
+    },
+    "project_board": {
+      "collapse_group": "收合群組"
+    },
+    "pagination": {
+      "root": "分頁",
+      "previous_page": "前往上一頁",
+      "next_page": "前往下一頁",
+      "go_to_page": "前往第 {page} 頁"
+    },
+    "admin": {
+      "account_menu": "帳戶選單",
+      "admin_user": "管理員",
+      "allow_signup_without_invite": "允許任何人在沒有邀請的情況下註冊",
+      "enable_email_code_login": "啟用電子郵件驗證碼登入",
+      "enable_password_login": "啟用密碼登入",
+      "enable_provider": "啟用 {provider}",
+      "enable_provider_auth": "啟用 {provider} 驗證",
+      "enable_smtp_email": "啟用 SMTP 電子郵件",
+      "instance_admin": "實例管理員",
+      "instance_admin_menu": "實例管理員選單",
+      "instance_settings": "實例設定",
+      "oauth_configured_message": "您的 {provider} 驗證已設定完成。建議立即進行測試。",
+      "plane_provided_details": "Plane 為 {provider} 提供的詳細資訊",
+      "prevent_workspace_creation": "禁止其他人建立工作區",
+      "provider_provided_details": "{provider} 為 Plane 提供的詳細資訊",
+      "receiver_email": "收件人電子郵件",
+      "redirect_to_plane": "重新導向至 Plane",
+      "select_email_security": "選擇電子郵件安全性"
+    },
+    "theme": {
+      "switch_to_dark": "切換至深色主題",
+      "switch_to_light": "切換至淺色主題",
+      "switch_to_mode": "切換至 {mode} 模式"
     }
   }
 }

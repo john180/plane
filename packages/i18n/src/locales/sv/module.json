@@ -1,0 +1,92 @@
+{
+  "module": {
+    "no_module": "Ingen modul",
+    "details_drawer": {
+      "progress": {
+        "done": "Klart: {completed} av {scope, plural, one {# arbetsuppgift} other {# arbetsuppgifter}}",
+        "points_done": "Klart: {completed} av {scope, plural, one {# poäng} other {# poäng}}",
+        "empty": "Lägg till arbetsuppgifter i modulen för att följa förloppet."
+      }
+    },
+    "links": {
+      "modal": {
+        "add_title": "Lägg till länk",
+        "update_title": "Uppdatera länk",
+        "adding": "Lägger till länk",
+        "updating": "Uppdaterar länk"
+      },
+      "toasts": {
+        "created": "Modullänken skapades.",
+        "updated": "Modullänken uppdaterades.",
+        "deleted": "Modullänken togs bort."
+      },
+      "added_by": "av {name}",
+      "added": "Tillagd"
+    },
+    "quick_actions": {
+      "toasts": {
+        "link_copied": "Modullänken kopierad till urklipp.",
+        "restore_success": {
+          "title": "Återställningen lyckades",
+          "message": "Din modul finns i projektets moduler."
+        },
+        "restore_error": "Modulen kunde inte återställas. Försök igen."
+      }
+    },
+    "no_lead": "Ingen ansvarig",
+    "work_items_count": "{count, plural, one {# arbetsobjekt} other {# arbetsobjekt}}",
+    "completed_work_items_count": "{completed}/{total} arbetsobjekt",
+    "favorite": {
+      "add": {
+        "loading": "Lägger till modul i favoriter...",
+        "success": "Modulen lades till i favoriter.",
+        "error": "Kunde inte lägga till modulen i favoriter. Försök igen."
+      },
+      "remove": {
+        "loading": "Tar bort modul från favoriter...",
+        "success": "Modulen togs bort från favoriter.",
+        "error": "Kunde inte ta bort modulen från favoriter. Försök igen."
+      }
+    },
+    "estimate_points_count": "{count, plural, one {# poäng} other {# poäng}}",
+    "completed_estimate_points_count": "{completed}/{total} poäng",
+    "zero_work_items": "0 arbetsobjekt"
+  },
+  "module_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Modulen finns inte",
+        "description": "Modulen du letar efter finns inte eller har tagits bort.",
+        "primary_button": "Visa andra moduler"
+      }
+    },
+    "work_items_count_tooltip": "{count, plural, one {Det finns # arbetsobjekt i den här modulen} other {Det finns # arbetsobjekt i den här modulen}}"
+  },
+  "module_create_update": {
+    "toasts": {
+      "created": "Modulen skapades.",
+      "create_error": "Modulen kunde inte skapas. Försök igen.",
+      "updated": "Modulen uppdaterades.",
+      "update_error": "Modulen kunde inte uppdateras. Försök igen."
+    }
+  },
+  "module_delete_modal": {
+    "title": "Ta bort modul",
+    "content": "Är du säker på att du vill ta bort modulen \"{name}\"? All data som hör till modulen tas bort permanent. Denna åtgärd kan inte ångras.",
+    "toasts": {
+      "success": "Modulen togs bort."
+    }
+  },
+  "module_archive_modal": {
+    "title": "Arkivera modul {name}",
+    "content": "Är du säker på att du vill arkivera modulen? Alla arkiv kan återställas senare.",
+    "archiving": "Arkiverar",
+    "toasts": {
+      "success": {
+        "title": "Arkiveringen lyckades",
+        "message": "Dina arkiv finns i projektarkiven."
+      },
+      "error": "Modulen kunde inte arkiveras. Försök igen."
+    }
+  }
+}

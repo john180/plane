@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Glissez-déposez pour télécharger des fichiers externes"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Fichier trop volumineux.",
-        "description": "La taille maximale par fichier est de {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Type de fichier non pris en charge.",
-        "description": "Voir les formats pris en charge"
-      },
-      "default": {
-        "title": "Échec du téléchargement.",
-        "description": "Quelque chose s'est mal passé. Veuillez réessayer."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Cliquez pour télécharger la pièce jointe"
-    }
+  "formatting_toolbar": {
+    "label": "Mise en forme"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Convertir en intégration",
-      "convert_to_link": "Convertir en lien",
-      "convert_to_richcard": "Convertir en carte enrichie"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Ajouter à la ligne suivante",
+      "answering": "L'IA répond...",
+      "regenerate_response": "Régénérer la réponse"
     },
-    "placeholder": {
-      "insert_embed": "Insérez votre lien d'intégration préféré ici, comme une vidéo YouTube, un design Figma, etc.",
-      "link": "Entrez ou collez un lien"
+    "alignment": {
+      "center": "Centrer",
+      "left": "Aligner à gauche",
+      "right": "Aligner à droite",
+      "text": "Alignement du texte"
     },
-    "input_modal": {
-      "embed": "Intégrer",
-      "works_with_links": "Fonctionne avec YouTube, Figma, Google Docs et plus encore"
+    "code": {
+      "copied": "Code copié",
+      "copy": "Copier le code"
     },
-    "error": {
-      "not_valid_link": "Veuillez entrer une URL valide."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Décrivez le contenu de ce bloc",
-      "generated_here": "Votre contenu IA sera généré ici"
+    "color": {
+      "background_color": "Couleur d'arrière-plan",
+      "background_color_option": "Couleur d'arrière-plan {color}",
+      "background_colors": "Couleurs d'arrière-plan",
+      "clear_background_color": "Effacer la couleur d'arrière-plan",
+      "clear_text_color": "Effacer la couleur du texte",
+      "label": "Couleur",
+      "text_color_option": "Couleur de texte {color}",
+      "text_colors": "Couleurs de texte"
     },
-    "block_types": {
-      "placeholder": "Sélectionner le type de bloc",
-      "summarize_page": "Résumer la page",
-      "custom_prompt": "Invite personnalisée"
+    "image": {
+      "align": "Aligner l'image",
+      "align_option": "Aligner l'image : {alignment}",
+      "alignment": "Alignement de l'image",
+      "choose": "Choisir une image",
+      "controls": "Contrôles de l'image",
+      "preview": "Aperçu",
+      "viewer_controls": "Contrôles de la visionneuse d'images",
+      "zoom": "Zoom de l'image"
     },
-    "actions": {
-      "discard": "Abandonner",
-      "generate": "Générer",
-      "generating": "Génération",
-      "rewriting": "Réécriture",
-      "rewrite": "Réécrire",
-      "use_this": "Utiliser ceci",
-      "refine": "Affiner"
+    "link": {
+      "apply": "Appliquer le lien",
+      "edit": "Modifier le lien",
+      "remove": "Supprimer le lien",
+      "url": "URL du lien"
+    },
+    "table": {
+      "column_options": "Options de colonne",
+      "row_options": "Options de ligne"
+    },
+    "toolbar": {
+      "formatting": "Barre de mise en forme",
+      "text_formatting": "Mise en forme du texte"
     }
   }
 }

@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "バージョン履歴",
-          "current_version": "現在のバージョン",
-          "highlight_changes": "変更を強調表示"
+          "current_version": "現在のバージョン"
         }
+      },
+      "version_history": {
+        "view_only": "閲覧のみ",
+        "loading_details": "バージョンの詳細を読み込んでいます",
+        "load_error_description": "バージョンを読み込めませんでした。もう一度お試しください。",
+        "list_error_description": "バージョン履歴を読み込めませんでした。",
+        "try_again": "再試行",
+        "restoring": "復元中",
+        "restore_success": "ページのバージョンを復元しました。",
+        "restore_failed": "ページのバージョンを復元できませんでした。"
       },
       "assets": {
         "label": "アセット",
@@ -42,84 +42,25 @@
           "title": "画像がありません",
           "description": "画像を追加してここで確認してください。"
         }
-      },
-      "comments": {
-        "label": "コメント",
-        "empty_state": {
-          "title": "コメントがありません",
-          "description": "コメントを追加してここで確認してください。"
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "付箋の名前は100文字を超えることはできません。",
-        "already_exists": "説明のない付箋がすでに存在します"
-      },
-      "created": {
-        "title": "付箋を作成しました",
-        "message": "付箋が正常に作成されました"
-      },
-      "not_created": {
-        "title": "付箋が作成されませんでした",
-        "message": "付箋を作成できませんでした"
-      },
-      "updated": {
-        "title": "付箋を更新しました",
-        "message": "付箋が正常に更新されました"
-      },
-      "not_updated": {
-        "title": "付箋が更新されませんでした",
-        "message": "付箋を更新できませんでした"
-      },
-      "removed": {
-        "title": "付箋を削除しました",
-        "message": "付箋が正常に削除されました"
-      },
-      "not_removed": {
-        "title": "付箋が削除されませんでした",
-        "message": "付箋を削除できませんでした"
       }
     },
     "open_button": "ナビゲーションパネルを開く",
     "close_button": "ナビゲーションパネルを閉じる",
     "outline_floating_button": "アウトラインを開く"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "移動",
-        "loading": "移動中"
-      },
-      "cannot_move_to_teamspace": "プライベートページおよび共有ページはチームスペースに移動できません。",
-      "placeholders": {
-        "workspace_to_all": "プロジェクトとチームスペースを検索",
-        "workspace_to_project": "プロジェクトを検索",
-        "project_to_all": "プロジェクトとチームスペースを検索",
-        "project_to_project": "プロジェクトを検索",
-        "project_to_all_with_wiki": "Wiki コレクション、プロジェクト、チームスペースを検索",
-        "project_to_project_with_wiki": "Wiki コレクションとプロジェクトを検索"
-      },
-      "toasts": {
-        "success": {
-          "title": "成功！",
-          "message": "ページを移動しました。"
-        },
-        "error": {
-          "title": "エラー！",
-          "message": "ページを移動できませんでした。後でもう一度お試しください。"
-        },
-        "collection_error": {
-          "title": "Wiki に移動しました",
-          "message": "ページは Wiki に移動されましたが、選択したコレクションに追加できませんでした。ページは General に残ります。"
-        }
+  "page_content_limit_banner": {
+    "message": "コンテンツの上限に達したため、リアルタイム同期がオフになっています。新しいページを作成するか、ネストされたページを使用して同期を続けてください。"
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "コレクションから削除",
-      "success_message": "ページをコレクションから削除しました。",
-      "error_message": "ページをコレクションから削除できませんでした。もう一度お試しください。"
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "{date} にアーカイブ済み",
+    "owned_by": "所有者: {name}",
+    "unlock": "ロック解除"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

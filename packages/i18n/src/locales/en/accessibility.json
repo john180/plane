@@ -1,21 +1,19 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "Main sidebar",
+      "resize_sidebar": "Resize sidebar",
+      "sidebar_peek_view": "Sidebar peek view",
       "workspace_logo": "Workspace logo",
       "open_workspace_switcher": "Open workspace switcher",
       "open_user_menu": "Open user menu",
-      "open_command_palette": "Open command palette",
       "open_extended_sidebar": "Open extended sidebar",
       "close_extended_sidebar": "Close extended sidebar",
       "create_favorites_folder": "Create favorites folder",
       "open_folder": "Open folder",
       "close_folder": "Close folder",
-      "open_favorites_menu": "Open favorites menu",
-      "close_favorites_menu": "Close favorites menu",
       "enter_folder_name": "Enter folder name",
       "create_new_project": "Create new project",
-      "open_projects_menu": "Open projects menu",
-      "close_projects_menu": "Close projects menu",
       "toggle_quick_actions_menu": "Toggle quick actions menu",
       "open_project_menu": "Open project menu",
       "close_project_menu": "Close project menu",
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "Clear email",
       "show_password": "Show password",
-      "hide_password": "Hide password",
-      "close_alert": "Close alert",
-      "close_popover": "Close popover"
+      "hide_password": "Hide password"
+    },
+    "breadcrumb": {
+      "trail": "Breadcrumb",
+      "show_more": "Show more breadcrumbs"
+    },
+    "common": {
+      "more_actions": "More actions",
+      "remove": "Remove"
+    },
+    "color_picker": {
+      "open": "Open color picker",
+      "swatches": "Preset colors",
+      "hex_input": "Hex color"
+    },
+    "project_board": {
+      "collapse_group": "Collapse group"
+    },
+    "pagination": {
+      "root": "Pagination",
+      "previous_page": "Go to previous page",
+      "next_page": "Go to next page",
+      "go_to_page": "Go to page {page}"
+    },
+    "theme": {
+      "switch_to_dark": "Switch to dark theme",
+      "switch_to_light": "Switch to light theme",
+      "switch_to_mode": "Switch to {mode} mode"
+    },
+    "admin": {
+      "instance_admin": "Instance admin",
+      "instance_admin_menu": "Instance admin menu",
+      "account_menu": "Account menu",
+      "admin_user": "Admin user",
+      "instance_settings": "Instance settings",
+      "redirect_to_plane": "Redirect to Plane",
+      "enable_provider_auth": "Enable {provider} authentication",
+      "enable_provider": "Enable {provider}",
+      "allow_signup_without_invite": "Allow anyone to sign up even without an invite",
+      "select_email_security": "Select email security",
+      "enable_smtp_email": "Enable SMTP email",
+      "receiver_email": "Receiver email",
+      "prevent_workspace_creation": "Prevent anyone else from creating a workspace",
+      "enable_email_code_login": "Enable login with email codes",
+      "enable_password_login": "Enable login with passwords",
+      "provider_provided_details": "{provider}-provided details for Plane",
+      "plane_provided_details": "Plane-provided details for {provider}",
+      "oauth_configured_message": "Your {provider} authentication is configured. You should test it now."
     }
   }
 }

@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "未找到结果"
-      }
-    }
-  },
   "sidebar": {
+    "more": "更多",
+    "hide": "隐藏",
     "stickies": "便签",
     "your_work": "我的工作",
     "projects": "项目",
@@ -14,16 +9,27 @@
     "new_work_item": "新工作项",
     "home": "主页",
     "inbox": "收件箱",
-    "workspace": "工作区",
     "views": "视图",
     "analytics": "分析",
     "work_items": "工作项",
     "cycles": "周期",
     "modules": "模块",
     "intake": "收集",
-    "drafts": "草稿",
-    "favorites": "收藏",
-    "pi_chat": "AI 聊天",
-    "epics": "史诗"
+    "drafts": "草稿"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "仅图标",
+      "icon_with_name": "图标和名称"
+    },
+    "customize": {
+      "selected_items_hint": "所选项目将始终显示在侧边栏中。您仍可随时在“更多”菜单中找到其他项目。这些更改仅对您个人生效，不会影响工作区中的其他人。",
+      "accordion_description": "功能标签将作为项目下的嵌套折叠项显示。",
+      "horizontal_description": "功能标签将在项目内以水平标签页形式显示。",
+      "min_value_1": "最小值为 1"
+    },
+    "tabs": {
+      "hide_in_more": "隐藏到更多菜单"
+    }
   }
 }

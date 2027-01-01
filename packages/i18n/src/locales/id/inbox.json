@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "Tolak item kerja",
-        "content": "Apakah Anda yakin ingin menolak item kerja {value}?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Hapus item kerja",
-        "content": "Apakah Anda yakin ingin menghapus item kerja {value}?",
         "success": "Item kerja berhasil dihapus",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Item kerja dihapus dari Intake",
+        "confirm": {
+          "prefix": "Apakah Anda yakin ingin menghapus item kerja ",
+          "suffix": "?",
+          "deletes_work_item": "Item kerja akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.",
+          "removes_from_intake": "Item kerja akan dihapus dari Intake tetapi tetap ada di proyek. Tindakan ini tidak dapat dibatalkan."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Hanya admin proyek yang bisa menunda/menghapus penundaan item kerja",
+      "duplicate_permission": "Hanya admin proyek yang bisa menandai item kerja sebagai duplikat",
       "accept_permission": "Hanya admin proyek yang bisa menerima item kerja",
       "decline_permission": "Hanya admin proyek yang bisa menolak item kerja",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Terima",
@@ -51,54 +55,37 @@
       "delete": "Hapus",
       "open": "Buka item kerja",
       "mark_as_duplicate": "Tandai sebagai duplikat",
-      "move": "Pindahkan {value} ke item kerja proyek"
-    },
-    "source": {
-      "in-app": "dalam aplikasi",
-      "forms_user": "Intake Form user"
+      "move": "Pindahkan {value} ke item kerja proyek",
+      "add_due_date": "Tambah tanggal jatuh tempo"
     },
     "order_by": {
       "created_at": "Dibuat pada",
       "updated_at": "Diperbarui pada",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Pendapat",
     "page_label": "{workspace} - Pendapat",
     "modal": {
       "title": "Buat item kerja pendapat",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Terbuka",
       "closed": "Tutup"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Tidak ada item kerja terbuka",
-        "description": "Temukan item kerja terbuka di sini. Buat item kerja baru."
-      },
-      "sidebar_closed_tab": {
-        "title": "Tidak ada item kerja tertutup",
-        "description": "Semua item kerja yang diterima atau ditolak dapat ditemukan di sini."
-      },
-      "sidebar_filter": {
-        "title": "Tidak ada item kerja yang cocok",
-        "description": "Tidak ada item kerja yang cocok dengan filter yang diterapkan dalam pendapat. Buat item kerja baru."
-      },
-      "detail": {
-        "title": "Pilih item kerja untuk melihat detailnya."
-      }
+    "source": {
+      "in-app": "dalam aplikasi",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Label",
+      "state_with_name": "{name}: Status"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Tidak ada item kerja tertutup",
+        "description": "Semua item kerja yang diterima atau ditolak dapat ditemukan di sini."
+      }
     }
   }
 }

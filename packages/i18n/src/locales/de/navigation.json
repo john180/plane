@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Keine Ergebnisse gefunden"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Mehr",
+    "hide": "Ausblenden",
     "stickies": "Notizen",
     "your_work": "Ihre Arbeit",
     "projects": "Projekte",
@@ -14,16 +9,27 @@
     "new_work_item": "Neues Arbeitselement",
     "home": "Startseite",
     "inbox": "Posteingang",
-    "workspace": "Arbeitsbereich",
     "views": "Ansichten",
     "analytics": "Analysen",
     "work_items": "Arbeitselemente",
     "cycles": "Zyklen",
     "modules": "Module",
     "intake": "Eingang",
-    "drafts": "Entwürfe",
-    "favorites": "Favoriten",
-    "pi_chat": "Plane AI",
-    "epics": "Epics"
+    "drafts": "Entwürfe"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Nur Symbol",
+      "icon_with_name": "Symbol mit Name"
+    },
+    "customize": {
+      "accordion_description": "Funktions-Tabs erscheinen als verschachtelte Einträge unter dem Projekt im Akkordeon-Stil.",
+      "horizontal_description": "Funktions-Tabs erscheinen als horizontale Tabs innerhalb eines Projekts.",
+      "min_value_1": "Mindestwert ist 1",
+      "selected_items_hint": "Ausgewählte Elemente bleiben stets in Ihrer Seitenleiste sichtbar. Die übrigen finden Sie jederzeit im Menü „Mehr“. Diese Änderungen gelten nur persönlich für Sie und wirken sich nicht auf andere im Workspace aus."
+    },
+    "tabs": {
+      "hide_in_more": "Im Menü „Mehr“ ausblenden"
+    }
   }
 }

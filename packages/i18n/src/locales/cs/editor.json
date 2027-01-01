@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Přetáhněte soubory pro nahrání externích souborů"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Soubor je příliš velký.",
-        "description": "Maximální velikost na soubor je {maxFileSize} MB"
-      },
-      "unsupported_file_type": {
-        "title": "Nepodporovaný typ souboru.",
-        "description": "Zobrazit podporované formáty"
-      },
-      "default": {
-        "title": "Nahrávání selhalo.",
-        "description": "Něco se pokazilo. Zkuste to znovu."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Klikněte pro nahrání přílohy"
-    }
+  "formatting_toolbar": {
+    "label": "Formátování"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Převést na vložený obsah",
-      "convert_to_link": "Převést na odkaz",
-      "convert_to_richcard": "Převést na bohatou kartu"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Přidat na další řádek",
+      "answering": "AI odpovídá...",
+      "regenerate_response": "Znovu vygenerovat odpověď"
     },
-    "placeholder": {
-      "insert_embed": "Vložte svůj preferovaný odkaz pro vložení, například video YouTube, design Figma atd.",
-      "link": "Zadejte nebo vložte odkaz"
+    "alignment": {
+      "center": "Zarovnat na střed",
+      "left": "Zarovnat doleva",
+      "right": "Zarovnat doprava",
+      "text": "Zarovnání textu"
     },
-    "input_modal": {
-      "embed": "Vložit",
-      "works_with_links": "Funguje s YouTube, Figma, Google Docs a dalšími"
+    "code": {
+      "copied": "Kód zkopírován",
+      "copy": "Kopírovat kód"
     },
-    "error": {
-      "not_valid_link": "Zadejte prosím platnou URL adresu."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Popište obsah tohoto bloku",
-      "generated_here": "Zde bude vygenerován obsah AI"
+    "color": {
+      "background_color": "Barva pozadí",
+      "background_color_option": "Barva pozadí {color}",
+      "background_colors": "Barvy pozadí",
+      "clear_background_color": "Vymazat barvu pozadí",
+      "clear_text_color": "Vymazat barvu textu",
+      "label": "Barva",
+      "text_color_option": "Barva textu {color}",
+      "text_colors": "Barvy textu"
     },
-    "block_types": {
-      "placeholder": "Vyberte typ bloku",
-      "summarize_page": "Shrnout stránku",
-      "custom_prompt": "Vlastní prompt"
+    "image": {
+      "align": "Zarovnat obrázek",
+      "align_option": "Zarovnat obrázek: {alignment}",
+      "alignment": "Zarovnání obrázku",
+      "choose": "Vybrat obrázek",
+      "controls": "Ovládání obrázku",
+      "preview": "Náhled",
+      "viewer_controls": "Ovládání prohlížeče obrázků",
+      "zoom": "Přiblížení obrázku"
     },
-    "actions": {
-      "discard": "Zahodit",
-      "generate": "Vygenerovat",
-      "generating": "Generování",
-      "rewriting": "Přepisování",
-      "rewrite": "Přepsat",
-      "use_this": "Použít toto",
-      "refine": "Upřesnit"
+    "link": {
+      "apply": "Použít odkaz",
+      "edit": "Upravit odkaz",
+      "remove": "Odstranit odkaz",
+      "url": "URL odkazu"
+    },
+    "table": {
+      "column_options": "Možnosti sloupce",
+      "row_options": "Možnosti řádku"
+    },
+    "toolbar": {
+      "formatting": "Panel formátování",
+      "text_formatting": "Formátování textu"
     }
   }
 }

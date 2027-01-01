@@ -1,21 +1,19 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "기본 사이드바",
+      "resize_sidebar": "사이드바 크기 조절",
+      "sidebar_peek_view": "사이드바 미리보기",
       "workspace_logo": "워크스페이스 로고",
       "open_workspace_switcher": "워크스페이스 전환기 열기",
       "open_user_menu": "사용자 메뉴 열기",
-      "open_command_palette": "명령 팔레트 열기",
       "open_extended_sidebar": "확장된 사이드바 열기",
       "close_extended_sidebar": "확장된 사이드바 닫기",
       "create_favorites_folder": "즐겨찾기 폴더 생성",
       "open_folder": "폴더 열기",
       "close_folder": "폴더 닫기",
-      "open_favorites_menu": "즐겨찾기 메뉴 열기",
-      "close_favorites_menu": "즐겨찾기 메뉴 닫기",
       "enter_folder_name": "폴더 이름 입력",
       "create_new_project": "새 프로젝트 생성",
-      "open_projects_menu": "프로젝트 메뉴 열기",
-      "close_projects_menu": "프로젝트 메뉴 닫기",
       "toggle_quick_actions_menu": "빠른 작업 메뉴 토글",
       "open_project_menu": "프로젝트 메뉴 열기",
       "close_project_menu": "프로젝트 메뉴 닫기",
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "이메일 지우기",
       "show_password": "비밀번호 표시",
-      "hide_password": "비밀번호 숨기기",
-      "close_alert": "알림 닫기",
-      "close_popover": "팝오버 닫기"
+      "hide_password": "비밀번호 숨기기"
+    },
+    "breadcrumb": {
+      "trail": "탐색 경로",
+      "show_more": "탐색 경로 더 보기"
+    },
+    "common": {
+      "more_actions": "추가 작업",
+      "remove": "제거"
+    },
+    "color_picker": {
+      "open": "색상 선택기 열기",
+      "swatches": "기본 색상",
+      "hex_input": "16진수 색상"
+    },
+    "project_board": {
+      "collapse_group": "그룹 접기"
+    },
+    "pagination": {
+      "root": "페이지 탐색",
+      "previous_page": "이전 페이지로 이동",
+      "next_page": "다음 페이지로 이동",
+      "go_to_page": "{page}페이지로 이동"
+    },
+    "admin": {
+      "account_menu": "계정 메뉴",
+      "admin_user": "관리자",
+      "allow_signup_without_invite": "초대 없이 누구나 가입할 수 있도록 허용",
+      "enable_email_code_login": "이메일 코드 로그인 활성화",
+      "enable_password_login": "비밀번호 로그인 활성화",
+      "enable_provider": "{provider} 활성화",
+      "enable_provider_auth": "{provider} 인증 활성화",
+      "enable_smtp_email": "SMTP 이메일 활성화",
+      "instance_admin": "인스턴스 관리자",
+      "instance_admin_menu": "인스턴스 관리자 메뉴",
+      "instance_settings": "인스턴스 설정",
+      "oauth_configured_message": "{provider} 인증이 구성되었습니다. 지금 테스트해 보세요.",
+      "plane_provided_details": "{provider}용 Plane 제공 세부 정보",
+      "prevent_workspace_creation": "다른 사용자의 워크스페이스 생성 제한",
+      "provider_provided_details": "Plane용 {provider} 제공 세부 정보",
+      "receiver_email": "수신자 이메일",
+      "redirect_to_plane": "Plane으로 리디렉션",
+      "select_email_security": "이메일 보안 선택"
+    },
+    "theme": {
+      "switch_to_dark": "다크 테마로 전환",
+      "switch_to_light": "라이트 테마로 전환",
+      "switch_to_mode": "{mode} 모드로 전환"
     }
   }
 }

@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "Cronologia versioni",
-          "current_version": "Versione corrente",
-          "highlight_changes": "Evidenzia modifiche"
+          "current_version": "Versione corrente"
         }
+      },
+      "version_history": {
+        "view_only": "Sola lettura",
+        "loading_details": "Caricamento dei dettagli della versione",
+        "load_error_description": "Impossibile caricare la versione. Per favore, riprova.",
+        "list_error_description": "Impossibile caricare la cronologia versioni.",
+        "try_again": "Riprova",
+        "restoring": "Ripristino in corso",
+        "restore_success": "Versione della pagina ripristinata.",
+        "restore_failed": "Impossibile ripristinare la versione della pagina."
       },
       "assets": {
         "label": "Risorse",
@@ -42,84 +42,25 @@
           "title": "Immagini mancanti",
           "description": "Aggiungi immagini per vederle qui."
         }
-      },
-      "comments": {
-        "label": "Commenti",
-        "empty_state": {
-          "title": "Nessun commento",
-          "description": "Aggiungi commenti per vederli qui."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "Il nome dello sticky non può superare i 100 caratteri.",
-        "already_exists": "Esiste già uno sticky senza descrizione"
-      },
-      "created": {
-        "title": "Sticky creato",
-        "message": "Lo sticky è stato creato con successo"
-      },
-      "not_created": {
-        "title": "Sticky non creato",
-        "message": "Lo sticky non può essere creato"
-      },
-      "updated": {
-        "title": "Sticky aggiornato",
-        "message": "Lo sticky è stato aggiornato con successo"
-      },
-      "not_updated": {
-        "title": "Sticky non aggiornato",
-        "message": "Lo sticky non può essere aggiornato"
-      },
-      "removed": {
-        "title": "Sticky rimosso",
-        "message": "Lo sticky è stato rimosso con successo"
-      },
-      "not_removed": {
-        "title": "Sticky non rimosso",
-        "message": "Lo sticky non può essere rimosso"
       }
     },
     "open_button": "Apri pannello di navigazione",
     "close_button": "Chiudi pannello di navigazione",
     "outline_floating_button": "Apri schema"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "Sposta",
-        "loading": "Spostamento"
-      },
-      "cannot_move_to_teamspace": "Le pagine private e condivise non possono essere spostate in un teamspace.",
-      "placeholders": {
-        "workspace_to_all": "Cerca progetti e teamspace",
-        "workspace_to_project": "Cerca progetti",
-        "project_to_all": "Cerca progetti e teamspace",
-        "project_to_project": "Cerca progetti",
-        "project_to_all_with_wiki": "Cerca raccolte wiki, progetti e teamspace",
-        "project_to_project_with_wiki": "Cerca raccolte wiki e progetti"
-      },
-      "toasts": {
-        "success": {
-          "title": "Successo!",
-          "message": "Pagina spostata con successo."
-        },
-        "error": {
-          "title": "Errore!",
-          "message": "Impossibile spostare la pagina. Riprova più tardi."
-        },
-        "collection_error": {
-          "title": "Spostata nel wiki",
-          "message": "La pagina è stata spostata nel wiki, ma non è stato possibile aggiungerla alla raccolta selezionata. Rimane in General."
-        }
+  "page_content_limit_banner": {
+    "message": "Limite di contenuto raggiunto e la sincronizzazione in tempo reale è disattivata. Crea una nuova pagina o usa pagine annidate per continuare la sincronizzazione."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "Rimuovi dalla raccolta",
-      "success_message": "Pagina rimossa dalla raccolta.",
-      "error_message": "Non è stato possibile rimuovere la pagina dalla raccolta. Riprova."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "Archiviato il {date}",
+    "owned_by": "Proprietario: {name}",
+    "unlock": "Sblocca"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

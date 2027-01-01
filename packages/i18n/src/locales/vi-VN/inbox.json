@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "Từ chối mục công việc",
-        "content": "Bạn có chắc chắn muốn từ chối mục công việc {value} không?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Xóa mục công việc",
-        "content": "Bạn có chắc chắn muốn xóa mục công việc {value} không?",
         "success": "Đã xóa mục công việc thành công",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Đã gỡ mục công việc khỏi Intake",
+        "confirm": {
+          "prefix": "Bạn có chắc chắn muốn xóa mục công việc ",
+          "suffix": " không?",
+          "deletes_work_item": "Mục công việc sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác.",
+          "removes_from_intake": "Mục này sẽ bị gỡ khỏi Intake nhưng vẫn còn trong dự án. Hành động này không thể hoàn tác."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Chỉ quản trị viên dự án mới có thể tạm hoãn/hủy tạm hoãn mục công việc",
+      "duplicate_permission": "Chỉ quản trị viên dự án mới có thể đánh dấu mục công việc là trùng lặp",
       "accept_permission": "Chỉ quản trị viên dự án mới có thể chấp nhận mục công việc",
       "decline_permission": "Chỉ quản trị viên dự án mới có thể từ chối mục công việc",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Chấp nhận",
@@ -51,54 +55,37 @@
       "delete": "Xóa",
       "open": "Mở mục công việc",
       "mark_as_duplicate": "Đánh dấu là trùng lặp",
-      "move": "Di chuyển {value} đến mục công việc dự án"
-    },
-    "source": {
-      "in-app": "Trong ứng dụng",
-      "forms_user": "Intake Form user"
+      "move": "Di chuyển {value} đến mục công việc dự án",
+      "add_due_date": "Thêm ngày đến hạn"
     },
     "order_by": {
       "created_at": "Thời gian tạo",
       "updated_at": "Thời gian cập nhật",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Thu thập",
     "page_label": "{workspace} - Thu thập",
     "modal": {
       "title": "Tạo mục công việc thu thập",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Chưa xử lý",
       "closed": "Đã xử lý"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Không có mục công việc chưa xử lý",
-        "description": "Tìm mục công việc chưa xử lý tại đây. Tạo mục công việc mới."
-      },
-      "sidebar_closed_tab": {
-        "title": "Không có mục công việc đã xử lý",
-        "description": "Tất cả mục công việc đã chấp nhận hoặc từ chối có thể được tìm thấy ở đây."
-      },
-      "sidebar_filter": {
-        "title": "Không có mục công việc phù hợp",
-        "description": "Không có mục công việc trong thu thập phù hợp với bộ lọc của bạn. Tạo mục công việc mới."
-      },
-      "detail": {
-        "title": "Chọn một mục công việc để xem chi tiết."
-      }
+    "source": {
+      "in-app": "Trong ứng dụng",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Nhãn",
+      "state_with_name": "{name}: Trạng thái"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Không có mục công việc đã xử lý",
+        "description": "Tất cả mục công việc đã chấp nhận hoặc từ chối có thể được tìm thấy ở đây."
+      }
     }
   }
 }

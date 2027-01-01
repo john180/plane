@@ -1,29 +1,35 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nenhum resultado encontrado"
-      }
-    }
-  },
   "sidebar": {
-    "stickies": "Notas adesivas",
+    "more": "Mais",
+    "hide": "Ocultar",
+    "stickies": "Stickies",
     "your_work": "Seu trabalho",
     "projects": "Projetos",
     "pages": "Páginas",
     "new_work_item": "Novo item",
     "home": "Home",
     "inbox": "Inbox",
-    "workspace": "Workspace",
     "views": "Visualizações",
     "analytics": "Analytics",
     "work_items": "Itens",
     "cycles": "Ciclos",
     "modules": "Módulos",
     "intake": "Intake",
-    "drafts": "Rascunhos",
-    "favorites": "Favoritos",
-    "pi_chat": "Chat AI",
-    "epics": "Épicos"
+    "drafts": "Rascunhos"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Apenas ícone",
+      "icon_with_name": "Ícone com nome"
+    },
+    "customize": {
+      "accordion_description": "As abas de recursos aparecerão como itens aninhados sob o projeto em formato de acordeão.",
+      "horizontal_description": "As abas de recursos aparecerão como abas horizontais dentro de um projeto.",
+      "min_value_1": "O valor mínimo é 1",
+      "selected_items_hint": "Os itens selecionados permanecerão sempre visíveis na sua barra lateral. Você ainda pode encontrar os outros a qualquer momento no menu Mais. Essas alterações são pessoais e não afetam ninguém mais no seu espaço de trabalho."
+    },
+    "tabs": {
+      "hide_in_more": "Ocultar no menu Mais"
+    }
   }
 }

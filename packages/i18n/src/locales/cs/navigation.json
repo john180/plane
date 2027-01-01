@@ -1,12 +1,7 @@
 {
-  "command_k": {
-    "empty_state": {
-      "search": {
-        "title": "Nenalezeny výsledky"
-      }
-    }
-  },
   "sidebar": {
+    "more": "Více",
+    "hide": "Skrýt",
     "stickies": "Poznámky",
     "your_work": "Vaše práce",
     "projects": "Projekty",
@@ -14,16 +9,27 @@
     "new_work_item": "Nová pracovní položka",
     "home": "Domov",
     "inbox": "Doručená pošta",
-    "workspace": "Pracovní prostor",
     "views": "Pohledy",
     "analytics": "Analytika",
     "work_items": "Pracovní položky",
     "cycles": "Cykly",
     "modules": "Moduly",
     "intake": "Příjem",
-    "drafts": "Koncepty",
-    "favorites": "Oblíbené",
-    "pi_chat": "Plane AI",
-    "epics": "Epiky"
+    "drafts": "Koncepty"
+  },
+  "navigation": {
+    "app_rail": {
+      "icon_only": "Pouze ikona",
+      "icon_with_name": "Ikona s názvem"
+    },
+    "customize": {
+      "accordion_description": "Karty funkcí se zobrazí jako vnořené položky pod projektem ve formě harmoniky.",
+      "horizontal_description": "Karty funkcí se zobrazí jako vodorovné karty uvnitř projektu.",
+      "min_value_1": "Minimální hodnota je 1",
+      "selected_items_hint": "Vybrané položky zůstanou vždy viditelné v postranním panelu. Ostatní vždy najdete v nabídce Více. Tyto změny jsou osobní a neovlivní nikoho jiného v pracovním prostoru."
+    },
+    "tabs": {
+      "hide_in_more": "Skrýt v nabídce Více"
+    }
   }
 }

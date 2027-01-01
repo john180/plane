@@ -6,11 +6,9 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
-import { useTranslation } from "@plane/i18n";
-// assets
-import emptyView from "@/app/assets/empty-state/view.svg?url";
+// plane imports
+import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 // components
-import { EmptyState } from "@/components/common/empty-state";
 import { PageHead } from "@/components/core/page-title";
 import { ProjectViewLayoutRoot } from "@/components/issues/issue-layouts/roots/project-view-layout-root";
 // hooks
@@ -18,6 +16,7 @@ import { useProject } from "@/hooks/store/use-project";
 import { useProjectView } from "@/hooks/store/use-project-view";
 import { useAppRouter } from "@/hooks/use-app-router";
 import type { Route } from "./+types/page";
+import { useTranslation } from "@plane/i18n";
 
 function ProjectViewIssuesPage({ params }: Route.ComponentProps) {
   // plane hooks
@@ -37,14 +36,19 @@ function ProjectViewIssuesPage({ params }: Route.ComponentProps) {
 
   if (error) {
     return (
-      <EmptyState
-        image={emptyView}
+      <EmptyStateDetailed
+        align="center"
+        assetKey="view"
+        assetClassName="size-40"
         title={t("project_views.detail.empty_state.not_found.title")}
         description={t("project_views.detail.empty_state.not_found.description")}
-        primaryButton={{
-          text: t("project_views.detail.empty_state.not_found.primary_button"),
-          onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/views`),
-        }}
+        actions={[
+          {
+            label: t("project_views.detail.empty_state.not_found.primary_button"),
+            variant: "primary",
+            onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/views`),
+          },
+        ]}
       />
     );
   }

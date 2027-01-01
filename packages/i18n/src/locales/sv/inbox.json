@@ -1,0 +1,107 @@
+{
+  "inbox_issue": {
+    "status": {
+      "pending": {
+        "title": "Väntande",
+        "description": "Väntande"
+      },
+      "declined": {
+        "title": "Avvisad",
+        "description": "Avvisad"
+      },
+      "snoozed": {
+        "title": "Uppskjuten",
+        "description": "{days, plural, one{# dag} other{# dagar}} kvar"
+      },
+      "accepted": {
+        "title": "Godkänd",
+        "description": "Godkänd"
+      },
+      "duplicate": {
+        "title": "Dubblett",
+        "description": "Dubblett"
+      }
+    },
+    "modals": {
+      "decline": {
+        "title": "Avvisa arbetsuppgift",
+        "content_full": "Är du säker på att du vill avvisa arbetsobjektet {value}? Denna åtgärd kan inte ångras."
+      },
+      "delete": {
+        "title": "Ta bort arbetsuppgift",
+        "success": "Arbetsuppgiften har tagits bort",
+        "removed_from_intake": "Arbetsuppgiften har tagits bort från Intake",
+        "confirm": {
+          "prefix": "Vill du verkligen ta bort arbetsuppgiften ",
+          "suffix": "?",
+          "deletes_work_item": "Arbetsuppgiften tas bort permanent. Den här åtgärden kan inte ångras.",
+          "removes_from_intake": "Den tas bort från Intake men finns kvar i projektet. Den här åtgärden kan inte ångras."
+        }
+      }
+    },
+    "errors": {
+      "snooze_permission": "Endast projektadministratörer kan skjuta upp eller ångra uppskjutning av arbetsuppgifter",
+      "duplicate_permission": "Endast projektadministratörer kan markera arbetsuppgifter som dubbletter",
+      "accept_permission": "Endast projektadministratörer kan godkänna arbetsuppgifter",
+      "decline_permission": "Endast projektadministratörer kan avvisa arbetsuppgifter",
+      "permission_denied": "Åtkomst nekad"
+    },
+    "actions": {
+      "accept": "Godkänn",
+      "decline": "Avvisa",
+      "snooze": "Skjut upp",
+      "unsnooze": "Ångra uppskjutning",
+      "copy": "Kopiera länk till arbetsuppgift",
+      "delete": "Ta bort",
+      "open": "Öppna arbetsuppgift",
+      "mark_as_duplicate": "Markera som dubblett",
+      "move": "Flytta {value} till projektets arbetsuppgifter",
+      "add_due_date": "Lägg till förfallodatum"
+    },
+    "order_by": {
+      "created_at": "Skapad",
+      "updated_at": "Uppdaterad",
+      "id": "ID"
+    },
+    "page_label": "{workspace} - Intake",
+    "modal": {
+      "title": "Skapa arbetsuppgift i Intake",
+      "editor_processing": "Redigeraren bearbetar fortfarande ändringar. Vänta innan du fortsätter."
+    },
+    "tabs": {
+      "open": "Öppna",
+      "closed": "Stängda"
+    },
+    "source": {
+      "in-app": "i appen",
+      "forms_user": "Användare av intagsformulär"
+    },
+    "filters": {
+      "created_date": "Skapandedatum",
+      "updated_date": "Uppdateringsdatum",
+      "last_updated_date": "Senast uppdaterad",
+      "status_title": "Status för arbetsobjekt",
+      "label_with_name": "{name}: Etikett",
+      "state_with_name": "{name}: Status"
+    },
+    "duplicate_modal": {
+      "select_work_item": "Välj arbetsobjekt"
+    },
+    "navigation": {
+      "previous_work_item": "Föregående arbetsobjekt",
+      "next_work_item": "Nästa arbetsobjekt"
+    },
+    "toasts": {
+      "created": "Arbetsobjektet skapades.",
+      "delete_success": "Arbetsobjektet togs bort.",
+      "delete_failed": "Kunde inte ta bort arbetsobjektet.",
+      "update_failed": "Kunde inte uppdatera arbetsobjektet."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Inga stängda arbetsuppgifter",
+        "description": "Alla arbetsuppgifter, oavsett om de är godkända eller avvisade, finns här."
+      }
+    }
+  }
+}

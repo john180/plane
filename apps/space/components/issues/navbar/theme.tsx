@@ -7,30 +7,34 @@
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { AppearanceOutline, MoonOutline } from "@makeplane/propel/icons";
+import { Icon } from "@makeplane/propel/components/icon";
+import { IconButton } from "@makeplane/propel/components/icon-button";
+import { useTranslation } from "@plane/i18n";
 
 export const NavbarTheme = observer(function NavbarTheme() {
+  const { t } = useTranslation();
   // states
   const [appTheme, setAppTheme] = useState("light");
   // theme
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
 
   const handleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(appTheme === "light" ? "dark" : "light");
   };
 
   useEffect(() => {
-    if (!theme) return;
-    setAppTheme(theme);
-  }, [theme]);
+    if (!resolvedTheme) return;
+    setAppTheme(resolvedTheme);
+  }, [resolvedTheme]);
 
   return (
-    <button
-      type="button"
+    <IconButton
+      size="md"
+      variant="ghost"
+      aria-label={appTheme === "light" ? t("aria_labels.theme.switch_to_dark") : t("aria_labels.theme.switch_to_light")}
       onClick={handleTheme}
-      className="relative grid size-7 place-items-center rounded-sm bg-layer-transparent text-primary hover:bg-layer-transparent-hover"
-    >
-      {appTheme === "light" ? <Moon className="size-3.5 shrink-0" /> : <Sun className="size-3.5 shrink-0" />}
-    </button>
+      icon={<Icon icon={appTheme === "light" ? MoonOutline : AppearanceOutline} />}
+    />
   );
 });

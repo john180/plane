@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "Refuser l’élément de travail",
-        "content": "Êtes-vous sûr de vouloir refuser l’élément de travail {value} ?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "Supprimer l’élément de travail",
-        "content": "Êtes-vous sûr de vouloir supprimer l’élément de travail {value} ?",
         "success": "Élément de travail supprimé avec succès",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "Élément de travail retiré d’Intake",
+        "confirm": {
+          "prefix": "Voulez-vous vraiment supprimer l’élément de travail ",
+          "suffix": " ?",
+          "deletes_work_item": "L’élément de travail sera définitivement supprimé. Cette action est irréversible.",
+          "removes_from_intake": "Il sera retiré d’Intake mais restera dans le projet. Cette action est irréversible."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Seuls les administrateurs du projet peuvent reporter/annuler le report des éléments de travail",
+      "duplicate_permission": "Seuls les administrateurs du projet peuvent marquer les éléments de travail comme doublons",
       "accept_permission": "Seuls les administrateurs du projet peuvent accepter les éléments de travail",
       "decline_permission": "Seuls les administrateurs du projet peuvent refuser les éléments de travail",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Accepter",
@@ -51,54 +55,37 @@
       "delete": "Supprimer",
       "open": "Ouvrir l’élément de travail",
       "mark_as_duplicate": "Marquer comme doublon",
-      "move": "Déplacer {value} vers les éléments de travail du projet"
-    },
-    "source": {
-      "in-app": "in-app",
-      "forms_user": "Intake Form user"
+      "move": "Déplacer {value} vers les éléments de travail du projet",
+      "add_due_date": "Ajouter une date d'échéance"
     },
     "order_by": {
       "created_at": "Créé le",
       "updated_at": "Mis à jour le",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Intake",
     "page_label": "{workspace} - Intake",
     "modal": {
       "title": "Créer un élément de travail Intake",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Ouvert",
       "closed": "Fermé"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Aucun élément de travail ouvert",
-        "description": "Trouvez les éléments de travail ouverts ici. Créez un nouvel élément de travail."
-      },
-      "sidebar_closed_tab": {
-        "title": "Aucun élément de travail fermé",
-        "description": "Tous les éléments de travail, qu’ils soient acceptés ou refusés, peuvent être trouvés ici."
-      },
-      "sidebar_filter": {
-        "title": "Aucun élément de travail correspondant",
-        "description": "Aucun élément de travail ne correspond au filtre appliqué dans Intake. Créez un nouvel élément de travail."
-      },
-      "detail": {
-        "title": "Sélectionnez un élément de travail pour voir ses détails."
-      }
+    "source": {
+      "in-app": "in-app",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name} : Étiquette",
+      "state_with_name": "{name} : Statut"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Aucun élément de travail fermé",
+        "description": "Tous les éléments de travail, qu’ils soient acceptés ou refusés, peuvent être trouvés ici."
+      }
     }
   }
 }

@@ -1,62 +1,56 @@
 {
-  "attachmentComponent": {
-    "uploader": {
-      "drag_and_drop": "Перетягніть для завантаження зовнішніх файлів"
-    },
-    "errors": {
-      "file_too_large": {
-        "title": "Файл занадто великий.",
-        "description": "Максимальний розмір файлу {maxFileSize} МБ"
-      },
-      "unsupported_file_type": {
-        "title": "Непідтримуваний тип файлу.",
-        "description": "Переглянути підтримувані формати"
-      },
-      "default": {
-        "title": "Завантаження не вдалося.",
-        "description": "Щось пішло не так. Спробуйте ще раз."
-      }
-    },
-    "aria": {
-      "click_to_upload": "Натисніть для завантаження вкладення"
-    }
+  "formatting_toolbar": {
+    "label": "Форматування"
   },
-  "externalEmbedComponent": {
-    "block_menu": {
-      "convert_to_embed": "Перетворити на вбудований вміст",
-      "convert_to_link": "Перетворити на посилання",
-      "convert_to_richcard": "Перетворити на rich-картку"
+  "editor": {
+    "ai": {
+      "add_to_next_line": "Додати на наступний рядок",
+      "answering": "ШІ відповідає...",
+      "regenerate_response": "Згенерувати відповідь повторно"
     },
-    "placeholder": {
-      "insert_embed": "Вставте тут своє бажане посилання для вбудовування, наприклад, відео YouTube, дизайн Figma тощо",
-      "link": "Введіть або вставте посилання"
+    "alignment": {
+      "center": "По центру",
+      "left": "По лівому краю",
+      "right": "По правому краю",
+      "text": "Вирівнювання тексту"
     },
-    "input_modal": {
-      "embed": "Вбудувати",
-      "works_with_links": "Працює з YouTube, Figma, Google Docs та іншими"
+    "code": {
+      "copied": "Код скопійовано",
+      "copy": "Копіювати код"
     },
-    "error": {
-      "not_valid_link": "Будь ласка, введіть дійсну URL-адресу."
-    }
-  },
-  "ai_block": {
-    "content": {
-      "placeholder": "Опишіть вміст цього блоку",
-      "generated_here": "Ваш ШІ-контент буде згенеровано тут"
+    "color": {
+      "background_color": "Колір фону",
+      "background_color_option": "Колір фону: {color}",
+      "background_colors": "Кольори фону",
+      "clear_background_color": "Очистити колір фону",
+      "clear_text_color": "Очистити колір тексту",
+      "label": "Колір",
+      "text_color_option": "Колір тексту: {color}",
+      "text_colors": "Кольори тексту"
     },
-    "block_types": {
-      "placeholder": "Виберіть тип блоку",
-      "summarize_page": "Підсумувати сторінку",
-      "custom_prompt": "Користувацький промпт"
+    "image": {
+      "align": "Вирівняти зображення",
+      "align_option": "Вирівнювання зображення: {alignment}",
+      "alignment": "Вирівнювання зображення",
+      "choose": "Вибрати зображення",
+      "controls": "Керування зображенням",
+      "preview": "Попередній перегляд",
+      "viewer_controls": "Керування переглядачем зображень",
+      "zoom": "Масштаб зображення"
     },
-    "actions": {
-      "discard": "Відхилити",
-      "generate": "Згенерувати",
-      "generating": "Генерація",
-      "rewriting": "Переписування",
-      "rewrite": "Переписати",
-      "use_this": "Використати це",
-      "refine": "Уточнити"
+    "link": {
+      "apply": "Застосувати посилання",
+      "edit": "Редагувати посилання",
+      "remove": "Видалити посилання",
+      "url": "URL посилання"
+    },
+    "table": {
+      "column_options": "Параметри стовпця",
+      "row_options": "Параметри рядка"
+    },
+    "toolbar": {
+      "formatting": "Панель форматування",
+      "text_formatting": "Форматування тексту"
     }
   }
 }

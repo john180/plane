@@ -1,13 +1,4 @@
 {
-  "page_detail": {
-    "empty_state": {
-      "not_found": {
-        "title": "Page not found",
-        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
-        "primary_button": "View other pages"
-      }
-    }
-  },
   "page_navigation_pane": {
     "tabs": {
       "outline": {
@@ -31,9 +22,18 @@
         },
         "version_history": {
           "label": "버전 기록",
-          "current_version": "현재 버전",
-          "highlight_changes": "변경 사항 강조 표시"
+          "current_version": "현재 버전"
         }
+      },
+      "version_history": {
+        "view_only": "보기 전용",
+        "loading_details": "버전 세부 정보를 불러오는 중",
+        "load_error_description": "버전을 불러올 수 없습니다. 다시 시도해주세요.",
+        "list_error_description": "버전 기록을 불러올 수 없습니다.",
+        "try_again": "다시 시도",
+        "restoring": "복원 중",
+        "restore_success": "페이지 버전이 복원되었습니다.",
+        "restore_failed": "페이지 버전을 복원하지 못했습니다."
       },
       "assets": {
         "label": "자산",
@@ -42,84 +42,25 @@
           "title": "이미지가 없습니다",
           "description": "이미지를 추가하여 여기에서 확인하세요."
         }
-      },
-      "comments": {
-        "label": "댓글",
-        "empty_state": {
-          "title": "댓글 없음",
-          "description": "댓글을 추가하여 여기에서 확인하세요."
-        }
-      }
-    },
-    "toasts": {
-      "errors": {
-        "wrong_name": "스티키 이름은 100자를 초과할 수 없습니다.",
-        "already_exists": "설명이 없는 스티키가 이미 존재합니다"
-      },
-      "created": {
-        "title": "스티키 생성됨",
-        "message": "스티키가 성공적으로 생성되었습니다"
-      },
-      "not_created": {
-        "title": "스티키가 생성되지 않음",
-        "message": "스티키를 생성할 수 없습니다"
-      },
-      "updated": {
-        "title": "스티키 업데이트됨",
-        "message": "스티키가 성공적으로 업데이트되었습니다"
-      },
-      "not_updated": {
-        "title": "스티키가 업데이트되지 않음",
-        "message": "스티키를 업데이트할 수 없습니다"
-      },
-      "removed": {
-        "title": "스티키 제거됨",
-        "message": "스티키가 성공적으로 제거되었습니다"
-      },
-      "not_removed": {
-        "title": "스티키가 제거되지 않음",
-        "message": "스티키를 제거할 수 없습니다"
       }
     },
     "open_button": "네비게이션 패널 열기",
     "close_button": "네비게이션 패널 닫기",
     "outline_floating_button": "개요 열기"
   },
-  "page_actions": {
-    "move_page": {
-      "submit_button": {
-        "default": "이동",
-        "loading": "이동 중"
-      },
-      "cannot_move_to_teamspace": "비공개 및 공유 페이지는 팀스페이스로 이동할 수 없습니다.",
-      "placeholders": {
-        "workspace_to_all": "프로젝트 및 팀스페이스 검색",
-        "workspace_to_project": "프로젝트 검색",
-        "project_to_all": "프로젝트 및 팀스페이스 검색",
-        "project_to_project": "프로젝트 검색",
-        "project_to_all_with_wiki": "위키 컬렉션, 프로젝트 및 팀스페이스 검색",
-        "project_to_project_with_wiki": "위키 컬렉션 및 프로젝트 검색"
-      },
-      "toasts": {
-        "success": {
-          "title": "성공!",
-          "message": "페이지가 성공적으로 이동되었습니다."
-        },
-        "error": {
-          "title": "오류!",
-          "message": "페이지를 이동할 수 없습니다. 나중에 다시 시도해 주세요."
-        },
-        "collection_error": {
-          "title": "위키로 이동됨",
-          "message": "페이지가 위키로 이동되었지만 선택한 컬렉션에 추가할 수 없었습니다. 페이지는 General에 그대로 유지됩니다."
-        }
+  "page_content_limit_banner": {
+    "message": "콘텐츠 한도에 도달하여 실시간 동기화가 꺼졌습니다. 동기화를 계속하려면 새 페이지를 만들거나 중첩 페이지를 사용하세요."
+  },
+  "page_detail": {
+    "empty_state": {
+      "not_found": {
+        "title": "Page not found",
+        "description": "The page you are trying to access doesn't exist or you don't have permission to view it.",
+        "primary_button": "View other pages"
       }
-    },
-    "remove_from_collection": {
-      "label": "컬렉션에서 제거",
-      "success_message": "페이지가 컬렉션에서 제거되었습니다.",
-      "error_message": "페이지를 컬렉션에서 제거할 수 없습니다. 다시 시도해 주세요."
-    },
+    }
+  },
+  "page_actions": {
     "menu": {
       "lock": "Lock",
       "unlock": "Unlock",
@@ -133,28 +74,20 @@
   },
   "page_editor": {
     "offline": {
-      "tooltip_heading": "You are offline.",
       "tooltip_content": "You can continue making changes. They will be synced when you are back online.",
       "label": "Offline"
     },
-    "title": {
-      "placeholder": "Untitled"
-    },
-    "content_limit": {
-      "message": "Content limit reached and live sync is off. Create a new page or use nested pages to continue syncing.",
-      "dismiss_label": "Dismiss content limit warning"
-    },
     "toolbar": {
-      "color": "Color",
-      "text_colors": "Text colors",
-      "background_colors": "Background colors",
       "full_width": "Full width",
       "sticky_toolbar": "Sticky toolbar",
       "copy_markdown": "Copy markdown",
       "toasts": {
         "markdown_copied": "Markdown copied to clipboard."
       }
-    }
+    },
+    "archived_at": "{date}에 보관됨",
+    "owned_by": "소유자: {name}",
+    "unlock": "잠금 해제"
   },
   "page_export": {
     "title": "Export page",
@@ -163,33 +96,11 @@
       "include_content": "Include content",
       "page_format": "Page format"
     },
-    "content": {
-      "everything": "Everything",
-      "no_images": "No images"
-    },
-    "page_formats": {
-      "letter": "Letter",
-      "legal": "Legal",
-      "tabloid": "Tabloid"
-    },
     "exporting": "Exporting",
     "toasts": {
       "success": "Page exported successfully.",
       "error": "Page could not be exported. Please try again later."
     }
-  },
-  "page_version": {
-    "toasts": {
-      "restored": "Page version restored.",
-      "restore_failed": "Failed to restore page version."
-    },
-    "errors": {
-      "load_failed": "The version could not be loaded, please try again."
-    },
-    "try_again": "Try again",
-    "loading_details": "Loading version details",
-    "view_only": "View only",
-    "restoring": "Restoring"
   },
   "page_create_modal": {
     "title": "Create page",

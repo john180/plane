@@ -1,21 +1,19 @@
 {
   "aria_labels": {
     "projects_sidebar": {
+      "main_sidebar": "Główny panel boczny",
+      "resize_sidebar": "Zmień rozmiar panelu bocznego",
+      "sidebar_peek_view": "Podgląd panelu bocznego",
       "workspace_logo": "Logo obszaru roboczego",
       "open_workspace_switcher": "Otwórz przełącznik obszaru roboczego",
       "open_user_menu": "Otwórz menu użytkownika",
-      "open_command_palette": "Otwórz paletę poleceń",
       "open_extended_sidebar": "Otwórz rozszerzoną pasek boczny",
       "close_extended_sidebar": "Zamknij rozszerzoną pasek boczny",
       "create_favorites_folder": "Utwórz folder ulubionych",
       "open_folder": "Otwórz folder",
       "close_folder": "Zamknij folder",
-      "open_favorites_menu": "Otwórz menu ulubionych",
-      "close_favorites_menu": "Zamknij menu ulubionych",
       "enter_folder_name": "Wprowadź nazwę folderu",
       "create_new_project": "Utwórz nowy projekt",
-      "open_projects_menu": "Otwórz menu projektów",
-      "close_projects_menu": "Zamknij menu projektów",
       "toggle_quick_actions_menu": "Przełącz menu szybkich akcji",
       "open_project_menu": "Otwórz menu projektu",
       "close_project_menu": "Zamknij menu projektu",
@@ -26,9 +24,54 @@
     "auth_forms": {
       "clear_email": "Wyczyść e-mail",
       "show_password": "Pokaż hasło",
-      "hide_password": "Ukryj hasło",
-      "close_alert": "Zamknij alert",
-      "close_popover": "Zamknij popover"
+      "hide_password": "Ukryj hasło"
+    },
+    "breadcrumb": {
+      "trail": "Ścieżka nawigacji",
+      "show_more": "Pokaż więcej elementów ścieżki nawigacji"
+    },
+    "common": {
+      "more_actions": "Więcej akcji",
+      "remove": "Usuń"
+    },
+    "color_picker": {
+      "open": "Otwórz próbnik kolorów",
+      "swatches": "Kolory predefiniowane",
+      "hex_input": "Kolor szesnastkowy"
+    },
+    "project_board": {
+      "collapse_group": "Zwiń grupę"
+    },
+    "pagination": {
+      "root": "Paginacja",
+      "previous_page": "Przejdź do poprzedniej strony",
+      "next_page": "Przejdź do następnej strony",
+      "go_to_page": "Przejdź do strony {page}"
+    },
+    "admin": {
+      "account_menu": "Menu konta",
+      "admin_user": "Administrator",
+      "allow_signup_without_invite": "Zezwól każdemu na rejestrację bez zaproszenia",
+      "enable_email_code_login": "Włącz logowanie kodami e-mail",
+      "enable_password_login": "Włącz logowanie hasłem",
+      "enable_provider": "Włącz {provider}",
+      "enable_provider_auth": "Włącz uwierzytelnianie {provider}",
+      "enable_smtp_email": "Włącz pocztę SMTP",
+      "instance_admin": "Administrator instancji",
+      "instance_admin_menu": "Menu administratora instancji",
+      "instance_settings": "Ustawienia instancji",
+      "oauth_configured_message": "Uwierzytelnianie {provider} zostało skonfigurowane. Warto je teraz przetestować.",
+      "plane_provided_details": "Dane dostarczone przez Plane dla {provider}",
+      "prevent_workspace_creation": "Uniemożliw innym tworzenie przestrzeni roboczych",
+      "provider_provided_details": "Dane dostarczone przez {provider} dla Plane",
+      "receiver_email": "E-mail odbiorcy",
+      "redirect_to_plane": "Przekieruj do Plane",
+      "select_email_security": "Wybierz zabezpieczenia poczty"
+    },
+    "theme": {
+      "switch_to_dark": "Przełącz na ciemny motyw",
+      "switch_to_light": "Przełącz na jasny motyw",
+      "switch_to_mode": "Przełącz na tryb {mode}"
     }
   }
 }

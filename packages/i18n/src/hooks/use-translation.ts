@@ -6,7 +6,7 @@
 
 import { useCallback } from "react";
 import { useTranslation as useI18nextTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES } from "../constants/language";
+import { FALLBACK_LANGUAGE, LANGUAGE_BY_TAG, SUPPORTED_LANGUAGES } from "../constants/language";
 import { setLanguage } from "../core/set-language";
 import type { TLanguage, ILanguageOption } from "../types";
 
@@ -61,7 +61,7 @@ export function useTranslation(): TTranslationStore {
 
   return {
     t: translate,
-    currentLocale: i18n.language as TLanguage,
+    currentLocale: LANGUAGE_BY_TAG.get(i18n.language) ?? FALLBACK_LANGUAGE,
     changeLanguage,
     languages: SUPPORTED_LANGUAGES,
   };

@@ -1,8 +1,13 @@
 {
   "module": {
-    "label": "{count, plural, one {Модуль} other {Модули}}",
     "no_module": "Нет модуля",
-    "select": "Добавить модули",
+    "details_drawer": {
+      "progress": {
+        "done": "Выполнено {completed} из {scope, plural, one {# рабочего элемента} few {# рабочих элементов} many {# рабочих элементов} other {# рабочего элемента}}",
+        "points_done": "Выполнено {completed} из {scope, plural, one {# очка} few {# очков} many {# очков} other {# очка}}",
+        "empty": "Добавьте рабочие элементы в модуль, чтобы отслеживать прогресс."
+      }
+    },
     "links": {
       "modal": {
         "add_title": "Add link",
@@ -15,8 +20,8 @@
         "updated": "Module link updated successfully.",
         "deleted": "Module link deleted successfully."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "by {name}",
+      "added": "Добавлено"
     },
     "quick_actions": {
       "toasts": {
@@ -44,7 +49,8 @@
       }
     },
     "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "completed_estimate_points_count": "{completed}/{total} points",
+    "zero_work_items": "0 рабочих элементов"
   },
   "module_detail": {
     "empty_state": {
@@ -55,15 +61,6 @@
       }
     },
     "work_items_count_tooltip": "There are {count} work items in this module"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
   },
   "module_create_update": {
     "toasts": {

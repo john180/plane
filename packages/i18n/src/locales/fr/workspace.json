@@ -24,7 +24,6 @@
         "request_button": "Contacter l’administrateur d’instance"
       },
       "validation": {
-        "name_alphanumeric": "Les noms d’espaces de travail ne peuvent contenir que (' '), ('-'), ('_') et des caractères alphanumériques.",
         "name_length": "Limitez votre nom à 80 caractères.",
         "url_alphanumeric": "Les URL ne peuvent contenir que ('-') et des caractères alphanumériques.",
         "url_length": "Limitez votre URL à 48 caractères.",
@@ -50,148 +49,9 @@
       }
     }
   },
-  "onboarding": {
-    "common": {
-      "skip": "Skip"
-    },
-    "profile": {
-      "title": "Create your profile.",
-      "description": "This is how you will appear in Plane.",
-      "upload_image": "Upload image",
-      "change_image": "Change image",
-      "name": {
-        "label": "Name",
-        "placeholder": "Enter your full name",
-        "errors": {
-          "required": "Name is required",
-          "max_length": "Name must be within 50 characters."
-        }
-      },
-      "passwords_match": "✓ Passwords match",
-      "marketing_consent": "I agree to Plane marketing communications",
-      "toast": {
-        "success": {
-          "message": "Profile setup completed!"
-        },
-        "error": {
-          "message": "Profile setup failed. Please try again!"
-        }
-      }
-    },
-    "role": {
-      "title": "What's your role?",
-      "description": "Let's set up Plane for how you work.",
-      "select_one": "Select one",
-      "options": {
-        "product_manager": "Product Manager",
-        "engineering_manager": "Engineering Manager",
-        "designer": "Designer",
-        "developer": "Developer",
-        "founder_executive": "Founder/Executive",
-        "operations_manager": "Operations Manager",
-        "others": "Others"
-      }
-    },
-    "use_case": {
-      "title": "What brings you to Plane?",
-      "description": "Tell us your goals and team size.",
-      "select_one_or_more": "Select one or more",
-      "errors": {
-        "required": "Please select at least one option"
-      },
-      "options": {
-        "plan_product_roadmaps": "Plan and track product roadmaps",
-        "manage_engineering_sprints": "Manage engineering sprints",
-        "coordinate_cross_functional_projects": "Coordinate cross-functional projects",
-        "replace_current_tool": "Replace our current tool",
-        "just_exploring": "Just exploring"
-      }
-    },
-    "workspace": {
-      "description": "All your work — unified.",
-      "name_placeholder": "Enter workspace name",
-      "organization_size": {
-        "just_myself": "Just myself"
-      },
-      "join_existing": "Join existing workspace",
-      "create_new": "Create new workspace",
-      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
-      "join_invites": {
-        "title": "Join invites or create a workspace",
-        "empty": "No invitations found"
-      }
-    },
-    "team": {
-      "title": "Invite your teammates",
-      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
-      "role": "Role",
-      "add_another": "Add another",
-      "invalid_email": "That doesn't look like an email address.",
-      "do_it_later": "I’ll do it later",
-      "toast": {
-        "success": {
-          "message": "Invitations sent successfully."
-        }
-      }
-    }
-  },
-  "workspace_invitation": {
-    "not_found": "Invitation not found",
-    "invited_title": "You have been invited to {workspace}",
-    "already_member_title": "You are already a member of {workspace}",
-    "inactive_title": "This invitation link is not active anymore.",
-    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
-    "accept": "Accept",
-    "ignore": "Ignore",
-    "continue_to_home": "Continue to home",
-    "start_empty_project": "Or start from an empty project",
-    "sign_in_to_continue": "Sign in to continue"
-  },
-  "workspace_dashboard": {
-    "empty_state": {
-      "general": {
-        "title": "Aperçu de vos projets, activités et métriques",
-        "description": "Bienvenue sur Plane, nous sommes ravis de vous avoir parmi nous. Créez votre premier projet et suivez vos éléments de travail, et cette page se transformera en un espace qui vous aide à progresser. Les administrateurs verront également les éléments qui aident leur équipe à progresser.",
-        "primary_button": {
-          "text": "Construisez votre premier projet",
-          "comic": {
-            "title": "Tout commence par un projet dans Plane",
-            "description": "Un projet peut être la feuille de route d’un produit, une campagne marketing ou le lancement d’une nouvelle voiture."
-          }
-        }
-      }
-    }
-  },
   "workspace_analytics": {
     "label": "Analytique",
     "page_label": "{workspace} - Analytique",
-    "open_tasks": "Total des tâches ouvertes",
-    "error": "Une erreur s’est produite lors de la récupération des données.",
-    "work_items_closed_in": "Éléments de travail fermés dans",
-    "selected_projects": "Projets sélectionnés",
-    "total_members": "Total des membres",
-    "total_cycles": "Total des Cycles",
-    "total_modules": "Total des Modules",
-    "pending_work_items": {
-      "title": "Éléments de travail en attente",
-      "empty_state": "L’analyse des éléments de travail en attente par acteur apparaît ici."
-    },
-    "work_items_closed_in_a_year": {
-      "title": "Éléments de travail fermés dans l’année",
-      "empty_state": "Fermez des éléments de travail pour voir leur analyse sous forme de graphique."
-    },
-    "most_work_items_created": {
-      "title": "Plus d’éléments de travail créés",
-      "empty_state": "Les acteurs et le nombre d’éléments de travail créés par eux apparaissent ici."
-    },
-    "most_work_items_closed": {
-      "title": "Plus d’éléments de travail fermés",
-      "empty_state": "Les acteurs et le nombre d’éléments de travail fermés par eux apparaissent ici."
-    },
-    "tabs": {
-      "scope_and_demand": "Scope et Demande",
-      "custom": "Analytique Personnalisée"
-    },
     "total": "Total des {entity}",
     "started_work_items": "{entity} commencés",
     "backlog_work_items": "{entity} en backlog",
@@ -203,48 +63,7 @@
     "trend_on_charts": "Tendance sur les graphiques",
     "active_projects": "Projets actifs",
     "customized_insights": "Informations personnalisées",
-    "created_vs_resolved": "Créé vs Résolu",
-    "empty_state": {
-      "project_insights": {
-        "title": "Pas encore de données",
-        "description": "Les éléments de travail qui vous sont assignés, répartis par état, s’afficheront ici."
-      },
-      "created_vs_resolved": {
-        "title": "Pas encore de données",
-        "description": "Les éléments de travail créés et résolus au fil du temps s’afficheront ici."
-      },
-      "customized_insights": {
-        "title": "Pas encore de données",
-        "description": "Les éléments de travail qui vous sont assignés, répartis par état, s’afficheront ici."
-      },
-      "general": {
-        "title": "Suivez les progrès, les charges de travail et les affectations. Identifiez les tendances, levez les blocages et travaillez plus rapidement",
-        "description": "Surveillez le scope par rapport à la demande, suivez les estimations et les éventuels glissements de périmètre. Assurez-vous que les membres de votre équipe et vos équipes sont performants, et veillez à ce que votre projet avance dans les délais impartis.",
-        "primary_button": {
-          "text": "Commencez votre premier projet",
-          "comic": {
-            "title": "L’analytics fonctionne mieux avec les Cycles + Modules",
-            "description": "D’abord, encadrez vos éléments de travail dans des Cycles et, si possible, regroupez les éléments qui s’étendent sur plus d’un cycle dans des Modules. Consultez les deux dans la navigation de gauche."
-          }
-        }
-      },
-      "cycle_progress": {
-        "title": "Pas encore de données",
-        "description": "Les analyses de progression du cycle apparaîtront ici. Ajoutez des éléments de travail aux cycles pour commencer à suivre la progression."
-      },
-      "module_progress": {
-        "title": "Pas encore de données",
-        "description": "Les analyses de progression du module apparaîtront ici. Ajoutez des éléments de travail aux modules pour commencer à suivre la progression."
-      },
-      "intake_trends": {
-        "title": "Pas encore de données",
-        "description": "Les analyses des tendances d'entrée apparaîtront ici. Ajoutez des éléments de travail à l'entrée pour commencer à suivre les tendances."
-      }
-    },
-    "workitem_resolved_vs_pending": "Éléments de travail résolus vs en attente",
-    "projects_by_status": "Projets par statut",
-    "active_users": "Utilisateurs actifs",
-    "intake_trends": "Tendances des admissions"
+    "created_vs_resolved": "Créé vs Résolu"
   },
   "workspace_projects": {
     "label": "{count, plural, one {Projet} other {Projets}}",
@@ -286,74 +105,36 @@
       "archived_projects": "Archivés"
     },
     "common": {
-      "months_count": "{months, plural, one{# mois} other{# mois}}",
-      "days_count": "{days, plural, one{# jour} other{# jours}}"
+      "months_count": "{months, plural, one{# mois} other{# mois}}"
     },
     "empty_state": {
       "general": {
         "title": "Aucun projet actif",
         "description": "Considérez chaque projet comme le parent d’activités axées sur les objectifs. Les projets regroupent les tâches, les cycles et les modules et, avec l'aide de vos collègues, vous aident à atteindre ces objectifs. Créez un nouveau projet ou filtrez les projets archivés.",
         "primary_button": {
-          "text": "Commencez votre premier projet",
-          "comic": {
-            "title": "Tout commence par un projet dans Plane",
-            "description": "Un projet peut être la feuille de route d’un produit, une campagne marketing ou le lancement d’une nouvelle voiture."
-          }
+          "text": "Commencez votre premier projet"
         }
       },
       "no_projects": {
         "title": "Aucun projet",
         "description": "Pour créer des éléments de travail ou gérer votre travail, vous devez créer un projet ou faire partie d’un projet.",
         "primary_button": {
-          "text": "Commencez votre premier projet",
-          "comic": {
-            "title": "Tout commence par un projet dans Plane",
-            "description": "Un projet peut être la feuille de route d’un produit, une campagne marketing ou le lancement d’une nouvelle voiture."
-          }
+          "text": "Commencez votre premier projet"
         }
       },
       "filter": {
         "title": "Aucun projet correspondant",
         "description": "Aucun projet détecté avec les critères correspondants.\n Créez plutôt un nouveau projet."
-      },
-      "search": {
-        "description": "Aucun projet détecté avec les critères correspondants.\nCréez plutôt un nouveau projet"
       }
+    },
+    "card": {
+      "joined": "Rejoint",
+      "archived": "Archivé",
+      "no_lead": "Aucun responsable"
     }
   },
   "workspace_views": {
     "add_view": "Ajouter une vue",
-    "empty_state": {
-      "all-issues": {
-        "title": "Aucun élément de travail dans le projet",
-        "description": "Premier projet terminé ! Maintenant, découpez votre travail en tâches gérables à l’aide d’éléments de travail. C’est parti !",
-        "primary_button": {
-          "text": "Créer un nouvel élément de travail"
-        }
-      },
-      "assigned": {
-        "title": "Aucun élément de travail pour le moment",
-        "description": "Les éléments de travail qui vous sont assignés peuvent être suivis ici.",
-        "primary_button": {
-          "text": "Créer un nouvel élément de travail"
-        }
-      },
-      "created": {
-        "title": "Aucun élément de travail pour le moment",
-        "description": "Tous les éléments de travail que vous créez arrivent ici, suivez-les directement ici.",
-        "primary_button": {
-          "text": "Créer un nouvel élément de travail"
-        }
-      },
-      "subscribed": {
-        "title": "Aucun élément de travail pour le moment",
-        "description": "Abonnez-vous aux éléments de travail qui vous intéressent, suivez-les tous ici."
-      },
-      "custom-view": {
-        "title": "Aucun élément de travail pour le moment",
-        "description": "Les éléments de travail qui correspondent aux filtres, suivez-les tous ici."
-      }
-    },
     "delete_view": {
       "title": "Êtes-vous sûr de vouloir supprimer cette vue ?",
       "content": "Si vous confirmez, toutes les options de tri, de filtrage et d’affichage et la mise en page que vous avez choisie pour cette vue seront définitivement supprimées sans possibilité de les restaurer."
@@ -371,13 +152,6 @@
   },
   "workspace_draft_issues": {
     "draft_an_issue": "Créer un brouillon d’élément de travail",
-    "empty_state": {
-      "title": "Les éléments de travail partiellement rédigés, et bientôt les commentaires, apparaîtront ici.",
-      "description": "Pour essayer, commencez à ajouter un élément de travail et laissez-le à mi-chemin ou créez votre premier brouillon ci-dessous. 😉",
-      "primary_button": {
-        "text": "Créez votre premier brouillon"
-      }
-    },
     "delete_modal": {
       "title": "Supprimer le brouillon",
       "description": "Êtes-vous sûr de vouloir supprimer ce brouillon ? Cette action ne peut pas être annulée."
@@ -392,93 +166,113 @@
       }
     }
   },
-  "workspace_pages": {
+  "instance_workspaces": {
     "empty_state": {
-      "general": {
-        "title": "Écrivez une note, un document ou une base de connaissances complète. Obtenez l'aide de Galileo, l'assistant IA de Plane, pour commencer",
-        "description": "Les Pages sont des espaces de réflexion dans Plane. Prenez des notes de réunion, formatez-les facilement, intégrez des éléments de travail, disposez-les à l'aide d'une bibliothèque de composants et gardez-les tous dans le contexte de votre projet. Pour faciliter la rédaction de tout document, invoquez Galileo, l'IA de Plane, avec un raccourci ou un clic sur un bouton.",
-        "primary_button": {
-          "text": "Créez votre première Page"
-        }
-      },
-      "private": {
-        "title": "Pas encore de Pages privées",
-        "description": "Gardez vos pensées privées ici. Quand vous serez prêt à partager, l'équipe n'est qu'à un clic.",
-        "primary_button": {
-          "text": "Créez votre première Page"
-        }
-      },
-      "public": {
-        "title": "Pas encore de Pages d'espace de travail",
-        "description": "Voyez les Pages partagées avec tout le monde dans votre espace de travail ici même.",
-        "primary_button": {
-          "text": "Créez votre première Page"
-        }
-      },
-      "archived": {
-        "title": "Pas encore de Pages archivées",
-        "description": "Archivez les Pages qui ne sont pas dans votre radar. Accédez-y ici quand nécessaire."
-      },
-      "shared": {
-        "title": "Pas encore de pages partagées",
-        "description": "Les pages que d’autres ont partagées avec vous apparaîtront ici."
-      }
+      "title": "Aucun espace de travail pour le moment",
+      "description": "Les espaces de travail créés sur cette instance s’affichent ici."
     }
   },
-  "workspace_cycles": {
-    "empty_state": {
-      "active": {
-        "title": "Aucun Cycle actif",
-        "description": "Les Cycles de vos projets qui incluent une période englobant la date d'aujourd'hui dans leur intervalle. Trouvez ici la progression et les détails de tous vos Cycles actifs."
+  "onboarding": {
+    "common": {
+      "skip": "Skip"
+    },
+    "profile": {
+      "title": "Create your profile.",
+      "description": "This is how you will appear in Plane.",
+      "upload_image": "Upload image",
+      "change_image": "Change image",
+      "name": {
+        "label": "Nom",
+        "placeholder": "Enter your full name",
+        "errors": {
+          "required": "Name is required",
+          "max_length": "Name must be within 50 characters."
+        }
+      },
+      "passwords_match": "✓ Passwords match",
+      "marketing_consent": "I agree to Plane marketing communications",
+      "toast": {
+        "success": {
+          "message": "Profile setup completed!"
+        },
+        "error": {
+          "message": "Profile setup failed. Please try again!"
+        }
+      },
+      "new_password_placeholder": "Nouveau mot de passe..."
+    },
+    "role": {
+      "title": "What's your role?",
+      "description": "Let's set up Plane for how you work.",
+      "select_one": "Select one",
+      "options": {
+        "product_manager": "Product Manager",
+        "engineering_manager": "Engineering Manager",
+        "designer": "Designer",
+        "developer": "Developer",
+        "founder_executive": "Founder/Executive",
+        "operations_manager": "Operations Manager",
+        "others": "Others"
       }
+    },
+    "use_case": {
+      "title": "What brings you to Plane?",
+      "description": "Tell us your goals and team size.",
+      "select_one_or_more": "Select one or more",
+      "errors": {
+        "required": "Please select at least one option"
+      }
+    },
+    "workspace": {
+      "description": "All your work — unified.",
+      "name_placeholder": "Enter workspace name",
+      "join_existing": "Join existing workspace",
+      "create_new": "Create new workspace",
+      "creation_restricted": "You don't seem to have any invites to a workspace and your instance admin has restricted creation of new workspaces. Please ask a workspace owner or admin to invite you to a workspace first and come back to this screen to join.",
+      "join_invites": {
+        "title": "Join invites or create a workspace",
+        "empty": "No invitations found"
+      }
+    },
+    "team": {
+      "title": "Invite your teammates",
+      "description": "Work in Plane happens best with your team. Invite them now to use Plane to its potential.",
+      "add_another": "Add another",
+      "invalid_email": "That doesn't look like an email address.",
+      "do_it_later": "I’ll do it later",
+      "toast": {
+        "success": {
+          "message": "Invitations sent successfully."
+        }
+      }
+    },
+    "invitations": {
+      "create_own_workspace": "Créer votre propre espace de travail",
+      "select_label": "Sélectionner une invitation d'espace de travail",
+      "title": "Vous êtes invité !"
+    },
+    "switch_account": {
+      "title": "Changer de compte",
+      "wrong_email": "Mauvaise adresse e-mail ?"
     }
+  },
+  "workspace_invitation": {
+    "not_found": "Invitation not found",
+    "invited_title": "You have been invited to {workspace}",
+    "already_member_title": "You are already a member of {workspace}",
+    "inactive_title": "This invitation link is not active anymore.",
+    "description": "Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account.",
+    "accept": "Accept",
+    "ignore": "Ignore",
+    "continue_to_home": "Continue to home",
+    "start_empty_project": "Or start from an empty project",
+    "sign_in_to_continue": "Sign in to continue"
   },
   "workspace": {
-    "members_import": {
-      "title": "Importer des membres depuis un CSV",
-      "description": "Téléchargez un CSV avec les colonnes : Email, Display Name, First Name, Last Name, Role (5, 15 ou 20)",
-      "dropzone": {
-        "active": "Déposez le fichier CSV ici",
-        "inactive": "Glissez-déposez ou cliquez pour télécharger",
-        "file_type": "Seuls les fichiers .csv sont pris en charge"
-      },
-      "buttons": {
-        "cancel": "Annuler",
-        "import": "Importer",
-        "try_again": "Réessayer",
-        "close": "Fermer",
-        "done": "Terminé"
-      },
-      "progress": {
-        "uploading": "Téléchargement...",
-        "importing": "Importation..."
-      },
-      "summary": {
-        "title": {
-          "failed": "Échec de l'importation",
-          "complete": "Importation terminée"
-        },
-        "message": {
-          "seat_limit": "Impossible d'importer les membres en raison de restrictions de places.",
-          "success": "{count} membre{plural} ajouté{plural} avec succès à l'espace de travail.",
-          "no_imports": "Aucun membre n'a été importé depuis le fichier CSV."
-        },
-        "stats": {
-          "successful": "Réussi",
-          "failed": "Échoué"
-        },
-        "download_errors": "Télécharger les erreurs"
-      },
-      "toast": {
-        "invalid_file": {
-          "title": "Fichier invalide",
-          "message": "Seuls les fichiers CSV sont pris en charge."
-        },
-        "import_failed": {
-          "title": "Échec de l'importation",
-          "message": "Une erreur s'est produite."
-        }
-      }
+    "check_pending_invites": "Vérifier les invitations en attente",
+    "not_found": {
+      "description": "Aucun espace de travail trouvé à cette URL. Il n'existe peut-être pas ou vous n'avez pas l'autorisation de le consulter.",
+      "title": "Espace de travail introuvable"
     }
   }
 }

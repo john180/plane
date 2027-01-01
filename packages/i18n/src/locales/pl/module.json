@@ -1,8 +1,13 @@
 {
   "module": {
-    "label": "{count, plural, one {Moduł} few {Moduły} other {Modułów}}",
     "no_module": "Brak modułu",
-    "select": "Dodaj moduły",
+    "details_drawer": {
+      "progress": {
+        "done": "Ukończono {completed} z {scope, plural, one {# elementu pracy} few {# elementów pracy} many {# elementów pracy} other {# elementu pracy}}",
+        "points_done": "Ukończono {completed} z {scope, plural, one {# punktu} few {# punktów} many {# punktów} other {# punktu}}",
+        "empty": "Dodanie elementów pracy do modułu pozwoli śledzić postęp."
+      }
+    },
     "links": {
       "modal": {
         "add_title": "Add link",
@@ -15,8 +20,8 @@
         "updated": "Module link updated successfully.",
         "deleted": "Module link deleted successfully."
       },
-      "added_time": "Added {time}",
-      "added_by": "by {name}"
+      "added_by": "by {name}",
+      "added": "Dodano"
     },
     "quick_actions": {
       "toasts": {
@@ -44,7 +49,8 @@
       }
     },
     "estimate_points_count": "{count, plural, one {# point} other {# points}}",
-    "completed_estimate_points_count": "{completed}/{total} points"
+    "completed_estimate_points_count": "{completed}/{total} points",
+    "zero_work_items": "0 elementów pracy"
   },
   "module_detail": {
     "empty_state": {
@@ -55,15 +61,6 @@
       }
     },
     "work_items_count_tooltip": "There are {count} work items in this module"
-  },
-  "archived_modules": {
-    "empty_state": {
-      "no_matching": {
-        "title": "No matching modules",
-        "description_filters": "Remove the filters to see all modules",
-        "description_search": "Remove the search criteria to see all modules"
-      }
-    }
   },
   "module_create_update": {
     "toasts": {

@@ -3,18 +3,20 @@
 # See the LICENSE file for details.
 
 # Django imports
+from django.db import transaction
 from django.shortcuts import render
 
 # Third party imports
 from rest_framework import status
+from rest_framework.exceptions import NotAuthenticated
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from zxcvbn import zxcvbn
 
 ## Module imports
 from plane.app.serializers import UserSerializer
 from plane.authentication.utils.login import user_login
+from plane.authentication.utils.password import is_password_strong
 from plane.db.models import User
 from plane.authentication.adapter.error import (
     AuthenticationException,
@@ -23,6 +25,7 @@ from plane.authentication.adapter.error import (
 from django.middleware.csrf import get_token
 from plane.utils.cache import invalidate_cache
 from plane.authentication.utils.host import base_host
+from plane.authentication.rate_limit import AuthenticationThrottle
 
 
 class CSRFTokenEndpoint(APIView):
@@ -44,9 +47,36 @@ def csrf_failure(request, reason=""):
     )
 
 
+def save_chosen_password(user, password):
+    """
+    Save the password the signed-in user chose and return the account.
+
+    `user` is the account as the request was authenticated and checked. If its email or password has
+    changed since, that change ended the session, so nothing is saved and the request ends the same way.
+    """
+    with transaction.atomic():
+        account = User.objects.select_for_update().filter(pk=user.pk, email=user.email, password=user.password)
+        user = account.first()
+        if user is None:
+            raise NotAuthenticated()
+
+        # An account with no password of its own was signed in with a magic code or OAuth, which
+        # proves the mailbox. Deactivation clears the password too, but ends every session
+        if user.is_password_autoset:
+            user.is_email_verified = True
+
+        # set_password also hashes the password that the user will get
+        user.set_password(password)
+        user.is_password_autoset = False
+        user.save()
+    return user
+
+
 class ChangePasswordEndpoint(APIView):
+    throttle_classes = [AuthenticationThrottle]
+
     def post(self, request):
-        user = User.objects.get(pk=request.user.id)
+        user = request.user
 
         # If the user password is not autoset then we need to check the old passwords
         if not user.is_password_autoset:
@@ -80,18 +110,14 @@ class ChangePasswordEndpoint(APIView):
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
         # check the password score
-        results = zxcvbn(new_password)
-        if results["score"] < 3:
+        if not is_password_strong(new_password):
             exc = AuthenticationException(
                 error_code=AUTHENTICATION_ERROR_CODES["PASSWORD_TOO_WEAK"],
                 error_message="PASSWORD_TOO_WEAK",
             )
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
-        # set_password also hashes the password that the user will get
-        user.set_password(new_password)
-        user.is_password_autoset = False
-        user.save()
+        user = save_chosen_password(user, new_password)
         user_login(user=user, request=request, is_app=True)
         return Response({"message": "Password updated successfully"}, status=status.HTTP_200_OK)
 
@@ -99,7 +125,7 @@ class ChangePasswordEndpoint(APIView):
 class SetUserPasswordEndpoint(APIView):
     @invalidate_cache("/api/users/me/")
     def post(self, request):
-        user = User.objects.get(pk=request.user.id)
+        user = request.user
         password = request.data.get("password", False)
 
         # If the user password is not autoset then return error
@@ -119,8 +145,7 @@ class SetUserPasswordEndpoint(APIView):
             )
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
-        results = zxcvbn(password)
-        if results["score"] < 3:
+        if not is_password_strong(password):
             exc = AuthenticationException(
                 error_code=AUTHENTICATION_ERROR_CODES["INVALID_PASSWORD"],
                 error_message="INVALID_PASSWORD",
@@ -128,9 +153,7 @@ class SetUserPasswordEndpoint(APIView):
             return Response(exc.get_error_dict(), status=status.HTTP_400_BAD_REQUEST)
 
         # Set the user password
-        user.set_password(password)
-        user.is_password_autoset = False
-        user.save()
+        user = save_chosen_password(user, password)
         # Login the user as the session is invalidated
         user_login(user=user, request=request, is_app=True)
         # Return the user

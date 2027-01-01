@@ -25,22 +25,26 @@
     "modals": {
       "decline": {
         "title": "İş öğesini reddet",
-        "content": "{value} iş öğesini reddetmek istediğinizden emin misiniz?",
         "content_full": "Are you sure you want to decline work item {value}? This action cannot be undone."
       },
       "delete": {
         "title": "İş öğesini sil",
-        "content": "{value} iş öğesini silmek istediğinizden emin misiniz?",
         "success": "İş öğesi başarıyla silindi",
-        "content_full": "Are you sure you want to delete work item {value}? The work item will only be deleted from Intake and this action cannot be undone."
+        "removed_from_intake": "İş öğesi Intake'ten kaldırıldı",
+        "confirm": {
+          "prefix": "İş öğesi ",
+          "suffix": " silinsin mi?",
+          "deletes_work_item": "İş öğesi kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+          "removes_from_intake": "Intake'ten kaldırılacak ancak projede kalacak. Bu işlem geri alınamaz."
+        }
       }
     },
     "errors": {
       "snooze_permission": "Yalnızca proje yöneticileri iş öğelerini erteleyebilir/ertelemeyi kaldırabilir",
+      "duplicate_permission": "Yalnızca proje yöneticileri iş öğelerini yinelenen olarak işaretleyebilir",
       "accept_permission": "Yalnızca proje yöneticileri iş öğelerini kabul edebilir",
       "decline_permission": "Yalnızca proje yöneticileri iş öğelerini reddedebilir",
-      "permission_denied": "Permission denied",
-      "duplicate_permission": "Only project admins can mark work items as duplicate"
+      "permission_denied": "Permission denied"
     },
     "actions": {
       "accept": "Kabul Et",
@@ -51,54 +55,37 @@
       "delete": "Sil",
       "open": "İş öğesini aç",
       "mark_as_duplicate": "Kopya olarak işaretle",
-      "move": "{value} proje iş öğelerine taşı"
-    },
-    "source": {
-      "in-app": "uygulama içi",
-      "forms_user": "Intake Form user"
+      "move": "{value} proje iş öğelerine taşı",
+      "add_due_date": "Bitiş tarihi ekle"
     },
     "order_by": {
       "created_at": "Oluşturulma tarihi",
       "updated_at": "Güncelleme tarihi",
       "id": "ID"
     },
-    "filters": {
-      "created_date": "Created date",
-      "updated_date": "Updated date",
-      "last_updated_date": "Last updated date",
-      "status_title": "Work item status"
-    },
-    "label": "Talep",
     "page_label": "{workspace} - Talep",
     "modal": {
       "title": "Talep iş öğesi oluştur",
-      "duplicates_found": "{count, plural, one {# duplicate work item found!} other {# duplicate work items found!}}",
       "editor_processing": "Editor is still processing changes. Please wait before proceeding."
     },
     "tabs": {
       "open": "Açık",
       "closed": "Kapalı"
     },
-    "empty_state": {
-      "sidebar_open_tab": {
-        "title": "Açık iş öğesi yok",
-        "description": "Açık iş öğelerini burada bulabilirsiniz. Yeni iş öğesi oluşturun."
-      },
-      "sidebar_closed_tab": {
-        "title": "Kapalı iş öğesi yok",
-        "description": "Kabul edilen veya reddedilen tüm iş öğeleri burada bulunabilir."
-      },
-      "sidebar_filter": {
-        "title": "Eşleşen iş öğesi yok",
-        "description": "Talep bölümünde uygulanan filtreyle eşleşen iş öğesi yok. Yeni bir iş öğesi oluşturun."
-      },
-      "detail": {
-        "title": "Detaylarını görüntülemek için bir iş öğesi seçin."
-      }
+    "source": {
+      "in-app": "uygulama içi",
+      "forms_user": "Intake Form user"
+    },
+    "filters": {
+      "created_date": "Created date",
+      "updated_date": "Updated date",
+      "last_updated_date": "Last updated date",
+      "status_title": "Work item status",
+      "label_with_name": "{name}: Etiket",
+      "state_with_name": "{name}: Durum"
     },
     "duplicate_modal": {
-      "select_work_item": "Select work item",
-      "search_placeholder": "Search..."
+      "select_work_item": "Select work item"
     },
     "navigation": {
       "previous_work_item": "Previous work item",
@@ -109,6 +96,12 @@
       "delete_success": "Work item deleted successfully.",
       "delete_failed": "Work item delete failed.",
       "update_failed": "Work item update failed."
+    },
+    "empty_state": {
+      "sidebar_closed_tab": {
+        "title": "Kapalı iş öğesi yok",
+        "description": "Kabul edilen veya reddedilen tüm iş öğeleri burada bulunabilir."
+      }
     }
   }
 }
