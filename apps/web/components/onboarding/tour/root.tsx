@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
+import { useTheme } from "next-themes";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { CloseOutline } from "@makeplane/propel/icons";
@@ -19,6 +20,8 @@ import ModulesTour from "@/app/assets/onboarding/modules.webp?url";
 import PagesTour from "@/app/assets/onboarding/pages.webp?url";
 import ViewsTour from "@/app/assets/onboarding/views.webp?url";
 // hooks
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
+import type { TProductPreviewFeature } from "@/components/previews/product-feature-preview";
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useUser } from "@/hooks/store/user";
 // local imports
@@ -31,7 +34,7 @@ export type TOnboardingTourProps = {
 export type TTourSteps = "welcome" | "work-items" | "cycles" | "modules" | "views" | "pages";
 
 const TOUR_STEPS: {
-  key: TTourSteps;
+  key: Exclude<TTourSteps, "welcome"> & TProductPreviewFeature;
   titleKey: TTranslationKeys;
   descriptionKey: TTranslationKeys;
   image: string;
@@ -80,7 +83,8 @@ const TOUR_STEPS: {
 
 export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) {
   const { onComplete } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
+  const { resolvedTheme } = useTheme();
   // states
   const [step, setStep] = useState<TTourSteps>("welcome");
   // store hooks
@@ -91,6 +95,8 @@ export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) 
   const currentStepIndex = TOUR_STEPS.findIndex((tourStep) => tourStep.key === step);
   const currentStep = TOUR_STEPS[currentStepIndex];
   const title = currentStep && t(currentStep.titleKey);
+  const isZhCN = currentLocale === "zh-CN";
+  const isDark = resolvedTheme === "dark";
 
   return (
     <>
@@ -147,7 +153,11 @@ export const TourRoot = observer(function TourRoot(props: TOnboardingTourProps) 
                 currentStepIndex % 2 === 0 ? "justify-end" : "justify-start"
               }`}
             >
-              <img src={currentStep.image} className="h-full w-full object-cover" alt={title} />
+              {isZhCN ? (
+                <ProductFeaturePreview feature={currentStep.key} variant="tour" isDark={isDark} />
+              ) : (
+                <img src={currentStep.image} className="h-full w-full object-cover" alt={title} />
+              )}
             </div>
             <div className="flex min-h-1/2 flex-col overflow-y-auto p-4 sm:min-h-2/5">
               <h3 className="font-semibold sm:text-h5-regular">{title}</h3>

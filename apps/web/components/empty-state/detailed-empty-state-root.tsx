@@ -26,6 +26,7 @@ type Props = {
   title: string;
   description?: string;
   assetPath?: string;
+  assetNode?: React.ReactNode;
   size?: EmptyStateSize;
   primaryButton?: ButtonConfig;
   secondaryButton?: ButtonConfig;
@@ -85,6 +86,7 @@ export const DetailedEmptyState = observer(function DetailedEmptyState(props: Pr
     customPrimaryButton,
     customSecondaryButton,
     assetPath,
+    assetNode,
     className,
   } = props;
 
@@ -103,7 +105,7 @@ export const DetailedEmptyState = observer(function DetailedEmptyState(props: Pr
           {description && <p className="text-body-xs-regular">{description}</p>}
         </div>
 
-        {assetPath && <img src={assetPath} alt={title} className="h-auto w-full" loading="lazy" />}
+        {assetNode ?? (assetPath && <img src={assetPath} alt={title} className="h-auto w-full" loading="lazy" />)}
 
         {hasButtons && (
           <div className="relative flex w-full flex-shrink-0 items-center justify-center gap-2">

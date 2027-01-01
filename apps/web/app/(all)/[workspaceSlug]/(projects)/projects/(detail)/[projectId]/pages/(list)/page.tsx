@@ -20,6 +20,7 @@ import { PageHead } from "@/components/core/page-title";
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
 import { PagesListRoot } from "@/components/pages/list/root";
 import { PagesListView } from "@/components/pages/pages-list-view";
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -43,7 +44,7 @@ function ProjectPagesPage({ params }: Route.ComponentProps) {
   // theme hook
   const { resolvedTheme } = useTheme();
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store hooks
   const { getProjectById, currentProjectDetails } = useProject();
   const { allowPermissions } = useUserPermissions();
@@ -62,6 +63,11 @@ function ProjectPagesPage({ params }: Route.ComponentProps) {
           title={t("disabled_project.empty_state.page.title")}
           description={t("disabled_project.empty_state.page.description")}
           assetPath={resolvedPath}
+          assetNode={
+            currentLocale === "zh-CN" ? (
+              <ProductFeaturePreview feature="pages" variant="empty-state" isDark={resolvedTheme === "dark"} />
+            ) : undefined
+          }
           primaryButton={{
             text: t("disabled_project.empty_state.page.primary_button.text"),
             onClick: () => {

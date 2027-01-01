@@ -1,0 +1,92 @@
+{
+  "product_previews": {
+    "demo_badge": "Sample preview",
+    "project_name": "Sample roadmap",
+    "aria": {
+      "work_items": "Sample preview of work items board and list",
+      "cycles": "Sample preview of project cycles and progress",
+      "modules": "Sample preview of project modules and milestones",
+      "views": "Sample preview of saved custom views and filters",
+      "pages": "Sample preview of collaborative project pages",
+      "intake": "Sample preview of Intake triage queue and properties",
+      "no_projects": "Sample preview of your first project card"
+    },
+    "work_items": {
+      "column_idea": "Idea",
+      "column_todo": "Todo",
+      "item_one_title": "Predefined custom themes",
+      "item_two_title": "Online status indicator",
+      "item_three_title": "Message search",
+      "item_four_title": "Theme customization",
+      "label_q2": "Q2",
+      "label_q3": "Q3",
+      "date_one": "Jan 17 - Feb 02",
+      "date_two": "May 16 - May 22"
+    },
+    "cycles": {
+      "tab_active": "Active",
+      "tab_upcoming": "Upcoming",
+      "tab_drafts": "Drafts",
+      "days_left": "{count, plural, one {# day left} other {# days left}}",
+      "work_items_ratio": "{completed}/{total} work items",
+      "cycle_one_name": "October release 0.14",
+      "cycle_two_name": "September release 0.13",
+      "cycle_three_name": "December release",
+      "detail_summary": "Track sprint scope, target dates, and work item progress in one place.",
+      "date_range_short": "Jul 24 - Aug 12",
+      "start_date_value": "Jul 24",
+      "due_date_value": "Aug 12",
+      "no_due_date": "No due date"
+    },
+    "modules": {
+      "new_module": "+ New module",
+      "module_one_name": "Self-hosted fixes",
+      "module_two_name": "Release v0.14 checklist",
+      "module_three_name": "Feedback & requests",
+      "detail_summary": "Group related work items by milestone to track delivery across phases.",
+      "date_range_short": "Jul 22 - Aug 18",
+      "start_date_value": "Jul 22",
+      "due_date_value": "Aug 18"
+    },
+    "views": {
+      "new_view": "+ New view",
+      "filters_count": "{count, plural, one {# filter} other {# filters}}",
+      "view_one_title": "Assigned work items",
+      "view_one_desc": "Work items assigned to the current owner.",
+      "view_two_title": "Release bugs",
+      "view_two_desc": "Feature bugs from the latest release.",
+      "view_three_title": "Backlog work items",
+      "view_three_desc": "Planned and unstarted work items.",
+      "label_bugs": "Bugs",
+      "label_improvements": "Improvements",
+      "sample_member": "Sample member"
+    },
+    "pages": {
+      "heading": "Meet the new Pages",
+      "lead": "Capture meeting notes, specs, and team docs alongside your work items.",
+      "subheading": "What is Pages?",
+      "body": "An open workspace to structure ideas, checklists, and project plans with live formatting.",
+      "todo_one": "Draft release scope and checklist",
+      "todo_two": "Link key work items to this doc",
+      "recent_one": "Meet the new Pages",
+      "recent_two": "Weekly sync notes",
+      "recent_three": "Design system plan",
+      "recent_time_one": "10:25",
+      "recent_time_two": "Mar 20",
+      "recent_time_three": "Mar 18"
+    },
+    "intake": {
+      "title": "Intake",
+      "item_heading": "Revenue and expense forecast",
+      "item_summary": "Estimate upcoming budget and resource allocation based on historical project data.",
+      "queue_one": "DEMO-145 · Establish review checklist",
+      "queue_two": "DEMO-146 · Create revenue and expense forecast",
+      "due_date_value": "Jun 28",
+      "queue_date": "Dec 12"
+    },
+    "no_projects": {
+      "card_title": "Exciting project ahead",
+      "card_code": "DEMO-01 · Sample project"
+    }
+  }
+}

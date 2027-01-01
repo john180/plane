@@ -12,19 +12,26 @@ import { Button } from "@makeplane/propel/components/button";
 // assets
 import ProjectDarkEmptyState from "@/app/assets/empty-state/project-settings/no-projects-dark.png?url";
 import ProjectLightEmptyState from "@/app/assets/empty-state/project-settings/no-projects-light.png?url";
+// components
+import { NoProjectsPreview } from "@/components/previews/no-projects-preview";
 // hooks
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 
 function ProjectSettingsPage() {
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store hooks
   const { resolvedTheme } = useTheme();
   const { toggleCreateProjectModal } = useCommandPalette();
   // derived values
-  const resolvedPath = resolvedTheme === "dark" ? ProjectDarkEmptyState : ProjectLightEmptyState;
+  const isDark = resolvedTheme === "dark";
+  const resolvedPath = isDark ? ProjectDarkEmptyState : ProjectLightEmptyState;
   return (
     <div className="mx-auto flex h-full max-w-[480px] flex-col items-center justify-center gap-4">
-      <img src={resolvedPath} alt={t("project_settings.empty_state.no_projects")} />
+      {currentLocale === "zh-CN" ? (
+        <NoProjectsPreview isDark={isDark} />
+      ) : (
+        <img src={resolvedPath} alt={t("project_settings.empty_state.no_projects")} />
+      )}
       <div className="text-body-md-semibold text-tertiary">{t("project_settings.empty_state.no_projects")}</div>
       <div className="text-center text-body-xs-regular text-tertiary">
         {t("management.projects.empty_state.description")}

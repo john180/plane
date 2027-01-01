@@ -20,6 +20,7 @@ import lightViewsAsset from "@/app/assets/empty-state/disabled-feature/views-lig
 // components
 import { PageHead } from "@/components/core/page-title";
 import { DetailedEmptyState } from "@/components/empty-state/detailed-empty-state-root";
+import { ProductFeaturePreview } from "@/components/previews/product-feature-preview";
 import { ViewAppliedFiltersList } from "@/components/views/applied-filters";
 import { ProjectViewsList } from "@/components/views/views-list";
 // hooks
@@ -36,7 +37,7 @@ function ProjectViewsPage({ params }: Route.ComponentProps) {
   // theme hook
   const { resolvedTheme } = useTheme();
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store
   const { getProjectById, currentProjectDetails } = useProject();
   const { filters, updateFilters, clearAllFilters } = useProjectView();
@@ -74,6 +75,11 @@ function ProjectViewsPage({ params }: Route.ComponentProps) {
           title={t("disabled_project.empty_state.view.title")}
           description={t("disabled_project.empty_state.view.description")}
           assetPath={resolvedPath}
+          assetNode={
+            currentLocale === "zh-CN" ? (
+              <ProductFeaturePreview feature="views" variant="empty-state" isDark={resolvedTheme === "dark"} />
+            ) : undefined
+          }
           primaryButton={{
             text: t("disabled_project.empty_state.view.primary_button.text"),
             onClick: () => {
