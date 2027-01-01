@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 import { ImageOutline } from "@makeplane/propel/icons";
 // plane imports
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -205,14 +205,14 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
             control={control}
             name="first_name"
             rules={{
-              required: t("onboarding.profile.name.errors.required"),
+              required: createFormError("onboarding.profile.name.errors.required"),
               validate: (value) => {
                 const result = validatePersonName(value);
-                return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
               },
               maxLength: {
                 value: 50,
-                message: t("onboarding.profile.name.errors.max_length"),
+                message: createFormError("onboarding.profile.name.errors.max_length"),
               },
             }}
             render={({ field: { value, onChange, ref } }) => (
@@ -230,7 +230,7 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
                 autoFocus
                 placeholder={t("onboarding.profile.name.placeholder")}
                 autoComplete="on"
-                error={errors.first_name?.message}
+                error={resolveFormErrorMessage(errors.first_name, t)}
               />
             )}
           />

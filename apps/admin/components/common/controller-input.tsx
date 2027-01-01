@@ -13,7 +13,7 @@ import { HideOutline, ShowOutline } from "@makeplane/propel/icons";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 
 // Generic over the form's values because react-hook-form's Control is invariant: its
 // `_options.validate` narrows `name` to a keyof union, so `Control<any>` no longer
@@ -49,7 +49,7 @@ export function ControllerInput<TFieldValues extends FieldValues = FieldValues>(
     <Controller
       control={control}
       name={name}
-      rules={{ required: required ? t("admin.common.field_required", { field: label }) : false }}
+      rules={{ required: required ? createFormError("admin.common.field_required") : false }}
       render={({ field: { value, onChange, ref }, fieldState }) => (
         <InputField
           size="lg"
@@ -62,7 +62,13 @@ export function ControllerInput<TFieldValues extends FieldValues = FieldValues>(
           value={value ?? ""}
           onChange={onChange}
           ref={ref}
-          error={error ? (fieldState.error?.message ?? t("admin.common.field_invalid", { field: label })) : undefined}
+          error={
+            error
+              ? fieldState.error?.type === "required"
+                ? t("admin.common.field_required", { field: label })
+                : (resolveFormErrorMessage(fieldState.error, t) ?? t("admin.common.field_invalid", { field: label }))
+              : undefined
+          }
           hint={description}
           placeholder={placeholder}
           endIcon={

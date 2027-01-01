@@ -295,7 +295,7 @@ describe("management namespace localization regression (Batch F)", () => {
       resolve(__dirname, "../../../../apps/web/components/project/form.tsx"),
       "utf8"
     );
-    expect(projectFormSource).toContain('t("project_id_max_char", { max: 10 })');
+    expect(projectFormSource).toContain('createFormError("project_id_max_char", { max: 10 })');
     expect(zhCnCommon.project_id_max_char).toBe("项目ID最多只能有{max}个字符");
     expect(enCommon.project_id_max_char).toBe("Project ID must at most be of {max} characters");
 

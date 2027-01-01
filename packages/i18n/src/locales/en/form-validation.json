@@ -1,0 +1,12 @@
+{
+  "form_validation": {
+    "profile": {
+      "first_name_max_length": "First name must be within 50 characters.",
+      "last_name_required": "Last name is required",
+      "last_name_max_length": "Last name must be within 50 characters."
+    },
+    "project_invitation": {
+      "member_required": "Please select a member"
+    }
+  }
+}

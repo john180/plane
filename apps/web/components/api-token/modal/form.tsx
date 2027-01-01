@@ -24,7 +24,7 @@ import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { CalendarOutline } from "@makeplane/propel/icons";
 import { DateSelect } from "@plane/blocks/property-select";
 import { setToast } from "@plane/blocks/toast";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import type { IApiToken } from "@plane/types";
 import { renderFormattedDate, renderFormattedTime } from "@plane/utils";
 // hooks
@@ -155,12 +155,12 @@ export function CreateApiTokenForm(props: Props) {
               control={control}
               name="label"
               rules={{
-                required: t("title_is_required"),
+                required: createFormError("title_is_required"),
                 maxLength: {
                   value: 255,
-                  message: t("title_should_be_less_than_255_characters"),
+                  message: createFormError("title_should_be_less_than_255_characters"),
                 },
-                validate: (val) => val.trim() !== "" || t("title_is_required"),
+                validate: (val) => val.trim() !== "" || createFormError("title_is_required"),
               }}
               render={({ field: { value, onChange, ref } }) => (
                 <InputField
@@ -170,7 +170,7 @@ export function CreateApiTokenForm(props: Props) {
                   value={value}
                   onChange={onChange}
                   ref={ref}
-                  error={errors.label?.message}
+                  error={resolveFormErrorMessage(errors.label, t)}
                   placeholder={t("title")}
                   aria-label={t("title")}
                 />
@@ -187,7 +187,7 @@ export function CreateApiTokenForm(props: Props) {
                   maxRows={8}
                   value={value}
                   onChange={onChange}
-                  error={errors.description?.message}
+                  error={resolveFormErrorMessage(errors.description, t)}
                   placeholder={t("description")}
                   aria-label={t("description")}
                 />

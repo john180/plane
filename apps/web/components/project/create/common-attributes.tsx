@@ -14,7 +14,7 @@ import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { InfoOutline } from "@makeplane/propel/icons";
 // plane imports
 import { ETabIndices } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import type { TProject } from "@plane/types";
 // ui
 import { Tooltip } from "@makeplane/propel/components/tooltip";
@@ -64,17 +64,17 @@ function ProjectCommonAttributes(props: Props) {
           control={control}
           name="name"
           rules={{
-            required: t("name_is_required"),
+            required: createFormError("name_is_required"),
             maxLength: {
               value: 255,
-              message: t("title_should_be_less_than_255_characters"),
+              message: createFormError("title_should_be_less_than_255_characters"),
             },
           }}
           render={({ field: { value, onChange } }) => (
             <InputField
               size="lg"
               orientation="vertical"
-              error={errors?.name?.message}
+              error={resolveFormErrorMessage(errors?.name, t)}
               id="name"
               name="name"
               type="text"
@@ -92,24 +92,25 @@ function ProjectCommonAttributes(props: Props) {
           control={control}
           name="identifier"
           rules={{
-            required: t("project_id_is_required"),
+            required: createFormError("project_id_is_required"),
             // allow only alphanumeric & non-latin characters
             validate: (value) =>
-              /^[ÇŞĞIİÖÜA-Z0-9]+$/.test(value.toUpperCase()) || t("only_alphanumeric_non_latin_characters_allowed"),
+              /^[ÇŞĞIİÖÜA-Z0-9]+$/.test(value.toUpperCase()) ||
+              createFormError("only_alphanumeric_non_latin_characters_allowed"),
             minLength: {
               value: 1,
-              message: t("project_id_min_char"),
+              message: createFormError("project_id_min_char"),
             },
             maxLength: {
               value: 10,
-              message: t("project_id_max_char"),
+              message: createFormError("project_id_max_char", { max: 10 }),
             },
           }}
           render={({ field: { value, onChange } }) => (
             <InputField
               size="lg"
               orientation="vertical"
-              error={errors?.identifier?.message}
+              error={resolveFormErrorMessage(errors?.identifier, t)}
               id="identifier"
               name="identifier"
               type="text"
@@ -148,7 +149,7 @@ function ProjectCommonAttributes(props: Props) {
               size="lg"
               autoResize
               maxRows={8}
-              error={errors?.description?.message}
+              error={resolveFormErrorMessage(errors?.description, t)}
               id="description"
               name="description"
               value={value}

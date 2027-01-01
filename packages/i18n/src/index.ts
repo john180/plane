@@ -33,6 +33,8 @@ export {
   resolveDragDropErrorKey,
   resolveDragDropErrorMessage,
 } from "./core/localized-errors";
+export { createDynamicFormError, createFormError, resolveFormErrorMessage } from "./core/form-errors";
+export type { TFormErrorParams, TFormErrorTranslator, TFormFieldErrorLike } from "./core/form-errors";
 
 // Timezone bilingual search index
 export { getTimezoneSearchAliases } from "./core/timezone-search-index";

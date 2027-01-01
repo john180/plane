@@ -10,7 +10,7 @@ import { Controller, useForm } from "react-hook-form";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { InputField } from "@makeplane/propel/components/input-field";
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { setPromiseToast, setToast } from "@plane/blocks/toast";
 import { EFileAssetType } from "@plane/types";
@@ -258,10 +258,10 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="first_name"
               rules={{
-                required: t("management.profile.general.validation.first_name_required"),
+                required: createFormError("management.profile.general.validation.first_name_required"),
                 validate: (value) => {
                   const result = validatePersonName(value);
-                  return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                  return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -276,7 +276,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   value={value}
                   onChange={onChange}
                   ref={ref}
-                  error={errors.first_name?.message}
+                  error={resolveFormErrorMessage(errors.first_name, t)}
                   placeholder={t("profile.general.first_name_placeholder")}
                   maxLength={50}
                   autoComplete="on"
@@ -289,7 +289,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               rules={{
                 validate: (value) => {
                   const result = validateOptionalPersonName(value);
-                  return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                  return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -303,7 +303,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   value={value}
                   onChange={onChange}
                   ref={ref}
-                  error={errors.last_name?.message}
+                  error={resolveFormErrorMessage(errors.last_name, t)}
                   placeholder={t("profile.general.last_name_placeholder")}
                   maxLength={50}
                   autoComplete="on"
@@ -314,10 +314,10 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="display_name"
               rules={{
-                required: t("management.profile.general.validation.display_name_required"),
+                required: createFormError("management.profile.general.validation.display_name_required"),
                 validate: (value) => {
                   const result = validateDisplayName(value);
-                  return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                  return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -332,7 +332,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                   value={value}
                   onChange={onChange}
                   ref={ref}
-                  error={errors?.display_name?.message}
+                  error={resolveFormErrorMessage(errors?.display_name, t)}
                   placeholder={t("profile.general.display_name_placeholder")}
                   maxLength={50}
                 />
@@ -343,7 +343,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                 control={control}
                 name="email"
                 rules={{
-                  required: t("management.profile.general.validation.email_required"),
+                  required: createFormError("management.profile.general.validation.email_required"),
                 }}
                 render={({ field: { value, ref } }) => (
                   <InputField
@@ -356,7 +356,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                     required
                     value={value}
                     ref={ref}
-                    error={errors.email?.message}
+                    error={resolveFormErrorMessage(errors.email, t)}
                     placeholder={t("profile.general.email_placeholder")}
                     autoComplete="on"
                     disabled

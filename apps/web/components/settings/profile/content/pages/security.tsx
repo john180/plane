@@ -14,7 +14,7 @@ import { FieldLabel, FieldError } from "@makeplane/propel/elements/field";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { setToast } from "@plane/blocks/toast";
 import { PasswordStrengthIndicator } from "@plane/blocks/auth";
@@ -111,9 +111,15 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
       });
 
       if (code && passwordErrors.includes(code as EAuthenticationErrorCodes)) {
+        const passwordErrorKey =
+          code === EAuthenticationErrorCodes.PASSWORD_TOO_WEAK
+            ? "auth.errors.5021.message"
+            : code === EAuthenticationErrorCodes.INVALID_NEW_PASSWORD
+              ? "auth.errors.5140.message"
+              : "auth.common.password.toast.change_password.error.message";
         setError("new_password", {
           type: "manual",
-          message: errorInfo?.message?.toString() || t("auth.common.password.toast.change_password.error.message"),
+          message: createFormError(passwordErrorKey),
         });
       }
     }
@@ -148,7 +154,7 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
                 control={control}
                 name="old_password"
                 rules={{
-                  required: t("common.errors.required"),
+                  required: createFormError("common.errors.required"),
                 }}
                 render={({ field: { value, onChange } }) => (
                   <Field name="old_password" invalid={Boolean(errors.old_password)}>
@@ -188,7 +194,7 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
               />
               {errors.old_password && (
                 <FieldError size="lg" id="security-old-password-error">
-                  {errors.old_password.message}
+                  {resolveFormErrorMessage(errors.old_password, t)}
                 </FieldError>
               )}
             </div>
@@ -202,7 +208,7 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
                 control={control}
                 name="new_password"
                 rules={{
-                  required: t("common.errors.required"),
+                  required: createFormError("common.errors.required"),
                 }}
                 render={({ field: { value, onChange } }) => (
                   <Field name="new_password" invalid={Boolean(errors.new_password)}>
@@ -260,7 +266,7 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
               {passwordSupport && <div id="security-new-password-support">{passwordSupport}</div>}
               {errors.new_password && (
                 <FieldError size="lg" id="security-new-password-error">
-                  {errors.new_password.message}
+                  {resolveFormErrorMessage(errors.new_password, t)}
                 </FieldError>
               )}
               {isNewPasswordSameAsOldPassword && !isPasswordInputFocused && (
@@ -277,7 +283,7 @@ export const SecurityProfileSettings = observer(function SecurityProfileSettings
                 control={control}
                 name="confirm_password"
                 rules={{
-                  required: t("common.errors.required"),
+                  required: createFormError("common.errors.required"),
                 }}
                 render={({ field: { value, onChange } }) => (
                   <Field name="confirm_password" invalid={Boolean(errors.confirm_password)}>

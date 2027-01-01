@@ -11,7 +11,7 @@ import { Controller } from "react-hook-form";
 import { Field } from "@makeplane/propel/components/field";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
 import { ROLE } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { CloseOutline } from "@makeplane/propel/icons";
 import { Select } from "@plane/blocks/select";
 import { cn } from "@plane/utils";
@@ -67,10 +67,10 @@ export const InvitationFields = observer(function InvitationFields(props: TInvit
               control={control}
               name={`emails.${index}.email`}
               rules={{
-                required: t("workspace_settings.settings.members.modal.errors.required"),
+                required: createFormError("workspace_settings.settings.members.modal.errors.required"),
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: t("workspace_settings.settings.members.modal.errors.invalid"),
+                  message: createFormError("workspace_settings.settings.members.modal.errors.invalid"),
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -91,7 +91,7 @@ export const InvitationFields = observer(function InvitationFields(props: TInvit
                   </Field>
                   {errors.emails?.[index]?.email && (
                     <span className="ml-1 text-caption-sm-regular text-danger-primary">
-                      {errors.emails?.[index]?.email?.message}
+                      {resolveFormErrorMessage(errors.emails?.[index]?.email, t)}
                     </span>
                   )}
                 </>

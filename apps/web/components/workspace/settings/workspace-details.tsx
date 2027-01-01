@@ -14,7 +14,7 @@ import { InputField } from "@makeplane/propel/components/input-field";
 import { TextButton } from "@makeplane/propel/components/text-button";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
 import { ORGANIZATION_SIZE, EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createDynamicFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { EditOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
@@ -200,7 +200,7 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
                 rules={{
                   validate: (value) => {
                     const result = validateWorkspaceName(value, true);
-                    return result === true || t(result, { characters: SPECIAL_CHARACTERS });
+                    return result === true || createDynamicFormError(result, { characters: SPECIAL_CHARACTERS });
                   },
                 }}
                 render={({ field: { value, onChange, ref } }) => (
@@ -216,7 +216,7 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
                     label={t("workspace_settings.settings.general.name")}
                     placeholder={t("workspace_settings.settings.general.name")}
                     disabled={!isAdmin}
-                    error={errors.name?.message}
+                    error={resolveFormErrorMessage(errors.name, t)}
                   />
                 )}
               />

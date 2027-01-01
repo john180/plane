@@ -1,0 +1,12 @@
+{
+  "form_validation": {
+    "profile": {
+      "first_name_max_length": "名字不能超过 50 个字符。",
+      "last_name_required": "姓氏为必填项",
+      "last_name_max_length": "姓氏不能超过 50 个字符。"
+    },
+    "project_invitation": {
+      "member_required": "请选择成员"
+    }
+  }
+}

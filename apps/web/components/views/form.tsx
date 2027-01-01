@@ -11,7 +11,7 @@ import { Controller, useForm } from "react-hook-form";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { ETabIndices, ISSUE_DISPLAY_FILTERS_BY_PAGE } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import {
   DialogActions,
@@ -167,17 +167,17 @@ export const ProjectViewForm = observer(function ProjectViewForm(props: Props) {
                   control={control}
                   name="name"
                   rules={{
-                    required: t("form.title.required"),
+                    required: createFormError("form.title.required"),
                     maxLength: {
                       value: 255,
-                      message: t("form.title.max_length", { length: 255 }),
+                      message: createFormError("form.title.max_length", { length: 255 }),
                     },
                   }}
                   render={({ field: { value, onChange } }) => (
                     <InputField
                       size="lg"
                       orientation="vertical"
-                      error={errors?.name?.message?.toString()}
+                      error={resolveFormErrorMessage(errors?.name, t)}
                       id="name"
                       type="name"
                       name="name"
@@ -202,7 +202,7 @@ export const ProjectViewForm = observer(function ProjectViewForm(props: Props) {
                     size="xl"
                     autoResize
                     maxRows={8}
-                    error={errors?.description?.message?.toString()}
+                    error={resolveFormErrorMessage(errors?.description, t)}
                     id="description"
                     name="description"
                     placeholder={t("common.description")}

@@ -12,7 +12,7 @@ import { InputField } from "@makeplane/propel/components/input-field";
 import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import type { TNetworkChoice } from "@plane/constants";
 import { NETWORK_CHOICES } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { EmojiPicker, Logo } from "@plane/blocks/emoji-icon-picker";
@@ -194,7 +194,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
       await projectService
         .checkProjectIdentifierAvailability(workspaceSlug, payload.identifier ?? "")
         .then(async (res) => {
-          if (res.exists) setError("identifier", { message: t("common.identifier_already_exists") });
+          if (res.exists) setError("identifier", { message: createFormError("common.identifier_already_exists") });
           else await handleUpdateChange(payload);
           return undefined;
         });
@@ -285,10 +285,10 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
           control={control}
           name="name"
           rules={{
-            required: t("name_is_required"),
+            required: createFormError("name_is_required"),
             maxLength: {
               value: 255,
-              message: t("management.project.settings.name_max_length"),
+              message: createFormError("management.project.settings.name_max_length"),
             },
           }}
           render={({ field: { value, onChange, ref } }) => (
@@ -302,7 +302,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
               ref={ref}
               value={value}
               onChange={onChange}
-              error={errors?.name?.message}
+              error={resolveFormErrorMessage(errors?.name, t)}
               placeholder={t("common.project_name")}
               disabled={!isAdmin}
             />
@@ -323,7 +323,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
               value={value}
               placeholder={t("project_description_placeholder")}
               onChange={onChange}
-              error={errors?.description?.message}
+              error={resolveFormErrorMessage(errors?.description, t)}
               disabled={!isAdmin}
             />
           )}
@@ -334,15 +334,16 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
               control={control}
               name="identifier"
               rules={{
-                required: t("project_id_is_required"),
-                validate: (value) => /^[ÇŞĞIİÖÜA-Z0-9]+$/.test(value.toUpperCase()) || t("project_id_allowed_char"),
+                required: createFormError("project_id_is_required"),
+                validate: (value) =>
+                  /^[ÇŞĞIİÖÜA-Z0-9]+$/.test(value.toUpperCase()) || createFormError("project_id_allowed_char"),
                 minLength: {
                   value: 1,
-                  message: t("project_id_min_char"),
+                  message: createFormError("project_id_min_char"),
                 },
                 maxLength: {
                   value: 10,
-                  message: t("project_id_max_char", { max: 10 }),
+                  message: createFormError("project_id_max_char", { max: 10 }),
                 },
               }}
               render={({ field: { value, ref } }) => (
@@ -356,7 +357,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   value={value}
                   onChange={handleIdentifierChange}
                   ref={ref}
-                  error={errors?.identifier?.message}
+                  error={resolveFormErrorMessage(errors?.identifier, t)}
                   placeholder={t("project_settings.general.enter_project_id")}
                   disabled={!isAdmin}
                   endIcon={
@@ -429,12 +430,12 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
             <Controller
               name="timezone"
               control={control}
-              rules={{ required: t("project_settings.general.please_select_a_timezone") }}
+              rules={{ required: createFormError("project_settings.general.please_select_a_timezone") }}
               render={({ field: { value, onChange } }) => (
                 <>
                   <TimezoneSelect
                     fieldLabel={t("common.project_timezone")}
-                    errorMessage={errors.timezone?.message}
+                    errorMessage={resolveFormErrorMessage(errors.timezone, t)}
                     value={value}
                     onChange={(nextValue: string) => {
                       onChange(nextValue);

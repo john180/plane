@@ -23,7 +23,7 @@ import { cn } from "@plane/utils";
 import { EOnboardingSteps } from "@plane/types";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
-import { useTranslation } from "@plane/i18n";
+import { createFormError, resolveFormErrorMessage, useTranslation } from "@plane/i18n";
 import type { TTranslationKeys } from "@plane/i18n";
 // local components
 import { CommonOnboardingHeader } from "../common";
@@ -108,7 +108,7 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
           control={control}
           name="role"
           rules={{
-            required: t("common.errors.required"),
+            required: createFormError("common.errors.required"),
           }}
           render={({ field: { value, onChange } }) => (
             <div className="flex flex-col gap-2">
@@ -162,7 +162,9 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
             </div>
           )}
         />
-        {errors.role && <span className="text-body-xs-regular text-danger-primary">{errors.role.message}</span>}
+        {errors.role && (
+          <span className="text-body-xs-regular text-danger-primary">{resolveFormErrorMessage(errors.role, t)}</span>
+        )}
       </fieldset>
       {/* Action Buttons */}
       <div className="space-y-3">
