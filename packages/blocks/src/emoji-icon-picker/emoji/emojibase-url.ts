@@ -19,7 +19,23 @@ type ImportMetaWithEnv = ImportMeta & {
 };
 
 function stripTrailingSlashes(value: string): string {
-  return value.replace(/\/+$/, "");
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
+function stripLeadingAndTrailingSlashes(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) === 47) {
+    start += 1;
+  }
+  while (end > start && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(start, end);
 }
 
 function joinBasePath(basePath: string, subpath: string): string {
@@ -30,7 +46,7 @@ function joinBasePath(basePath: string, subpath: string): string {
   if (/^https?:\/\//i.test(trimmed)) {
     return `${stripTrailingSlashes(trimmed)}/${subpath}`;
   }
-  const normalizedBase = trimmed.replace(/^\/+|\/+$/g, "");
+  const normalizedBase = stripLeadingAndTrailingSlashes(trimmed);
   return normalizedBase ? `/${normalizedBase}/${subpath}` : `/${subpath}`;
 }
 

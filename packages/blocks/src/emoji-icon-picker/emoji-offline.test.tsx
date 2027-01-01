@@ -36,6 +36,10 @@ type RecordedRequest = {
   method: string;
 };
 
+function isSameOriginUrl(url: string): boolean {
+  return new URL(url, window.location.origin).origin === window.location.origin;
+}
+
 function installLocalEmojibaseFetchInterceptor(allowedPrefix = "/emojibase") {
   const requests: RecordedRequest[] = [];
   const normalizedPrefix = allowedPrefix.replace(/\/+$/, "");
@@ -188,7 +192,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
 
     expect(requests.length).toBeGreaterThan(0);
     expect(requests.every((r) => r.url.startsWith("/emojibase/en/"))).toBe(true);
-    expect(requests.some((r) => r.url.includes("cdn.jsdelivr.net"))).toBe(false);
+    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "rocket" } });
@@ -221,7 +225,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
 
     expect(requests.length).toBeGreaterThan(0);
     expect(requests.every((r) => r.url.startsWith("/emojibase/zh/"))).toBe(true);
-    expect(requests.some((r) => r.url.includes("cdn.jsdelivr.net"))).toBe(false);
+    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "火箭" } });
@@ -275,7 +279,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
     });
 
     expect(requests.every((r) => r.url.startsWith("/emojibase/en/") || r.url.startsWith("/emojibase/zh/"))).toBe(true);
-    expect(requests.some((r) => r.url.includes("cdn.jsdelivr.net"))).toBe(false);
+    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
   });
 
   it("supports non-root base paths via EmojiPicker and preserves icon tab switching", async () => {
@@ -302,7 +306,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
 
     expect(requests.length).toBeGreaterThan(0);
     expect(requests.every((r) => r.url.startsWith("/plane/emojibase/zh/"))).toBe(true);
-    expect(requests.some((r) => r.url.includes("cdn.jsdelivr.net"))).toBe(false);
+    expect(requests.every((r) => isSameOriginUrl(r.url))).toBe(true);
 
     // Verify icon tab switching remains intact
     const iconsTab = screen.getByRole("tab", { name: "图标" });
