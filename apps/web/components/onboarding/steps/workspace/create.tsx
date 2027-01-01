@@ -209,10 +209,10 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
           control={control}
           name="slug"
           rules={{
-            required: t("common.errors.required"),
+            required: "validation.slug.required",
             maxLength: {
               value: 48,
-              message: t("workspace_creation.errors.validation.url_length"),
+              message: "validation.slug.max_length",
             },
           }}
           render={({ field: { value, ref, onChange } }) => (
