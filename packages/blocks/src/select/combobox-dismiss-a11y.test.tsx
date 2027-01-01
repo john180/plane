@@ -181,7 +181,7 @@ describe("ComboboxDismissA11y & SelectRoot open-state bilingual accessibility", 
       </TranslationProvider>
     );
 
-    openTrigger(screen.getByRole("button", { name: "选择时区, 北京" }));
+    openTrigger(screen.getByRole("button", { name: "选择时区：北京" }));
 
     await waitFor(() => {
       const popup = document.querySelector<HTMLElement>(`[${COMBOBOX_A11Y_POPUP_ATTR}]`);
@@ -214,7 +214,7 @@ describe("ComboboxDismissA11y & SelectRoot open-state bilingual accessibility", 
       </TranslationProvider>
     );
 
-    openTrigger(screen.getByRole("button", { name: "优先级, 北京" }));
+    openTrigger(screen.getByRole("button", { name: "优先级：北京" }));
 
     await waitFor(() => {
       const popup = document.querySelector<HTMLElement>(`[${COMBOBOX_A11Y_POPUP_ATTR}]`);
