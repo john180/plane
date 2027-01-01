@@ -5,6 +5,7 @@
  */
 
 import { useEffect } from "react";
+import { useTranslation } from "@plane/i18n";
 
 type PageHeadTitleProps = {
   title?: string;
@@ -13,12 +14,11 @@ type PageHeadTitleProps = {
 
 export function PageHead(props: PageHeadTitleProps) {
   const { title } = props;
+  const { t } = useTranslation();
 
   useEffect(() => {
-    if (title) {
-      document.title = title ?? "Plane | Simple, extensible, open-source project management tool.";
-    }
-  }, [title]);
+    document.title = title || t("web_shell.app.default_title");
+  }, [title, t]);
 
   return null;
 }

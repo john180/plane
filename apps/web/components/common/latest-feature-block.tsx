@@ -5,6 +5,7 @@
  */
 
 import { useTheme } from "next-themes";
+import { useTranslation } from "@plane/i18n";
 // icons
 import { ThoughtsOutline } from "@makeplane/propel/icons";
 // images
@@ -12,13 +13,14 @@ import latestFeatures from "@/app/assets/onboarding/onboarding-pages.webp?url";
 
 export function LatestFeatureBlock() {
   const { resolvedTheme } = useTheme();
+  const { t } = useTranslation();
 
   return (
     <>
       <div className="mx-auto mt-16 flex rounded-[3.5px] border border-subtle bg-surface-1 py-2 sm:w-96">
         <ThoughtsOutline className="mx-3 mr-2 h-7 w-7" />
         <p className="text-left text-body-xs-regular text-primary">
-          Pages gets a facelift! Write anything and use Galileo to help you start.
+          {t("web_shell.common.latest_feature.pages_facelift")}
         </p>
       </div>
       <div
@@ -29,7 +31,7 @@ export function LatestFeatureBlock() {
         <div className="h-[90%]">
           <img
             src={latestFeatures}
-            alt="Plane Work items"
+            alt={t("web_shell.common.latest_feature.plane_work_items_alt")}
             className={`-mt-2 ml-10 h-full rounded-md ${resolvedTheme === "dark" ? "bg-surface-1" : "bg-layer-2"}`}
           />
         </div>

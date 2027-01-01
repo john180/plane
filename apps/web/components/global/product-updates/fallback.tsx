@@ -5,6 +5,7 @@
  */
 
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+import { useTranslation } from "@plane/i18n";
 
 type TProductUpdatesFallbackProps = {
   description: string;
@@ -13,6 +14,7 @@ type TProductUpdatesFallbackProps = {
 
 export function ProductUpdatesFallback(props: TProductUpdatesFallbackProps) {
   const { description, changelogUrl } = props;
+  const { t } = useTranslation();
 
   return (
     <div className="py-8">
@@ -24,7 +26,7 @@ export function ProductUpdatesFallback(props: TProductUpdatesFallbackProps) {
           changelogUrl
             ? [
                 {
-                  label: "Open changelog",
+                  label: t("web_shell.global.product_updates.open_changelog"),
                   variant: "primary",
                   onClick: () => window.open(changelogUrl, "_blank", "noopener,noreferrer"),
                 },

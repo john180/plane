@@ -9,6 +9,7 @@ import { observer } from "mobx-react";
 import { ReactionOutline } from "@makeplane/propel/icons";
 // plane imports
 import { EmojiPicker } from "@plane/blocks/emoji-icon-picker";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
@@ -22,6 +23,7 @@ type Props = {
 
 export const PageEditorHeaderRoot = observer(function PageEditorHeaderRoot(props: Props) {
   const { page } = props;
+  const { t } = useTranslation();
   // states
   const [isLogoPickerOpen, setIsLogoPickerOpen] = useState(false);
   // derived values
@@ -59,7 +61,7 @@ export const PageEditorHeaderRoot = observer(function PageEditorHeaderRoot(props
                   )}
                 >
                   <ReactionOutline className="size-4 flex-shrink-0" />
-                  Icon
+                  {t("web_shell.pages.header.icon")}
                 </button>
               }
               onChange={updatePageLogo}

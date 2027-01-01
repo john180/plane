@@ -82,12 +82,16 @@ export function DevErrorComponent({ error, onGoHome, onReload }: DevErrorCompone
           <Card variant="with-shadow" className="!p-6 transition-none">
             <div className="space-y-4">
               <div>
-                <h2 className="mb-2 text-h4-semibold text-danger-primary">Error</h2>
+                <h2 className="mb-2 text-h4-semibold text-danger-primary">
+                  {t("web_shell.app.dev_error.error_heading")}
+                </h2>
                 <div className="bg-subtle-1 h-px w-full" />
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-body-xs-medium tracking-wide text-tertiary uppercase">Message</h3>
+                <h3 className="text-body-xs-medium tracking-wide text-tertiary uppercase">
+                  {t("web_shell.app.dev_error.message_heading")}
+                </h3>
                 <div className="rounded-md bg-layer-1 p-4">
                   <p className="text-body-xs-medium text-primary">{error.message}</p>
                 </div>
@@ -116,8 +120,7 @@ export function DevErrorComponent({ error, onGoHome, onReload }: DevErrorCompone
               <div className="space-y-1">
                 <p className="text-body-xs-medium text-secondary">{t("common.errors.dev.development_mode")}</p>
                 <p className="text-caption-sm-regular text-tertiary">
-                  This detailed error view is only visible in development. In production, users will see a friendly
-                  error page.
+                  {t("web_shell.app.dev_error.dev_mode_description")}
                 </p>
               </div>
             </div>
@@ -141,7 +144,7 @@ export function DevErrorComponent({ error, onGoHome, onReload }: DevErrorCompone
 
             <div className="rounded-md bg-layer-1 p-4">
               <p className="text-body-xs-regular text-secondary">
-                An unknown error occurred. Please try refreshing the page or contact support if the problem persists.
+                {t("web_shell.app.dev_error.unknown_error_description")}
               </p>
             </div>
 

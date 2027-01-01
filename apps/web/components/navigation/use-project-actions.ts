@@ -33,16 +33,16 @@ export const useProjectActions = ({ workspaceSlug, projectId, activeItem }: UseP
       setToast({
         type: "info",
         title: t("common.link_copied"),
-        message: "Project link copied to clipboard.",
+        message: t("web_shell.navigation.project_actions.link_copied_message"),
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Copy failed",
-        message: "We couldn't copy the link. Please try again.",
+        title: t("web_shell.navigation.project_actions.copy_failed_title"),
+        message: t("web_shell.navigation.project_actions.copy_failed_message"),
       });
     }
-  }, [activeItem, projectId, workspaceSlug]);
+  }, [activeItem, projectId, t, workspaceSlug]);
 
   const handlePublishModal = useCallback((open: boolean) => {
     setPublishModalOpen(open);

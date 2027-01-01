@@ -1,0 +1,261 @@
+{
+  "web_shell": {
+    "app": {
+      "default_title": "Plane | Simple, extensible, open-source project management tool.",
+      "not_found_title": "404 - Page Not Found",
+      "project_pages_title": "{project} - Pages",
+      "dev_error": {
+        "error_heading": "Error",
+        "message_heading": "Message",
+        "dev_mode_description": "This detailed error view is only visible in development. In production, users will see a friendly error page.",
+        "unknown_error_description": "An unknown error occurred. Please try refreshing the page or contact support if the problem persists."
+      }
+    },
+    "base_layouts": {
+      "list": "List layout",
+      "kanban": "Board layout",
+      "gantt": "Gantt layout",
+      "gantt_default_title": "Items",
+      "gantt_default_loader_title": "items"
+    },
+    "common": {
+      "close": "Close",
+      "settings": "Settings",
+      "views": "Views",
+      "workspaces": "Workspaces",
+      "cover_image": "Cover image",
+      "loading_logo": "Loading",
+      "latest_feature": {
+        "pages_facelift": "Pages gets a facelift. Write anything and use Galileo to help you start.",
+        "plane_work_items_alt": "Plane work items"
+      },
+      "quick_actions": {
+        "only_completed_cycles_archive": "Only completed cycles can be archived",
+        "only_completed_or_cancelled_modules_archive": "Only completed or cancelled modules can be archived"
+      }
+    },
+    "image_picker": {
+      "tabs": {
+        "unsplash": "Unsplash",
+        "images": "Images",
+        "upload": "Upload"
+      },
+      "upload_error_title": "Image not uploaded",
+      "upload_error_message": "The image could not be uploaded",
+      "cover_image_indexed": "Cover image {index}",
+      "uploaded_image_preview": "Uploaded image preview",
+      "drop_image": "Drop image here to upload",
+      "drag_and_drop_image": "Drag & drop image here",
+      "file_too_large": "The image size cannot exceed 5 MB.",
+      "invalid_file_format": "Please upload a file in a valid format.",
+      "uploading": "Uploading",
+      "upload_and_save": "Upload & save"
+    },
+    "gpt_assistant": {
+      "rate_limit_error": "You have reached the maximum number of requests of 50 requests per month per user.",
+      "generic_error": "Some error occurred. Please try again.",
+      "empty_task_error": "Please enter a task to get AI assistance.",
+      "generating_response": "Generating response...",
+      "generate_response": "Generate response",
+      "generate_again": "Generate again",
+      "content_label": "Content:",
+      "response_label": "Response:",
+      "prompt_with_content_placeholder": "Tell AI what action to perform on this content...",
+      "prompt_empty_placeholder": "Ask AI anything..."
+    },
+    "sidebar": {
+      "progress_chart": {
+        "default_plot_title": "work items",
+        "current_series": "Current {plotTitle}",
+        "ideal_series": "Ideal {plotTitle}",
+        "date_axis": "Date",
+        "completion_axis": "Completion"
+      }
+    },
+    "editor": {
+      "access": {
+        "private": "Private",
+        "public": "Public"
+      },
+      "sticky_colors": {
+        "gray": "Gray",
+        "peach": "Peach",
+        "pink": "Pink",
+        "orange": "Orange",
+        "green": "Green",
+        "light_blue": "Light blue",
+        "dark_blue": "Dark blue",
+        "purple": "Purple"
+      },
+      "mentions": {
+        "users": "Users"
+      }
+    },
+    "global": {
+      "product_updates": {
+        "changelog_available": "Product updates are available from the configured changelog.",
+        "not_bundled": "Product updates are not bundled with this instance.",
+        "open_changelog": "Open changelog"
+      }
+    },
+    "icons": {
+      "locked": "Locked"
+    },
+    "instance": {
+      "maintenance": {
+        "title": "Looks like Plane didn't start up correctly.",
+        "description": "Some services might have failed to start. Please check your container logs to identify and resolve the issue. If you're stuck, contact your administrator for more help."
+      },
+      "not_ready": {
+        "logo_alt": "Plane logo",
+        "title": "Welcome to Plane",
+        "description": "Set up your instance and create your first workspace to begin managing projects and work."
+      }
+    },
+    "navigation": {
+      "app_rail": {
+        "dock": "Dock app rail",
+        "undock": "Undock app rail"
+      },
+      "tabs": {
+        "show": "Show",
+        "clear_default": "Clear default",
+        "set_as_default": "Set as default",
+        "toasts": {
+          "default_updated": "Default tab updated successfully.",
+          "default_update_error": "Failed to update default tab. Please try again later.",
+          "hide_error": "Failed to hide tab. Please try again later.",
+          "show_error": "Something went wrong. Please try again later."
+        }
+      },
+      "project_actions": {
+        "link_copied_message": "Project link copied to clipboard.",
+        "copy_failed_title": "Copy failed",
+        "copy_failed_message": "We couldn't copy the link. Please try again."
+      }
+    },
+    "pages": {
+      "ai": {
+        "ask_plane_ai": "Ask Plane AI",
+        "replace_selection": "Replace selection",
+        "tell_ai_placeholder": "Tell AI what to do...",
+        "plane_ai_writing": "Plane AI is writing",
+        "tones": {
+          "default": "Default",
+          "professional": "Professional",
+          "casual": "Casual"
+        }
+      },
+      "header": {
+        "icon": "Icon",
+        "copied": "Copied",
+        "copied_link": "Copied link",
+        "remove_favorite": "Remove favorite",
+        "add_to_favorites": "Add to favorites",
+        "lock": "Lock",
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "syncing": "Syncing...",
+        "syncing_tooltip": "Syncing... Your changes are being synced with the server. You can continue making changes.",
+        "connection_lost": "Connection lost",
+        "connection_lost_tooltip": "Connection lost. We're having trouble connecting to the websocket server. Your changes will be synced and saved every 10 seconds."
+      },
+      "toolbar": {
+        "text": "Text"
+      },
+      "list": {
+        "created_on": "Created on {date}",
+        "sort_by": {
+          "name": "Name",
+          "date_created": "Date created",
+          "date_modified": "Date modified"
+        },
+        "tabs": {
+          "public": "Public",
+          "private": "Private",
+          "archived": "Archived"
+        }
+      },
+      "export": {
+        "pdf": "PDF",
+        "markdown": "Markdown",
+        "page_formats": {
+          "letter": "Letter",
+          "legal": "Legal",
+          "tabloid": "Tabloid"
+        },
+        "content": {
+          "everything": "Everything",
+          "no_images": "No images"
+        }
+      },
+      "operations": {
+        "link_copied_title": "Link copied",
+        "link_copied_message": "Page link copied to clipboard.",
+        "duplicated_success": "Page duplicated successfully.",
+        "duplicated_error": "Page could not be duplicated. Please try again later.",
+        "marked_public_success": "The page has been marked public and moved to the public section.",
+        "marked_private_success": "The page has been marked private and moved to the private section.",
+        "marked_public_error": "The page couldn't be marked public. Please try again.",
+        "marked_private_error": "The page couldn't be marked private. Please try again.",
+        "restored_success": "Page restored successfully.",
+        "restored_error": "Page could not be restored. Please try again later.",
+        "archived_success": "Page archived successfully.",
+        "archived_error": "Page could not be archived. Please try again later.",
+        "favorite_removed_success": "Page removed from favorites.",
+        "favorite_removed_error": "Page could not be removed from favorites. Please try again later.",
+        "favorite_added_success": "Page added to favorites.",
+        "favorite_added_error": "Page could not be added to favorites. Please try again later.",
+        "unlocked_success": "Page unlocked successfully.",
+        "unlocked_error": "Page could not be unlocked. Please try again later.",
+        "locked_success": "Page locked successfully.",
+        "locked_error": "Page could not be locked. Please try again later.",
+        "make_public_error": "Page could not be made public. Please try again later.",
+        "make_private_error": "Page could not be made private. Please try again later."
+      },
+      "realtime": {
+        "deleted_title": "Page deleted",
+        "deleted_by": "Page deleted by {user}",
+        "generic_error": "An error occurred",
+        "load_failed": "Failed to load page",
+        "save_failed": "Failed to save page"
+      },
+      "store": {
+        "failed_title": "Failed",
+        "fetch_list_error": "Failed to fetch pages. Please try again later.",
+        "fetch_detail_error": "Failed to fetch the page. Please try again later.",
+        "create_error": "Failed to create a page. Please try again later.",
+        "delete_error": "Failed to delete the page. Please try again later."
+      }
+    },
+    "power_k": {
+      "theme_updated_title": "Theme updated",
+      "theme_reloading_message": "Reloading to apply changes...",
+      "clear_context_shortcut": "Clear context (Backspace)",
+      "search_results_in_workspace": "Search results for \"{query}\" in workspace:",
+      "search_results_in_project": "Search results for \"{query}\" in project:",
+      "empty": {
+        "no_results": "No results found",
+        "no_cycles": "No cycles found",
+        "no_labels": "No labels found",
+        "no_modules": "No modules found",
+        "no_projects": "No projects found",
+        "no_settings": "No settings found",
+        "no_views": "No views found",
+        "no_workspaces": "No workspaces found",
+        "no_estimate": "No estimate found"
+      },
+      "errors": {
+        "some_error": "Some error occurred",
+        "epic_update_failed": "Epic could not be updated. Please try again.",
+        "work_item_update_failed": "Work item could not be updated. Please try again."
+      }
+    },
+    "stickies": {
+      "title": "Stickies"
+    },
+    "ui": {
+      "webhooks": "Webhooks"
+    }
+  }
+}

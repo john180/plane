@@ -26,6 +26,7 @@ type Props = {
   onSelect: () => void;
   shortcut?: string;
   value?: string;
+  keywords?: string[];
   /** Full text shown in a tooltip when the label is truncated. */
   tooltipContent?: string;
 };
@@ -42,11 +43,18 @@ export function PowerKModalCommandItem(props: Props) {
     onSelect,
     shortcut,
     value,
+    keywords,
     tooltipContent,
   } = props;
 
   return (
-    <Command.Item value={value} onSelect={onSelect} className="focus:outline-none" disabled={isDisabled}>
+    <Command.Item
+      value={value}
+      keywords={keywords}
+      onSelect={onSelect}
+      className="focus:outline-none"
+      disabled={isDisabled}
+    >
       <div
         className={cn("flex min-w-0 flex-1 items-center gap-2 text-secondary", {
           "opacity-70": isDisabled,

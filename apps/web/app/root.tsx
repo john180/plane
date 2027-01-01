@@ -35,6 +35,7 @@ import "@fontsource/material-symbols-rounded";
 // eslint-disable-next-line import/no-unassigned-import
 import "@fontsource/ibm-plex-mono";
 
+// i18n-ignore: Static SPA prerender HTML fallback title; localized at runtime via PageHead
 const APP_TITLE = "Plane | Simple, extensible, open-source project management tool.";
 
 export const links: LinksFunction = () => [

@@ -110,7 +110,7 @@ export function StickyEditorToolbar(props: Props) {
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label="Delete"
+            aria-label={t("common.delete")}
             icon={<Icon icon={DeleteOutline} />}
             onClick={handleDelete}
           />

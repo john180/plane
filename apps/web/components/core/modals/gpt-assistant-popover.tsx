@@ -92,12 +92,12 @@ export function GptAssistantPopover(props: Props) {
     const error = err?.data?.error;
     const errorMessage =
       err?.status === 429
-        ? error || "You have reached the maximum number of requests of 50 requests per month per user."
-        : error || "Some error occurred. Please try again.";
+        ? error || t("web_shell.gpt_assistant.rate_limit_error")
+        : error || t("web_shell.gpt_assistant.generic_error");
 
     setToast({
       type: "error",
-      title: "Error!",
+      title: t("common.error.label"),
       message: errorMessage,
     });
 
@@ -123,8 +123,8 @@ export function GptAssistantPopover(props: Props) {
   const handleInvalidTask = () => {
     setToast({
       type: "error",
-      title: "Error!",
-      message: "Please enter some task to get AI assistance.",
+      title: t("common.error.label"),
+      message: t("web_shell.gpt_assistant.empty_task_error"),
     });
   };
 
@@ -185,10 +185,10 @@ export function GptAssistantPopover(props: Props) {
   );
 
   const generateResponseButtonText = isSubmitting
-    ? "Generating response..."
+    ? t("web_shell.gpt_assistant.generating_response")
     : response === ""
-      ? "Generate response"
-      : "Generate again";
+      ? t("web_shell.gpt_assistant.generate_response")
+      : t("web_shell.gpt_assistant.generate_again");
 
   return (
     <div className="relative w-min text-left">
@@ -219,7 +219,7 @@ export function GptAssistantPopover(props: Props) {
               <div className="vertical-scroll-enable max-h-72 space-y-4 overflow-y-auto">
                 {prompt && (
                   <div className="text-body-xs-regular">
-                    Content:
+                    {t("web_shell.gpt_assistant.content_label")}
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-content"
@@ -234,7 +234,7 @@ export function GptAssistantPopover(props: Props) {
                 )}
                 {response !== "" && (
                   <div className="page-block-section max-h-[8rem] text-body-xs-regular">
-                    Response:
+                    {t("web_shell.gpt_assistant.response_label")}
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-response"
@@ -264,11 +264,11 @@ export function GptAssistantPopover(props: Props) {
                     value={value}
                     onChange={onChange}
                     ref={ref}
-                    placeholder={`${
+                    placeholder={
                       prompt && prompt !== ""
-                        ? "Tell AI what action to perform on this content..."
-                        : "Ask AI anything..."
-                    }`}
+                        ? t("web_shell.gpt_assistant.prompt_with_content_placeholder")
+                        : t("web_shell.gpt_assistant.prompt_empty_placeholder")
+                    }
                     autoFocus
                   />
                 </InputGroup>
@@ -286,7 +286,13 @@ export function GptAssistantPopover(props: Props) {
                 </>
               )}
               <div className="flex items-center gap-2">
-                <Button variant="secondary" size="sm" stretch="auto" label="Close" onClick={onClose} />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  stretch="auto"
+                  label={t("web_shell.common.close")}
+                  onClick={onClose}
+                />
                 <Button
                   variant="primary"
                   size="sm"

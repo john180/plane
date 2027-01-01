@@ -25,6 +25,15 @@ type Props = {
   onClose: () => void;
 };
 
+export const filterPowerKCommand = (i18nValue: string, search: string, keywords?: string[]): number => {
+  if (i18nValue === "no-results") return 1;
+  const normalizedSearch = search.trim().toLowerCase();
+  if (!normalizedSearch) return 1;
+  if (i18nValue.toLowerCase().includes(normalizedSearch)) return 1;
+  if (keywords?.some((keyword) => keyword.toLowerCase().includes(normalizedSearch))) return 1;
+  return 0;
+};
+
 export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerKModalWrapper(props: Props) {
   const { commandsListComponent: CommandsListComponent, context, hideFooter = false, isOpen, onClose } = props;
   // states
@@ -133,11 +142,7 @@ export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerK
       {/* legacy panel was `max-w-2xl` (672px) = `md` */}
       <DialogContent size="md">
         <Command
-          filter={(i18nValue: string, search: string) => {
-            if (i18nValue === "no-results") return 1;
-            if (i18nValue.toLowerCase().includes(search.toLowerCase())) return 1;
-            return 0;
-          }}
+          filter={filterPowerKCommand}
           shouldFilter={searchTerm.length > 0}
           onKeyDown={handleKeyDown}
           className="flex min-h-0 w-full flex-1 flex-col"
