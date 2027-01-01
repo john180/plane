@@ -60,6 +60,7 @@ export function SelectTrigger<T>(props: SelectTriggerProps<T>) {
   const engine = useSelectEngine();
   // translation
   const { t } = useTranslation();
+  const listSeparator = t("ui_copy.list_separator");
   const selected = ctx.selected as T[];
   // Caller-supplied `isActive` (e.g. a focused table cell) wins; otherwise reflect the dropdown's own open state.
   const active = isActive ?? ctx.isOpen;
@@ -111,7 +112,11 @@ export function SelectTrigger<T>(props: SelectTriggerProps<T>) {
                             variant="ghost"
                             size="xs"
                             disabled={isDisabled}
-                            aria-label={`${t("common.remove")} ${chipLabel}`}
+                            aria-label={
+                              chipLabel
+                                ? t("ui_punctuation.aria.remove_chip", { label: chipLabel })
+                                : t("common.remove")
+                            }
                             icon={<PropelIcon icon={<CloseOutline aria-hidden="true" />} />}
                           />
                         }
@@ -152,9 +157,12 @@ export function SelectTrigger<T>(props: SelectTriggerProps<T>) {
   const selectionText = ctx.selected
     .map((option) => ctx.getOptionLabel(option))
     .filter(Boolean)
-    .join(", ");
+    .join(listSeparator);
   const propertyName = tooltipOverride?.heading ?? ctx.placeholder;
-  const accessibleName = [propertyName, selectionText].filter(Boolean).join(", ") || undefined;
+  const accessibleName =
+    propertyName && selectionText
+      ? t("ui_punctuation.aria.field_value", { label: propertyName, value: selectionText })
+      : propertyName || selectionText || undefined;
 
   const chrome = (
     <SelectTriggerChrome
@@ -213,9 +221,15 @@ export function SelectTrigger<T>(props: SelectTriggerProps<T>) {
   // Propel's Tooltip takes one `label` string, so the property-name heading is folded into it.
   const selectedLabels = ctx.selected.map((option) => ctx.getOptionLabel(option)).filter(Boolean);
   const content =
-    selectedLabels.length > 0 ? selectedLabels.join(", ") : (tooltipOverride?.emptyContent ?? ctx.placeholder ?? "");
+    selectedLabels.length > 0
+      ? selectedLabels.join(listSeparator)
+      : (tooltipOverride?.emptyContent ?? ctx.placeholder ?? "");
+  const tooltipLabel =
+    tooltipOverride?.heading && content
+      ? t("ui_punctuation.label_value", { label: tooltipOverride.heading, value: content })
+      : tooltipOverride?.heading || content;
   return (
-    <Tooltip label={tooltipOverride?.heading ? `${tooltipOverride.heading}: ${content}` : content} layout="stacked">
+    <Tooltip label={tooltipLabel} layout="stacked">
       <span className={cn("flex h-full max-w-full min-w-0 items-center", split.isSelectKind && "w-full")}>
         {button}
       </span>

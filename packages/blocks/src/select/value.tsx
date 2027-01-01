@@ -4,10 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { useSelectContext } from "./context";
 import type { SelectValueProps } from "./types";
 
 export function SelectValue<T>({ placeholder, children }: SelectValueProps<T>) {
+  const { t } = useTranslation();
   const ctx = useSelectContext();
 
   if (children) return <>{children(ctx.selected as T[])}</>;
@@ -36,6 +38,9 @@ export function SelectValue<T>({ placeholder, children }: SelectValueProps<T>) {
 
   // Multi-select default: short summary (consumers wanting chips can pass a render-prop child).
   const labels = ctx.selected.map((o) => ctx.getOptionLabel(o));
-  const summary = labels.length <= 2 ? labels.join(", ") : `${labels.length} selected`;
+  const summary =
+    labels.length <= 2
+      ? labels.join(t("ui_copy.list_separator"))
+      : t("ui_punctuation.select.selected_count", { count: labels.length });
   return <span className="truncate">{summary}</span>;
 }

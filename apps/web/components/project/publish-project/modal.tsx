@@ -309,7 +309,7 @@ export const PublishProjectModal = observer(function PublishProjectModal(props: 
                               <Select.Trigger<TViewOption> variant="select-ghost-md">
                                 {(options) => (
                                   <span className="min-w-0 grow truncate text-left">
-                                    {options.map((o) => t(o.i18n_label)).join(", ")}
+                                    {options.map((o) => t(o.i18n_label)).join(t("ui_copy.list_separator"))}
                                   </span>
                                 )}
                               </Select.Trigger>

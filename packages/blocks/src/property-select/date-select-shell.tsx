@@ -149,18 +149,17 @@ export function DateSelectShell(props: DateSelectShellProps) {
     />
   );
 
+  const resolvedTooltipValue = tooltipContent || (tooltipEmptyContent ?? placeholder ?? "");
+  const tooltipLabel =
+    tooltipHeading && resolvedTooltipValue
+      ? t("ui_punctuation.label_value", { label: tooltipHeading, value: resolvedTooltipValue })
+      : tooltipHeading || resolvedTooltipValue;
+
   return (
     <Popover open={isOpen} onOpenChange={onOpenChange}>
       {showTooltip ? (
         // Propel's Tooltip takes one `label` string, so the property-name heading is folded into it.
-        <Tooltip
-          label={
-            tooltipHeading
-              ? `${tooltipHeading}: ${tooltipContent || (tooltipEmptyContent ?? placeholder ?? "")}`
-              : tooltipContent || (tooltipEmptyContent ?? placeholder ?? "")
-          }
-          layout="stacked"
-        >
+        <Tooltip label={tooltipLabel} layout="stacked">
           <span className={cn("flex h-full max-w-full min-w-0 items-center", split.isSelectKind && "w-full")}>
             {trigger}
           </span>

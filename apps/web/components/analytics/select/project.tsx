@@ -86,7 +86,7 @@ export const ProjectSelect = observer(function ProjectSelect(props: Props) {
             {selectedOptions.length > 3
               ? t("reporting.analytics.projects_more_than_three")
               : selectedOptions.length > 0
-                ? selectedOptions.map((option) => option.name).join(", ")
+                ? selectedOptions.map((option) => option.name).join(t("ui_copy.list_separator"))
                 : t("common.all_projects")}
           </span>
         )}

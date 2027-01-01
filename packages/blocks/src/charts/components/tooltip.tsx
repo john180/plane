@@ -7,6 +7,7 @@
 import React from "react";
 import type { NameType, Payload, ValueType } from "recharts/types/component/DefaultTooltipContent";
 import { TooltipPopup } from "@makeplane/propel/elements/tooltip";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
 
 export const CustomTooltip = React.memo(function CustomTooltip(props: Props) {
   const { active, activeKey, label, payload, itemKeys, itemLabels, itemDotColors } = props;
+  const { t } = useTranslation();
   // derived values
   const filteredPayload = payload?.filter((item) => item.dataKey && itemKeys.includes(`${item.dataKey}`));
 
@@ -55,7 +57,11 @@ export const CustomTooltip = React.memo(function CustomTooltip(props: Props) {
                   }}
                 />
               )}
-              <span className="truncate text-tertiary">{itemLabels[item?.dataKey]}:</span>
+              <span className="truncate text-tertiary">
+                {itemLabels[item.dataKey]
+                  ? t("ui_punctuation.label_with_colon", { label: itemLabels[item.dataKey] })
+                  : ""}
+              </span>
             </div>
             <span className="flex-shrink-0 text-caption-sm-medium text-secondary">{item?.value}</span>
           </div>

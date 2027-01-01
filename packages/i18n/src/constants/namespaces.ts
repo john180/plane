@@ -40,6 +40,7 @@ export const NAMESPACES = [
   "stickies-links-errors",
   "ui-a11y",
   "ui-copy",
+  "ui-punctuation",
   "web-shell",
   "work-item",
   "work-item-activity",
