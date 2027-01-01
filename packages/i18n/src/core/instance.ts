@@ -6,7 +6,7 @@
 
 import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
-import ICU from "i18next-icu";
+import ICUModule from "i18next-icu/cjs";
 import resourcesToBackend from "i18next-resources-to-backend";
 import { FALLBACK_LANGUAGE, LANGUAGE_BY_TAG } from "../constants/language";
 import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
@@ -20,56 +20,21 @@ import type { i18n as I18nInstance } from "i18next";
 import type { TNamespace } from "../constants/namespaces";
 import type { TLanguage } from "../types";
 
-type TIntlMessageFormatCtor = new (
-  message: string,
-  locales?: string | string[],
-  overrideFormats?: unknown,
-  opts?: { ignoreTag?: boolean }
-) => { format: (values?: Record<string, unknown>) => unknown };
-
-function unwrapIntlMessageFormat(value: unknown): TIntlMessageFormatCtor | null {
-  if (typeof value === "function") return value as TIntlMessageFormatCtor;
-  if (value && typeof value === "object") {
-    const record = value as Record<string, unknown>;
-    if (typeof record.default === "function") return record.default as TIntlMessageFormatCtor;
-    if (typeof record.IntlMessageFormat === "function") return record.IntlMessageFormat as TIntlMessageFormatCtor;
-  }
-  return null;
-}
+// Use i18next-icu's official ./cjs entry so `intl-messageformat` is resolved via CJS
+// interop in Node ESM, SSR, Vitest, and Vite alike (its ./esm entry receives the CJS
+// namespace object in Node ESM because intl-messageformat@10.7.16 has no exports map).
+type TIcuConstructor = typeof ICUModule;
+const ICU: TIcuConstructor =
+  typeof ICUModule === "function" ? ICUModule : (ICUModule as unknown as { default: TIcuConstructor }).default;
 
 export const i18nInstance: I18nInstance = createInstance();
-
-const icuFallbackCache = new Map<string, InstanceType<TIntlMessageFormatCtor>>();
-
-const icuPlugin = new ICU({
-  parseErrorHandler: (_err, key, res, options) => {
-    if (typeof res !== "string") return res;
-    const rawIntlMessageFormat = (i18nInstance as unknown as { IntlMessageFormat?: unknown }).IntlMessageFormat;
-    // Only engage fallback when Node ESM CJS-interop left IntlMessageFormat as a namespace object
-    if (typeof rawIntlMessageFormat === "function") return res;
-    const IntlMessageFormatCtor = unwrapIntlMessageFormat(rawIntlMessageFormat);
-    if (!IntlMessageFormatCtor) return res;
-    try {
-      const lng = LANGUAGE_BY_TAG.get(i18nInstance.language) ?? FALLBACK_LANGUAGE;
-      const cacheKey = `${lng}\0${key}\0${res}`;
-      let formatter = icuFallbackCache.get(cacheKey);
-      if (!formatter) {
-        formatter = new IntlMessageFormatCtor(res, lng, undefined, { ignoreTag: true });
-        icuFallbackCache.set(cacheKey, formatter);
-      }
-      return formatter.format(options as Record<string, unknown> | undefined) as string;
-    } catch {
-      return res;
-    }
-  },
-});
 
 const loadLocaleResource = (language: string, namespace: string) => {
   const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
   return import(`../locales/${resolvedLanguage}/${namespace}.json`);
 };
 
-i18nInstance.use(icuPlugin).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
+i18nInstance.use(new ICU()).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
 
 const initialLng = getInitialLanguage();
 

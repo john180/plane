@@ -25,6 +25,8 @@
       }
     },
     "emoji_reaction": {
+      "user_separator": ", ",
+      "tooltip": "{emoji}: {users}",
       "users_more": "{users} and {count} more"
     },
     "property_select": {
