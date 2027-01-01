@@ -4,9 +4,15 @@
  * See the LICENSE file for details.
  */
 
+import path from "node:path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "next/link": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
+    },
+  },
   test: {
     server: {
       deps: {

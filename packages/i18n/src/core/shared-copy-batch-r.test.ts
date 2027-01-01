@@ -65,7 +65,11 @@ type TSpaceMentionHelperModule = {
 
 type TCommentDisplayHelperModule = {
   getCommentActionLabel: (t: TTranslateFn) => string;
-  formatCommentTimestampTooltip: (createdAt: string | Date | undefined | null, t: TTranslateFn) => string;
+  formatCommentTimestampTooltip: (
+    createdAt: string | Date | undefined | null,
+    t: TTranslateFn,
+    locale?: string
+  ) => string;
   formatCommentTimestampLabel: (
     createdAt: string | number | Date | null,
     editedAt: string | Date | null | undefined,
@@ -160,8 +164,13 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
   it("formats divider, onboarding steps, progress percentage, and Gantt duration days across zero/singular/plural and en -> zh-CN -> en", async () => {
     const { computeProgressPercentage } = await loadSingleProgressHelper();
     expect(computeProgressPercentage(0, 0)).toBe(0);
+    expect(computeProgressPercentage(1, 0)).toBe(0);
+    expect(computeProgressPercentage(5, 0)).toBe(0);
+    expect(computeProgressPercentage(-2, 0)).toBe(0);
+    expect(computeProgressPercentage(1, 3)).toBe(33);
     expect(computeProgressPercentage(3, 10)).toBe(30);
     expect(computeProgressPercentage(5, 5)).toBe(100);
+    expect(computeProgressPercentage(12, 10)).toBe(120);
 
     await setLanguage("en");
     expect(i18nInstance.t("shared_copy.divider.or")).toBe("or");
@@ -177,6 +186,12 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     expect(
       i18nInstance.t("shared_copy.progress.percentage_of_total", {
         percentage: computeProgressPercentage(0, 0),
+        total: 0,
+      })
+    ).toBe("0% of 0");
+    expect(
+      i18nInstance.t("shared_copy.progress.percentage_of_total", {
+        percentage: computeProgressPercentage(5, 0),
         total: 0,
       })
     ).toBe("0% of 0");
@@ -323,7 +338,7 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
       await setLanguage("en");
       const enStrict = createStrictTranslator();
       expect(getCommentActionLabel(enStrict.t)).toBe("commented");
-      const enTooltip = formatCommentTimestampTooltip(createdAt, enStrict.t);
+      const enTooltip = formatCommentTimestampTooltip(createdAt, enStrict.t, i18nInstance.language);
       expect(enTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
       const enUnedited = formatCommentTimestampLabel(createdAt, null, enStrict.t, i18nInstance.language);
       expect(enUnedited).toContain("ago");
@@ -332,9 +347,11 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
       expect(enEdited).toBe(`${enUnedited} (edited)`);
 
       await setLanguage("zh-CN");
+      // Keep document.documentElement.lang stale ("en") to prove explicit currentLocale drives date formatting
+      mockDocument.documentElement.lang = "en";
       const zhStrict = createStrictTranslator();
       expect(getCommentActionLabel(zhStrict.t)).toBe("发表了评论");
-      const zhTooltip = formatCommentTimestampTooltip(createdAt, zhStrict.t);
+      const zhTooltip = formatCommentTimestampTooltip(createdAt, zhStrict.t, i18nInstance.language);
       expect(zhTooltip).toMatch(/2026年3月15日 \d{2}:\d{2}/);
       expect(zhTooltip).not.toContain(" at ");
       const zhUnedited = formatCommentTimestampLabel(createdAt, null, zhStrict.t, i18nInstance.language);
@@ -345,9 +362,10 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
       expect(zhEdited).not.toContain("(edited)");
 
       await setLanguage("en");
+      mockDocument.documentElement.lang = "zh-CN";
       const enAgainStrict = createStrictTranslator();
       expect(getCommentActionLabel(enAgainStrict.t)).toBe("commented");
-      const enAgainTooltip = formatCommentTimestampTooltip(createdAt, enAgainStrict.t);
+      const enAgainTooltip = formatCommentTimestampTooltip(createdAt, enAgainStrict.t, i18nInstance.language);
       expect(enAgainTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
       const enAgainUnedited = formatCommentTimestampLabel(createdAt, null, enAgainStrict.t, i18nInstance.language);
       const enAgainEdited = formatCommentTimestampLabel(createdAt, editedAt, enAgainStrict.t, i18nInstance.language);
@@ -361,35 +379,44 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     }
   }, 15_000);
 
-  it("formats inbox label count and spreadsheet attachment/link counts with zero/singular/plural ICU rules across en -> zh-CN -> en", async () => {
+  it("formats inbox label count and spreadsheet attachment/link counts with default/0/1/2 ICU rules across en -> zh-CN -> en", async () => {
+    const missingCount: number | undefined = undefined;
     await setLanguage("en");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: missingCount ?? 0 })).toBe("0 labels");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 0 })).toBe("0 labels");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 1 })).toBe("1 label");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 2 })).toBe("2 labels");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 labels");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: missingCount ?? 0 })).toBe("0 attachments");
     expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 attachments");
     expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 attachment");
-    expect(i18nInstance.t("shared_copy.count.attachments", { count: 3 })).toBe("3 attachments");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 2 })).toBe("2 attachments");
+    expect(i18nInstance.t("shared_copy.count.links", { count: missingCount ?? 0 })).toBe("0 links");
     expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 links");
     expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 link");
-    expect(i18nInstance.t("shared_copy.count.links", { count: 5 })).toBe("5 links");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 2 })).toBe("2 links");
 
     await setLanguage("zh-CN");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: missingCount ?? 0 })).toBe("0 个标签");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 0 })).toBe("0 个标签");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 1 })).toBe("1 个标签");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 2 })).toBe("2 个标签");
     expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 个标签");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: missingCount ?? 0 })).toBe("0 个附件");
     expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 个附件");
     expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 个附件");
-    expect(i18nInstance.t("shared_copy.count.attachments", { count: 3 })).toBe("3 个附件");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 2 })).toBe("2 个附件");
+    expect(i18nInstance.t("shared_copy.count.links", { count: missingCount ?? 0 })).toBe("0 个链接");
     expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 个链接");
     expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 个链接");
-    expect(i18nInstance.t("shared_copy.count.links", { count: 5 })).toBe("5 个链接");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 2 })).toBe("2 个链接");
 
     await setLanguage("en");
-    expect(i18nInstance.t("shared_copy.count.labels", { count: 4 })).toBe("4 labels");
+    expect(i18nInstance.t("shared_copy.count.labels", { count: 2 })).toBe("2 labels");
     expect(i18nInstance.t("shared_copy.count.attachments", { count: 1 })).toBe("1 attachment");
-    expect(i18nInstance.t("shared_copy.count.attachments", { count: 0 })).toBe("0 attachments");
+    expect(i18nInstance.t("shared_copy.count.attachments", { count: 2 })).toBe("2 attachments");
     expect(i18nInstance.t("shared_copy.count.links", { count: 1 })).toBe("1 link");
-    expect(i18nInstance.t("shared_copy.count.links", { count: 0 })).toBe("0 links");
+    expect(i18nInstance.t("shared_copy.count.links", { count: 2 })).toBe("2 links");
   });
 
   it("localizes workspace switcher sidebar roles via PR #21 helper with guest fallback across en -> zh-CN -> en", async () => {

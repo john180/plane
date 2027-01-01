@@ -14,10 +14,11 @@ export function getCommentActionLabel(t: TCommentTranslator): string {
 
 export function formatCommentTimestampTooltip(
   createdAt: string | Date | undefined | null,
-  t: TCommentTranslator
+  t: TCommentTranslator,
+  locale?: string
 ): string {
-  const date = renderFormattedDate(createdAt) ?? "";
-  const time = createdAt ? renderFormattedTime(createdAt) : "";
+  const date = renderFormattedDate(createdAt, undefined, locale) ?? "";
+  const time = createdAt ? renderFormattedTime(createdAt, "24-hour", locale) : "";
   return t("shared_copy.comment.timestamp_tooltip", { date, time });
 }
 

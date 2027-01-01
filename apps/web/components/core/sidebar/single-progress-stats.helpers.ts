@@ -5,6 +5,7 @@
  */
 
 export function computeProgressPercentage(completed: number, total: number): number {
+  if (total === 0) return 0;
   const percentage = Math.round((completed / total) * 100);
-  return Number.isNaN(percentage) ? 0 : percentage;
+  return Number.isFinite(percentage) ? percentage : 0;
 }

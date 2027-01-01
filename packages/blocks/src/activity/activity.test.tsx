@@ -88,8 +88,8 @@ describe("ActivityCommentCard", () => {
 
     function LocalizedCommentCard() {
       const { t, currentLocale } = useTranslation();
-      const date = renderFormattedDate(createdAt) ?? "";
-      const time = renderFormattedTime(createdAt);
+      const date = renderFormattedDate(createdAt, undefined, currentLocale) ?? "";
+      const time = renderFormattedTime(createdAt, "24-hour", currentLocale);
       const tooltip = t("shared_copy.comment.timestamp_tooltip", { date, time });
       const timeAgo = calculateTimeAgo(createdAt, currentLocale);
       const timestampLabel = t("shared_copy.comment.edited_time_ago", { timeAgo });

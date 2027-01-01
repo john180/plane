@@ -138,7 +138,7 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
             ) : undefined
           }
           timestamp={
-            <ActivityTimelineTimestamp tooltip={formatCommentTimestampTooltip(comment.created_at, t)}>
+            <ActivityTimelineTimestamp tooltip={formatCommentTimestampTooltip(comment.created_at, t, currentLocale)}>
               {formatCommentTimestampLabel(comment.created_at, comment.edited_at, t, currentLocale)}
             </ActivityTimelineTimestamp>
           }
