@@ -7,6 +7,7 @@
 import type { MutableRefObject } from "react";
 import { useState } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 // types
 import type {
   GroupByColumnTypes,
@@ -69,9 +70,19 @@ export const KanBanSwimLanes = observer(function KanBanSwimLanes(props: IKanBanS
   const cycle = useCycle();
   const modules = useModule();
   const state = useStates();
+  const { t } = useTranslation();
 
-  const groupByList = getGroupByColumns(groupBy as GroupByColumnTypes, cycle, modules, label, state, member);
-  const subGroupByList = getGroupByColumns(subGroupBy as GroupByColumnTypes, cycle, modules, label, state, member);
+  const groupByList = getGroupByColumns(groupBy as GroupByColumnTypes, cycle, modules, label, state, member, false, t);
+  const subGroupByList = getGroupByColumns(
+    subGroupBy as GroupByColumnTypes,
+    cycle,
+    modules,
+    label,
+    state,
+    member,
+    false,
+    t
+  );
 
   if (!groupByList || !subGroupByList) return null;
 

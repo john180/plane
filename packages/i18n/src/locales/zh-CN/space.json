@@ -1,0 +1,88 @@
+{
+  "space": {
+    "meta": {
+      "title": "Plane Publish | 一键公开您的 Plane 看板",
+      "description": "Plane Publish 用于公开分享看板与工作项。",
+      "board_description": "由 Plane 构建，具备公开分享能力的 AI 工作管理平台。"
+    },
+    "common": {
+      "user": "用户",
+      "sign_in": "登录",
+      "powered_by": "技术支持：",
+      "loading_logo_alt": "Plane 加载图标",
+      "background_pattern_alt": "Plane 背景图案"
+    },
+    "error_page": {
+      "title": "哎呀！页面似乎出了点问题。",
+      "description": "加载此页面时发生错误。请刷新重试，如果问题持续存在，请联系您的管理员。",
+      "refresh": "刷新"
+    },
+    "instance_failure": {
+      "image_alt": "Plane 实例加载失败图示",
+      "title": "无法获取实例详情。",
+      "description_line_1": "我们无法获取该实例的详细信息。",
+      "description_line_2": "请别担心，这可能只是临时网络连接问题。"
+    },
+    "public_board": {
+      "not_found_description": "该公开看板不存在，请检查 URL 是否正确。"
+    },
+    "auth": {
+      "header": {
+        "sign_in": {
+          "title": "登录以投票或评论",
+          "subtitle": "为您期待的功能发声，助力产品持续演进。"
+        },
+        "sign_up": {
+          "title": "查看、评论并探索更多",
+          "subtitle": "注册或登录以参与 Plane 工作项和页面协作。"
+        },
+        "default": {
+          "title": "评论或回应工作项",
+          "subtitle": "使用 Plane 为功能提供您的宝贵建议。"
+        }
+      },
+      "oauth": {
+        "provider_logo_alt": "{provider} 图标"
+      },
+      "unique_code": {
+        "resend_in_short": "{seconds} 秒后重发"
+      },
+      "terms": {
+        "sign_up_prefix": "创建账号即表示您同意我们的",
+        "sign_in_prefix": "登录即表示您同意我们的"
+      },
+      "logged_in": {
+        "image_alt": "用户已登录",
+        "title": "太好了！只差最后一步。",
+        "description": "请在浏览器地址栏中输入您要查看的视图或页面的公开分享 URL 或链接。"
+      }
+    },
+    "filters": {
+      "dropdown": "下拉菜单",
+      "view_all": "查看全部",
+      "view_less": "收起"
+    },
+    "comments": {
+      "placeholder": "添加评论...",
+      "post_error": "评论发表失败，请重试。",
+      "sign_in_to_comment": "登录后即可发表评论",
+      "commented": "评论了",
+      "timestamp_tooltip": "{date} {time}",
+      "bot_display_name": "{name} 机器人"
+    },
+    "editor": {
+      "toolbar": {
+        "bold": "加粗",
+        "italic": "斜体",
+        "underline": "下划线",
+        "strikethrough": "删除线",
+        "bulleted_list": "无序列表",
+        "numbered_list": "有序列表",
+        "to_do_list": "待办列表",
+        "quote": "引用",
+        "code": "代码",
+        "image": "图片"
+      }
+    }
+  }
+}
