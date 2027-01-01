@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
 import type { LinksFunction } from "react-router";
 import { useTranslation } from "@plane/i18n";
@@ -87,11 +87,11 @@ export default function Root() {
 }
 
 export function HydrateFallback() {
-  return (
-    <div className="relative flex h-screen w-full items-center justify-center">
-      <LogoSpinner />
-    </div>
-  );
+  // The prerendered shell cannot know the browser's theme or translated spinner label.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  return <div className="relative flex h-screen w-full items-center justify-center">{mounted && <LogoSpinner />}</div>;
 }
 
 export function ErrorBoundary({ error: _error }: Route.ErrorBoundaryProps) {

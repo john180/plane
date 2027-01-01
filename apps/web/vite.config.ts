@@ -3,6 +3,7 @@ import * as dotenv from "dotenv";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import { getLocalDevRedirect } from "./lib/dev-server";
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
@@ -21,7 +22,21 @@ export default defineConfig(() => ({
   build: {
     assetsInlineLimit: 0,
   },
-  plugins: [reactRouter(), tsconfigPaths({ projects: [path.resolve(__dirname, "tsconfig.json")] })],
+  plugins: [
+    {
+      name: "plane-local-login",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const location = getLocalDevRedirect(req, viteEnv);
+          if (!location) return next();
+          res.writeHead(302, { Location: location, "Cache-Control": "no-store" });
+          res.end();
+        });
+      },
+    },
+    reactRouter(),
+    tsconfigPaths({ projects: [path.resolve(__dirname, "tsconfig.json")] }),
+  ],
   resolve: {
     alias: {
       // Next.js compatibility shims used within web

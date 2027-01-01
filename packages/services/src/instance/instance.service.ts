@@ -17,6 +17,21 @@ import type {
 // api service
 import { APIService } from "../api.service";
 
+export class InstanceNotRegisteredError extends Error {
+  constructor() {
+    super("The Plane instance has not been registered yet.");
+  }
+}
+
+const authFlags = [
+  "is_email_password_enabled",
+  "is_magic_login_enabled",
+  "is_google_enabled",
+  "is_github_enabled",
+  "is_gitlab_enabled",
+  "is_gitea_enabled",
+] as const satisfies readonly (keyof IInstanceInfo["config"])[];
+
 /**
  * Service class for managing instance-related operations
  * Handles retrieval of instance information and changelog
@@ -35,14 +50,23 @@ export class InstanceService extends APIService {
    * Retrieves information about the current instance
    * @returns {Promise<IInstanceInfo>} Promise resolving to instance information
    * @throws {Error} If the API request fails
-   * @remarks This method uses the validateStatus: null option to bypass interceptors for unauthorized errors.
    */
   async info(): Promise<IInstanceInfo> {
-    return this.get("/api/instances/", { validateStatus: null })
-      .then((response) => response.data)
-      .catch((error) => {
-        throw error?.response?.data;
-      });
+    const { data } = await this.get("/api/instances/");
+    // Before registration the API returns a flat pair of flags instead of an instance.
+    if (data?.is_activated === false && data?.is_setup_done === false) {
+      throw new InstanceNotRegisteredError();
+    }
+
+    // A misrouted request can return the SPA's HTML with HTTP 200. Missing flags
+    // must not be interpreted as an administrator disabling all login methods.
+    if (
+      typeof data?.instance?.is_setup_done !== "boolean" ||
+      !authFlags.every((key) => typeof data.config?.[key] === "boolean")
+    ) {
+      throw new Error("Invalid response from /api/instances/. Check the API base URL and reverse proxy.");
+    }
+    return data;
   }
 
   /**

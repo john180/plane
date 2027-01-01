@@ -24,7 +24,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    exclude: ["**/node_modules/**", "scripts/lib/hardcoded.test.ts", "src/core/tour.test.ts"],
+    exclude: ["**/node_modules/**", "scripts/lib/hardcoded.test.ts", "scripts/bundle.test.ts"],
     server: {
       deps: {
         inline: ["i18next-icu"],
