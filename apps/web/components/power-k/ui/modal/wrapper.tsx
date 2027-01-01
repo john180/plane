@@ -13,9 +13,12 @@ import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
 import { usePowerK } from "@/hooks/store/use-power-k";
 // local imports
 import type { TPowerKCommandConfig, TPowerKContext } from "../../core/types";
+import { filterPowerKCommand } from "../renderer/bilingual-search";
 import type { TPowerKCommandsListProps } from "./commands-list";
 import { PowerKModalFooter } from "./footer";
 import { PowerKModalHeader } from "./header";
+
+export { filterPowerKCommand };
 
 type Props = {
   commandsListComponent: React.FC<TPowerKCommandsListProps>;
@@ -133,11 +136,7 @@ export const ProjectsAppPowerKModalWrapper = observer(function ProjectsAppPowerK
       {/* legacy panel was `max-w-2xl` (672px) = `md` */}
       <DialogContent size="md">
         <Command
-          filter={(i18nValue: string, search: string) => {
-            if (i18nValue === "no-results") return 1;
-            if (i18nValue.toLowerCase().includes(search.toLowerCase())) return 1;
-            return 0;
-          }}
+          filter={filterPowerKCommand}
           shouldFilter={searchTerm.length > 0}
           onKeyDown={handleKeyDown}
           className="flex min-h-0 w-full flex-1 flex-col"

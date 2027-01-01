@@ -36,7 +36,12 @@ export const GoogleConfiguration = observer(function GoogleConfiguration(props: 
     <>
       {isGoogleConfigured ? (
         <div className="flex items-center gap-4">
-          <AnchorButton variant="primary" size="sm" render={<Link href="/authentication/google" />} label="Edit" />
+          <AnchorButton
+            variant="primary"
+            size="sm"
+            render={<Link href="/authentication/google" />}
+            label={t("admin.common.edit")}
+          />
           <Switch
             checked={Boolean(parseInt(enableGoogleConfig))}
             onCheckedChange={() => {
@@ -56,7 +61,7 @@ export const GoogleConfiguration = observer(function GoogleConfiguration(props: 
           nativeButton={false}
           render={<Link href="/authentication/google" />}
           icon={<Icon icon={PreferencesOutline} tint="tertiary" />}
-          label="Configure"
+          label={t("admin.common.configure")}
         />
       )}
     </>

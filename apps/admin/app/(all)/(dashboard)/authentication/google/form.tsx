@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { isEmpty } from "lodash-es";
 // plane internal packages
 import { API_BASE_URL } from "@plane/constants";
@@ -25,10 +26,12 @@ type GoogleConfigFormValues = Record<TInstanceGoogleAuthenticationConfigurationK
 
 const GOOGLE_FORM_SWITCH_FIELD: TControllerSwitchFormField<GoogleConfigFormValues> = {
   name: "ENABLE_GOOGLE_SYNC",
+  // i18n-ignore: third-party brand name
   label: "Google",
 };
 
 export function InstanceGoogleConfigForm(props: Props) {
+  const { t } = useTranslation();
   const { config } = props;
   // form data
   const {
@@ -47,18 +50,18 @@ export function InstanceGoogleConfigForm(props: Props) {
     {
       key: "GOOGLE_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: t("admin.authentication.oauth.client_id_label"),
       description: (
         <>
-          Your client ID lives in your Google API Console.{" "}
+          {t("admin.authentication.oauth.google.client_id_description")}{" "}
           <a
             href="https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow#creatingcred"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google OAuth client ID documentation"
+            aria-label={t("admin.authentication.oauth.google.client_id_aria")}
           >
-            Learn more
+            {t("admin.common.learn_more")}
           </a>
         </>
       ),
@@ -69,18 +72,18 @@ export function InstanceGoogleConfigForm(props: Props) {
     {
       key: "GOOGLE_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: t("admin.authentication.oauth.client_secret_label"),
       description: (
         <>
-          Your client secret should also be in your Google API Console.{" "}
+          {t("admin.authentication.oauth.google.client_secret_description")}{" "}
           <a
             href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google OAuth client secret documentation"
+            aria-label={t("admin.authentication.oauth.google.client_secret_aria")}
           >
-            Learn more
+            {t("admin.common.learn_more")}
           </a>
         </>
       ),
@@ -93,20 +96,21 @@ export function InstanceGoogleConfigForm(props: Props) {
   const GOOGLE_COMMON_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Origin_URL",
-      label: "Origin URL",
+      label: t("admin.authentication.oauth.origin_url_label"),
       url: originURL,
       description: (
         <p>
-          We will auto-generate this. Paste this into your{" "}
-          <CodeBlock darkerShade>Authorized JavaScript origins</CodeBlock> field. For this OAuth client{" "}
+          {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.google.origin_url_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.google.origin_url_suffix")}{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google Cloud Console OAuth client credentials"
+            aria-label={t("admin.authentication.oauth.google.credentials_aria")}
           >
-            here.
+            {t("admin.authentication.oauth.here_link")}
           </a>
         </p>
       ),
@@ -116,20 +120,21 @@ export function InstanceGoogleConfigForm(props: Props) {
   const GOOGLE_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Callback_URI",
-      label: "Callback URI",
+      label: t("admin.authentication.oauth.callback_uri_label"),
       url: `${originURL}/auth/google/callback/`,
       description: (
         <p>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Redirect URI</CodeBlock>{" "}
-          field. For this OAuth client{" "}
+          {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.google.callback_uri_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.google.callback_uri_suffix")}{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google Cloud Console OAuth client credentials"
+            aria-label={t("admin.authentication.oauth.google.credentials_aria")}
           >
-            here.
+            {t("admin.authentication.oauth.here_link")}
           </a>
         </p>
       ),

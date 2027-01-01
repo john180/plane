@@ -10,6 +10,8 @@ import { SWRConfig } from "swr";
 import { WEB_SWR_CONFIG } from "@plane/constants";
 import { TranslationProvider } from "@plane/i18n";
 import { PlaneToastProvider } from "@plane/blocks/toast";
+// components
+import { DefaultAppMetadata } from "@/components/core/page-title";
 // mobx store provider
 import { StoreProvider } from "@/lib/store-context";
 
@@ -38,6 +40,7 @@ export function AppProvider(props: IAppProvider) {
       <>
         <AppProgressBar />
         <TranslationProvider>
+          <DefaultAppMetadata />
           {/* The toast viewport is a provider that calls `useTranslation`, so it sits inside
               TranslationProvider and wraps everything that can raise a toast. */}
           <PlaneToastProvider>

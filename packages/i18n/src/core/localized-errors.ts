@@ -14,17 +14,8 @@ function coerceTranslationResult(key: string, value: unknown): string {
 }
 
 /**
- * Translates a key using the active i18n instance outside React components
- * (e.g. MobX stores or shared helpers).
- */
-export function translate(key: TTranslationKeys, params?: Record<string, unknown>): string {
-  const result = params === undefined ? i18nInstance.t(key) : i18nInstance.t(key, params);
-  return coerceTranslationResult(key, result);
-}
-
-/**
  * Store error state whose `message` resolves dynamically against the active locale
- * while preserving the protocol `status` code and stable `messageKey`.
+ * while preserving the protocol `status` code, stable `messageKey`, and optional `data`.
  *
  * Implemented as a class instance (rather than a plain object) so MobX `observable`
  * does not convert the `message` getter into a cached computed value.
@@ -43,7 +34,7 @@ export class LocalizedErrorState<TData = undefined> {
   }
 
   get message(): string {
-    return translate(this.messageKey);
+    return coerceTranslationResult(this.messageKey, i18nInstance.t(this.messageKey));
   }
 }
 

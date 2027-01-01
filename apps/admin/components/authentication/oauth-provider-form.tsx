@@ -84,7 +84,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                   onClick={(e) => void onSave(e)}
                   loading={isSubmitting}
                   disabled={!isDirty}
-                  label={isSubmitting ? "Saving" : "Save changes"}
+                  label={isSubmitting ? t("admin.common.saving") : t("admin.common.save_changes")}
                 />
                 <Button
                   variant="secondary"
@@ -92,7 +92,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                   stretch="auto"
                   nativeButton={false}
                   render={<Link href="/authentication" onClick={handleGoBack} />}
-                  label="Go back"
+                  label={t("admin.common.go_back")}
                 />
               </div>
             </div>
@@ -111,7 +111,7 @@ export function OAuthProviderForm<T extends FieldValues>(props: Props<T>) {
                 <div className="flex flex-col overflow-hidden rounded-lg">
                   <div className="flex items-center gap-x-2 bg-layer-3 px-6 py-3 text-caption-sm-medium text-secondary uppercase">
                     <MonitorOutline className="size-3.5" />
-                    Web
+                    {t("admin.common.web")}
                   </div>
                   <div className="flex flex-col gap-y-4 bg-layer-1 px-6 py-4">
                     {webServiceDetails.map((field) => (

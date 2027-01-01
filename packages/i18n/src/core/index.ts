@@ -6,10 +6,3 @@
 
 export { i18nInstance, initPromise } from "./instance";
 export { resetLanguagePreference, setLanguage } from "./set-language";
-export {
-  createLocalizedErrorState,
-  LocalizedErrorState,
-  resolveDragDropErrorKey,
-  resolveDragDropErrorMessage,
-  translate,
-} from "./translate";

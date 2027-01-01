@@ -20,6 +20,7 @@ import {
 } from "@makeplane/propel/components/dialog";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { InstanceService } from "@plane/services";
+import { resolveTestEmailErrorKey } from "./test-email-error";
 
 type Props = {
   isOpen: boolean;
@@ -42,14 +43,14 @@ export function SendTestEmailModal(props: Props) {
   const [receiverEmail, setReceiverEmail] = useState("");
   const [sendEmailStep, setSendEmailStep] = useState<ESendEmailSteps>(ESendEmailSteps.SEND_EMAIL);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKey, setErrorKey] = useState("");
 
   // reset state
   const resetState = () => {
     setReceiverEmail("");
     setSendEmailStep(ESendEmailSteps.SEND_EMAIL);
     setIsLoading(false);
-    setError("");
+    setErrorKey("");
   };
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -63,7 +64,7 @@ export function SendTestEmailModal(props: Props) {
         return;
       })
       .catch((err) => {
-        setError(err?.error || "Failed to send email");
+        setErrorKey(resolveTestEmailErrorKey(err));
         setSendEmailStep(ESendEmailSteps.FAILED);
       })
       .finally(() => {
@@ -89,10 +90,10 @@ export function SendTestEmailModal(props: Props) {
             <DialogHeading>
               <DialogTitle>
                 {sendEmailStep === ESendEmailSteps.SEND_EMAIL
-                  ? "Send test email"
+                  ? t("admin.email.test_modal.title_send")
                   : sendEmailStep === ESendEmailSteps.SUCCESS
-                    ? "Email send"
-                    : "Failed"}
+                    ? t("admin.email.test_modal.title_success")
+                    : t("admin.email.test_modal.title_failed")}
               </DialogTitle>
             </DialogHeading>
           </DialogHeader>
@@ -103,7 +104,7 @@ export function SendTestEmailModal(props: Props) {
                 type="email"
                 size="lg"
                 orientation="vertical"
-                label="Receiver email"
+                label={t("admin.email.test_modal.receiver_email_label")}
                 value={receiverEmail}
                 onChange={(e) => setReceiverEmail(e.target.value)}
                 placeholder={t("aria_labels.admin.receiver_email")}
@@ -113,13 +114,13 @@ export function SendTestEmailModal(props: Props) {
             )}
             {sendEmailStep === ESendEmailSteps.SUCCESS && (
               <div className="flex flex-col gap-y-4 text-body-xs-regular">
-                <p>
-                  We have sent the test email to {receiverEmail}. Please check your spam folder if you cannot find it.
-                </p>
-                <p>If you still cannot find it, recheck your SMTP configuration and trigger a new test email.</p>
+                <p>{t("admin.email.test_modal.success_sent", { email: receiverEmail })}</p>
+                <p>{t("admin.email.test_modal.success_recheck")}</p>
               </div>
             )}
-            {sendEmailStep === ESendEmailSteps.FAILED && <div className="text-body-xs-regular">{error}</div>}
+            {sendEmailStep === ESendEmailSteps.FAILED && (
+              <div className="text-body-xs-regular">{t(errorKey || "admin.email.test_modal.send_failed_fallback")}</div>
+            )}
           </DialogBody>
         </DialogMain>
         <DialogActions>
@@ -129,7 +130,7 @@ export function SendTestEmailModal(props: Props) {
             stretch="auto"
             onClick={handleClose}
             tabIndex={0}
-            label={sendEmailStep === ESendEmailSteps.SEND_EMAIL ? "Cancel" : "Close"}
+            label={sendEmailStep === ESendEmailSteps.SEND_EMAIL ? t("admin.common.cancel") : t("admin.common.close")}
           />
           {sendEmailStep === ESendEmailSteps.SEND_EMAIL && (
             <Button
@@ -139,7 +140,7 @@ export function SendTestEmailModal(props: Props) {
               loading={isLoading}
               onClick={handleSubmit}
               tabIndex={0}
-              label={isLoading ? "Sending email" : "Send email"}
+              label={isLoading ? t("admin.email.test_modal.sending_button") : t("admin.email.test_modal.send_button")}
             />
           )}
         </DialogActions>

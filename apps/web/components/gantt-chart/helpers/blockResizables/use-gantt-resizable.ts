@@ -7,6 +7,7 @@
 import { useRef, useState } from "react";
 // Plane
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { IBlockUpdateDependencyData, IGanttBlock } from "@plane/types";
 // hooks
 import { useTimeLineChartStore } from "@/hooks/use-timeline-chart";
@@ -28,6 +29,7 @@ export const useGanttResizable = (
   const ganttContainerDimensions = useRef<DOMRect | undefined>(undefined);
   const currMouseEvent = useRef<MouseEvent | undefined>(undefined);
   // states
+  const { t } = useTranslation();
   const { currentViewData, updateBlockPosition, setIsDragging, getUpdatedPositionAfterDrag } = useTimeLineChartStore();
   const [isMoving, setIsMoving] = useState<"left" | "right" | "move" | undefined>();
 
@@ -130,8 +132,8 @@ export const useGanttResizable = (
       } catch {
         setToast({
           type: "error",
-          title: "Error",
-          message: "Something went wrong while updating block dates",
+          title: t("common.error.label"),
+          message: t("reporting.gantt.update_dates_error"),
         });
       }
 

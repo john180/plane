@@ -75,11 +75,11 @@ export const TransferIssuesModal = observer(function TransferIssuesModal(props: 
       fetchActiveCycleProgress(workspaceSlug.toString(), projectId.toString(), cycleId),
       fetchActiveCycleProgress(workspaceSlug.toString(), projectId.toString(), newCycleId),
     ];
-    await Promise.all(cyclesFetch).catch((error) => {
+    await Promise.all(cyclesFetch).catch(() => {
       setToast({
         type: "error",
         title: t("error"),
-        message: error.error || t("cycle_transfer.toasts.fetch_error"),
+        message: t("cycle_transfer.toasts.fetch_error"),
       });
     });
   };

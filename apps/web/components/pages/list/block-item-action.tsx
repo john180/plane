@@ -46,7 +46,7 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
     <>
       {/* page access */}
       <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
-        <Tooltip label={access === 0 ? "Public" : "Private"}>
+        <Tooltip label={access === 0 ? t("web_shell.pages.list.tabs.public") : t("web_shell.pages.list.tabs.private")}>
           <Icon icon={access === 0 ? GlobeOutline : LockOutline} />
         </Tooltip>
       </div>
@@ -63,7 +63,10 @@ export const BlockItemAction = observer(function BlockItemAction(props: Props) {
       </div>
       {/* page info */}
       <div className="grid size-(--control-height-sm) cursor-default place-items-center text-icon-secondary [--node-size:var(--control-glyph-sm)]">
-        <Tooltip label={`Created on ${renderFormattedDate(created_at)}`} layout="stacked">
+        <Tooltip
+          label={t("web_shell.pages.list.created_on", { date: renderFormattedDate(created_at) ?? "" })}
+          layout="stacked"
+        >
           <Icon icon={InfoOutline} />
         </Tooltip>
       </div>
