@@ -1,0 +1,15 @@
+{
+  "role_auth": {
+    "login_mediums": {
+      "email": "Email",
+      "magic_code": "Magic code"
+    },
+    "editor": {
+      "suspended_user": "suspended user"
+    },
+    "member_sort": {
+      "old": "Old",
+      "new": "New"
+    }
+  }
+}

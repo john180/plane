@@ -22,6 +22,7 @@ export const NAMESPACES = [
   "power-k",
   "project",
   "project-settings",
+  "role-auth",
   "settings",
   "stickies",
   "work-item",
