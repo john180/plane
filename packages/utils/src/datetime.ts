@@ -8,26 +8,88 @@ import { differenceInDays, format, isAfter, isEqual, isValid, parseISO } from "d
 import { enUS, zhCN } from "date-fns/locale";
 import { isNumber } from "lodash-es";
 
-const getDateTimeLocale = (locale?: string): string => {
+type DateTimeLocale = "zh-CN" | "en-US";
+
+const getDateTimeLocale = (locale?: string): DateTimeLocale => {
   const activeLocale = locale || (typeof document !== "undefined" ? document.documentElement.lang : undefined) || "en";
   return activeLocale === "zh-CN" ? "zh-CN" : "en-US";
 };
 
 const getDateFnsLocale = (locale?: string) => (getDateTimeLocale(locale) === "zh-CN" ? zhCN : enUS);
 
+const SHORT_DATE_FORMATTERS: Record<DateTimeLocale, Intl.DateTimeFormat> = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }),
+  "en-US": new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }),
+};
+
+const SHORT_DATE_WITHOUT_YEAR_FORMATTERS: Record<DateTimeLocale, Intl.DateTimeFormat> = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", {
+    month: "short",
+    day: "numeric",
+  }),
+  "en-US": new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+  }),
+};
+
 const ZH_CN_MONTH_YEAR_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
   month: "short",
 });
 
-const ZH_CN_AUDIT_DATE_TIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-});
+const AUDIT_DATE_TIME_FORMATTERS: Record<DateTimeLocale, Intl.DateTimeFormat> = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }),
+  "en-US": new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }),
+};
+
+const TIME_12H_FORMATTERS: Record<DateTimeLocale, Intl.DateTimeFormat> = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }),
+  "en-US": new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  }),
+};
+
+const TIME_24H_FORMATTERS: Record<DateTimeLocale, Intl.DateTimeFormat> = {
+  "zh-CN": new Intl.DateTimeFormat("zh-CN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }),
+  "en-US": new Intl.DateTimeFormat("en-US", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }),
+};
 
 const RELATIVE_TIME_THRESHOLDS: {
   limit: number;
@@ -84,19 +146,11 @@ export const renderFormattedDate = (
   let formattedDate;
   try {
     formattedDate = useLocalizedDefault
-      ? new Intl.DateTimeFormat(resolvedLocale, {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-        }).format(parsedDate)
+      ? SHORT_DATE_FORMATTERS[resolvedLocale].format(parsedDate)
       : format(parsedDate, formatToken, { locale: getDateFnsLocale(locale) });
   } catch (_e) {
     // Fall back to the active locale's default short date format on invalid tokens
-    formattedDate = new Intl.DateTimeFormat(resolvedLocale, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }).format(parsedDate);
+    formattedDate = SHORT_DATE_FORMATTERS[resolvedLocale].format(parsedDate);
   }
   return formattedDate;
 };
@@ -131,19 +185,12 @@ export const renderFormattedDateTime = (
   if (!isValid(parsedDate)) return;
   const resolvedLocale = getDateTimeLocale(locale);
   if (resolvedLocale === "zh-CN" && formatToken === "MMM d, yyyy h:mma") {
-    return ZH_CN_AUDIT_DATE_TIME_FORMATTER.format(parsedDate);
+    return AUDIT_DATE_TIME_FORMATTERS["zh-CN"].format(parsedDate);
   }
   try {
     return format(parsedDate, formatToken, { locale: getDateFnsLocale(locale) });
   } catch (_e) {
-    return new Intl.DateTimeFormat(resolvedLocale, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(parsedDate);
+    return AUDIT_DATE_TIME_FORMATTERS[resolvedLocale].format(parsedDate);
   }
 };
 
@@ -162,10 +209,7 @@ export const renderFormattedDateWithoutYear = (date: string | Date, locale?: str
   // Check if the parsed date is valid before formatting
   if (!isValid(parsedDate)) return ""; // Return empty string for invalid dates
   // Format the date in short localized format
-  const formattedDate = new Intl.DateTimeFormat(getDateTimeLocale(locale), {
-    month: "short",
-    day: "numeric",
-  }).format(parsedDate);
+  const formattedDate = SHORT_DATE_WITHOUT_YEAR_FORMATTERS[getDateTimeLocale(locale)].format(parsedDate);
   return formattedDate;
 };
 
@@ -207,11 +251,8 @@ export const renderFormattedTime = (
   if (!parsedDate) return "";
   // Check if the parsed date is valid
   if (!isValid(parsedDate)) return ""; // Return empty string for invalid dates
-  return new Intl.DateTimeFormat(getDateTimeLocale(locale), {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: timeFormat === "12-hour",
-  }).format(parsedDate);
+  const resolvedLocale = getDateTimeLocale(locale);
+  return (timeFormat === "12-hour" ? TIME_12H_FORMATTERS : TIME_24H_FORMATTERS)[resolvedLocale].format(parsedDate);
 };
 
 // Date Difference Helpers
@@ -620,11 +661,7 @@ export const formatDateRange = (
       return `${startFull} - ${format(parsedEndDate, "yyyy年M月d日", { locale: zhCN })}`;
     }
 
-    const formatter = new Intl.DateTimeFormat(resolvedLocale, {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
+    const formatter = SHORT_DATE_FORMATTERS[resolvedLocale];
     return (
       formatter.formatRange?.(parsedStartDate, parsedEndDate) ??
       `${formatter.format(parsedStartDate)} - ${formatter.format(parsedEndDate)}`

@@ -4,11 +4,13 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "@plane/i18n";
-import { renderFormattedDate } from "@plane/utils";
 import { useProject } from "@/hooks/store/use-project";
 import { useUser } from "@/hooks/store/user";
+import { formatDateWithTimeZoneParts, TIMEZONE_PARTS_FORMAT_OPTIONS } from "./use-timezone-converter.utils";
+
+export { formatDateWithTimeZoneParts } from "./use-timezone-converter.utils";
 
 export const useTimeZoneConverter = (projectId: string) => {
   const { currentLocale } = useTranslation();
@@ -17,6 +19,18 @@ export const useTimeZoneConverter = (projectId: string) => {
   const userTimezone = user?.user_timezone;
   const projectTimezone = getProjectById(projectId)?.timezone;
 
+  const userTimeZonePartsFormatter = useMemo(() => {
+    if (!userTimezone) return null;
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        ...TIMEZONE_PARTS_FORMAT_OPTIONS,
+        timeZone: userTimezone,
+      });
+    } catch {
+      return null;
+    }
+  }, [userTimezone]);
+
   /**
    * Render a date in the user's timezone
    * @param date - The date to render
@@ -24,15 +38,9 @@ export const useTimeZoneConverter = (projectId: string) => {
    * @returns The formatted date
    */
   const renderFormattedDateInUserTimezone = useCallback(
-    (date: string, formatToken: string = "MMM dd, yyyy") => {
-      // return if undefined
-      if (!date || !userTimezone) return;
-      // convert the date to the user's timezone
-      const convertedDate = new Date(new Date(date).toLocaleString("en-US", { timeZone: userTimezone }));
-      // return the formatted date
-      return renderFormattedDate(convertedDate, formatToken, currentLocale);
-    },
-    [userTimezone, currentLocale]
+    (date: string, formatToken: string = "MMM dd, yyyy") =>
+      formatDateWithTimeZoneParts(date, userTimeZonePartsFormatter, formatToken, currentLocale),
+    [userTimeZonePartsFormatter, currentLocale]
   );
 
   /**

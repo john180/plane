@@ -13,6 +13,7 @@ import {
   renderFormattedDateWithoutYear,
   renderFormattedMonthYear,
   renderFormattedPayloadDate,
+  renderFormattedTime,
 } from "./datetime";
 
 const originalDocument = globalThis.document;
@@ -135,5 +136,27 @@ describe("datetime localization and serialization stability", () => {
     );
     assert.equal(renderFormattedDate(laConverted, "MMM dd, yyyy", "zh-CN"), "2026年12月31日");
     assert.equal(renderFormattedDate(laConverted, "MMM dd, yyyy", "en"), "Dec 31, 2026");
+  });
+
+  it("works in SSR without document and preserves English fallback, audit fallback, and time formatters", () => {
+    delete (globalThis as unknown as { document?: unknown }).document;
+
+    // SSR default falls back to en-US when no document and no explicit locale
+    assert.equal(renderFormattedDate("2027-01-02"), "Jan 2, 2027");
+    assert.equal(renderFormattedDate("2027-01-02", "MMM dd, yyyy", "zh-CN"), "2027年1月2日");
+    assert.equal(renderFormattedDate("2027-01-02", "MMM dd, yyyy", "fr-FR"), "Jan 02, 2027");
+    assert.equal(renderFormattedMonthYear("2027-01-02", "zh-CN"), "2027年1月");
+    assert.equal(renderFormattedMonthYear("2027-01-02"), "Jan, 2027");
+
+    // Audit date-time invalid token falls back to active locale formatter
+    const sampleInstant = new Date(2027, 0, 2, 15, 5);
+    assert.equal(renderFormattedDateTime(sampleInstant, "INVALID-YYYY", "zh-CN"), "2027年1月2日 下午3:05");
+    assert.match(renderFormattedDateTime(sampleInstant, "INVALID-YYYY", "en") ?? "", /Jan 2, 2027.*3:05\s*PM/);
+
+    // Hoisted 12h / 24h time formatters
+    assert.equal(renderFormattedTime(sampleInstant, "24-hour", "zh-CN"), "15:05");
+    assert.equal(renderFormattedTime(sampleInstant, "24-hour", "en"), "15:05");
+    assert.match(renderFormattedTime(sampleInstant, "12-hour", "zh-CN"), /下午\s*03:05|下午3:05/);
+    assert.match(renderFormattedTime(sampleInstant, "12-hour", "en"), /03:05\s*PM/);
   });
 });

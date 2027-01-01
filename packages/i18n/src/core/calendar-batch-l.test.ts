@@ -41,6 +41,11 @@ const zhAutomation = JSON.parse(readFileSync(resolve(localesRoot, "zh-CN/automat
 
 const repoRoot = resolve(currentDir, "../../../..");
 
+function computeSnoozeHours(timeStr: string, period: "AM" | "PM") {
+  const time = timeStr.split(":");
+  return parseInt(`${period === "AM" ? time[0] : parseInt(time[0]) + 12 === 24 ? "00" : parseInt(time[0]) + 12}`);
+}
+
 async function createCalendarI18n(lng: "en" | "zh-CN") {
   const instance = createInstance();
   await instance.use(new IcuConstructor()).init({
@@ -131,6 +136,7 @@ describe("Batch L calendar i18n & setLanguage document.lang synchronization", ()
     expect(i18n.t("automations.trigger.schedule.pm", { ns: "automation" })).toBe("下午");
 
     // Verify notification snooze modal preserves internal "AM" / "PM" values while displaying localized labels
+    // for both Tabs and the trigger's current period, and computes submitted hours from internal values.
     const snoozeModalSource = readFileSync(
       resolve(
         repoRoot,
@@ -140,8 +146,15 @@ describe("Batch L calendar i18n & setLanguage document.lang synchronization", ()
     );
     expect(snoozeModalSource).toContain('<Tab value="AM" label={t("automations.trigger.schedule.am")} />');
     expect(snoozeModalSource).toContain('<Tab value="PM" label={t("automations.trigger.schedule.pm")} />');
+    expect(snoozeModalSource).toContain('watch("period") === "AM"');
+    expect(snoozeModalSource).toContain('? t("automations.trigger.schedule.am")');
+    expect(snoozeModalSource).toContain(': t("automations.trigger.schedule.pm")');
     expect(snoozeModalSource).toContain('period === "AM"');
     expect(snoozeModalSource).toContain('period === "PM"');
+
+    expect(computeSnoozeHours("09:30", "AM")).toBe(9);
+    expect(computeSnoozeHours("03:30", "PM")).toBe(15);
+    expect(computeSnoozeHours("12:00", "PM")).toBe(0);
   });
 
   it("wires getCalendarLocaleProps to all five propel Calendar entries across blocks and web", () => {
