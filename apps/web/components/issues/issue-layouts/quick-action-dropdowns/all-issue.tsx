@@ -27,6 +27,8 @@ import {
 import { MoreHorizontalOutline } from "@makeplane/propel/icons";
 import { toSideAndAlign } from "@plane/blocks/common";
 import { ContextMenu, getRenderableItems, resolveItemVariant } from "@plane/blocks/context-menu";
+// helpers
+import { formatWorkItemCopyName } from "@/helpers/display-format-i18n.helper";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -76,7 +78,7 @@ export const AllIssueQuickActions = observer(function AllIssueQuickActions(props
   const duplicateIssuePayload = omit(
     {
       ...issue,
-      name: `${issue.name} (copy)`,
+      name: formatWorkItemCopyName(issue.name, t),
       sourceIssueId: issue.id,
     },
     ["id"]

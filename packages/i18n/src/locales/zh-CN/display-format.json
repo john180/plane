@@ -1,0 +1,15 @@
+{
+  "display_format": {
+    "read_time": {
+      "minutes": "{minutes} 分钟",
+      "seconds": "{seconds} 秒"
+    },
+    "reaction_users": {
+      "multiple": "{leading}和{last}",
+      "overflow": "{leading}以及其他 {count} 人",
+      "separator": "、",
+      "two": "{first}和{second}"
+    },
+    "work_item_copy_name": "{name}（副本）"
+  }
+}
