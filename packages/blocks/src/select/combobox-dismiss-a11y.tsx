@@ -42,6 +42,44 @@ function collectScopedDismissButtons(popup: HTMLElement): HTMLElement[] {
   return buttons;
 }
 
+function observeScopedDismissButtons(popup: HTMLElement, label: string): () => void {
+  const observedButtons = new Set<HTMLElement>();
+
+  const observer = new MutationObserver(() => {
+    syncDismissLabels();
+  });
+
+  const syncDismissLabels = () => {
+    const buttons = collectScopedDismissButtons(popup);
+    for (const button of buttons) {
+      if (button.getAttribute("aria-label") !== label) {
+        button.setAttribute("aria-label", label);
+      }
+      if (!observedButtons.has(button)) {
+        observedButtons.add(button);
+        observer.observe(button, { attributes: true, attributeFilter: ["aria-label"] });
+      }
+    }
+  };
+
+  syncDismissLabels();
+
+  // Watch only this popup's immediate positioner and the search input's immediate parent in case
+  // Base UI mounts or remounts either internal dismiss button after this sentinel commits.
+  if (popup.parentElement) {
+    observer.observe(popup.parentElement, { childList: true });
+  }
+  const comboboxInput = popup.querySelector('input[role="combobox"]');
+  if (comboboxInput?.parentElement) {
+    observer.observe(comboboxInput.parentElement, { childList: true });
+  }
+
+  return () => {
+    observer.disconnect();
+    observedButtons.clear();
+  };
+}
+
 export type ComboboxDismissA11yProps = {
   /** Localized accessible name for Base UI's internal visually-hidden dismiss controls. */
   label: string;
@@ -56,52 +94,9 @@ export function ComboboxDismissA11y({ label }: ComboboxDismissA11yProps) {
   const sentinelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-
-    const popup = sentinel.closest<HTMLElement>(`[${COMBOBOX_A11Y_POPUP_ATTR}]`);
+    const popup = sentinelRef.current?.closest<HTMLElement>(`[${COMBOBOX_A11Y_POPUP_ATTR}]`);
     if (!popup) return;
-
-    const observedButtons = new Set<HTMLElement>();
-
-    const syncDismissLabels = () => {
-      const buttons = collectScopedDismissButtons(popup);
-      for (const button of buttons) {
-        if (button.getAttribute("aria-label") !== label) {
-          button.setAttribute("aria-label", label);
-        }
-        if (!observedButtons.has(button)) {
-          observedButtons.add(button);
-          attrObserver.observe(button, { attributes: true, attributeFilter: ["aria-label"] });
-        }
-      }
-    };
-
-    const attrObserver = new MutationObserver(() => {
-      syncDismissLabels();
-    });
-
-    syncDismissLabels();
-
-    // Watch only this popup's immediate positioner and the search input's immediate parent in case
-    // Base UI mounts or remounts either internal dismiss button after this sentinel commits.
-    const structureObserver = new MutationObserver(() => {
-      syncDismissLabels();
-    });
-
-    if (popup.parentElement) {
-      structureObserver.observe(popup.parentElement, { childList: true });
-    }
-    const comboboxInput = popup.querySelector('input[role="combobox"]');
-    if (comboboxInput?.parentElement) {
-      structureObserver.observe(comboboxInput.parentElement, { childList: true });
-    }
-
-    return () => {
-      attrObserver.disconnect();
-      structureObserver.disconnect();
-      observedButtons.clear();
-    };
+    return observeScopedDismissButtons(popup, label);
   }, [label]);
 
   return <span hidden ref={sentinelRef} />;
