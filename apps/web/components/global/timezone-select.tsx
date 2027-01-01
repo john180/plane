@@ -4,7 +4,6 @@
  * See the LICENSE file for details.
  */
 
-import type { ReactNode } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { useFilter } from "@makeplane/propel/components/combobox";
@@ -42,22 +41,6 @@ type TTimezoneSelect = {
   disabled?: boolean;
 };
 
-/**
- * `useTimezone` builds `query` as `"<value> <label>, <gmt_offset>, <utc_offset>"` and renders the
- * offset + label as JSX `content`. Propel rows and the trigger are text-only, so rebuild the
- * `"<utc_offset> <label>"` string the JSX shows.
- */
-const getTimezoneLabel = (option: { value: string; query: string; content: ReactNode }): string => {
-  if (typeof option.content === "string") return option.content;
-  const prefix = `${option.value} `;
-  if (!option.query.startsWith(prefix)) return option.value;
-  const segments = option.query.slice(prefix.length).split(", ");
-  if (segments.length < 3) return option.value;
-  const utcOffset = segments.pop();
-  segments.pop(); // gmt_offset
-  return `${utcOffset} ${segments.join(", ")}`;
-};
-
 export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneSelect) {
   // props
   const {
@@ -80,7 +63,7 @@ export const TimezoneSelect = observer(function TimezoneSelect(props: TTimezoneS
   const isSelectDisabled = Boolean(isDisabled) || disabled;
   const options: TTimezoneOption[] = timezones.map((option) => ({
     value: option.value,
-    label: getTimezoneLabel(option),
+    label: option.displayLabel,
     query: option.query,
   }));
 
