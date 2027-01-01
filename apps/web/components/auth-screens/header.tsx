@@ -67,9 +67,10 @@ type TAuthHeaderBase = {
 
 export function AuthHeaderBase(props: TAuthHeaderBase) {
   const { pageTitle, additionalAction } = props;
+  const { t } = useTranslation();
   return (
     <>
-      <PageHead title={pageTitle + " - Plane"} />
+      <PageHead title={t("app_metadata.web.title_template", { title: pageTitle })} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
         {/* i18n-ignore: product name, matches the logo text */}
         <Link href="/" aria-label="Plane">

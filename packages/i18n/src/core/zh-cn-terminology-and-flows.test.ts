@@ -282,6 +282,7 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
 describe("auth, onboarding, create-workspace, and create-project flows en <-> zh-CN switching", () => {
   const flowKeyChecks: Array<{ key: string; params?: Record<string, unknown>; expectedZhContains: string }> = [
     // Auth & page titles
+    { key: "app_metadata.web.title_template", params: { title: "忘记密码" }, expectedZhContains: "忘记密码 - Plane" },
     { key: "auth.forgot_password.page_title", expectedZhContains: "忘记密码" },
     { key: "auth.reset_password.page_title", expectedZhContains: "重置密码" },
     { key: "auth.set_password.page_title", expectedZhContains: "设置密码" },
@@ -576,8 +577,14 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     expect(authHeaderSrc, "AuthHeader must use useTranslation for reactive language switching").toContain(
       "useTranslation()"
     );
-    expect(authHeaderSrc, "AuthHeaderBase must keep '- Plane' brand suffix in PageHead").toContain(
-      '<PageHead title={pageTitle + " - Plane"} />'
+    expect(authHeaderSrc, "AuthHeaderBase must use bilingual title template in PageHead").toContain(
+      '<PageHead title={t("app_metadata.web.title_template", { title: pageTitle })} />'
+    );
+    expect(authHeaderSrc, "AuthHeaderBase must not concatenate hardcoded ' - Plane' suffix").not.toContain(
+      '" - Plane"'
+    );
+    expect(authHeaderSrc, "AuthHeaderBase must not concatenate hardcoded ' - Plane' suffix").not.toContain(
+      "' - Plane'"
     );
   });
 });

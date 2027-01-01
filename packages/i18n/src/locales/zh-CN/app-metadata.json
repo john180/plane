@@ -2,6 +2,7 @@
   "app_metadata": {
     "web": {
       "manifest_description": "Plane 助您轻松规划工作项、周期与产品模块。",
+      "title_template": "{title} - Plane",
       "routes": {
         "onboarding_title": "新手引导",
         "create_workspace_title": "创建工作区",
