@@ -51,10 +51,11 @@ export const CycleSidebarHeader = observer(function CycleSidebarHeader(props: Pr
   const { data: userProfile } = useUserProfile();
   const { updateCycleDetails } = useCycle();
   const { t } = useTranslation();
-  const { renderFormattedDateInUserTimezone, getProjectUTCOffset } = useTimeZoneConverter(projectId);
+  const { renderFormattedDateRangeInUserTimezone, getProjectUTCOffset } = useTimeZoneConverter(projectId);
 
   // derived values
   const projectUTCOffset = getProjectUTCOffset();
+  const userTimezoneDateRange = renderFormattedDateRangeInUserTimezone(cycleDetails.start_date, cycleDetails.end_date);
 
   // form info
   const { control, reset } = useForm({
@@ -158,12 +159,10 @@ export const CycleSidebarHeader = observer(function CycleSidebarHeader(props: Pr
                   }}
                   placeholder={`${t("project_cycles.start_date")} - ${t("project_cycles.end_date")}`}
                   tooltipHeading={t("project_cycles.in_your_timezone")}
-                  tooltipContent={`${renderFormattedDateInUserTimezone(
-                    cycleDetails.start_date ?? ""
-                  )} → ${renderFormattedDateInUserTimezone(cycleDetails.end_date ?? "")}`}
+                  tooltipContent={userTimezoneDateRange ?? ""}
                   mergeDates
-                  // show tooltip only if both start and end date are present
-                  showTooltip={!!cycleDetails.start_date && !!cycleDetails.end_date}
+                  // show tooltip only if both start and end date can be formatted in the user's timezone
+                  showTooltip={Boolean(userTimezoneDateRange)}
                   disabled={!isEditingAllowed || isArchived || isCompleted}
                   weekStartsOn={userProfile?.start_of_the_week}
                 />

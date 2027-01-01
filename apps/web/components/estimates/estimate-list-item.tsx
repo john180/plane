@@ -6,11 +6,12 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { EEstimateSystem } from "@plane/constants";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+import { useTranslation } from "@plane/i18n";
 // components
 import { EstimateListItemButtons } from "./estimate-list-item-buttons";
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
+// helpers
+import { formatEstimateDisplayValue } from "@/helpers/display-format-i18n.helper";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -26,6 +27,8 @@ type TEstimateListItem = {
 
 export const EstimateListItem = observer(function EstimateListItem(props: TEstimateListItem) {
   const { estimateId } = props;
+  // i18n
+  const { t } = useTranslation();
   // store hooks
   const { estimateById } = useProjectEstimates();
   const { estimatePointIds, estimatePointById } = useEstimate(estimateId);
@@ -42,13 +45,12 @@ export const EstimateListItem = observer(function EstimateListItem(props: TEstim
     <SettingsBoxedControlItem
       title={currentEstimate.name}
       description={estimatePointValues
-        ?.map((estimatePointValue) => {
-          if (currentEstimate.type === EEstimateSystem.TIME) {
-            return convertMinutesToHoursMinutesString(Number(estimatePointValue));
-          }
-          return estimatePointValue;
-        })
-        .join(", ")}
+        ?.map((estimatePointValue) =>
+          estimatePointValue !== undefined
+            ? formatEstimateDisplayValue(currentEstimate.type, estimatePointValue, t)
+            : estimatePointValue
+        )
+        .join(t("management.estimates.create.preview_separator"))}
       control={<EstimateListItemButtons {...props} />}
     />
   );

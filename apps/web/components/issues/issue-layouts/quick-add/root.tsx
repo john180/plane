@@ -16,6 +16,8 @@ import { AddOutline } from "@makeplane/propel/icons";
 import { setPromiseToast } from "@plane/blocks/toast";
 import type { IProject, TIssue, EIssueLayoutTypes } from "@plane/types";
 import { cn, createIssuePayload } from "@plane/utils";
+// helpers
+import { resolveQuickAddIssueErrorMessage } from "@/helpers/module-quick-add-error.helper";
 // local imports
 import { QuickAddIssueFormRoot } from "./form";
 import { useCreateIssueToastActions } from "../../create-issue-toast-action-items";
@@ -64,7 +66,7 @@ export const QuickAddIssueRoot = observer(function QuickAddIssueRoot(props: TQui
     isEpic = false,
   } = props;
   // i18n
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // router
   const { workspaceSlug, projectId } = useParams();
   // propel: toast actions cross the boundary as data, never as JSX
@@ -122,7 +124,16 @@ export const QuickAddIssueRoot = observer(function QuickAddIssueRoot(props: TQui
         },
         error: {
           title: t("common.error.label"),
-          message: (err) => err?.message || t("common.error.message"),
+          message: (err) =>
+            resolveQuickAddIssueErrorMessage(
+              err,
+              t,
+              currentLocale,
+              isEpic
+                ? t("stickies_links_errors.quick_add.epic_create_error")
+                : t("stickies_links_errors.quick_add.create_error"),
+              "work_item"
+            ),
         },
       });
 
