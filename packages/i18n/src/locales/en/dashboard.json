@@ -1,0 +1,18 @@
+{
+  "dashboard": {
+    "duration_filters": {
+      "all_time": "All time",
+      "due_today": "Due today",
+      "due_this_week": "Due this week",
+      "due_this_month": "Due this month",
+      "due_this_year": "Due this year",
+      "custom": "Custom"
+    },
+    "issue_tabs": {
+      "upcoming": "Upcoming",
+      "overdue": "Overdue",
+      "marked_completed": "Marked completed",
+      "pending": "Pending"
+    }
+  }
+}

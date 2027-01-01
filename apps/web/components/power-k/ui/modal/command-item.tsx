@@ -47,9 +47,20 @@ export function PowerKModalCommandItem(props: Props) {
     tooltipContent,
   } = props;
 
+  // cmdk@1.1.1 only updates an item's registered `{ value, keywords }` when `value`
+  // changes. When bilingual keywords arrive asynchronously after mount while `label`
+  // and `value` stay unchanged, keying `Command.Item` on the normalized keywords
+  // forces cmdk to re-register the updated keywords and re-filter immediately.
+  // Passing `resolvedValue` ensures cmdk can still score a remounting item while a
+  // search query is already active (when `Command.Item` initially returns `null` and
+  // has no DOM `textContent` yet).
+  const resolvedValue = value ?? (typeof label === "string" ? label : undefined);
+  const keywordsKey = keywords?.length ? keywords.join("\u0000") : "";
+
   return (
     <Command.Item
-      value={value}
+      key={keywordsKey}
+      value={resolvedValue}
       keywords={keywords}
       onSelect={onSelect}
       className="focus:outline-none"

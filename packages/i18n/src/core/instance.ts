@@ -13,6 +13,8 @@ import { NAMESPACES, DEFAULT_NAMESPACE } from "../constants/namespaces";
 import { getInitialLanguage } from "./language-detector";
 
 import type { i18n as I18nInstance } from "i18next";
+import type { TNamespace } from "../constants/namespaces";
+import type { TLanguage } from "../types";
 
 export const i18nInstance: I18nInstance = createInstance();
 
@@ -31,15 +33,12 @@ const icuPlugin = new ICU({
   },
 });
 
-i18nInstance
-  .use(icuPlugin)
-  .use(initReactI18next)
-  .use(
-    resourcesToBackend((language: string, namespace: string) => {
-      const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
-      return import(`../locales/${resolvedLanguage}/${namespace}.json`);
-    })
-  );
+const loadLocaleResource = (language: string, namespace: string) => {
+  const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
+  return import(`../locales/${resolvedLanguage}/${namespace}.json`);
+};
+
+i18nInstance.use(icuPlugin).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
 
 const initialLng = getInitialLanguage();
 
@@ -76,3 +75,32 @@ export const initPromise = i18nInstance
 
     return i18nInstance.loadNamespaces(NAMESPACES);
   });
+
+const inFlightNamespaceLoads = new Map<string, Promise<void>>();
+
+/**
+ * Loads a single `(lng, namespace)` resource bundle into `i18nInstance` without
+ * changing the active language or preloading unrelated namespaces.
+ */
+export async function loadLanguageNamespace(lng: TLanguage, namespace: TNamespace): Promise<void> {
+  await initPromise;
+  const resolvedLanguage = LANGUAGE_BY_TAG.get(lng) ?? FALLBACK_LANGUAGE;
+  if (i18nInstance.hasResourceBundle(resolvedLanguage, namespace)) return;
+
+  const cacheKey = `${resolvedLanguage}:${namespace}`;
+  const existingLoad = inFlightNamespaceLoads.get(cacheKey);
+  if (existingLoad) return existingLoad;
+
+  const loadPromise = (async () => {
+    const mod = (await loadLocaleResource(resolvedLanguage, namespace)) as {
+      default?: Record<string, unknown>;
+    };
+    const bundle = mod.default ?? mod;
+    i18nInstance.addResourceBundle(resolvedLanguage, namespace, bundle, true, false);
+  })().finally(() => {
+    inFlightNamespaceLoads.delete(cacheKey);
+  });
+
+  inFlightNamespaceLoads.set(cacheKey, loadPromise);
+  return loadPromise;
+}

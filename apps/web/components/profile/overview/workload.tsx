@@ -51,7 +51,7 @@ export function ProfileWorkload({ stateDistribution }: Props) {
                 <span className="truncate text-body-xs-regular text-placeholder">
                   {WORKLOAD_GROUP_LABEL_KEYS[group.state_group]
                     ? t(WORKLOAD_GROUP_LABEL_KEYS[group.state_group])
-                    : STATE_GROUPS[group.state_group].label}
+                    : t(STATE_GROUPS[group.state_group].i18n_label)}
                 </span>
               </div>
               <p className="text-h5-semibold">{group.state_count}</p>

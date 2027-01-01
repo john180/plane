@@ -31,11 +31,11 @@ export const getStateGroupMultiSelectConfig = (
   params: TCreateStateGroupFilterParams,
   singleValueOperator: TSupportedOperators
 ) =>
-  getMultiSelectConfig<{ key: TStateGroups; label: string }, TStateGroups, TStateGroups>(
+  getMultiSelectConfig<{ key: TStateGroups; i18n_label: string }, TStateGroups, TStateGroups>(
     {
       items: Object.values(STATE_GROUPS),
       getId: (state) => state.key,
-      getLabel: (state) => params.getOptionLabel?.(state.key) ?? state.label,
+      getLabel: (state) => params.getOptionLabel?.(state.key) ?? state.key,
       getValue: (state) => state.key,
       getIconData: (state) => state.key,
     },
