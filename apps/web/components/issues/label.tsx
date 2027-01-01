@@ -44,7 +44,9 @@ export function ViewIssueLabel({ labelDetails, maxRender = 1 }: Props) {
         ) : (
           <div className="shadow-sm flex flex-shrink-0 cursor-default items-center rounded-md border border-strong px-2.5 py-1 text-caption-sm-regular">
             <Tooltip
-              label={t("common.labels_with_names", { names: labelDetails.map((l) => l.name).join(", ") })}
+              label={t("common.labels_with_names", {
+                names: labelDetails.map((l) => l.name).join(t("ui_copy.list_separator")),
+              })}
               layout="stacked"
               disabled={isMobile}
             >

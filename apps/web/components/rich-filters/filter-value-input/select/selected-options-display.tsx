@@ -53,7 +53,7 @@ export function SelectedOptionsDisplay<V extends TFilterValue>(props: TSelectedO
               <span className="max-w-24 truncate">{option?.label}</span>
             </div>
             {index < Math.min(displayCount, selectedOptions.length) - 1 && (
-              <span className="mx-1 shrink-0 text-tertiary">,</span>
+              <span className="mx-1 shrink-0 text-tertiary">{t("ui_punctuation.inline_list_separator")}</span>
             )}
           </React.Fragment>
         ))}

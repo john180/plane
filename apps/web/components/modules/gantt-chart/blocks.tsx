@@ -10,6 +10,7 @@ import { useParams } from "next/navigation";
 // ui
 import { MODULE_STATUS } from "@plane/constants";
 import { ModuleStatusIcon } from "@plane/blocks/icons";
+import { useTranslation } from "@plane/i18n";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 // components
 import { SIDEBAR_WIDTH } from "@/components/gantt-chart/constants";
@@ -34,20 +35,24 @@ export const ModuleGanttBlock = observer(function ModuleGanttBlock(props: Props)
   // derived values
   const moduleDetails = getModuleById(moduleId);
   // hooks
+  const { t } = useTranslation();
   const { isMobile } = usePlatformOS();
 
   const { message, blockStyle } = getBlockViewDetails(
     moduleDetails,
-    MODULE_STATUS.find((s) => s.value === moduleDetails?.status)?.color ?? ""
+    MODULE_STATUS.find((s) => s.value === moduleDetails?.status)?.color ?? "",
+    (key, params) => t(key, params)
   );
 
+  const moduleName = moduleDetails?.name ?? "";
+  const tooltipMessage = message ?? "";
+  const tooltipLabel =
+    moduleName && tooltipMessage
+      ? t("ui_punctuation.label_value", { label: moduleName, value: tooltipMessage })
+      : moduleName || tooltipMessage;
+
   return (
-    <Tooltip
-      label={moduleDetails?.name ? `${moduleDetails.name}: ${message ?? ""}` : (message ?? "")}
-      layout="stacked"
-      align="start"
-      disabled={isMobile}
-    >
+    <Tooltip label={tooltipLabel} layout="stacked" align="start" disabled={isMobile || !tooltipLabel}>
       <div
         className="relative flex h-full w-full cursor-pointer items-center rounded-sm"
         style={blockStyle}

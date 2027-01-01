@@ -50,11 +50,16 @@ export type ModuleSelectProps =
       variant: SelectVariant;
     });
 
-function triggerLabel(selected: ModuleOption[], showCountOnMultiple: boolean, placeholder?: string): string {
+function triggerLabel(
+  selected: ModuleOption[],
+  showCountOnMultiple: boolean,
+  listSeparator: string,
+  placeholder?: string
+): string {
   if (selected.length === 0) return placeholder ?? "";
   if (selected.length === 1) return selected[0]?.name ?? "";
   if (showCountOnMultiple) return `${selected.length} modules`;
-  return selected.map((module) => module.name).join(", ");
+  return selected.map((module) => module.name).join(listSeparator);
 }
 
 /**
@@ -64,6 +69,7 @@ function triggerLabel(selected: ModuleOption[], showCountOnMultiple: boolean, pl
  */
 export function ModuleSelect(props: ModuleSelectProps) {
   const { t } = useTranslation();
+  const listSeparator = t("ui_copy.list_separator");
   if (!props.multiple) {
     const {
       getValues,
@@ -164,7 +170,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
         tabIndex={tabIndex}
         className={className}
         prependIcon={(modules) => (!showCountOnMultiple && modules.length > 0 ? undefined : <ModuleOutline />)}
-        label={(modules) => triggerLabel(modules, showCountOnMultiple, placeholder)}
+        label={(modules) => triggerLabel(modules, showCountOnMultiple, listSeparator, placeholder)}
         tooltip={tooltip}
       >
         {(modules) => {
@@ -188,7 +194,7 @@ export function ModuleSelect(props: ModuleSelectProps) {
           ) : (
             (modules.length > 0 || !!placeholder) && (
               <span className="min-w-0 grow truncate text-left">
-                {triggerLabel(modules, showCountOnMultiple, placeholder)}
+                {triggerLabel(modules, showCountOnMultiple, listSeparator, placeholder)}
               </span>
             )
           );

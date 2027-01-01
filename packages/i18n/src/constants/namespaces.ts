@@ -42,6 +42,7 @@ export const NAMESPACES = [
   "timezone",
   "ui-a11y",
   "ui-copy",
+  "ui-punctuation",
   "web-shell",
   "work-item",
   "work-item-activity",

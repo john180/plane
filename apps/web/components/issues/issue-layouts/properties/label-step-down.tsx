@@ -9,6 +9,7 @@ import { Pill as PillChrome, PillLabel } from "@makeplane/propel/elements/pill";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { LABEL_PILL_MAX_WIDTH_PX, LabelPill } from "@plane/blocks/property-select";
 import type { WorkItemPropertyVariant } from "@plane/blocks/work-item-properties";
+import { useTranslation } from "@plane/i18n";
 import { cn, measureTextWidth } from "@plane/utils";
 import { PROPERTY_EDITOR_OVERLAY_CLASSNAME } from "./property-editor";
 
@@ -84,6 +85,7 @@ export type TLabelsStepDownChipProps = {
  */
 export function LabelsStepDownChip(props: TLabelsStepDownChipProps) {
   const { labels, pillCount, overflowText, disabled, renderPicker } = props;
+  const { t } = useTranslation();
   const showPills = pillCount > 0;
 
   return (
@@ -103,7 +105,7 @@ export function LabelsStepDownChip(props: TLabelsStepDownChipProps) {
       {showPills && (
         // Editable: the invisible picker trigger is what is announced and focused, so the pills are
         // decoration. Read-only: the disabled trigger takes no pointer, so the pills carry the names.
-        <Tooltip label={labels.map((label) => label.name).join(", ")} disabled={!disabled}>
+        <Tooltip label={labels.map((label) => label.name).join(t("ui_copy.list_separator"))} disabled={!disabled}>
           <div className="flex min-w-0 shrink-0 items-center gap-1" aria-hidden={disabled ? undefined : true}>
             {labels.slice(0, pillCount).map((label) => (
               // Fixed cap: this auto-width row would let the pill's 100% cap grow to the full name.

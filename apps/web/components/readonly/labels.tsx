@@ -44,7 +44,9 @@ export const ReadonlyLabels = observer(function ReadonlyLabels(props: TReadonlyL
       {labels && (
         <>
           <Tooltip
-            label={t("common.labels_with_names", { names: labels.map((l) => l?.name).join(", ") })}
+            label={t("common.labels_with_names", {
+              names: labels.map((l) => l?.name).join(t("ui_copy.list_separator")),
+            })}
             layout="stacked"
             disabled={labels.length === 0 || isMobile}
           >

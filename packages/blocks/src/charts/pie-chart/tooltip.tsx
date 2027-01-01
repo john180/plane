@@ -8,6 +8,7 @@ import React from "react";
 import type { NameType, Payload, ValueType } from "recharts/types/component/DefaultTooltipContent";
 // plane imports
 import { TooltipPopup } from "@makeplane/propel/elements/tooltip";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   dotColor?: string;
@@ -17,6 +18,7 @@ type Props = {
 
 export const CustomPieChartTooltip = React.memo(function CustomPieChartTooltip(props: Props) {
   const { dotColor, label, payload } = props;
+  const { t } = useTranslation();
 
   return (
     <TooltipPopup
@@ -37,7 +39,11 @@ export const CustomPieChartTooltip = React.memo(function CustomPieChartTooltip(p
                 backgroundColor: dotColor,
               }}
             />
-            <span className="truncate text-tertiary">{item?.name}:</span>
+            <span className="truncate text-tertiary">
+              {item?.name !== null && item?.name !== undefined && item?.name !== ""
+                ? t("ui_punctuation.label_with_colon", { label: String(item.name) })
+                : ""}
+            </span>
           </div>
           <span className="flex-shrink-0 text-caption-sm-medium text-secondary">{item?.value}</span>
         </div>

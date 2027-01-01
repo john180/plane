@@ -83,11 +83,16 @@ function ProjectLogo({
   return <ProjectsOutline className={cn("shrink-0 text-primary", slotClassName, className)} />;
 }
 
-function triggerLabel(selected: ProjectOption[], showCountOnMultiple: boolean, placeholder?: string): string {
+function triggerLabel(
+  selected: ProjectOption[],
+  showCountOnMultiple: boolean,
+  listSeparator: string,
+  placeholder?: string
+): string {
   if (selected.length === 0) return placeholder ?? "";
   if (selected.length === 1) return selected[0]?.name ?? "";
   if (showCountOnMultiple) return `${selected.length} projects`;
-  return selected.map((project) => project.name).join(", ");
+  return selected.map((project) => project.name).join(listSeparator);
 }
 
 /**
@@ -116,6 +121,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
   // `h-auto` lets a multi-select grow as chips wrap; the floor is the variant's own size step
   // (`min-h-(--control-height-*)`), so the trigger lines up with the field boxes beside it.
   const { t } = useTranslation();
+  const listSeparator = t("ui_copy.list_separator");
   const selectClassName = isSelect ? "h-auto" : undefined;
 
   if (!props.multiple) {
@@ -258,7 +264,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
                   {!isSelect && <TriggerLogos selected={projects} />}
                   {(projects.length > 0 || !!placeholder) && (
                     <span className="min-w-0 grow truncate text-left">
-                      {triggerLabel(projects, showCountOnMultiple, placeholder)}
+                      {triggerLabel(projects, showCountOnMultiple, listSeparator, placeholder)}
                     </span>
                   )}
                 </>

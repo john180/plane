@@ -5,6 +5,7 @@
  */
 
 import type * as React from "react";
+import { useTranslation } from "@plane/i18n";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Pill } from "@makeplane/propel/components/pill";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
@@ -29,7 +30,8 @@ export type WorkItemPropertyCountChipProps = {
  */
 export function WorkItemPropertyCountChip(props: WorkItemPropertyCountChipProps) {
   const { icon, count, label, onClick, onFocus, tooltipDisabled = false } = props;
-  const accessibleName = `${label}: ${count}`;
+  const { t } = useTranslation();
+  const accessibleName = label ? t("ui_punctuation.label_value", { label, value: count }) : `${count}`;
 
   return (
     <Tooltip label={accessibleName} disabled={tooltipDisabled}>

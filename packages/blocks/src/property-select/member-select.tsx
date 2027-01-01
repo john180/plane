@@ -5,6 +5,7 @@
  */
 
 import { useMemo } from "react";
+import { useTranslation } from "@plane/i18n";
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { AvatarGroup } from "@makeplane/propel/components/avatar-group";
 import type { AvatarGroupSize } from "@makeplane/propel/components/avatar-group";
@@ -135,6 +136,7 @@ export type MemberSelectProps = MemberSelectCommonProps &
 function triggerLabel(
   selected: MemberOption[],
   showCountOnMultiple: boolean,
+  listSeparator: string,
   placeholder?: string,
   multipleLabel?: (count: number) => string
 ): string {
@@ -148,7 +150,7 @@ function triggerLabel(
     .slice(0, MAX_TRIGGER_AVATARS)
     .map((member) => member.display_name)
     .filter(Boolean)
-    .join(", ");
+    .join(listSeparator);
   const remaining = selected.length - MAX_TRIGGER_AVATARS;
   return remaining > 0 ? `${names} +${remaining}` : names;
 }
@@ -162,6 +164,8 @@ function triggerLabel(
  * selection never materialises hundreds of avatar nodes.
  */
 export function MemberSelect(props: MemberSelectProps) {
+  const { t } = useTranslation();
+  const listSeparator = t("ui_copy.list_separator");
   const {
     getValues,
     disabled = false,
@@ -275,7 +279,7 @@ export function MemberSelect(props: MemberSelectProps) {
       prependIcon={(members) =>
         members.length === 0 ? props.multiple ? <AssigneeOutline /> : <UserAltOutline /> : undefined
       }
-      label={(members) => triggerLabel(members, showCountOnMultiple, placeholder, multipleLabel)}
+      label={(members) => triggerLabel(members, showCountOnMultiple, listSeparator, placeholder, multipleLabel)}
       tooltip={tooltip}
     >
       {(members) => (
@@ -295,7 +299,7 @@ export function MemberSelect(props: MemberSelectProps) {
           )}
           {showLabel && (members.length > 0 || !!placeholder) && (
             <span className="min-w-0 grow truncate text-left">
-              {triggerLabel(members, showCountOnMultiple, placeholder, multipleLabel)}
+              {triggerLabel(members, showCountOnMultiple, listSeparator, placeholder, multipleLabel)}
             </span>
           )}
         </>

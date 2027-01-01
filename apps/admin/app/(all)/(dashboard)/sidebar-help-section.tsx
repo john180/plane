@@ -90,7 +90,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
               footer={
                 hasHelpOptions && instance?.current_version ? (
                   <MenuFooter>
-                    {t("version")}: {formatInstanceVersion(instance.current_version)}
+                    {t("ui_copy.instance.version_label", { version: formatInstanceVersion(instance.current_version) })}
                   </MenuFooter>
                 ) : undefined
               }
@@ -108,7 +108,7 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
                 ))
               ) : instance?.current_version ? (
                 <div className="px-2 py-1 text-caption-sm-regular text-tertiary">
-                  {t("version")}: {formatInstanceVersion(instance.current_version)}
+                  {t("ui_copy.instance.version_label", { version: formatInstanceVersion(instance.current_version) })}
                 </div>
               ) : null}
             </MenuContent>

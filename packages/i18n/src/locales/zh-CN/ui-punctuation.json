@@ -1,0 +1,14 @@
+{
+  "ui_punctuation": {
+    "inline_list_separator": "、",
+    "label_value": "{label}：{value}",
+    "label_with_colon": "{label}：",
+    "aria": {
+      "field_value": "{label}：{value}",
+      "remove_chip": "移除：{label}"
+    },
+    "select": {
+      "selected_count": "已选择 {count} 项"
+    }
+  }
+}
