@@ -30,9 +30,17 @@ import {
 } from "@makeplane/propel/icons";
 import { BlockedIcon, BlockerIcon } from "@plane/blocks/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
+import { useTranslation } from "@plane/i18n";
 import type { IIssueActivity } from "@plane/types";
-import { renderFormattedDate, generateWorkItemLink, capitalizeFirstLetter } from "@plane/utils";
+import { renderFormattedDate, generateWorkItemLink } from "@plane/utils";
 // helpers
+import type { TActivityTranslate } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
+import {
+  getLocalizedPriority,
+  getRelationActivityContent,
+  makeSlotToken,
+  renderLocalizedTemplate,
+} from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 import { useLabel } from "@/hooks/store/use-label";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // types
@@ -41,6 +49,7 @@ export function IssueLink({ activity }: { activity: IIssueActivity }) {
   // router params
   const { workspaceSlug } = useParams();
   const { isMobile } = usePlatformOS();
+  const { t } = useTranslation();
 
   const workItemLink = generateWorkItemLink({
     workspaceSlug: workspaceSlug?.toString() ?? activity.workspace_detail?.slug,
@@ -52,7 +61,7 @@ export function IssueLink({ activity }: { activity: IIssueActivity }) {
 
   return (
     <Tooltip
-      label={activity?.issue_detail ? activity.issue_detail.name : "This work item has been deleted"}
+      label={activity?.issue_detail ? activity.issue_detail.name : t("issue.activity.deleted_work_item")}
       layout="stacked"
       disabled={isMobile}
     >
@@ -69,7 +78,7 @@ export function IssueLink({ activity }: { activity: IIssueActivity }) {
         </a>
       ) : (
         <span className="inline-flex items-center gap-1 font-medium whitespace-nowrap text-primary">
-          {" a work item"}{" "}
+          {t("work_item_activity.common.a_work_item")}
         </span>
       )}
     </Tooltip>
@@ -113,635 +122,604 @@ const LabelPill = observer(function LabelPill({ labelId, workspaceSlug }: { labe
   );
 });
 
-const inboxActivityMessage = {
-  declined: {
-    showIssue: "declined work item",
-    noIssue: "declined this work item from intake.",
-  },
-  snoozed: {
-    showIssue: "snoozed work item",
-    noIssue: "snoozed this work item.",
-  },
-  accepted: {
-    showIssue: "accepted work item",
-    noIssue: "accepted this work item from intake.",
-  },
-  markedDuplicate: {
-    showIssue: "declined work item",
-    noIssue: "declined this work item from intake by marking a duplicate work item.",
-  },
-};
-
-const getInboxUserActivityMessage = (activity: IIssueActivity, showIssue: boolean) => {
+const getInboxUserActivityMessage = (
+  activity: IIssueActivity,
+  showIssue: boolean,
+  t: TActivityTranslate
+): React.ReactNode => {
+  const issueNode = <IssueLink activity={activity} />;
   switch (activity.verb) {
     case "-1":
-      return showIssue ? inboxActivityMessage.declined.showIssue : inboxActivityMessage.declined.noIssue;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.intake.activity.declined_with_issue", { issue: makeSlotToken("issue") }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.intake.activity.declined");
     case "0":
-      return showIssue ? inboxActivityMessage.snoozed.showIssue : inboxActivityMessage.snoozed.noIssue;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.intake.activity.snoozed_with_issue", { issue: makeSlotToken("issue") }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.intake.activity.snoozed");
     case "1":
-      return showIssue ? inboxActivityMessage.accepted.showIssue : inboxActivityMessage.accepted.noIssue;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.intake.activity.accepted_with_issue", { issue: makeSlotToken("issue") }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.intake.activity.accepted");
     case "2":
-      return showIssue ? inboxActivityMessage.markedDuplicate.showIssue : inboxActivityMessage.markedDuplicate.noIssue;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.intake.activity.marked_duplicate_with_issue", { issue: makeSlotToken("issue") }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.intake.activity.marked_duplicate");
     default:
-      return "updated intake work item status.";
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.intake.activity.updated_status_with_issue", { issue: makeSlotToken("issue") }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.intake.activity.updated_status");
   }
 };
 
 const activityDetails: {
   [key: string]: {
-    message: (activity: IIssueActivity, showIssue: boolean, workspaceSlug: string) => React.ReactNode;
+    message: (
+      activity: IIssueActivity,
+      showIssue: boolean,
+      workspaceSlug: string,
+      t: TActivityTranslate
+    ) => React.ReactNode;
     icon: React.ReactNode;
   };
 } = {
   assignees: {
-    message: (activity, showIssue) => {
-      if (activity.old_value === "")
-        return (
-          <>
-            added a new assignee <UserLink activity={activity} />
-            {showIssue && (
-              <>
-                {" "}
-                to <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            removed the assignee <UserLink activity={activity} />
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const assigneeNode = <UserLink activity={activity} />;
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.old_value === "") {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.assignee_added_with_issue", {
+                assignee: makeSlotToken("assignee"),
+                issue: makeSlotToken("issue"),
+              }),
+              { assignee: assigneeNode, issue: issueNode }
+            )
+          : renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.assignee_added", {
+                assignee: makeSlotToken("assignee"),
+              }),
+              { assignee: assigneeNode }
+            );
+      }
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.assignee_removed_with_issue", {
+              assignee: makeSlotToken("assignee"),
+              issue: makeSlotToken("issue"),
+            }),
+            { assignee: assigneeNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.assignee_removed", {
+              assignee: makeSlotToken("assignee"),
+            }),
+            { assignee: assigneeNode }
+          );
     },
     icon: <MembersOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   archived_at: {
-    message: (activity) => {
-      if (activity.new_value === "restore")
-        return (
-          <>
-            restored <IssueLink activity={activity} />
-          </>
+    message: (activity, _showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.new_value === "restore") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.restored_with_issue", { issue: makeSlotToken("issue") }),
+          { issue: issueNode }
         );
-      else
-        return (
-          <>
-            archived <IssueLink activity={activity} />
-          </>
-        );
+      }
+      return renderLocalizedTemplate(
+        t("work_item_activity.issue_activity.archived_with_issue", { issue: makeSlotToken("issue") }),
+        { issue: issueNode }
+      );
     },
     icon: <ArchiveOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   attachment: {
-    message: (activity, showIssue) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            uploaded a new attachment
-            {showIssue && (
-              <>
-                {" "}
-                to <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            removed an attachment
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.verb === "created") {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.attachment_uploaded_with_issue", {
+                issue: makeSlotToken("issue"),
+              }),
+              { issue: issueNode }
+            )
+          : t("work_item_activity.issue_activity.attachment_uploaded");
+      }
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.attachment_removed_with_issue", {
+              issue: makeSlotToken("issue"),
+            }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.issue_activity.attachment_removed");
     },
     icon: <AttachOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   description: {
-    message: (activity, showIssue) => (
-      <>
-        updated the description
-        {showIssue && (
-          <>
-            {" "}
-            of <IssueLink activity={activity} />
-          </>
-        )}
-      </>
-    ),
+    message: (activity, showIssue, _workspaceSlug, t) =>
+      showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.description_updated_with_issue", {
+              issue: makeSlotToken("issue"),
+            }),
+            { issue: <IssueLink activity={activity} /> }
+          )
+        : t("work_item_activity.issue_activity.description_updated"),
     icon: <ChatOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   estimate_point: {
-    message: (activity, showIssue) => {
-      if (!activity.new_value)
-        return (
-          <>
-            removed the estimate point
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            set the estimate point to {activity.new_value}
-            {showIssue && (
-              <>
-                {" "}
-                for <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (!activity.new_value) {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.estimate_removed_with_issue", {
+                issue: makeSlotToken("issue"),
+              }),
+              { issue: issueNode }
+            )
+          : t("work_item_activity.issue_activity.estimate_removed");
+      }
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.estimate_set_with_issue", {
+              value: activity.new_value,
+              issue: makeSlotToken("issue"),
+            }),
+            { issue: issueNode }
+          )
+        : t("work_item_activity.issue_activity.estimate_set", { value: activity.new_value });
     },
     icon: <EstimateOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   issue: {
-    message: (activity) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            created <IssueLink activity={activity} />
-          </>
+    message: (activity, _showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.verb === "created") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.created_with_issue", { issue: makeSlotToken("issue") }),
+          { issue: issueNode }
         );
-      else if (activity.verb === "converted")
-        return (
-          <>
-            converted <IssueLink activity={activity} /> to an epic
-          </>
+      } else if (activity.verb === "converted") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.converted_to_epic", { issue: makeSlotToken("issue") }),
+          { issue: issueNode }
         );
-      else
-        return (
-          <>
-            deleted <IssueLink activity={activity} />
-          </>
-        );
+      }
+      return renderLocalizedTemplate(
+        t("work_item_activity.issue_activity.deleted_with_issue", { issue: makeSlotToken("issue") }),
+        { issue: issueNode }
+      );
     },
     icon: <WorkItemsOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   epic: {
-    message: (activity) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            created <IssueLink activity={activity} />
-          </>
+    message: (activity, _showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.verb === "created") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.created_with_issue", { issue: makeSlotToken("issue") }),
+          { issue: issueNode }
         );
-      else if (activity.verb === "converted")
-        return (
-          <>
-            converted <IssueLink activity={activity} /> to a work item
-          </>
+      } else if (activity.verb === "converted") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.converted_to_work_item", { issue: makeSlotToken("issue") }),
+          { issue: issueNode }
         );
-      else
-        return (
-          <>
-            deleted <IssueLink activity={activity} />
-          </>
-        );
+      }
+      return renderLocalizedTemplate(
+        t("work_item_activity.issue_activity.deleted_with_issue", { issue: makeSlotToken("issue") }),
+        { issue: issueNode }
+      );
     },
     icon: <EpicOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   labels: {
-    message: (activity, showIssue, workspaceSlug) => {
-      if (activity.old_value === "")
-        return (
-          <span className="overflow-hidden">
-            added a new label{" "}
-            <span className="inline-flex items-center gap-2 rounded-full border border-strong px-2 py-0.5 text-caption-sm-regular">
-              <LabelPill labelId={activity.new_identifier ?? ""} workspaceSlug={workspaceSlug} />
-              <span className="line-clamp-1 flex-shrink font-medium break-all text-primary">{activity.new_value}</span>
-            </span>
-            {showIssue && (
-              <span className="">
-                {" "}
-                to <IssueLink activity={activity} />
-              </span>
-            )}
+    message: (activity, showIssue, workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (activity.old_value === "") {
+        const labelNode = (
+          <span className="inline-flex items-center gap-2 rounded-full border border-strong px-2 py-0.5 text-caption-sm-regular">
+            <LabelPill labelId={activity.new_identifier ?? ""} workspaceSlug={workspaceSlug} />
+            <span className="line-clamp-1 flex-shrink font-medium break-all text-primary">{activity.new_value}</span>
           </span>
         );
-      else
         return (
-          <>
-            removed the label{" "}
-            <span className="inline-flex items-center gap-2 rounded-full border border-strong px-2 py-0.5 text-caption-sm-regular">
-              <LabelPill labelId={activity.old_identifier ?? ""} workspaceSlug={workspaceSlug} />
-              <span className="line-clamp-1 flex-shrink font-medium break-all text-primary">{activity.old_value}</span>
-            </span>
-            {showIssue && (
-              <span>
-                {" "}
-                from <IssueLink activity={activity} />
-              </span>
-            )}
-          </>
+          <span className="overflow-hidden">
+            {showIssue
+              ? renderLocalizedTemplate(
+                  t("work_item_activity.issue_activity.label_added_with_issue", {
+                    label: makeSlotToken("label"),
+                    issue: makeSlotToken("issue"),
+                  }),
+                  { label: labelNode, issue: issueNode }
+                )
+              : renderLocalizedTemplate(
+                  t("work_item_activity.issue_activity.label_added", { label: makeSlotToken("label") }),
+                  { label: labelNode }
+                )}
+          </span>
         );
+      }
+      const labelNode = (
+        <span className="inline-flex items-center gap-2 rounded-full border border-strong px-2 py-0.5 text-caption-sm-regular">
+          <LabelPill labelId={activity.old_identifier ?? ""} workspaceSlug={workspaceSlug} />
+          <span className="line-clamp-1 flex-shrink font-medium break-all text-primary">{activity.old_value}</span>
+        </span>
+      );
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.label_removed_with_issue", {
+              label: makeSlotToken("label"),
+              issue: makeSlotToken("issue"),
+            }),
+            { label: labelNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.label_removed", { label: makeSlotToken("label") }),
+            { label: labelNode }
+          );
     },
     icon: <LabelsOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   link: {
-    message: (activity, showIssue) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            added this{" "}
-            <a
-              href={`${activity.new_value}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              link
-            </a>
-            {showIssue && (
-              <>
-                {" "}
-                to <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else if (activity.verb === "updated")
-        return (
-          <>
-            updated the{" "}
-            <a
-              href={`${activity.old_value}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              link
-            </a>
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            removed this{" "}
-            <a
-              href={`${activity.old_value}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
-            >
-              link
-            </a>
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      const linkHref = activity.verb === "created" ? `${activity.new_value}` : `${activity.old_value}`;
+      const linkNode = (
+        <a
+          href={linkHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+        >
+          {t("work_item_activity.common.link")}
+        </a>
+      );
+      if (activity.verb === "created") {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.link_added_with_issue", {
+                link: makeSlotToken("link"),
+                issue: makeSlotToken("issue"),
+              }),
+              { link: linkNode, issue: issueNode }
+            )
+          : renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.link_added", { link: makeSlotToken("link") }),
+              { link: linkNode }
+            );
+      } else if (activity.verb === "updated") {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.link_updated_with_issue", {
+                link: makeSlotToken("link"),
+                issue: makeSlotToken("issue"),
+              }),
+              { link: linkNode, issue: issueNode }
+            )
+          : renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.link_updated", { link: makeSlotToken("link") }),
+              { link: linkNode }
+            );
+      }
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.link_removed_with_issue", {
+              link: makeSlotToken("link"),
+              issue: makeSlotToken("issue"),
+            }),
+            { link: linkNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.link_removed", { link: makeSlotToken("link") }),
+            { link: linkNode }
+          );
     },
     icon: <LinkOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   cycles: {
-    message: (activity, showIssue, workspaceSlug) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            <span className="flex-shrink-0">
-              added {showIssue ? <IssueLink activity={activity} /> : "this work item"}{" "}
-              <span className="whitespace-nowrap">to the cycle</span>{" "}
-            </span>
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/cycles/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.new_value}</span>
-            </a>
-          </>
+    message: (activity, showIssue, workspaceSlug, t) => {
+      const cycleLink = (identifier: string | null | undefined, value: string | null | undefined) => (
+        <a
+          href={`/${workspaceSlug}/projects/${activity.project}/cycles/${identifier}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline items-center gap-1 font-medium text-primary hover:underline"
+        >
+          <span className="break-all">{value}</span>
+        </a>
+      );
+      if (activity.verb === "created") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.cycle_added", {
+            issue: makeSlotToken("issue"),
+            cycle: makeSlotToken("cycle"),
+          }),
+          {
+            issue: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+            cycle: cycleLink(activity.new_identifier, activity.new_value),
+          }
         );
-      else if (activity.verb === "updated")
-        return (
-          <>
-            <span className="flex-shrink-0 whitespace-nowrap">set the cycle to </span>
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/cycles/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.new_value}</span>
-            </a>
-          </>
+      } else if (activity.verb === "updated") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.cycle_set", { cycle: makeSlotToken("cycle") }),
+          { cycle: cycleLink(activity.new_identifier, activity.new_value) }
         );
-      else
-        return (
-          <>
-            removed <IssueLink activity={activity} /> from the cycle{" "}
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/cycles/${activity.old_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.old_value}</span>
-            </a>
-          </>
-        );
+      }
+      return renderLocalizedTemplate(
+        t("work_item_activity.issue_activity.cycle_removed", {
+          issue: makeSlotToken("issue"),
+          cycle: makeSlotToken("cycle"),
+        }),
+        {
+          issue: <IssueLink activity={activity} />,
+          cycle: cycleLink(activity.old_identifier, activity.old_value),
+        }
+      );
     },
     icon: <CyclesOutline height={12} width={12} className="text-secondary" aria-hidden="true" />,
   },
   modules: {
-    message: (activity, showIssue, workspaceSlug) => {
-      if (activity.verb === "created")
-        return (
-          <>
-            added {showIssue ? <IssueLink activity={activity} /> : "this work item"} to the module{" "}
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/modules/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.new_value}</span>
-            </a>
-          </>
+    message: (activity, showIssue, workspaceSlug, t) => {
+      const moduleLink = (identifier: string | null | undefined, value: string | null | undefined) => (
+        <a
+          href={`/${workspaceSlug}/projects/${activity.project}/modules/${identifier}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline items-center gap-1 font-medium text-primary hover:underline"
+        >
+          <span className="break-all">{value}</span>
+        </a>
+      );
+      if (activity.verb === "created") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.module_added", {
+            issue: makeSlotToken("issue"),
+            module: makeSlotToken("module"),
+          }),
+          {
+            issue: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+            module: moduleLink(activity.new_identifier, activity.new_value),
+          }
         );
-      else if (activity.verb === "updated")
-        return (
-          <>
-            set the module to{" "}
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/modules/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.new_value}</span>
-            </a>
-          </>
+      } else if (activity.verb === "updated") {
+        return renderLocalizedTemplate(
+          t("work_item_activity.issue_activity.module_set", { module: makeSlotToken("module") }),
+          { module: moduleLink(activity.new_identifier, activity.new_value) }
         );
-      else
-        return (
-          <>
-            removed <IssueLink activity={activity} /> from the module{" "}
-            <a
-              href={`/${workspaceSlug}/projects/${activity.project}/modules/${activity.old_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline items-center gap-1 font-medium text-primary hover:underline"
-            >
-              <span className="break-all">{activity.old_value}</span>
-            </a>
-          </>
-        );
+      }
+      return renderLocalizedTemplate(
+        t("work_item_activity.issue_activity.module_removed", {
+          issue: makeSlotToken("issue"),
+          module: makeSlotToken("module"),
+        }),
+        {
+          issue: <IssueLink activity={activity} />,
+          module: moduleLink(activity.old_identifier, activity.old_value),
+        }
+      );
     },
     icon: <ModuleOutline className="h-3 w-3 !text-secondary" aria-hidden="true" />,
   },
   name: {
-    message: (activity, showIssue) => (
-      <>
-        set the title to <span className="break-all">{activity.new_value}</span>
-        {showIssue && (
-          <>
-            {" "}
-            of <IssueLink activity={activity} />
-          </>
-        )}
-      </>
-    ),
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const valueNode = <span className="break-all">{activity.new_value}</span>;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.title_set_with_issue", {
+              value: makeSlotToken("value"),
+              issue: makeSlotToken("issue"),
+            }),
+            { value: valueNode, issue: <IssueLink activity={activity} /> }
+          )
+        : renderLocalizedTemplate(t("work_item_activity.issue_activity.title_set", { value: makeSlotToken("value") }), {
+            value: valueNode,
+          });
+    },
     icon: <ChatOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   parent: {
-    message: (activity, showIssue) => {
-      if (!activity.new_value)
-        return (
-          <>
-            removed the parent <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            set the parent to <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>
-            {showIssue && (
-              <>
-                {" "}
-                for <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (!activity.new_value) {
+        const valueNode = <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>;
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.parent_removed_with_issue", {
+                value: makeSlotToken("value"),
+                issue: makeSlotToken("issue"),
+              }),
+              { value: valueNode, issue: issueNode }
+            )
+          : renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.parent_removed", { value: makeSlotToken("value") }),
+              { value: valueNode }
+            );
+      }
+      const valueNode = <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.parent_set_with_issue", {
+              value: makeSlotToken("value"),
+              issue: makeSlotToken("issue"),
+            }),
+            { value: valueNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.parent_set", { value: makeSlotToken("value") }),
+            { value: valueNode }
+          );
     },
     icon: <MembersOutline className="h-3 w-3 !text-secondary" aria-hidden="true" />,
   },
   priority: {
-    message: (activity, showIssue) => (
-      <>
-        set the priority to{" "}
-        <span className="font-medium text-primary">
-          {activity.new_value ? capitalizeFirstLetter(activity.new_value) : "None"}
-        </span>
-        {showIssue && (
-          <>
-            {" "}
-            for <IssueLink activity={activity} />
-          </>
-        )}
-      </>
-    ),
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const valueNode = <span className="font-medium text-primary">{getLocalizedPriority(activity.new_value, t)}</span>;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.priority_set_with_issue", {
+              value: makeSlotToken("value"),
+              issue: makeSlotToken("issue"),
+            }),
+            { value: valueNode, issue: <IssueLink activity={activity} /> }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.priority_set", { value: makeSlotToken("value") }),
+            { value: valueNode }
+          );
+    },
     icon: <PriorityMedium width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   relates_to: {
-    message: (activity, showIssue) => {
-      if (activity.old_value === "")
-        return (
-          <>
-            marked that {showIssue ? <IssueLink activity={activity} /> : "this work item"} relates to{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>.
-          </>
-        );
-      else
-        return (
-          <>
-            removed the relation from{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>.
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const targetValue = activity.old_value === "" ? activity.new_value : activity.old_value;
+      return getRelationActivityContent(activity, t, {
+        issueNode: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+        targetNode: targetValue ? (
+          <span className="font-medium whitespace-nowrap text-primary">{targetValue}</span>
+        ) : undefined,
+      });
     },
     icon: <RelatesToOutline height="12" width="12" className="text-secondary" />,
   },
   blocking: {
-    message: (activity, showIssue) => {
-      if (activity.old_value === "")
-        return (
-          <>
-            marked {showIssue ? <IssueLink activity={activity} /> : "this work item"} is blocking work item{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>.
-          </>
-        );
-      else
-        return (
-          <>
-            removed the blocking work item{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>.
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const targetValue = activity.old_value === "" ? activity.new_value : activity.old_value;
+      return getRelationActivityContent(activity, t, {
+        issueNode: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+        targetNode: targetValue ? (
+          <span className="font-medium whitespace-nowrap text-primary">{targetValue}</span>
+        ) : undefined,
+      });
     },
     icon: <BlockerIcon height="12" width="12" className="text-secondary" />,
   },
   blocked_by: {
-    message: (activity, showIssue) => {
-      if (activity.old_value === "")
-        return (
-          <>
-            marked {showIssue ? <IssueLink activity={activity} /> : "this work item"} is being blocked by{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>.
-          </>
-        );
-      else
-        return (
-          <>
-            removed {showIssue ? <IssueLink activity={activity} /> : "this work item"} being blocked by work item{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>.
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const targetValue = activity.old_value === "" ? activity.new_value : activity.old_value;
+      return getRelationActivityContent(activity, t, {
+        issueNode: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+        targetNode: targetValue ? (
+          <span className="font-medium whitespace-nowrap text-primary">{targetValue}</span>
+        ) : undefined,
+      });
     },
     icon: <BlockedIcon height="12" width="12" className="text-secondary" />,
   },
   duplicate: {
-    message: (activity, showIssue) => {
-      if (activity.old_value === "")
-        return (
-          <>
-            marked {showIssue ? <IssueLink activity={activity} /> : "this work item"} as duplicate of{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.new_value}</span>.
-          </>
-        );
-      else
-        return (
-          <>
-            removed {showIssue ? <IssueLink activity={activity} /> : "this work item"} as a duplicate of{" "}
-            <span className="font-medium whitespace-nowrap text-primary">{activity.old_value}</span>.
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const targetValue = activity.old_value === "" ? activity.new_value : activity.old_value;
+      return getRelationActivityContent(activity, t, {
+        issueNode: showIssue ? <IssueLink activity={activity} /> : t("work_item_activity.common.this_work_item"),
+        targetNode: targetValue ? (
+          <span className="font-medium whitespace-nowrap text-primary">{targetValue}</span>
+        ) : undefined,
+      });
     },
     icon: <DuplicateOfOutline width={12} height={12} className="text-secondary" />,
   },
   state: {
-    message: (activity, showIssue) => (
-      <>
-        set the state to <span className="font-medium break-all text-primary">{activity.new_value}</span>
-        {showIssue && (
-          <>
-            {" "}
-            for <IssueLink activity={activity} />
-          </>
-        )}
-      </>
-    ),
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const valueNode = <span className="font-medium break-all text-primary">{activity.new_value}</span>;
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.state_set_with_issue", {
+              value: makeSlotToken("value"),
+              issue: makeSlotToken("issue"),
+            }),
+            { value: valueNode, issue: <IssueLink activity={activity} /> }
+          )
+        : renderLocalizedTemplate(t("work_item_activity.issue_activity.state_set", { value: makeSlotToken("value") }), {
+            value: valueNode,
+          });
+    },
     icon: <GridOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   start_date: {
-    message: (activity, showIssue) => {
-      if (!activity.new_value)
-        return (
-          <>
-            removed the start date
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            set the start date to{" "}
-            <span className="font-medium whitespace-nowrap text-primary">
-              {renderFormattedDate(activity.new_value)}
-            </span>
-            {showIssue && (
-              <>
-                {" "}
-                for <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (!activity.new_value) {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.start_date_removed_with_issue", {
+                issue: makeSlotToken("issue"),
+              }),
+              { issue: issueNode }
+            )
+          : t("work_item_activity.issue_activity.start_date_removed");
+      }
+      const dateNode = (
+        <span className="font-medium whitespace-nowrap text-primary">{renderFormattedDate(activity.new_value)}</span>
+      );
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.start_date_set_with_issue", {
+              date: makeSlotToken("date"),
+              issue: makeSlotToken("issue"),
+            }),
+            { date: dateNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.start_date_set", { date: makeSlotToken("date") }),
+            { date: dateNode }
+          );
     },
     icon: <CalendarOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   target_date: {
-    message: (activity, showIssue) => {
-      if (!activity.new_value)
-        return (
-          <>
-            removed the due date
-            {showIssue && (
-              <>
-                {" "}
-                from <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
-      else
-        return (
-          <>
-            set the due date to{" "}
-            <span className="font-medium whitespace-nowrap text-primary">
-              {renderFormattedDate(activity.new_value)}
-            </span>
-            {showIssue && (
-              <>
-                <IssueLink activity={activity} />
-              </>
-            )}
-          </>
-        );
+    message: (activity, showIssue, _workspaceSlug, t) => {
+      const issueNode = <IssueLink activity={activity} />;
+      if (!activity.new_value) {
+        return showIssue
+          ? renderLocalizedTemplate(
+              t("work_item_activity.issue_activity.target_date_removed_with_issue", {
+                issue: makeSlotToken("issue"),
+              }),
+              { issue: issueNode }
+            )
+          : t("work_item_activity.issue_activity.target_date_removed");
+      }
+      const dateNode = (
+        <span className="font-medium whitespace-nowrap text-primary">{renderFormattedDate(activity.new_value)}</span>
+      );
+      return showIssue
+        ? renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.target_date_set_with_issue", {
+              date: makeSlotToken("date"),
+              issue: makeSlotToken("issue"),
+            }),
+            { date: dateNode, issue: issueNode }
+          )
+        : renderLocalizedTemplate(
+            t("work_item_activity.issue_activity.target_date_set", { date: makeSlotToken("date") }),
+            { date: dateNode }
+          );
     },
     icon: <CalendarOutline width={12} height={12} className="text-secondary" aria-hidden="true" />,
   },
   inbox: {
-    message: (activity, showIssue) => (
-      <>
-        {getInboxUserActivityMessage(activity, showIssue)}
-        {showIssue && (
-          <>
-            {" "}
-            <IssueLink activity={activity} />
-          </>
-        )}
-        {activity.verb === "2" && ` from intake by marking a duplicate work item.`}
-      </>
-    ),
+    message: (activity, showIssue, _workspaceSlug, t) => getInboxUserActivityMessage(activity, showIssue, t),
     icon: <IntakeOutline className="size-3 text-secondary" aria-hidden="true" />,
   },
 };
@@ -758,6 +736,7 @@ type ActivityMessageProps = {
 export function ActivityMessage({ activity, showIssue = false }: ActivityMessageProps) {
   // router params
   const { workspaceSlug } = useParams();
+  const { t } = useTranslation();
   const activityField = activity.field ?? "issue";
 
   return (
@@ -765,7 +744,8 @@ export function ActivityMessage({ activity, showIssue = false }: ActivityMessage
       {activityDetails[activityField as keyof typeof activityDetails]?.message(
         activity,
         showIssue,
-        workspaceSlug ? workspaceSlug.toString() : (activity.workspace_detail?.slug ?? "")
+        workspaceSlug ? workspaceSlug.toString() : (activity.workspace_detail?.slug ?? ""),
+        t
       )}
     </>
   );

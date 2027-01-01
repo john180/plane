@@ -27,6 +27,7 @@ export function IssueCreatorDisplay(props: TIssueUser) {
   return (
     <>
       {customUserName ? (
+        // i18n-ignore: Plane brand name
         <span className="text-primary">{customUserName || "Plane"}</span>
       ) : (
         <Link

@@ -42,7 +42,8 @@ export const IssueAttachmentsUploadDetails = observer(function IssueAttachmentsU
             <span className="truncate text-body-xs-medium text-primary">{fileName}</span>
           </Tooltip>
           <span className="text-caption-sm-regular text-tertiary">
-            {fileExtension.toUpperCase()} · {uploadStatus.progress}% done
+            {fileExtension.toUpperCase()} ·{" "}
+            {t("work_item_activity.attachment.percent_done", { progress: uploadStatus.progress })}
           </span>
         </div>
       </div>
