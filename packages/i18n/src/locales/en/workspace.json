@@ -27,6 +27,7 @@
       "validation": {
         "name_length": "Limit your name to 80 characters.",
         "url_alphanumeric": "URLs can contain only letters, numbers, hyphens ('-'), and underscores ('_').",
+        "url_no_spaces": "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead.",
         "url_length": "Limit your URL to 48 characters.",
         "url_already_taken": "Workspace URL is already taken!"
       }

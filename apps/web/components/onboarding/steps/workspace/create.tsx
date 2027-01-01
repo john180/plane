@@ -17,12 +17,14 @@ import { Toggle } from "@makeplane/propel/components/toggle";
 import { TickCircleOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import type { IUser, IWorkspace } from "@plane/types";
-import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
+import { validateWorkspaceName } from "@plane/utils";
 // helpers
 import type { TWorkspaceSlugValidationErrorState } from "@/helpers/workspace-slug.helper";
 import {
   createWorkspaceSlugValidationError,
   getActiveWorkspaceSlugValidationErrorKey,
+  translateWorkspaceNameError,
+  translateWorkspaceOrganizationSizeError,
   translateWorkspaceSlugError,
 } from "@/helpers/workspace-slug.helper";
 // hooks
@@ -139,6 +141,8 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
     errors.slug?.type,
     errors.slug?.message
   );
+  const nameValidationErrorMessage = translateWorkspaceNameError(t, errors.name);
+  const organizationSizeValidationErrorMessage = translateWorkspaceOrganizationSizeError(t, errors.organization_size);
 
   if (isWorkspaceCreationDisabled) {
     return (
@@ -165,14 +169,11 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
           control={control}
           name="name"
           rules={{
-            required: t("common.errors.required"),
-            validate: (value) => {
-              const result = validateWorkspaceName(value, true);
-              return result === true || t(result, { characters: SPECIAL_CHARACTERS });
-            },
+            required: "common.errors.required",
+            validate: (value) => validateWorkspaceName(value, true),
             maxLength: {
               value: 80,
-              message: t("workspace_creation.errors.validation.name_length"),
+              message: "workspace_creation.errors.validation.name_length",
             },
           }}
           render={({ field: { value, ref, onChange } }) => (
@@ -200,7 +201,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               ref={ref}
               // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
-              error={errors.name?.message}
+              error={nameValidationErrorMessage}
             />
           )}
         />
@@ -263,7 +264,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: t("common.errors.required") }}
+              rules={{ required: "common.errors.required" }}
               render={({ field: { value, onChange } }) => (
                 <div className="flex flex-wrap gap-3">
                   {ORGANIZATION_SIZE.map((size) => (
@@ -279,8 +280,8 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
                 </div>
               )}
             />
-            {errors.organization_size && (
-              <span className="text-body-xs-regular text-danger-primary">{errors.organization_size.message}</span>
+            {organizationSizeValidationErrorMessage && (
+              <span className="text-body-xs-regular text-danger-primary">{organizationSizeValidationErrorMessage}</span>
             )}
           </div>
         </fieldset>

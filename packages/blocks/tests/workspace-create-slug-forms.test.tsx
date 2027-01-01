@@ -434,4 +434,411 @@ describe("Workspace creation forms slug validation & taken-URL state regressions
       expect(screen.queryByText("工作区 URL 已被占用！")).toBeNull();
     });
   });
+
+  describe("Dynamic locale re-translation for name, organization_size, and manual space-in-URL across all three forms", () => {
+    it("CreateWorkspaceForm: re-translates name (required, X#, >80), organization_size required, and manual space URL across en -> zh-CN -> en and clears on fix", async () => {
+      await setLanguage("en");
+      const setDefaultValues = vi.fn();
+      const { container } = render(
+        <TranslationProvider>
+          <CreateWorkspaceForm
+            defaultValues={{ name: "Alpha", slug: "alpha", organization_size: "" }}
+            setDefaultValues={setDefaultValues}
+          />
+        </TranslationProvider>
+      );
+
+      const nameInput = container.querySelector<HTMLInputElement>("#workspaceName")!;
+      const urlInput = container.querySelector<HTMLInputElement>("#workspaceUrl")!;
+      const form = container.querySelector("form")!;
+
+      // 1. Trigger organization_size required error on submit in English -> zh-CN -> en -> fix
+      fireEvent.submit(form);
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+      expect(screen.queryByText("此字段为必填项")).toBeNull();
+
+      const selectTrigger = container.querySelector<HTMLButtonElement>('button[type="button"]');
+      expect(selectTrigger).not.toBeNull();
+      fireEvent.click(selectTrigger as HTMLElement);
+      const option = await screen.findByText("2-10");
+      fireEvent.click(option);
+      await waitFor(() => {
+        expect(screen.queryByText("This field is required")).toBeNull();
+      });
+
+      // 2. Empty name in English -> zh-CN -> en -> fix (no mixed English + Chinese side-by-side)
+      fireEvent.change(nameInput, { target: { value: "" } });
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+        expect(screen.getByText("Slug is required")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.getByText("URL 为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+      expect(screen.queryByText("Slug is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+      expect(screen.getByText("Slug is required")).toBeTruthy();
+
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      await waitFor(() => {
+        expect(screen.queryByText("This field is required")).toBeNull();
+        expect(screen.queryByText("Slug is required")).toBeNull();
+      });
+
+      // 3. Special characters X# in English -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "X#" } });
+      await waitFor(() => {
+        expect(
+          screen.getByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+        ).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText(`工作区名称不能包含 ${SPECIAL_CHARACTERS} 等特殊字符`)).toBeTruthy();
+      expect(
+        screen.queryByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+      ).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(
+        screen.getByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+      ).toBeTruthy();
+
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      await waitFor(() => {
+        expect(
+          screen.queryByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+        ).toBeNull();
+      });
+
+      // 4. Over 80 characters in English -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "a".repeat(81) } });
+      await waitFor(() => {
+        expect(screen.getByText("Limit your name to 80 characters.")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("名称限制在 80 个字符以内。")).toBeTruthy();
+      expect(screen.queryByText("Limit your name to 80 characters.")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("Limit your name to 80 characters.")).toBeTruthy();
+
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      await waitFor(() => {
+        expect(screen.queryByText("Limit your name to 80 characters.")).toBeNull();
+      });
+
+      // 5. Manual URL input with spaces ("xx aa") clearly explains spaces are not supported without relaxing rule
+      fireEvent.change(urlInput, { target: { value: "xx aa" } });
+      await waitFor(() => {
+        expect(urlInput.value).toBe("xx-aa");
+        expect(
+          screen.getByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("URL 不能包含空格，请仅使用字母、数字、连字符（“-”）或下划线（“_”）。")).toBeTruthy();
+      expect(
+        screen.queryByText(
+          "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+        )
+      ).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(
+        screen.getByText(
+          "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+        )
+      ).toBeTruthy();
+
+      fireEvent.change(urlInput, { target: { value: "xxaa" } });
+      await waitFor(() => {
+        expect(
+          screen.queryByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeNull();
+      });
+    });
+
+    it("Onboarding CreateWorkspace: re-translates name, organization_size, and manual space URL across en -> zh-CN -> en and clears on fix", async () => {
+      await setLanguage("en");
+      const { container } = render(
+        <TranslationProvider>
+          <CreateWorkspace
+            stepChange={vi.fn().mockResolvedValue(undefined)}
+            user={mockUser}
+            invitedWorkspaces={0}
+            handleCurrentViewChange={vi.fn()}
+          />
+        </TranslationProvider>
+      );
+
+      const nameInput = container.querySelector<HTMLInputElement>("#name")!;
+      const urlInput = container.querySelector<HTMLInputElement>("#slug")!;
+      const form = container.querySelector("form")!;
+
+      // 1. Trigger organization_size required error on submit in English -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      fireEvent.submit(form);
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+
+      await selectOnboardingOrgSize();
+      await waitFor(() => {
+        expect(screen.queryByText("This field is required")).toBeNull();
+      });
+
+      // 2. Empty name in English -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "" } });
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+        expect(screen.getByText("Slug is required")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.getByText("URL 为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+
+      // 3. Special characters X# -> zh-CN -> en
+      fireEvent.change(nameInput, { target: { value: "X#" } });
+      await waitFor(() => {
+        expect(
+          screen.getByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+        ).toBeTruthy();
+      });
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText(`工作区名称不能包含 ${SPECIAL_CHARACTERS} 等特殊字符`)).toBeTruthy();
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(
+        screen.getByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+      ).toBeTruthy();
+
+      // 4. Over 80 chars -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "a".repeat(81) } });
+      await waitFor(() => {
+        expect(screen.getByText("Limit your name to 80 characters.")).toBeTruthy();
+      });
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("名称限制在 80 个字符以内。")).toBeTruthy();
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("Limit your name to 80 characters.")).toBeTruthy();
+
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      await waitFor(() => {
+        expect(screen.queryByText("Limit your name to 80 characters.")).toBeNull();
+      });
+
+      // 5. Manual URL input with spaces ("xx aa") -> disabled submit & clear space error across en -> zh-CN -> en -> fix
+      fireEvent.change(urlInput, { target: { value: "xx aa" } });
+      await waitFor(() => {
+        expect(urlInput.value).toBe("xx-aa");
+        expect(
+          screen.getByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeTruthy();
+        expect(container.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("URL 不能包含空格，请仅使用字母、数字、连字符（“-”）或下划线（“_”）。")).toBeTruthy();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      fireEvent.change(urlInput, { target: { value: "xxaa" } });
+      await waitFor(() => {
+        expect(
+          screen.queryByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeNull();
+        expect(container.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
+      });
+    });
+
+    it("Onboarding WorkspaceCreateStep: re-translates name, organization_size, and manual space URL across en -> zh-CN -> en and clears on fix", async () => {
+      await setLanguage("en");
+      const { container } = render(
+        <TranslationProvider>
+          <WorkspaceCreateStep user={mockUser} onComplete={vi.fn()} handleCurrentViewChange={vi.fn()} />
+        </TranslationProvider>
+      );
+
+      const nameInput = container.querySelector<HTMLInputElement>("#name")!;
+      const urlInput = container.querySelector<HTMLInputElement>("#slug")!;
+      const form = container.querySelector("form")!;
+
+      // 1. Trigger organization_size required error on submit in English -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      fireEvent.submit(form);
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+
+      fireEvent.click(screen.getByText("2-10"));
+      await waitFor(() => {
+        expect(screen.queryByText("This field is required")).toBeNull();
+      });
+
+      // 2. Empty name in English -> zh-CN -> en
+      fireEvent.change(nameInput, { target: { value: "" } });
+      await waitFor(() => {
+        expect(screen.getByText("This field is required")).toBeTruthy();
+        expect(screen.getByText("Slug is required")).toBeTruthy();
+      });
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("此字段为必填项")).toBeTruthy();
+      expect(screen.getByText("URL 为必填项")).toBeTruthy();
+      expect(screen.queryByText("This field is required")).toBeNull();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      expect(screen.getByText("This field is required")).toBeTruthy();
+
+      // 3. Special characters X# -> zh-CN -> en
+      fireEvent.change(nameInput, { target: { value: "X#" } });
+      await waitFor(() => {
+        expect(
+          screen.getByText(`Workspace name cannot contain special characters like ${SPECIAL_CHARACTERS}`)
+        ).toBeTruthy();
+      });
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText(`工作区名称不能包含 ${SPECIAL_CHARACTERS} 等特殊字符`)).toBeTruthy();
+      await act(async () => {
+        await setLanguage("en");
+      });
+
+      // 4. Over 80 chars -> zh-CN -> en -> fix
+      fireEvent.change(nameInput, { target: { value: "a".repeat(81) } });
+      await waitFor(() => {
+        expect(screen.getByText("Limit your name to 80 characters.")).toBeTruthy();
+      });
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("名称限制在 80 个字符以内。")).toBeTruthy();
+      await act(async () => {
+        await setLanguage("en");
+      });
+      fireEvent.change(nameInput, { target: { value: "Alpha" } });
+      await waitFor(() => {
+        expect(screen.queryByText("Limit your name to 80 characters.")).toBeNull();
+      });
+
+      // 5. Manual URL input with spaces ("xx aa") -> disabled submit & clear space error across en -> zh-CN -> en -> fix
+      fireEvent.change(urlInput, { target: { value: "xx aa" } });
+      await waitFor(() => {
+        expect(urlInput.value).toBe("xx-aa");
+        expect(
+          screen.getByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeTruthy();
+        expect(container.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true);
+      });
+
+      await act(async () => {
+        await setLanguage("zh-CN");
+      });
+      expect(screen.getByText("URL 不能包含空格，请仅使用字母、数字、连字符（“-”）或下划线（“_”）。")).toBeTruthy();
+
+      await act(async () => {
+        await setLanguage("en");
+      });
+      fireEvent.change(urlInput, { target: { value: "xxaa" } });
+      await waitFor(() => {
+        expect(
+          screen.queryByText(
+            "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
+          )
+        ).toBeNull();
+        expect(container.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
+      });
+    });
+  });
 });

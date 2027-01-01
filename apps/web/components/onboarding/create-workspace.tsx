@@ -19,12 +19,14 @@ import type { IUser, IWorkspace, TOnboardingSteps } from "@plane/types";
 // ui
 import { Select } from "@plane/blocks/select";
 import { Spinner } from "@plane/blocks/spinner";
-import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
+import { validateWorkspaceName } from "@plane/utils";
 // helpers
 import type { TWorkspaceSlugValidationErrorState } from "@/helpers/workspace-slug.helper";
 import {
   createWorkspaceSlugValidationError,
   getActiveWorkspaceSlugValidationErrorKey,
+  translateWorkspaceNameError,
+  translateWorkspaceOrganizationSizeError,
   translateWorkspaceSlugError,
 } from "@/helpers/workspace-slug.helper";
 // hooks
@@ -126,6 +128,8 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
     errors.slug?.type,
     errors.slug?.message
   );
+  const nameValidationErrorMessage = translateWorkspaceNameError(t, errors.name);
+  const organizationSizeValidationErrorMessage = translateWorkspaceOrganizationSizeError(t, errors.organization_size);
 
   return (
     <div className="space-y-4">
@@ -168,14 +172,11 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
             control={control}
             name="name"
             rules={{
-              required: t("common.errors.required"),
-              validate: (value) => {
-                const result = validateWorkspaceName(value, true);
-                return result === true || t(result, { characters: SPECIAL_CHARACTERS });
-              },
+              required: "common.errors.required",
+              validate: (value) => validateWorkspaceName(value, true),
               maxLength: {
                 value: 80,
-                message: t("workspace_creation.errors.validation.name_length"),
+                message: "workspace_creation.errors.validation.name_length",
               },
             }}
             render={({ field: { value, ref, onChange } }) => (
@@ -208,7 +209,9 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
               </div>
             )}
           />
-          {errors.name && <span className="text-body-xs-regular text-danger-primary">{errors.name.message}</span>}
+          {nameValidationErrorMessage && (
+            <span className="text-body-xs-regular text-danger-primary">{nameValidationErrorMessage}</span>
+          )}
         </div>
         <div className="space-y-1">
           <label
@@ -273,7 +276,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: t("common.errors.required") }}
+              rules={{ required: "common.errors.required" }}
               render={({ field: { value, onChange } }) => (
                 <Select<string>
                   value={ORGANIZATION_SIZE.find((item) => item === value) ?? null}
@@ -307,8 +310,8 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                 </Select>
               )}
             />
-            {errors.organization_size && (
-              <span className="text-body-xs-regular text-danger-primary">{errors.organization_size.message}</span>
+            {organizationSizeValidationErrorMessage && (
+              <span className="text-body-xs-regular text-danger-primary">{organizationSizeValidationErrorMessage}</span>
             )}
           </div>
         </div>

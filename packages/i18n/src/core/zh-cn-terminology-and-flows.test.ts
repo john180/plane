@@ -997,6 +997,12 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       const zhAllowedMsg = workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, disallowedCharKey);
       expect(zhAllowedMsg).toBe("URL 只能包含字母、数字、连字符和下划线");
 
+      const spaceCharKey = workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("xx aa");
+      expect(spaceCharKey).toBe("workspace_creation.errors.validation.url_no_spaces");
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, spaceCharKey)).toBe(
+        "URL 不能包含空格，请仅使用字母、数字、连字符（“-”）或下划线（“_”）。"
+      );
+
       // Dynamic locale switch zh-CN -> en re-translates all three categories accurately
       await setLanguage("en");
       expect(i18nInstance.t("project_id_tooltip_content", { max: 10 })).toBe(
@@ -1023,6 +1029,9 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       expect(enSpecialMsg).not.toContain("{characters}");
       expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, disallowedCharKey)).toBe(
         "Slug can only contain letters, numbers, hyphens, and underscores"
+      );
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, spaceCharKey)).toBe(
+        "URL cannot contain spaces. Use letters, numbers, hyphens ('-'), or underscores ('_') instead."
       );
 
       // Verify all three workspace creation forms delegate slug validation display to the shared helper

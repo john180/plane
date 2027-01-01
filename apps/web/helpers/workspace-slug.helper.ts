@@ -11,16 +11,38 @@ export type TWorkspaceSlugValidationErrorKey =
   | "validation.slug.required"
   | "validation.slug.max_length"
   | "validation.slug.special_characters"
-  | "validation.slug.allowed_characters";
+  | "validation.slug.allowed_characters"
+  | "workspace_creation.errors.validation.url_no_spaces";
 
 export type TWorkspaceSlugValidationErrorState = {
   slug: string;
   key: TWorkspaceSlugValidationErrorKey;
 } | null;
 
+type TFieldValidationError = {
+  type?: string;
+  message?: string;
+} | null;
+
+const WORKSPACE_NAME_VALIDATION_ERROR_KEYS = new Set<string>([
+  "common.errors.required",
+  "workspace_creation.errors.validation.name_length",
+  "validation.workspace_name.required",
+  "validation.workspace_name.max_length",
+  "validation.workspace_name.special_characters",
+  "validation.workspace_name.allowed_characters",
+  "validation.workspace_name.alphanumeric",
+]);
+
 export function getWorkspaceSlugValidationErrorKey(slug: string): TWorkspaceSlugValidationErrorKey | null {
   const validation = validateSlug(slug);
-  return validation === true ? null : (validation as TWorkspaceSlugValidationErrorKey);
+  if (validation === true) {
+    return null;
+  }
+  if (validation === "validation.slug.allowed_characters" && /\s/.test(slug)) {
+    return "workspace_creation.errors.validation.url_no_spaces";
+  }
+  return validation as TWorkspaceSlugValidationErrorKey;
 }
 
 export function createWorkspaceSlugValidationError(slug: string): TWorkspaceSlugValidationErrorState {
@@ -60,4 +82,46 @@ export function translateWorkspaceSlugError(
   }
 
   return fallbackFieldMessage ?? null;
+}
+
+export function translateWorkspaceNameError(
+  t: TTranslationStore["t"],
+  fieldError?: TFieldValidationError
+): string | undefined {
+  if (!fieldError) {
+    return undefined;
+  }
+
+  const resolvedKey =
+    fieldError.message && WORKSPACE_NAME_VALIDATION_ERROR_KEYS.has(fieldError.message)
+      ? fieldError.message
+      : fieldError.type === "required"
+        ? "common.errors.required"
+        : fieldError.type === "maxLength"
+          ? "workspace_creation.errors.validation.name_length"
+          : null;
+
+  if (resolvedKey) {
+    if (resolvedKey === "validation.workspace_name.special_characters") {
+      return t(resolvedKey, { characters: SPECIAL_CHARACTERS });
+    }
+    return t(resolvedKey);
+  }
+
+  return fieldError.message;
+}
+
+export function translateWorkspaceOrganizationSizeError(
+  t: TTranslationStore["t"],
+  fieldError?: TFieldValidationError
+): string | undefined {
+  if (!fieldError) {
+    return undefined;
+  }
+
+  if (fieldError.type === "required" || fieldError.message === "common.errors.required") {
+    return t("common.errors.required");
+  }
+
+  return fieldError.message;
 }
