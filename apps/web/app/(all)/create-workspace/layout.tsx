@@ -7,6 +7,7 @@
 import { Outlet } from "react-router";
 import { useTranslation } from "@plane/i18n";
 import { PageHead } from "@/components/core/page-title";
+import { buildWebRouteTitleMeta } from "@/helpers/app-metadata.helper";
 import type { Route } from "./+types/layout";
 
 export default function CreateWorkspaceLayout() {
@@ -20,4 +21,4 @@ export default function CreateWorkspaceLayout() {
   );
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "Create Workspace" }];
+export const meta: Route.MetaFunction = () => buildWebRouteTitleMeta("app_metadata.web.routes.create_workspace_title");

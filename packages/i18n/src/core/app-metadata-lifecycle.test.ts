@@ -14,6 +14,14 @@ const REPO_ROOT = path.resolve(import.meta.dirname, "../../../..");
 
 const rawKeyTranslator = (key: string) => key;
 
+type TWebMetaDescriptor = { title: string } | { name: string; content: string } | { property: string; content: string };
+
+type TWebMetaI18nLike = {
+  isInitialized?: boolean;
+  t: (key: string) => string;
+  exists?: (key: string) => boolean;
+};
+
 type TWebAppMetadataModule = {
   getActivePageHeadCount: () => number;
   resetActivePageHeadRegistry: () => void;
@@ -24,6 +32,9 @@ type TWebAppMetadataModule = {
     hasKey?: (key: string) => boolean
   ) => string;
   resolveWebMetaFallback: (key: string) => string;
+  resolveWebMetaText: (key: string, i18n?: TWebMetaI18nLike) => string;
+  buildWebRouteTitleMeta: (key: string, i18n?: TWebMetaI18nLike) => TWebMetaDescriptor[];
+  buildWebRootMeta: (ogImage: string, i18n?: TWebMetaI18nLike) => TWebMetaDescriptor[];
   syncDefaultAppMetadata: (
     doc: {
       title: string;
@@ -80,6 +91,10 @@ type TAdminAppMetadataModule = {
 
 let webAppMetadata: TWebAppMetadataModule;
 let adminAppMetadata: TAdminAppMetadataModule;
+
+function getMetaContent(descriptors: TWebMetaDescriptor[], attr: "name" | "property", value: string) {
+  return descriptors.find((entry) => attr in entry && (entry as Record<string, string>)[attr] === value);
+}
 
 function createMockMetadataDocument(initialAttrs: Record<string, string>, initialLang = "en") {
   const attrs = { ...initialAttrs };
@@ -383,5 +398,165 @@ describe("Batch M: app title, metadata, and manifest bilingual lifecycle", () =>
       expect(zhVal).not.toBe(key);
       expect(zhVal).not.toBe(enVal);
     }
+  });
+
+  it("evaluates Web layout route meta and root meta across uninitialized, zh-CN, en, and repeated switching", async () => {
+    const uninitializedI18n: TWebMetaI18nLike = {
+      isInitialized: false,
+      t: rawKeyTranslator,
+      exists: () => false,
+    };
+    const missingKeyI18n: TWebMetaI18nLike = {
+      isInitialized: true,
+      t: rawKeyTranslator,
+      exists: () => false,
+    };
+
+    const layoutRoutes = [
+      {
+        file: "apps/web/app/(all)/create-workspace/layout.tsx",
+        key: "app_metadata.web.routes.create_workspace_title",
+        en: "Create Workspace",
+        zh: "创建工作区",
+      },
+      {
+        file: "apps/web/app/(all)/invitations/layout.tsx",
+        key: "app_metadata.web.routes.invitations_title",
+        en: "Invitations",
+        zh: "邀请",
+      },
+      {
+        file: "apps/web/app/(all)/onboarding/layout.tsx",
+        key: "app_metadata.web.routes.onboarding_title",
+        en: "Onboarding",
+        zh: "新手引导",
+      },
+      {
+        file: "apps/web/app/(all)/workspace-invitations/layout.tsx",
+        key: "app_metadata.web.routes.workspace_invitations_title",
+        en: "Workspace Invitations",
+        zh: "工作区邀请",
+      },
+    ] as const;
+
+    // 1. Verify each layout file wires both PageHead and meta to the same key with no hardcoded title or ignore
+    for (const route of layoutRoutes) {
+      const source = fs.readFileSync(path.join(REPO_ROOT, route.file), "utf8");
+      expect(source).toContain(`<PageHead title={t("${route.key}")} />`);
+      expect(source).toContain(`buildWebRouteTitleMeta("${route.key}")`);
+      expect(source).not.toContain(`title: "${route.en}"`);
+      expect(source).not.toContain("i18n-ignore");
+    }
+
+    const webRootSource = fs.readFileSync(path.join(REPO_ROOT, "apps/web/app/root.tsx"), "utf8");
+    expect(webRootSource).toContain("export const meta: Route.MetaFunction = () => buildWebRootMeta(ogImage);");
+    expect(webRootSource).not.toContain("i18n-ignore");
+
+    // 2. Uninitialized & missing-key states safely fall back to English without leaking raw keys
+    for (const route of layoutRoutes) {
+      const uninitMeta = webAppMetadata.buildWebRouteTitleMeta(route.key, uninitializedI18n);
+      const missingMeta = webAppMetadata.buildWebRouteTitleMeta(route.key, missingKeyI18n);
+      expect(uninitMeta).toEqual([{ title: route.en }]);
+      expect(missingMeta).toEqual([{ title: route.en }]);
+      expect(JSON.stringify(uninitMeta)).not.toContain("app_metadata.");
+    }
+
+    const uninitRootMeta = webAppMetadata.buildWebRootMeta("/assets/og-image.png", uninitializedI18n);
+    expect(uninitRootMeta).toHaveLength(15);
+    expect(uninitRootMeta[0]).toEqual({
+      title: "Plane | Simple, extensible, open-source project management tool.",
+    });
+    expect(getMetaContent(uninitRootMeta, "name", "description")).toEqual({
+      name: "description",
+      content: "Open-source project management tool to manage work items, cycles, and product roadmaps easily",
+    });
+    expect(getMetaContent(uninitRootMeta, "property", "og:title")).toEqual({
+      property: "og:title",
+      content: "Plane | Simple, extensible, open-source project management tool.",
+    });
+    expect(getMetaContent(uninitRootMeta, "property", "og:description")).toEqual({
+      property: "og:description",
+      content: "Open-source project management tool to manage work items, cycles, and product roadmaps easily",
+    });
+    expect(getMetaContent(uninitRootMeta, "property", "og:image:alt")).toEqual({
+      property: "og:image:alt",
+      content: "Plane - Modern project management",
+    });
+    expect(getMetaContent(uninitRootMeta, "name", "twitter:image:alt")).toEqual({
+      name: "twitter:image:alt",
+      content: "Plane - Modern project management",
+    });
+    expect(getMetaContent(uninitRootMeta, "property", "og:image")).toEqual({
+      property: "og:image",
+      content: "/assets/og-image.png",
+    });
+    expect(getMetaContent(uninitRootMeta, "name", "keywords")).toBeTruthy();
+    expect(getMetaContent(uninitRootMeta, "name", "twitter:site")).toEqual({
+      name: "twitter:site",
+      content: "@planepowers",
+    });
+    expect(getMetaContent(uninitRootMeta, "name", "twitter:card")).toEqual({
+      name: "twitter:card",
+      content: "summary_large_image",
+    });
+    expect(JSON.stringify(uninitRootMeta)).not.toContain("web_shell.");
+
+    // 3. Real i18nInstance across en -> zh-CN -> en -> zh-CN cycle
+    const assertMetaForLanguage = async (lng: "en" | "zh-CN") => {
+      await setLanguage(lng);
+
+      for (const route of layoutRoutes) {
+        const expectedTitle = lng === "zh-CN" ? route.zh : route.en;
+        expect(webAppMetadata.buildWebRouteTitleMeta(route.key)).toEqual([{ title: expectedTitle }]);
+        expect(webAppMetadata.resolveWebMetaText(route.key)).toBe(i18nInstance.t(route.key));
+      }
+
+      const rootMeta = webAppMetadata.buildWebRootMeta("/assets/og-image.png");
+      expect(rootMeta).toHaveLength(15);
+      const expectedRootTitle =
+        lng === "zh-CN"
+          ? "Plane | 简洁、可扩展的开源项目管理工具。"
+          : "Plane | Simple, extensible, open-source project management tool.";
+      const expectedRootDesc =
+        lng === "zh-CN"
+          ? "开源项目管理工具，轻松管理工作项、周期与产品路线图"
+          : "Open-source project management tool to manage work items, cycles, and product roadmaps easily";
+      const expectedImageAlt = lng === "zh-CN" ? "Plane - 现代项目管理平台" : "Plane - Modern project management";
+
+      expect(rootMeta[0]).toEqual({ title: expectedRootTitle });
+      expect(getMetaContent(rootMeta, "name", "description")).toEqual({
+        name: "description",
+        content: expectedRootDesc,
+      });
+      expect(getMetaContent(rootMeta, "property", "og:title")).toEqual({
+        property: "og:title",
+        content: expectedRootTitle,
+      });
+      expect(getMetaContent(rootMeta, "property", "og:description")).toEqual({
+        property: "og:description",
+        content: expectedRootDesc,
+      });
+      expect(getMetaContent(rootMeta, "property", "og:image:alt")).toEqual({
+        property: "og:image:alt",
+        content: expectedImageAlt,
+      });
+      expect(getMetaContent(rootMeta, "name", "twitter:image:alt")).toEqual({
+        name: "twitter:image:alt",
+        content: expectedImageAlt,
+      });
+      expect(getMetaContent(rootMeta, "property", "og:image")).toEqual({
+        property: "og:image",
+        content: "/assets/og-image.png",
+      });
+      expect(getMetaContent(rootMeta, "name", "twitter:image")).toEqual({
+        name: "twitter:image",
+        content: "/assets/og-image.png",
+      });
+    };
+
+    await assertMetaForLanguage("en");
+    await assertMetaForLanguage("zh-CN");
+    await assertMetaForLanguage("en");
+    await assertMetaForLanguage("zh-CN");
   });
 });
