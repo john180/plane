@@ -6,6 +6,7 @@
 
 import React, { useMemo } from "react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import type { TBottomSectionConfig, TContentVisibility, TTopSectionConfig } from "@plane/types";
 import { cn } from "@plane/utils";
 
@@ -165,6 +166,8 @@ export function CustomTreeMapContent({
   textClassName,
   icon,
 }: any) {
+  const { currentLocale } = useTranslation();
+
   const dimensions = useMemo(() => {
     const pX = x + LAYOUT.PADDING;
     const pY = y + LAYOUT.PADDING;
@@ -252,7 +255,7 @@ export function CustomTreeMapContent({
                 )}
                 fill="currentColor"
               >
-                {value.toLocaleString()}
+                {value.toLocaleString(currentLocale)}
                 {bottom.showLabel && label && (
                   <tspan dx={4}>
                     {bottom.labelTruncated

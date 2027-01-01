@@ -8,7 +8,7 @@ import { useCallback } from "react";
 import { useTheme } from "next-themes";
 import { CalendarOutline, GlobeOutline, PaletteOutline, TranslateOutline } from "@makeplane/propel/icons";
 // plane imports
-import { useTranslation } from "@plane/i18n";
+import { isSupportedLanguage, useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import type { EStartOfTheWeek, TUserProfile } from "@plane/types";
 // components
@@ -156,8 +156,10 @@ export const usePowerKPreferencesCommands = (): TPowerKCommandConfig[] => {
       i18n_title: "power_k.preferences_actions.update_language",
       icon: TranslateOutline,
       onSelect: (data) => {
-        const language = data as string;
-        handleUpdateUserProfile({ language });
+        const language = typeof data === "string" ? data : undefined;
+        if (language && isSupportedLanguage(language)) {
+          handleUpdateUserProfile({ language });
+        }
       },
       isEnabled: () => true,
       isVisible: () => true,

@@ -7,7 +7,7 @@
 import { observer } from "mobx-react";
 // plane imports
 import { SelectField } from "@makeplane/propel/components/select-field";
-import { SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
+import { isSupportedLanguage, SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 // components
 import { TimezoneSelect } from "@/components/global/timezone-select";
@@ -26,7 +26,7 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
     } = useUser();
     const { updateUserProfile } = useUserProfile();
     // translation
-    const { t } = useTranslation();
+    const { currentLocale, t } = useTranslation();
 
     const handleTimezoneChange = async (value: string) => {
       try {
@@ -46,6 +46,7 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
     };
 
     const handleLanguageChange = async (value: string) => {
+      if (!isSupportedLanguage(value)) return;
       try {
         await updateUserProfile({ language: value });
         setToast({
@@ -87,7 +88,7 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
               size="md"
               width="fit"
               options={SUPPORTED_LANGUAGES}
-              value={profile?.language ?? null}
+              value={isSupportedLanguage(profile?.language) ? profile.language : currentLocale}
               onValueChange={(value) => {
                 if (value !== null) void handleLanguageChange(value);
               }}

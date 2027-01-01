@@ -7,6 +7,7 @@
 import React from "react";
 // plane imports
 import { TooltipPopup } from "@makeplane/propel/elements/tooltip";
+import { useTranslation } from "@plane/i18n";
 
 interface TreeMapTooltipProps {
   active: boolean | undefined;
@@ -14,6 +15,8 @@ interface TreeMapTooltipProps {
 }
 
 export const TreeMapTooltip = React.memo(function TreeMapTooltip({ active, payload }: TreeMapTooltipProps) {
+  const { currentLocale } = useTranslation();
+
   if (!active || !payload || !payload[0]?.payload) return null;
 
   const data = payload[0].payload;
@@ -25,7 +28,7 @@ export const TreeMapTooltip = React.memo(function TreeMapTooltip({ active, paylo
         <p className="text-caption-sm-medium text-primary capitalize">{data?.name}</p>
       </div>
       <span className="text-caption-sm-medium text-secondary">
-        {data?.value.toLocaleString()}
+        {data?.value.toLocaleString(currentLocale)}
         {data.label && ` ${data.label}`}
       </span>
     </TooltipPopup>

@@ -7,8 +7,7 @@
 import { cloneDeep, set } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
-import { setLanguage } from "@plane/i18n";
-import type { TLanguage } from "@plane/i18n";
+import { FALLBACK_LANGUAGE, isSupportedLanguage, setLanguage } from "@plane/i18n";
 // types
 import type { IUserTheme, TUserProfile } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
@@ -113,18 +112,23 @@ export class ProfileStore implements IUserProfileStore {
         this.error = undefined;
       });
       const userProfile = await this.userService.getCurrentUserProfile();
+      const hasServerLanguage = Boolean(userProfile.language);
+      const normalizedLanguage = isSupportedLanguage(userProfile.language) ? userProfile.language : FALLBACK_LANGUAGE;
+      const normalizedProfile: TUserProfile = hasServerLanguage
+        ? { ...userProfile, language: normalizedLanguage }
+        : userProfile;
       runInAction(() => {
         this.isLoading = false;
-        this.data = userProfile;
+        this.data = normalizedProfile;
         // keep the values that are still being saved
         (Object.keys(this.unsavedFields) as (keyof TUserProfile)[]).forEach((key) =>
           set(this.data, key, this.unsavedFields[key]?.update[key])
         );
       });
-      if (userProfile.language) {
-        void setLanguage(userProfile.language as TLanguage);
+      if (hasServerLanguage && !this.unsavedFields.language) {
+        void setLanguage(normalizedLanguage);
       }
-      return userProfile;
+      return normalizedProfile;
     } catch (error) {
       runInAction(() => {
         this.isLoading = false;
@@ -143,6 +147,16 @@ export class ProfileStore implements IUserProfileStore {
    * @returns {Promise<TUserProfile | undefined>}
    */
   updateUserProfile = async (data: Partial<TUserProfile>): Promise<TUserProfile | undefined> => {
+    if ("language" in data && !isSupportedLanguage(data.language)) {
+      runInAction(() => {
+        this.error = {
+          status: "user-profile-update-error",
+          message: "Failed to update user profile", // i18n-ignore: internal store error state matching existing profile store convention
+        };
+      });
+      return undefined;
+    }
+
     const keys = Object.keys(data) as (keyof TUserProfile)[];
     // requests for the same field run one after another, so the latest update is also the last one saved
     const earlierRequests = keys.map((key) => this.unsavedFields[key]?.request);
@@ -179,7 +193,8 @@ export class ProfileStore implements IUserProfileStore {
     } finally {
       // once no language update is pending, the UI follows the saved language
       if (data.language && this.data.language && !this.unsavedFields.language) {
-        void setLanguage(this.data.language as TLanguage);
+        const nextLanguage = isSupportedLanguage(this.data.language) ? this.data.language : FALLBACK_LANGUAGE;
+        void setLanguage(nextLanguage);
       }
     }
   };

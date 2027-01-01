@@ -26,29 +26,35 @@ export function isSupportedLanguage(language: string | null | undefined): langua
   return SUPPORTED_LANGUAGE_BY_TAG.get(normalizeLanguageTag(language)) === language;
 }
 
+const BCP47_SUBTAG_PATTERN = /^[a-z0-9]{1,8}$/;
+const TRADITIONAL_CHINESE_MODIFIERS = new Set(["hant", "tw", "hk", "mo"]);
+const SIMPLIFIED_CHINESE_MODIFIERS = new Set(["hans", "cn", "sg"]);
+
 export function getMatchingSupportedLanguage(language: string | null | undefined): TLanguage | undefined {
   if (!language) return undefined;
 
   const normalizedLanguage = normalizeLanguageTag(language);
+  if (!normalizedLanguage) return undefined;
+
   const exactLanguage = SUPPORTED_LANGUAGE_BY_TAG.get(normalizedLanguage);
   if (exactLanguage) return exactLanguage;
 
   const languageParts = normalizedLanguage.split("-");
+  if (languageParts.some((part) => !BCP47_SUBTAG_PATTERN.test(part))) return undefined;
+
   const languageCode = languageParts[0];
-  if (!languageCode) return undefined;
+  if (languageCode === "en") return "en";
 
   if (languageCode === "zh") {
-    const modifiers = new Set(languageParts.slice(1));
-    if (modifiers.has("hant") || modifiers.has("tw") || modifiers.has("hk") || modifiers.has("mo")) return "zh-TW";
-    return "zh-CN";
+    if (languageParts.length === 1) return "zh-CN";
+
+    const modifiers = languageParts.slice(1);
+    if (modifiers.some((modifier) => TRADITIONAL_CHINESE_MODIFIERS.has(modifier))) return undefined;
+    if (modifiers.some((modifier) => SIMPLIFIED_CHINESE_MODIFIERS.has(modifier))) return "zh-CN";
+    return undefined;
   }
 
-  if (languageCode === "pt") return "pt-BR";
-  if (languageCode === "tr") return "tr-TR";
-  if (languageCode === "vi") return "vi-VN";
-  if (languageCode === "uk") return "ua";
-
-  return SUPPORTED_LANGUAGE_BY_TAG.get(languageCode);
+  return undefined;
 }
 
 export function getPreferredLanguage({

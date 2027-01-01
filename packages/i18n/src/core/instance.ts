@@ -20,9 +20,10 @@ i18nInstance
   .use(ICU)
   .use(initReactI18next)
   .use(
-    resourcesToBackend(
-      (language: string, namespace: string) => import(`../locales/${LANGUAGE_BY_TAG.get(language)}/${namespace}.json`)
-    )
+    resourcesToBackend((language: string, namespace: string) => {
+      const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
+      return import(`../locales/${resolvedLanguage}/${namespace}.json`);
+    })
   );
 
 const initialLng = getInitialLanguage();
@@ -55,7 +56,7 @@ export const initPromise = i18nInstance
   // when react-i18next triggers concurrent async loads for unloaded namespaces.
   .then(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = i18nInstance.language;
+      document.documentElement.lang = LANGUAGE_BY_TAG.get(i18nInstance.language) ?? FALLBACK_LANGUAGE;
     }
 
     return i18nInstance.loadNamespaces(NAMESPACES);
