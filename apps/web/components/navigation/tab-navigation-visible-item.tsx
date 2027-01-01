@@ -56,7 +56,9 @@ export function TabNavigationVisibleItem({
                 onToggleDefault(item.key);
               }}
               icon={<Icon icon={DefaultTabOutline} />}
-              label={isDefault ? "Clear default" : "Set as default"}
+              label={
+                isDefault ? t("web_shell.navigation.tabs.clear_default") : t("web_shell.navigation.tabs.set_as_default")
+              }
             />
             <ContextMenuItem
               onClick={(e) => {

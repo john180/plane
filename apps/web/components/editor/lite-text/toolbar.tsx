@@ -29,6 +29,7 @@ import { Tooltip, TooltipProvider } from "@makeplane/propel/components/tooltip";
 import type { ToolbarMenuItem } from "@plane/editor";
 import { TOOLBAR_ITEMS } from "@plane/editor";
 // helpers
+import { getEditorToolbarItemLabel } from "../toolbar-i18n";
 
 type Props = {
   accessSpecifier?: EIssueCommentAccessSpecifier;
@@ -46,19 +47,19 @@ type Props = {
 type TCommentAccessType = {
   icon: IconGlyph | React.FC<ISvgIcons>;
   key: EIssueCommentAccessSpecifier;
-  label: "Private" | "Public";
+  labelKey: "web_shell.editor.access.private" | "web_shell.editor.access.public";
 };
 
 const COMMENT_ACCESS_SPECIFIERS: TCommentAccessType[] = [
   {
     icon: LockOutline,
     key: EIssueCommentAccessSpecifier.INTERNAL,
-    label: "Private",
+    labelKey: "web_shell.editor.access.private",
   },
   {
     icon: GlobeOutline,
     key: EIssueCommentAccessSpecifier.EXTERNAL,
-    label: "Public",
+    labelKey: "web_shell.editor.access.public",
   },
 ];
 
@@ -129,9 +130,9 @@ export function IssueCommentToolbar(props: Props) {
               <>
                 <ToolbarGroup>
                   {COMMENT_ACCESS_SPECIFIERS.map((access) => (
-                    <Tooltip key={access.key} label={access.label}>
+                    <Tooltip key={access.key} label={t(access.labelKey)}>
                       <ToolbarToggle
-                        aria-label={access.label}
+                        aria-label={t(access.labelKey)}
                         render={<button className="data-pressed:text-icon-secondary!" />}
                         icon={<Icon icon={<access.icon />} />}
                         pressed={accessSpecifier === access.key}
@@ -148,27 +149,30 @@ export function IssueCommentToolbar(props: Props) {
               <React.Fragment key={key}>
                 {index > 0 && <ToolbarSeparator />}
                 <ToolbarGroup>
-                  {toolbarItems[key].map((item) => (
-                    <Tooltip key={item.renderKey} label={item.name} shortcut={item.shortcut?.join(" + ")}>
-                      {key === "complex" ? (
-                        <ToolbarButton
-                          aria-label={item.name}
-                          icon={<Icon icon={item.icon} />}
-                          onMouseDown={preserveEditorFocus}
-                          onClick={() => executeCommand(item)}
-                        />
-                      ) : (
-                        <ToolbarToggle
-                          aria-label={item.name}
-                          render={<button className="data-pressed:text-icon-secondary!" />}
-                          icon={<Icon icon={item.icon} />}
-                          pressed={!!activeStates[item.renderKey]}
-                          onMouseDown={preserveEditorFocus}
-                          onPressedChange={() => executeCommand(item)}
-                        />
-                      )}
-                    </Tooltip>
-                  ))}
+                  {toolbarItems[key].map((item) => {
+                    const itemLabel = getEditorToolbarItemLabel(item, t);
+                    return (
+                      <Tooltip key={item.renderKey} label={itemLabel} shortcut={item.shortcut?.join(" + ")}>
+                        {key === "complex" ? (
+                          <ToolbarButton
+                            aria-label={itemLabel}
+                            icon={<Icon icon={item.icon} />}
+                            onMouseDown={preserveEditorFocus}
+                            onClick={() => executeCommand(item)}
+                          />
+                        ) : (
+                          <ToolbarToggle
+                            aria-label={itemLabel}
+                            render={<button className="data-pressed:text-icon-secondary!" />}
+                            icon={<Icon icon={item.icon} />}
+                            pressed={!!activeStates[item.renderKey]}
+                            onMouseDown={preserveEditorFocus}
+                            onPressedChange={() => executeCommand(item)}
+                          />
+                        )}
+                      </Tooltip>
+                    );
+                  })}
                 </ToolbarGroup>
               </React.Fragment>
             ))}

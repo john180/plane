@@ -73,21 +73,21 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
     () => [
       {
         key: "unsplash",
-        title: "Unsplash",
+        title: t("web_shell.image_picker.tabs.unsplash"),
         isEnabled: hasUnsplashConfigured,
       },
       {
         key: "images",
-        title: "Images",
+        title: t("web_shell.image_picker.tabs.images"),
         isEnabled: true,
       },
       {
         key: "upload",
-        title: "Upload",
+        title: t("web_shell.image_picker.tabs.upload"),
         isEnabled: true,
       },
     ],
-    [hasUnsplashConfigured]
+    [hasUnsplashConfigured, t]
   );
 
   const enabledTabs = useMemo(() => tabOptions.filter((tab) => tab.isEnabled), [tabOptions]);
@@ -143,9 +143,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading user cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? "The image could not be uploaded",
+            message: t("web_shell.image_picker.upload_error_message"),
             type: "error",
-            title: "Image not uploaded",
+            title: t("web_shell.image_picker.upload_error_title"),
           });
         });
     } else {
@@ -164,9 +164,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading project cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? "The image could not be uploaded",
+            message: t("web_shell.image_picker.upload_error_message"),
             type: "error",
-            title: "Image not uploaded",
+            title: t("web_shell.image_picker.upload_error_title"),
           });
         });
     }
@@ -244,7 +244,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                               variant="primary"
                               size="lg"
                               stretch="auto"
-                              label="Search"
+                              label={t("common.search.label")}
                               onClick={() => setSearchParams(formData.search)}
                             />
                           </div>
@@ -309,7 +309,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                         >
                           <img
                             src={imageUrl}
-                            alt={`Cover image ${index + 1}`}
+                            alt={t("web_shell.image_picker.cover_image_indexed", { index: index + 1 })}
                             className="absolute top-0 left-0 h-full w-full cursor-pointer rounded-sm object-cover transition-opacity hover:opacity-80"
                           />
                         </button>
@@ -328,20 +328,28 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                           }`}
                         >
                           <div className="absolute top-0 right-1 z-40">
-                            <Button type="button" variant="tertiary" size="xs" stretch="auto" label="Edit" />
+                            <Button
+                              type="button"
+                              variant="tertiary"
+                              size="xs"
+                              stretch="auto"
+                              label={t("common.edit")}
+                            />
                           </div>
                           {image !== null || (value && value !== "") ? (
                             <>
                               <img
                                 src={image ? URL.createObjectURL(image) : getCoverImageDisplayURL(value, "")}
-                                alt="image"
+                                alt={t("web_shell.image_picker.uploaded_image_preview")}
                                 className="h-full w-full rounded-lg object-cover"
                               />
                             </>
                           ) : (
                             <div>
                               <span className="mt-2 block text-body-xs-medium text-secondary">
-                                {isDragActive ? "Drop image here to upload" : "Drag & drop image here"}
+                                {isDragActive
+                                  ? t("web_shell.image_picker.drop_image")
+                                  : t("web_shell.image_picker.drag_and_drop_image")}
                               </span>
                             </div>
                           )}
@@ -352,8 +360,8 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                       {fileRejections.length > 0 && (
                         <p className="text-body-xs-regular text-danger-primary">
                           {fileRejections[0].errors[0].code === "file-too-large"
-                            ? "The image size cannot exceed 5 MB."
-                            : "Please upload a file in a valid format."}
+                            ? t("web_shell.image_picker.file_too_large")
+                            : t("web_shell.image_picker.invalid_file_format")}
                         </p>
                       )}
 
@@ -366,7 +374,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                             variant="secondary"
                             size="md"
                             stretch="auto"
-                            label="Cancel"
+                            label={t("common.cancel")}
                             onClick={() => {
                               setIsOpen(false);
                               setImage(null);
@@ -376,7 +384,11 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                             variant="primary"
                             size="md"
                             stretch="auto"
-                            label={isImageUploading ? "Uploading" : "Upload & Save"}
+                            label={
+                              isImageUploading
+                                ? t("web_shell.image_picker.uploading")
+                                : t("web_shell.image_picker.upload_and_save")
+                            }
                             onClick={handleSubmit}
                             disabled={!image}
                             loading={isImageUploading}

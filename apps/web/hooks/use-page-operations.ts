@@ -66,8 +66,8 @@ export const usePageOperations = (
         await copyUrlToClipboard(pageLink);
         setToast({
           type: "success",
-          title: "Link Copied!",
-          message: "Page link copied to clipboard.",
+          title: t("web_shell.pages.operations.link_copied_title"),
+          message: t("web_shell.pages.operations.link_copied_message"),
         });
       },
       duplicate: async () => {
@@ -76,34 +76,42 @@ export const usePageOperations = (
           setToast({
             type: "success",
             title: t("common.success"),
-            message: "Page duplicated successfully.",
+            message: t("web_shell.pages.operations.duplicated_success"),
           });
         } catch (_error) {
           setToast({
             type: "error",
             title: t("common.error.label"),
-            message: "Page could not be duplicated. Please try again later.",
+            message: t("web_shell.pages.operations.duplicated_error"),
           });
         }
       },
       move: async () => {},
       openInNewTab: () => window.open(pageLink, "_blank"),
       toggleAccess: async () => {
-        const changedPageType = access === EPageAccess.PUBLIC ? "private" : "public";
+        const isCurrentlyPublic = access === EPageAccess.PUBLIC;
         try {
-          if (access === EPageAccess.PUBLIC)
+          if (isCurrentlyPublic)
             await executeCollaborativeAction({ type: "sendMessageToServer", message: "make-private" });
           else await executeCollaborativeAction({ type: "sendMessageToServer", message: "make-public" });
           setToast({
             type: "success",
             title: t("common.success"),
-            message: `The page has been marked ${changedPageType} and moved to the ${changedPageType} section.`,
+            message: t(
+              isCurrentlyPublic
+                ? "web_shell.pages.operations.marked_private_success"
+                : "web_shell.pages.operations.marked_public_success"
+            ),
           });
         } catch (_error) {
           setToast({
             type: "error",
             title: t("common.error.label"),
-            message: `The page couldn't be marked ${changedPageType}. Please try again.`,
+            message: t(
+              isCurrentlyPublic
+                ? "web_shell.pages.operations.marked_private_error"
+                : "web_shell.pages.operations.marked_public_error"
+            ),
           });
         }
       },
@@ -114,13 +122,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page restored successfully.",
+              message: t("web_shell.pages.operations.restored_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be restored. Please try again later.",
+              message: t("web_shell.pages.operations.restored_error"),
             });
           }
         } else {
@@ -129,13 +137,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page archived successfully.",
+              message: t("web_shell.pages.operations.archived_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be archived. Please try again later.",
+              message: t("web_shell.pages.operations.archived_error"),
             });
           }
         }
@@ -147,13 +155,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page removed from favorites.",
+              message: t("web_shell.pages.operations.favorite_removed_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be removed from favorites. Please try again later.",
+              message: t("web_shell.pages.operations.favorite_removed_error"),
             });
           }
         } else {
@@ -163,13 +171,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page added to favorites.",
+              message: t("web_shell.pages.operations.favorite_added_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be added to favorites. Please try again later.",
+              message: t("web_shell.pages.operations.favorite_added_error"),
             });
           }
         }
@@ -181,13 +189,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page unlocked successfully.",
+              message: t("web_shell.pages.operations.unlocked_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be unlocked. Please try again later.",
+              message: t("web_shell.pages.operations.unlocked_error"),
             });
           }
         } else {
@@ -196,13 +204,13 @@ export const usePageOperations = (
             setToast({
               type: "success",
               title: t("common.success"),
-              message: "Page locked successfully.",
+              message: t("web_shell.pages.operations.locked_success"),
             });
           } catch (_error) {
             setToast({
               type: "error",
               title: t("common.error.label"),
-              message: "Page could not be locked. Please try again later.",
+              message: t("web_shell.pages.operations.locked_error"),
             });
           }
         }

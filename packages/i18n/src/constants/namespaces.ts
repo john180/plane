@@ -26,6 +26,7 @@ export const NAMESPACES = [
   "reporting",
   "settings",
   "stickies",
+  "web-shell",
   "work-item",
   "workspace",
   "workspace-settings",

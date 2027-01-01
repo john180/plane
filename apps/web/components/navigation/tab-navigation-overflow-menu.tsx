@@ -70,11 +70,19 @@ export function TabNavigationOverflowMenu({ overflowItems, isActive, tabPreferen
                 <MenuSubmenuTrigger label={`${t(item.i18n_key)} — ${t("aria_labels.common.more_actions")}`} />
                 <MenuSubmenuContent>
                   {isHidden && (
-                    <MenuItem icon={<Icon icon={PinOutline} />} label="Show" onClick={() => onShow(item.key)} />
+                    <MenuItem
+                      icon={<Icon icon={PinOutline} />}
+                      label={t("web_shell.navigation.tabs.show")}
+                      onClick={() => onShow(item.key)}
+                    />
                   )}
                   <MenuItem
                     icon={<Icon icon={DefaultTabOutline} />}
-                    label={isDefault ? "Clear default" : "Set as default"}
+                    label={
+                      isDefault
+                        ? t("web_shell.navigation.tabs.clear_default")
+                        : t("web_shell.navigation.tabs.set_as_default")
+                    }
                     onClick={() => onToggleDefault(item.key)}
                   />
                 </MenuSubmenuContent>

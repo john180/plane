@@ -9,47 +9,47 @@ import type { TSticky } from "@plane/types";
 
 export const STICKY_COLORS_LIST: {
   key: string;
-  label: string;
+  labelKey: string;
   backgroundColor: string;
 }[] = [
   {
     key: "gray",
-    label: "Gray",
+    labelKey: "web_shell.editor.sticky_colors.gray",
     backgroundColor: "var(--editor-colors-gray-background)",
   },
   {
     key: "peach",
-    label: "Peach",
+    labelKey: "web_shell.editor.sticky_colors.peach",
     backgroundColor: "var(--editor-colors-peach-background)",
   },
   {
     key: "pink",
-    label: "Pink",
+    labelKey: "web_shell.editor.sticky_colors.pink",
     backgroundColor: "var(--editor-colors-pink-background)",
   },
   {
     key: "orange",
-    label: "Orange",
+    labelKey: "web_shell.editor.sticky_colors.orange",
     backgroundColor: "var(--editor-colors-orange-background)",
   },
   {
     key: "green",
-    label: "Green",
+    labelKey: "web_shell.editor.sticky_colors.green",
     backgroundColor: "var(--editor-colors-green-background)",
   },
   {
     key: "light-blue",
-    label: "Light blue",
+    labelKey: "web_shell.editor.sticky_colors.light_blue",
     backgroundColor: "var(--editor-colors-light-blue-background)",
   },
   {
     key: "dark-blue",
-    label: "Dark blue",
+    labelKey: "web_shell.editor.sticky_colors.dark_blue",
     backgroundColor: "var(--editor-colors-dark-blue-background)",
   },
   {
     key: "purple",
-    label: "Purple",
+    labelKey: "web_shell.editor.sticky_colors.purple",
     backgroundColor: "var(--editor-colors-purple-background)",
   },
 ];
@@ -69,7 +69,7 @@ export function ColorPalette(props: TProps) {
           <button
             key={color.key}
             type="button"
-            aria-label={color.label}
+            aria-label={t(color.labelKey)}
             onClick={() => {
               handleUpdate({
                 background_color: color.key,

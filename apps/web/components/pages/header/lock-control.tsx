@@ -83,14 +83,14 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
   return (
     <>
       {displayState === "neutral" && (
-        <Tooltip label="Lock" side="bottom">
+        <Tooltip label={t("web_shell.pages.header.lock")} side="bottom">
           <IconButton
             type="button"
             onClick={toggleLock}
             variant="ghost"
             size="md"
             showTooltip={false}
-            aria-label="Lock"
+            aria-label={t("web_shell.pages.header.lock")}
             icon={<Icon icon={LockedOutline} />}
           />
         </Tooltip>
@@ -105,7 +105,7 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
             stretch="auto"
             onClick={toggleLock}
             icon={<Icon icon={LockedOutline} />}
-            label="Locked"
+            label={t("web_shell.pages.header.locked")}
           />
         </Tooltip>
       )}
@@ -117,7 +117,7 @@ export const PageLockControl = observer(function PageLockControl({ page }: Props
           stretch="auto"
           disabled
           icon={<Icon icon={UnlockedOutline} />}
-          label="Unlocked"
+          label={t("web_shell.pages.header.unlocked")}
         />
       )}
     </>

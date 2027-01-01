@@ -48,25 +48,18 @@ type TFormValues = {
   content_variety: TContentVariety;
 };
 
-const EXPORT_FORMATS: {
-  key: TExportFormats;
-  label: string;
-}[] = [
+const EXPORT_FORMATS: TExportOption<TExportFormats>[] = [
   {
     key: "pdf",
-    label: "PDF",
+    i18nLabel: "web_shell.pages.export.pdf",
   },
   {
     key: "markdown",
-    label: "Markdown",
+    i18nLabel: "web_shell.pages.export.markdown",
   },
 ];
 
-const PAGE_FORMATS: {
-  key: TPageFormats;
-  label: string;
-  i18nLabel?: string;
-}[] = [
+const PAGE_FORMATS: TExportOption<TPageFormats>[] = [
   {
     key: "A4",
     label: "A4",
@@ -81,35 +74,26 @@ const PAGE_FORMATS: {
   },
   {
     key: "LETTER",
-    label: "Letter",
-    i18nLabel: "export.page_formats.letter",
+    i18nLabel: "web_shell.pages.export.page_formats.letter",
   },
   {
     key: "LEGAL",
-    label: "Legal",
-    i18nLabel: "export.page_formats.legal",
+    i18nLabel: "web_shell.pages.export.page_formats.legal",
   },
   {
     key: "TABLOID",
-    label: "Tabloid",
-    i18nLabel: "export.page_formats.tabloid",
+    i18nLabel: "web_shell.pages.export.page_formats.tabloid",
   },
 ];
 
-const CONTENT_VARIETY: {
-  key: TContentVariety;
-  label: string;
-  i18nLabel: string;
-}[] = [
+const CONTENT_VARIETY: TExportOption<TContentVariety>[] = [
   {
     key: "everything",
-    label: "Everything",
-    i18nLabel: "export.content.everything",
+    i18nLabel: "web_shell.pages.export.content.everything",
   },
   {
     key: "no-assets",
-    label: "No images",
-    i18nLabel: "export.content.no_images",
+    i18nLabel: "web_shell.pages.export.content.no_images",
   },
 ];
 
@@ -312,7 +296,7 @@ export function ExportPageModal(props: Props) {
   );
 }
 
-type TExportOption<T> = { key: T; label: string };
+type TExportOption<T> = { key: T; label?: string; i18nLabel?: string };
 
 /** Borderless single-select for one export setting (legacy `CustomSelect` with `buttonClassName="border-none"`). */
 function ExportOptionSelect<T>(props: {
@@ -322,6 +306,9 @@ function ExportOptionSelect<T>(props: {
   onChange: (value: string) => void;
 }) {
   const { label, options, value, onChange } = props;
+  const { t } = useTranslation();
+  const getOptionText = (option: TExportOption<T>) =>
+    option.i18nLabel ? t(option.i18nLabel) : (option.label ?? String(option.key));
   // derive the selection from the stored key, so an unknown key still renders instead of blanking
   const selected = options.find((option) => option.key === value) ?? { key: value, label: String(value) };
 
@@ -333,7 +320,7 @@ function ExportOptionSelect<T>(props: {
           value={selected}
           onChange={onChange}
           getOptionValue={(option) => String(option.key)}
-          getOptionLabel={(option) => option.label}
+          getOptionLabel={getOptionText}
           showSearch={false}
           pinSelected={false}
           // never shown (a value is always selected); it names the trigger, e.g. "Export format, PDF"
@@ -341,7 +328,7 @@ function ExportOptionSelect<T>(props: {
         >
           {/* Ghost triggers hide their chevron until hover; this row keeps it visible. */}
           <Select.Trigger variant="select-ghost-md" className="w-auto text-secondary [&_svg]:visible">
-            <span className="truncate">{selected.label}</span>
+            <span className="truncate">{getOptionText(selected)}</span>
           </Select.Trigger>
         </Select>
       </SelectDropdownPlacementContext.Provider>

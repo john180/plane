@@ -90,7 +90,7 @@ export const useStickyOperations = (props: TProps) => {
           setToast({
             type: "error",
             title: t("stickies.toasts.not_created.title"),
-            message: error?.data?.error ?? t("stickies.toasts.not_created.message"),
+            message: t("stickies.toasts.not_created.message"),
           });
         }
       },
