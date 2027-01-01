@@ -288,4 +288,46 @@ describe("DateSelect & DateRangeSelect zh-CN/en localization (Batch L)", () => {
     await user.click(screen.getByRole("button", { name: "选择日期" }));
     expect(popup().getByRole("button", { name: /^今天，\d{4}年\d{1,2}月\d{1,2}日/ })).toBeDefined();
   });
+
+  it("covers propel Calendar month/year/12-year labels in DateRangeSelect (zh-CN) and preserves English labels in en", async () => {
+    const user = userEvent.setup();
+    mockLocale = "zh-CN";
+
+    const { rerender } = render(
+      <DateRangeSelect
+        value={{ from: new Date(2025, 5, 10), to: new Date(2025, 5, 24) }}
+        onChange={vi.fn()}
+        variant="select-md"
+        placeholder="选择日期范围"
+        mergeDates
+      />
+    );
+
+    await user.click(screen.getByRole("button", { name: "2025年6月10日 - 24日" }));
+    expect(popup().getByRole("button", { name: "前往上个月" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "前往下个月" })).toBeDefined();
+    await user.click(popup().getByRole("button", { name: "选择月份, 六月" }));
+    expect(popup().getByRole("group", { name: "选择 2025 年的月份" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "上一年" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "下一年" })).toBeDefined();
+    await user.click(popup().getByRole("button", { name: "选择年份, 2025" }));
+    expect(popup().getByRole("group", { name: "选择 2020 至 2031 年" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "前 12 年" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "后 12 年" })).toBeDefined();
+
+    // Switch to English and verify all propel Calendar labels render in English
+    mockLocale = "en";
+    rerender(
+      <DateRangeSelect
+        value={{ from: new Date(2025, 5, 10), to: new Date(2025, 5, 24) }}
+        onChange={vi.fn()}
+        variant="select-md"
+        placeholder="Select date range"
+        mergeDates
+      />
+    );
+    expect(popup().getByRole("group", { name: "Choose year from 2020 to 2031" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "Previous 12 years" })).toBeDefined();
+    expect(popup().getByRole("button", { name: "Next 12 years" })).toBeDefined();
+  });
 });

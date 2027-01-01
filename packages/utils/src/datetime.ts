@@ -15,6 +15,20 @@ const getDateTimeLocale = (locale?: string): string => {
 
 const getDateFnsLocale = (locale?: string) => (getDateTimeLocale(locale) === "zh-CN" ? zhCN : enUS);
 
+const ZH_CN_MONTH_YEAR_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "short",
+});
+
+const ZH_CN_AUDIT_DATE_TIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
 const RELATIVE_TIME_THRESHOLDS: {
   limit: number;
   divisor: number;
@@ -98,10 +112,7 @@ export const renderFormattedMonthYear = (
   if (!parsedDate || !isValid(parsedDate)) return;
   const resolvedLocale = getDateTimeLocale(locale);
   if (resolvedLocale === "zh-CN") {
-    return new Intl.DateTimeFormat("zh-CN", {
-      year: "numeric",
-      month: "short",
-    }).format(parsedDate);
+    return ZH_CN_MONTH_YEAR_FORMATTER.format(parsedDate);
   }
   return format(parsedDate, "MMM, yyyy", { locale: enUS });
 };
@@ -120,14 +131,7 @@ export const renderFormattedDateTime = (
   if (!isValid(parsedDate)) return;
   const resolvedLocale = getDateTimeLocale(locale);
   if (resolvedLocale === "zh-CN" && formatToken === "MMM d, yyyy h:mma") {
-    return new Intl.DateTimeFormat("zh-CN", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(parsedDate);
+    return ZH_CN_AUDIT_DATE_TIME_FORMATTER.format(parsedDate);
   }
   try {
     return format(parsedDate, formatToken, { locale: getDateFnsLocale(locale) });

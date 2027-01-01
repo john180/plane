@@ -30,20 +30,30 @@ const zhCalendar = JSON.parse(readFileSync(resolve(localesRoot, "zh-CN/calendar.
   string,
   unknown
 >;
+const enAutomation = JSON.parse(readFileSync(resolve(localesRoot, "en/automation.json"), "utf8")) as Record<
+  string,
+  unknown
+>;
+const zhAutomation = JSON.parse(readFileSync(resolve(localesRoot, "zh-CN/automation.json"), "utf8")) as Record<
+  string,
+  unknown
+>;
+
+const repoRoot = resolve(currentDir, "../../../..");
 
 async function createCalendarI18n(lng: "en" | "zh-CN") {
   const instance = createInstance();
   await instance.use(new IcuConstructor()).init({
     lng,
     fallbackLng: "en",
-    ns: ["calendar"],
+    ns: ["calendar", "automation"],
     defaultNS: "calendar",
     keySeparator: ".",
     nsSeparator: false,
     interpolation: { escapeValue: false },
     resources: {
-      en: { calendar: enCalendar },
-      "zh-CN": { calendar: zhCalendar },
+      en: { calendar: enCalendar, automation: enAutomation },
+      "zh-CN": { calendar: zhCalendar, automation: zhAutomation },
     },
   });
   return instance;
@@ -109,5 +119,49 @@ describe("Batch L calendar i18n & setLanguage document.lang synchronization", ()
     }
 
     expect(observedLangs).toEqual(["zh-CN", "en"]);
+  });
+
+  it("localizes notification snooze AM/PM display to 上午/下午 in zh-CN while keeping AM/PM in en and internal values", async () => {
+    const i18n = await createCalendarI18n("en");
+    expect(i18n.t("automations.trigger.schedule.am", { ns: "automation" })).toBe("AM");
+    expect(i18n.t("automations.trigger.schedule.pm", { ns: "automation" })).toBe("PM");
+
+    await i18n.changeLanguage("zh-CN");
+    expect(i18n.t("automations.trigger.schedule.am", { ns: "automation" })).toBe("上午");
+    expect(i18n.t("automations.trigger.schedule.pm", { ns: "automation" })).toBe("下午");
+
+    // Verify notification snooze modal preserves internal "AM" / "PM" values while displaying localized labels
+    const snoozeModalSource = readFileSync(
+      resolve(
+        repoRoot,
+        "apps/web/components/workspace-notifications/sidebar/notification-card/options/snooze/modal.tsx"
+      ),
+      "utf8"
+    );
+    expect(snoozeModalSource).toContain('<Tab value="AM" label={t("automations.trigger.schedule.am")} />');
+    expect(snoozeModalSource).toContain('<Tab value="PM" label={t("automations.trigger.schedule.pm")} />');
+    expect(snoozeModalSource).toContain('period === "AM"');
+    expect(snoozeModalSource).toContain('period === "PM"');
+  });
+
+  it("wires getCalendarLocaleProps to all five propel Calendar entries across blocks and web", () => {
+    const calendarEntries: { path: string; expectedCalendars: number }[] = [
+      { path: "packages/blocks/src/property-select/date-select.tsx", expectedCalendars: 1 },
+      { path: "packages/blocks/src/property-select/date-range-select.tsx", expectedCalendars: 1 },
+      { path: "apps/web/components/core/filters/date-filter-modal.tsx", expectedCalendars: 2 },
+      { path: "apps/web/components/inbox/modals/snooze-issue-modal.tsx", expectedCalendars: 1 },
+    ];
+
+    let totalCalendars = 0;
+    for (const entry of calendarEntries) {
+      const source = readFileSync(resolve(repoRoot, entry.path), "utf8");
+      const calendarMatches = source.match(/<Calendar\b/g) ?? [];
+      const spreadMatches = source.match(/\{\.\.\.calendarLocaleProps\}/g) ?? [];
+      expect(calendarMatches.length).toBe(entry.expectedCalendars);
+      expect(spreadMatches.length).toBe(entry.expectedCalendars);
+      expect(source).toContain("getCalendarLocaleProps(currentLocale, t)");
+      totalCalendars += calendarMatches.length;
+    }
+    expect(totalCalendars).toBe(5);
   });
 });
