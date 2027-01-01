@@ -6,8 +6,10 @@
 
 import { Editor } from "@tiptap/core";
 import { StarterKit } from "@tiptap/starter-kit";
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { setLanguage } from "@plane/i18n";
+import { TranslationProvider, setLanguage, translate } from "@plane/i18n";
 import {
   COLORS_LIST,
   COMPLEX_ITEMS,
@@ -27,9 +29,11 @@ import {
 import { IMAGE_ALIGNMENT_OPTIONS } from "@/extensions/custom-image/utils";
 import { CustomPlaceholderExtension, LivePlaceholder } from "@/extensions/placeholder";
 import { getSlashCommandFilteredSections } from "@/extensions/slash-commands/command-items-list";
+import { SlashCommandsMenu, type SlashCommandsMenuProps } from "@/extensions/slash-commands/command-menu";
 import { createColumnInsertButton, createRowInsertButton } from "@/extensions/table/plugins/insert-handlers/utils";
 import { EFileError, isFileValid } from "@/helpers/file";
-import { translate } from "@plane/i18n";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 afterEach(async () => {
   await setLanguage("en");
@@ -223,7 +227,106 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     expect(allItems.some((item) => item.name.includes("."))).toBe(false);
   });
 
-  it("updates open slash command sections/items live via getters and supports Chinese color queries in en", async () => {
+  it("keeps rendered SlashCommandsMenu live across en -> zh-CN -> en without re-calling getSections and preserves external options", async () => {
+    const externalOption = {
+      commandKey: "text" as const,
+      key: "custom-external-option",
+      title: "Custom External Command",
+      description: "Custom external description",
+      searchTerms: ["custom", "external"],
+      icon: React.createElement("span", null, "*"),
+      command: vi.fn(),
+      section: "general" as const,
+      pushAfter: "text" as const,
+    };
+
+    const getSections = getSlashCommandFilteredSections({
+      disabledExtensions: [],
+      flaggedExtensions: [],
+      additionalOptions: [externalOption],
+    });
+
+    // Fetch sections ONCE in English and reuse the exact same array while the menu stays open
+    const openSections = getSections({ query: "" });
+    const textItem = openSections.find((s) => s.key === "general")?.items.find((i) => i.commandKey === "text");
+    const h1Item = openSections.find((s) => s.key === "general")?.items.find((i) => i.commandKey === "h1");
+    const colorSection = openSections.find((s) => s.key === "text-colors");
+    const bgColorSection = openSections.find((s) => s.key === "background-colors");
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    const menuProps = {
+      editor: {} as Editor,
+      range: { from: 0, to: 0 },
+      query: "",
+      text: "/",
+      items: openSections,
+      command: vi.fn(),
+      decorationNode: null,
+      clientRect: null,
+      onClose: vi.fn(),
+    } as unknown as SlashCommandsMenuProps;
+
+    await act(async () => {
+      root.render(React.createElement(TranslationProvider, null, React.createElement(SlashCommandsMenu, menuProps)));
+    });
+
+    expect(container.textContent).toContain("Heading 1");
+    expect(container.textContent).toContain("Colors");
+    expect(container.textContent).toContain("Background colors");
+    expect(container.textContent).toContain("Default background");
+    expect(container.textContent).toContain("Light blue");
+    expect(container.textContent).toContain("Custom External Command");
+    expect(textItem?.description).toBe("Just start typing with plain text.");
+    expect(h1Item?.title).toBe("Heading 1");
+    expect(colorSection?.title).toBe("Colors");
+    expect(bgColorSection?.title).toBe("Background colors");
+
+    // Switch en -> zh-CN while keeping the exact same openSections props (no re-calling getSections)
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    expect(container.textContent).toContain("一级标题");
+    expect(container.textContent).toContain("颜色");
+    expect(container.textContent).toContain("背景颜色");
+    expect(container.textContent).toContain("默认背景");
+    expect(container.textContent).toContain("浅蓝色");
+    expect(container.textContent).toContain("Custom External Command");
+    expect(container.textContent).not.toContain("Heading 1");
+    expect(container.textContent).not.toContain("Colors");
+    expect(container.textContent).not.toContain("Background colors");
+    expect(container.textContent).not.toContain("Default background");
+    expect(textItem?.description).toBe("直接输入纯文本。");
+    expect(h1Item?.title).toBe("一级标题");
+    expect(colorSection?.title).toBe("颜色");
+    expect(bgColorSection?.title).toBe("背景颜色");
+
+    // Switch zh-CN -> en bidirectionally while menu stays open
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    expect(container.textContent).toContain("Heading 1");
+    expect(container.textContent).toContain("Colors");
+    expect(container.textContent).toContain("Background colors");
+    expect(container.textContent).toContain("Default background");
+    expect(container.textContent).toContain("Light blue");
+    expect(container.textContent).toContain("Custom External Command");
+    expect(textItem?.description).toBe("Just start typing with plain text.");
+    expect(h1Item?.title).toBe("Heading 1");
+    expect(colorSection?.title).toBe("Colors");
+    expect(bgColorSection?.title).toBe("Background colors");
+
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it("matches every built-in slash command by its original English title in zh-CN (including Default background) and supports Chinese queries in en", async () => {
     const getSections = getSlashCommandFilteredSections({
       disabledExtensions: [],
       flaggedExtensions: [],
@@ -233,18 +336,35 @@ describe("@plane/editor localization and live en <-> zh-CN switching", () => {
     const zhColorInEn = getSections({ query: "浅蓝" }).flatMap((s) => s.items);
     expect(zhColorInEn.some((i) => i.key === "text-color-light-blue")).toBe(true);
 
-    // Already-computed sections/items update dynamically when language changes
-    const openSections = getSections({ query: "" });
-    const generalSection = openSections.find((s) => s.key === "general");
-    const colorSection = openSections.find((s) => s.key === "text-colors");
-
-    expect(generalSection?.items.find((i) => i.commandKey === "h1")?.title).toBe("Heading 1");
-    expect(colorSection?.title).toBe("Colors");
+    // Snapshot every built-in item's original English title in en
+    const enItems = getSections({ query: "" })
+      .flatMap((s) => s.items)
+      .map((item) => ({ key: item.key, enTitle: item.title }));
+    expect(
+      enItems.some((item) => item.key === "background-color-default" && item.enTitle === "Default background")
+    ).toBe(true);
 
     await setLanguage("zh-CN");
 
-    expect(generalSection?.items.find((i) => i.commandKey === "h1")?.title).toBe("一级标题");
-    expect(colorSection?.title).toBe("颜色");
+    // Every built-in item must remain searchable by its original English title in zh-CN
+    for (const { key, enTitle } of enItems) {
+      const matchedKeys = getSections({ query: enTitle })
+        .flatMap((s) => s.items)
+        .map((item) => item.key);
+      expect(matchedKeys, `expected "${enTitle}" to match "${key}" in zh-CN`).toContain(key);
+    }
+
+    // Explicit checks for Default background in both English and Chinese
+    expect(
+      getSections({ query: "Default background" })
+        .flatMap((s) => s.items)
+        .some((item) => item.key === "background-color-default")
+    ).toBe(true);
+    expect(
+      getSections({ query: "默认背景" })
+        .flatMap((s) => s.items)
+        .some((item) => item.key === "background-color-default")
+    ).toBe(true);
   });
 
   it("updates LivePlaceholder untitled title editor placeholder dynamically without recreating editor", async () => {

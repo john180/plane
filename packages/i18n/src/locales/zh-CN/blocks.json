@@ -25,7 +25,7 @@
       }
     },
     "emoji_reaction": {
-      "users_more": "{users} 等另外 {count} 人"
+      "users_more": "{users}，另有 {count} 人"
     },
     "property_select": {
       "estimate": {

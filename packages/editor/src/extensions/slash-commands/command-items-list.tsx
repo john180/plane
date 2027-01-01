@@ -312,7 +312,7 @@ export const getSlashCommandFilteredSections =
             get description() {
               return translate("editor_ui.slash_commands.descriptions.text_color");
             },
-            searchTerms: ["color", "text", "default", "默认", "颜色", "文字颜色"],
+            searchTerms: ["color", "text", "default", "default text", "默认", "颜色", "文字颜色"],
             icon: <TextOutline className="size-3.5 text-primary" />,
             command: ({ editor, range }) => toggleTextColor(undefined, editor, range),
           },
@@ -367,7 +367,7 @@ export const getSlashCommandFilteredSections =
             get description() {
               return translate("editor_ui.slash_commands.descriptions.background_color");
             },
-            searchTerms: ["color", "bg", "background", "default", "默认背景", "背景", "背景颜色"],
+            searchTerms: ["color", "bg", "background", "default", "default background", "默认背景", "背景", "背景颜色"],
             icon: <TextOutline className="size-3.5" />,
             iconContainerStyle: {
               borderRadius: "4px",

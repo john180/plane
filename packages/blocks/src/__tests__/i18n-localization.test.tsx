@@ -7,7 +7,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
-import { TranslationProvider, setLanguage } from "@plane/i18n";
+import { TranslationProvider, setLanguage, translate } from "@plane/i18n";
 import { getStrengthInfo } from "../auth/password/helper";
 import { PasswordStrengthIndicator } from "../auth/password/indicator";
 import { PasswordInput } from "../auth/password/password-input";
@@ -271,5 +271,17 @@ describe("@plane/blocks localization and live en <-> zh-CN switching", () => {
     });
 
     expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("zh");
+  });
+
+  it("formats blocks.emoji_reaction.users_more unambiguously in en and zh-CN", async () => {
+    expect(translate("blocks.emoji_reaction.users_more", { users: "Alice, Bob", count: 3 })).toBe(
+      "Alice, Bob and 3 more"
+    );
+
+    await setLanguage("zh-CN");
+
+    expect(translate("blocks.emoji_reaction.users_more", { users: "Alice, Bob", count: 3 })).toBe(
+      "Alice, Bob，另有 3 人"
+    );
   });
 });
