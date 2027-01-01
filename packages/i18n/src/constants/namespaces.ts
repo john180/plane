@@ -10,6 +10,7 @@ export const NAMESPACES = [
   "app-metadata",
   "auth",
   "automation",
+  "calendar",
   "common",
   "cycle",
   "editor",
