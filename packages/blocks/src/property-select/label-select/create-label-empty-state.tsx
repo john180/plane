@@ -25,6 +25,28 @@ type CreateLabelEmptyStateProps = {
   onCreated: (id: string) => void;
 };
 
+function resolveCreateLabelErrorMessage(
+  error: unknown,
+  currentLocale: string,
+  t: (key: "label.create.already_exists" | "failed_to_create_label") => string
+): string {
+  const err = error && typeof error === "object" ? (error as { name?: unknown; error?: unknown }) : undefined;
+  const isDuplicateName = Array.isArray(err?.name)
+    ? err.name.includes("LABEL_NAME_ALREADY_EXISTS")
+    : err?.name === "LABEL_NAME_ALREADY_EXISTS";
+
+  if (isDuplicateName) {
+    return t("label.create.already_exists");
+  }
+
+  if (currentLocale === "zh-CN") {
+    return t("failed_to_create_label");
+  }
+
+  const rawError = typeof err?.error === "string" ? err.error.trim() : "";
+  return rawError.length > 0 ? rawError : t("failed_to_create_label");
+}
+
 /**
  * Empty state for `LabelSelect`'s search: a plain "no matching labels" message, or — when the
  * caller can create labels — a "+ Add "<query>" to labels" row that creates and selects one.
@@ -33,7 +55,7 @@ export function CreateLabelEmptyState({ query, canCreate, onCreateLabel, onCreat
   // states
   const [isCreating, setIsCreating] = useState(false);
   // translation
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // select context
   const { close } = useSelectContext();
 
@@ -45,10 +67,7 @@ export function CreateLabelEmptyState({ query, canCreate, onCreateLabel, onCreat
       onCreated(created.id);
       close();
     } catch (error) {
-      const err = error as { name?: string[]; error?: string };
-      const message = err?.name?.includes("LABEL_NAME_ALREADY_EXISTS")
-        ? t("label.create.already_exists")
-        : (err?.error ?? t("failed_to_create_label"));
+      const message = resolveCreateLabelErrorMessage(error, currentLocale, t);
       setToast({ type: "error", title: t("error"), message });
     } finally {
       setIsCreating(false);

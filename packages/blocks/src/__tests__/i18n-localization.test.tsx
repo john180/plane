@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
 import { TranslationProvider, setLanguage, translate } from "@plane/i18n";
@@ -14,15 +14,19 @@ import { PasswordInput } from "../auth/password/password-input";
 import { AreaChart } from "../charts/area-chart/root";
 import { EmojiRoot } from "../emoji-icon-picker/emoji/emoji";
 import { EstimateSelect } from "../property-select/estimate-select";
+import { CreateLabelEmptyState } from "../property-select/label-select/create-label-empty-state";
 import { MemberSelect } from "../property-select/member-select";
 import { ModuleSelect } from "../property-select/module-select";
 import { ProjectSelect } from "../property-select/project-select";
+import { SelectContext } from "../select/context";
+import type { SelectContextValue } from "../select/types";
 import { Skeleton } from "../skeleton/root";
 import { Spinner } from "../spinner/circular-spinner";
 import { setToast, toastManager } from "../toast/toast-manager";
 
 const capturedLineNames: string[] = [];
 const capturedEmojiLocales: string[] = [];
+const MOCK_SELECT_CONTEXT = { close: vi.fn() } as unknown as SelectContextValue<unknown>;
 
 vi.mock("recharts", async (importOriginal) => {
   const actual = await importOriginal<typeof import("recharts")>();
@@ -283,5 +287,123 @@ describe("@plane/blocks localization and live en <-> zh-CN switching", () => {
     expect(translate("blocks.emoji_reaction.users_more", { users: "Alice, Bob", count: 3 })).toBe(
       "Alice, Bob，另有 3 人"
     );
+  });
+
+  it("localizes CreateLabelEmptyState errors in zh-CN for unknown English, mixed text, and invalid types while preserving duplicate-name and English flows", async () => {
+    const addSpy = vi.spyOn(toastManager, "add").mockReturnValue("toast-label-err");
+
+    const triggerCreateError = async (rejectedValue: unknown) => {
+      const onCreateLabel = vi.fn().mockRejectedValue(rejectedValue);
+      const { unmount } = render(
+        <TranslationProvider>
+          <SelectContext.Provider value={MOCK_SELECT_CONTEXT}>
+            <CreateLabelEmptyState query="Bug" canCreate onCreateLabel={onCreateLabel} onCreated={vi.fn()} />
+          </SelectContext.Provider>
+        </TranslationProvider>
+      );
+
+      fireEvent.click(screen.getByRole("button"));
+      await waitFor(() => {
+        expect(onCreateLabel).toHaveBeenCalledWith("Bug");
+      });
+      await waitFor(() => {
+        expect(addSpy).toHaveBeenCalled();
+      });
+      const lastCall = addSpy.mock.calls.at(-1)?.[0];
+      unmount();
+      return lastCall;
+    };
+
+    // Simplified Chinese: unknown English, mixed EN/ZH, and invalid types all use localized fallback
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    expect(await triggerCreateError({ error: "Permission denied" })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: 'Label "高优先级" cannot be created' })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: 500 })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: { detail: "Nested object" } })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ name: 123, error: ["Not a string"] })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError(null)).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "创建标签失败，请重试。",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    // Known duplicate label name in zh-CN
+    expect(await triggerCreateError({ name: ["LABEL_NAME_ALREADY_EXISTS"], error: "Duplicate" })).toEqual(
+      expect.objectContaining({
+        title: "错误",
+        description: "标签已存在",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+
+    // English: preserve duplicate name, preserve non-empty string err.error, and fall back on invalid types
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    expect(await triggerCreateError({ name: ["LABEL_NAME_ALREADY_EXISTS"], error: "Duplicate" })).toEqual(
+      expect.objectContaining({
+        title: "Error",
+        description: "Label already exists",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: "Permission denied" })).toEqual(
+      expect.objectContaining({
+        title: "Error",
+        description: "Permission denied",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: "   " })).toEqual(
+      expect.objectContaining({
+        title: "Error",
+        description: "Failed to create label. Please try again.",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+    expect(await triggerCreateError({ error: { detail: "Nested object" } })).toEqual(
+      expect.objectContaining({
+        title: "Error",
+        description: "Failed to create label. Please try again.",
+        data: expect.objectContaining({ variant: "danger" }),
+      })
+    );
+
+    addSpy.mockRestore();
   });
 });
