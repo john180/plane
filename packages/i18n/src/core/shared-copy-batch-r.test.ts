@@ -167,6 +167,8 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     expect(computeProgressPercentage(1, 0)).toBe(0);
     expect(computeProgressPercentage(5, 0)).toBe(0);
     expect(computeProgressPercentage(-2, 0)).toBe(0);
+    expect(computeProgressPercentage(1, -5)).toBe(0);
+    expect(computeProgressPercentage(1, Number.NaN)).toBe(0);
     expect(computeProgressPercentage(1, 3)).toBe(33);
     expect(computeProgressPercentage(3, 10)).toBe(30);
     expect(computeProgressPercentage(5, 5)).toBe(100);
