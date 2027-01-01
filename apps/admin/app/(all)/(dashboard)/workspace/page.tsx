@@ -13,7 +13,7 @@ import { LoadingOutline as LoaderIcon } from "@makeplane/propel/icons";
 import { Button } from "@makeplane/propel/components/button";
 import { Switch } from "@makeplane/propel/components/switch";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import type { TInstanceConfigurationKeys } from "@plane/types";
 import { cn } from "@plane/utils";
 // components
@@ -23,12 +23,14 @@ import { WorkspaceListItem } from "@/components/workspace/list-item";
 import { setPromiseToast } from "@plane/blocks/toast";
 // hooks
 import { useInstance, useWorkspace } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 
 const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props: Route.ComponentProps) {
   // plane hooks
   const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.workspace_title"));
   // states
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   // store
@@ -58,14 +60,14 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
     const updateConfigPromise = updateInstanceConfigurations(payload);
 
     setPromiseToast(updateConfigPromise, {
-      loading: "Saving configuration",
+      loading: t("admin.common.saving_configuration"),
       success: {
-        title: "Success",
-        message: () => "Configuration saved successfully",
+        title: t("admin.common.success"),
+        message: () => t("admin.common.configuration_saved_success"),
       },
       error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
+        title: t("admin.common.error"),
+        message: () => t("admin.common.configuration_save_failed"),
       },
     });
 
@@ -82,8 +84,8 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
   return (
     <PageWrapper
       header={{
-        title: "Workspaces on this instance",
-        description: "See all workspaces and control who can create them.",
+        title: t("admin.workspace.title"),
+        description: t("admin.workspace.description"),
       }}
     >
       <div className="space-y-3">
@@ -92,10 +94,10 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
             <div className="flex min-w-0 grow items-center gap-4">
               <div className="min-w-0 grow">
                 <div className="pb-1 text-body-sm-medium text-primary">
-                  Prevent anyone else from creating a workspace.
+                  {t("admin.workspace.prevent_creation_title")}
                 </div>
                 <div className="text-body-xs-regular leading-5 text-tertiary">
-                  Toggling this on will let only you create workspaces. You will have to invite users to new workspaces.
+                  {t("admin.workspace.prevent_creation_description")}
                 </div>
               </div>
             </div>
@@ -127,15 +129,13 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
             <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col items-start gap-x-2">
                 <div className="flex items-center gap-2 text-body-md-medium">
-                  All workspaces on this instance <span className="text-tertiary">• {workspaceIds.length}</span>
+                  {t("admin.workspace.all_workspaces_heading")}{" "}
+                  <span className="text-tertiary">• {workspaceIds.length}</span>
                   {workspaceLoader && ["mutation", "pagination"].includes(workspaceLoader) && (
                     <LoaderIcon className="h-4 w-4 animate-spin" />
                   )}
                 </div>
-                <div className="text-body-xs-regular leading-5 text-tertiary">
-                  You can&apos;t yet delete workspaces and you can only go to the workspace if you are an Admin or a
-                  Member.
-                </div>
+                <div className="text-body-xs-regular leading-5 text-tertiary">{t("admin.workspace.delete_notice")}</div>
               </div>
               <div className="flex items-center gap-2">
                 <Button
@@ -144,7 +144,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                   stretch="auto"
                   nativeButton={false}
                   render={<Link href="/workspace/create" />}
-                  label="Create workspace"
+                  label={t("admin.workspace.create_button")}
                 />
               </div>
             </div>
@@ -168,7 +168,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                   stretch="auto"
                   onClick={() => fetchNextWorkspaces()}
                   loading={workspaceLoader === "pagination"}
-                  label="Load more"
+                  label={t("admin.common.load_more")}
                 />
               </div>
             )}
@@ -186,6 +186,6 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Workspace Management - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.workspace_title") }];
 
 export default WorkspaceManagementPage;

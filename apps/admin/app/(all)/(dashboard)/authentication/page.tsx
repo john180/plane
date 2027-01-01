@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
@@ -23,11 +23,13 @@ import { canDisableAuthMethod } from "@/helpers/authentication";
 // hooks
 import { useAuthenticationModes } from "@/hooks/oauth";
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 
 const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(_props: Route.ComponentProps) {
   const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.authentication_title"));
   // theme
   const { resolvedTheme: resolvedThemeAdmin } = useTheme();
   const resolvedTheme = resolveGeneralTheme(resolvedThemeAdmin);
@@ -58,9 +60,8 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
           if (!canDisable) {
             setToast({
               type: "error",
-              title: "Cannot disable authentication",
-              message:
-                "At least one authentication method must remain enabled. Please enable another method before disabling this one.",
+              title: t("admin.authentication.cannot_disable_title"),
+              message: t("admin.authentication.cannot_disable_message"),
             });
             return;
           }
@@ -77,14 +78,14 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
       const updateConfigPromise = updateInstanceConfigurations(payload);
 
       setPromiseToast(updateConfigPromise, {
-        loading: "Saving configuration",
+        loading: t("admin.common.saving_configuration"),
         success: {
-          title: "Success",
-          message: () => "Configuration saved successfully",
+          title: t("admin.common.success"),
+          message: () => t("admin.common.configuration_saved_success"),
         },
         error: {
-          title: "Error",
-          message: () => "Failed to save configuration",
+          title: t("admin.common.error"),
+          message: () => t("admin.common.configuration_save_failed"),
         },
       });
 
@@ -98,7 +99,7 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
           setIsSubmitting(false);
         });
     },
-    [formattedConfig, updateInstanceConfigurations]
+    [formattedConfig, t, updateInstanceConfigurations]
   );
 
   // Get authentication modes - this will use updateConfig which includes validation
@@ -116,8 +117,8 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
   return (
     <PageWrapper
       header={{
-        title: "Manage authentication modes for your instance",
-        description: "Configure authentication modes for your team and restrict sign-ups to be invite only.",
+        title: t("admin.authentication.title"),
+        description: t("admin.authentication.description"),
       }}
     >
       {formattedConfig ? (
@@ -126,10 +127,10 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
             <div className="flex min-w-0 grow items-center gap-4">
               <div className="min-w-0 grow">
                 <div className="pb-1 text-body-sm-medium text-primary">
-                  Allow anyone to sign up even without an invite
+                  {t("admin.authentication.allow_signup_title")}
                 </div>
                 <div className="text-body-xs-regular leading-5 text-tertiary">
-                  Toggling this off will only let users sign up when they are invited.
+                  {t("admin.authentication.allow_signup_description")}
                 </div>
               </div>
             </div>
@@ -151,7 +152,7 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
               </div>
             </div>
           </div>
-          <h3 className="pt-3 text-h6-medium text-primary">Available authentication modes</h3>
+          <h3 className="pt-3 text-h6-medium text-primary">{t("admin.authentication.available_modes_heading")}</h3>
           {authenticationModes.map((method) => (
             <AuthenticationMethodCard
               key={method.key}
@@ -177,6 +178,6 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Authentication Settings - Plane Web" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.authentication_title") }];
 
 export default InstanceAuthenticationPage;
