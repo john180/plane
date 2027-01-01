@@ -77,6 +77,7 @@ export type TCreateStateFilterParams = TCreateFilterConfigParams &
   IFilterIconConfig<IState> & {
     states: IState[];
     getOptionLabel?: (state: IState) => string;
+    getOptionSearchText?: (state: IState) => string;
   };
 
 /**
@@ -91,6 +92,7 @@ export const getStateMultiSelectConfig = (params: TCreateStateFilterParams, sing
       getId: (state) => state.id,
       getLabel: (state) => params.getOptionLabel?.(state) ?? state.name,
       getValue: (state) => state.id,
+      getSearchText: params.getOptionSearchText,
       getIconData: (state) => state,
     },
     {

@@ -10,7 +10,7 @@ import { useParams } from "next/navigation";
 import { StateOutline } from "@makeplane/propel/icons";
 // plane imports
 import { PROJECT_AUTOMATION_MONTHS, EUserPermissions, EUserPermissionsLevel, EIconSize } from "@plane/constants";
-import { getLocalizedStateName, useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, getStateSearchText, useTranslation } from "@plane/i18n";
 import { StateGroupIcon } from "@plane/blocks/icons";
 import type { IProject, IState } from "@plane/types";
 import { cn } from "@plane/utils";
@@ -160,6 +160,7 @@ export const AutoCloseAutomation = observer(function AutoCloseAutomation(props: 
                 disabled={!multipleOptions}
                 getOptionValue={(state) => state.id}
                 getOptionLabel={(state) => getLocalizedStateName(t, state)}
+                getOptionSearchText={(state) => getStateSearchText(t, state)}
                 getOptionIcon={(state) => (
                   <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.LG} />
                 )}

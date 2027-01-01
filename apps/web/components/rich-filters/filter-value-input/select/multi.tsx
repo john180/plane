@@ -58,6 +58,7 @@ export const MultiSelectFilterValueInput = observer(function MultiSelectFilterVa
       onChange={handleSelectChange}
       getOptionValue={(option) => option.value}
       getOptionLabel={(option) => option.label}
+      getOptionSearchText={(option) => option.searchText ?? option.label}
       getOptionIcon={(option) =>
         option.icon ? <span className={cn("shrink-0", option.iconClassName)}>{option.icon}</span> : undefined
       }

@@ -22,7 +22,7 @@ import {
   SubWorkItemsOutline,
 } from "@makeplane/propel/icons";
 // i18n
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import { Icon } from "@makeplane/propel/components/icon";
 import { LabelPropertyIcon, PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import type { DateRangeValue } from "@plane/blocks/property-select";
@@ -258,6 +258,7 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
 
   // state
   if (isShown("state")) {
+    const localizedStateName = stateDetails ? getLocalizedStateName(t, stateDetails) : undefined;
     const renderState = (extra: TPropertyEditorProps) => (
       <StateSelect
         value={issue.state_id}
@@ -271,12 +272,12 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
     entries.push({
       key: "state",
       hidePriority: getWorkItemPropertyHidePriority("state"),
-      measureKey: stateDetails?.name,
+      measureKey: localizedStateName,
       chip: chipShell(renderState({ tooltip: true })),
       menuRow: {
         icon: <StateGroupIcon stateGroup={stateDetails?.group ?? "backlog"} color={stateDetails?.color} size="md" />,
         label: t("common.state"),
-        preview: stateDetails?.name ?? none,
+        preview: localizedStateName ?? none,
         disabled: isReadOnly,
         editor: ({ onEditorClose }) => renderState(getPropertyEditorProps(onEditorClose)),
       },

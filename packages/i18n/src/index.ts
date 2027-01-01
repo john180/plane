@@ -35,5 +35,10 @@ export {
 } from "./core/localized-errors";
 
 // Default state localization utilities
-export { DEFAULT_STATE_TRANSLATION_KEYS, getLocalizedStateName, matchesStateSearchQuery } from "./core/default-states";
+export {
+  DEFAULT_STATE_TRANSLATION_KEYS,
+  getLocalizedStateName,
+  getStateSearchText,
+  matchesStateSearchQuery,
+} from "./core/default-states";
 export type { TDefaultStateKey, TLocalizableState } from "./core/default-states";

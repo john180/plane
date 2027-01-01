@@ -37,6 +37,17 @@ export function getLocalizedStateName(t: TStateTranslateFn, state: TLocalizableS
 }
 
 /**
+ * Returns searchable text combining the localized display name and the original stored `state.name`
+ * when they differ, so bilingual queries match system default states without leaking aliases onto
+ * custom states.
+ */
+export function getStateSearchText(t: TStateTranslateFn, state: TLocalizableState | null | undefined): string {
+  if (!state) return "";
+  const localizedName = getLocalizedStateName(t, state);
+  return localizedName !== state.name ? `${localizedName} ${state.name}` : state.name;
+}
+
+/**
  * Matches a search query against both the original stored `state.name` and the localized display
  * name (when `default_state_key` resolves to a localized label).
  */

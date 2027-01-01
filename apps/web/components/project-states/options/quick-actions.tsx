@@ -13,7 +13,7 @@ import { DefaultTabOutline, DeleteOutline, EditOutline, MoreHorizontalOutline } 
 // plane imports
 import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 import type { IState, TStateOperationsCallbacks } from "@plane/types";
 
 type TStateQuickActions = {
@@ -80,7 +80,11 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
         isSubmitting={isDeleting}
         isOpen={isDeleteModalOpen}
         title={t("project_settings.states.delete_title")}
-        content={<>{t("management.states.delete.confirm_description", { name: state?.name ?? "" })}</>}
+        content={
+          <>
+            {t("management.states.delete.confirm_description", { name: state ? getLocalizedStateName(t, state) : "" })}
+          </>
+        }
       />
       <Menu>
         <MenuTrigger

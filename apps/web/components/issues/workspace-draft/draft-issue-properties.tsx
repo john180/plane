@@ -24,7 +24,7 @@ import { DateSelect } from "@plane/blocks/property-select";
 import type { WorkItemPropertyEntry } from "@plane/blocks/work-item-properties";
 import { getWorkItemPropertyHidePriority, PropertiesOverflowRow } from "@plane/blocks/work-item-properties";
 import { ISSUE_PRIORITIES } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { getLocalizedStateName, useTranslation } from "@plane/i18n";
 // types
 import type { TIssuePriorities, TWorkspaceDraftIssue } from "@plane/types";
 import { getDate, getIssueDueDateClassName, renderFormattedDate, renderFormattedPayloadDate } from "@plane/utils";
@@ -174,6 +174,7 @@ export const DraftIssueProperties = observer(function DraftIssueProperties(props
   const entries: WorkItemPropertyEntry[] = [];
 
   // state
+  const localizedStateName = stateDetails ? getLocalizedStateName(t, stateDetails) : undefined;
   const renderState = (extra: TPropertyEditorProps) => (
     <StateSelect
       value={issue.state_id}
@@ -186,12 +187,12 @@ export const DraftIssueProperties = observer(function DraftIssueProperties(props
   entries.push({
     key: "state",
     hidePriority: getWorkItemPropertyHidePriority("state"),
-    measureKey: stateDetails?.name,
+    measureKey: localizedStateName,
     chip: chipShell(renderState({ tooltip: true })),
     menuRow: {
       icon: <StateGroupIcon stateGroup={stateDetails?.group ?? "backlog"} color={stateDetails?.color} size="md" />,
       label: t("common.state"),
-      preview: stateDetails?.name ?? none,
+      preview: localizedStateName ?? none,
       editor: ({ onEditorClose }) => renderState(getPropertyEditorProps(onEditorClose)),
     },
   });

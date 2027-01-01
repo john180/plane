@@ -11,6 +11,7 @@ import { NAMESPACES } from "../constants/namespaces";
 import {
   DEFAULT_STATE_TRANSLATION_KEYS,
   getLocalizedStateName,
+  getStateSearchText,
   i18nInstance,
   initPromise,
   matchesStateSearchQuery,
@@ -211,5 +212,20 @@ describe("default states batch Z localization and custom name protection", () =>
     // Empty query matches all
     expect(matchesStateSearchQuery(t, systemTodo, "")).toBe(true);
     expect(matchesStateSearchQuery(t, customTodo, "   ")).toBe(true);
+  });
+
+  it("builds bilingual searchText for system default states without aliasing custom states", async () => {
+    await setLanguage("zh-CN");
+    const t = i18nInstance.t.bind(i18nInstance);
+
+    const systemTodo = { name: "Todo", default_state_key: "todo" as const };
+    const customTodo = { name: "Todo", default_state_key: null };
+
+    expect(getStateSearchText(t, systemTodo)).toBe("未开始 Todo");
+    expect(getStateSearchText(t, customTodo)).toBe("Todo");
+    expect(getStateSearchText(t, null)).toBe("");
+
+    await setLanguage("en");
+    expect(getStateSearchText(t, systemTodo)).toBe("Todo");
   });
 });

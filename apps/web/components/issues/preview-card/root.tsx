@@ -16,6 +16,7 @@ import { useProjectState } from "@/hooks/store/use-project-state";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 // local imports
 import { WorkItemPreviewCardDate } from "./date";
+import { resolvePreviewCardStateDetails } from "./state-details.helper";
 
 type Props = {
   projectId: string;
@@ -38,12 +39,7 @@ export const WorkItemPreviewCard = observer(function WorkItemPreviewCard(props: 
   const projectIdentifier = getProjectIdentifierById(projectId);
   const fallbackStateDetails = stateDetails.id ? getStateById(stateDetails.id) : undefined;
   const stateGroup = stateDetails?.group ?? fallbackStateDetails?.group ?? "backlog";
-  const resolvedState = stateDetails?.name
-    ? {
-        name: stateDetails.name,
-        default_state_key: stateDetails.default_state_key ?? fallbackStateDetails?.default_state_key,
-      }
-    : fallbackStateDetails;
+  const resolvedState = resolvePreviewCardStateDetails(stateDetails, fallbackStateDetails);
   const stateName = resolvedState ? getLocalizedStateName(t, resolvedState) : undefined;
 
   return (

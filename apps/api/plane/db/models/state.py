@@ -93,7 +93,7 @@ def resolve_default_state_key(
         return None
     if group == StateGroup.TRIAGE.value:
         return "triage" if name == "Triage" else None
-    if slug:
+    if slug != "":
         return None
     return DEFAULT_STATE_KEYS.get((name, group))
 
@@ -102,12 +102,12 @@ def get_default_state_key(state: "State | None") -> str | None:
     if state is None:
         return None
     return resolve_default_state_key(
-        name=state.name,
-        group=state.group,
-        slug=state.slug,
-        description=state.description,
-        external_source=state.external_source,
-        external_id=state.external_id,
+        name=getattr(state, "name", None),
+        group=getattr(state, "group", None),
+        slug=getattr(state, "slug", None),
+        description=getattr(state, "description", None),
+        external_source=getattr(state, "external_source", None),
+        external_id=getattr(state, "external_id", None),
     )
 
 

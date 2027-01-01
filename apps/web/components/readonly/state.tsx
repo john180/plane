@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { getLocalizedStateName, useTranslation } from "@plane/i18n";
@@ -28,26 +28,35 @@ export const ReadonlyState = observer(function ReadonlyState(props: TReadonlySta
   const { className, iconSize = "size-4", hideIcon = false, value, placeholder, projectId, workspaceSlug } = props;
   // states
   const [stateLoader, setStateLoader] = useState(false);
+  const fetchedKeyRef = useRef<string | null>(null);
   const { t } = useTranslation();
   const { getStateById, getProjectStateIds, fetchProjectStates } = useProjectState();
   // derived values
   const stateIds = getProjectStateIds(projectId);
+  const hasLoadedProjectStates = stateIds !== undefined;
   const state = getStateById(value);
 
   useEffect(() => {
+    if (hasLoadedProjectStates || !projectId || !workspaceSlug) return;
+    const fetchKey = `${workspaceSlug}:${projectId}`;
+    if (fetchedKeyRef.current === fetchKey) return;
+    fetchedKeyRef.current = fetchKey;
+
+    let isCancelled = false;
     const fetchStates = async () => {
-      if ((stateIds === undefined || stateIds.length === 0) && projectId) {
-        setStateLoader(true);
-        try {
-          await fetchProjectStates(workspaceSlug, projectId);
-        } finally {
-          setStateLoader(false);
-        }
+      setStateLoader(true);
+      try {
+        await fetchProjectStates(workspaceSlug, projectId);
+      } finally {
+        if (!isCancelled) setStateLoader(false);
       }
     };
 
     void fetchStates();
-  }, [fetchProjectStates, projectId, stateIds, workspaceSlug]);
+    return () => {
+      isCancelled = true;
+    };
+  }, [fetchProjectStates, hasLoadedProjectStates, projectId, workspaceSlug]);
 
   if (stateLoader) {
     return (

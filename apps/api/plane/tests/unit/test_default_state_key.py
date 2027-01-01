@@ -97,6 +97,44 @@ class TestDefaultStateKeyProvenance:
             is None
         )
 
+    @pytest.mark.parametrize("default_state", [s for s in DEFAULT_STATES if s["group"] != StateGroup.TRIAGE.value])
+    def test_non_triage_none_or_missing_slug_returns_none(self, default_state):
+        """Non-triage states require an explicit empty string slug; None/missing cannot prove provenance."""
+        assert (
+            resolve_default_state_key(
+                name=default_state["name"],
+                group=default_state["group"],
+                slug=None,
+            )
+            is None
+        )
+        assert (
+            resolve_default_state_key(
+                name=default_state["name"],
+                group=default_state["group"],
+                slug=" ",
+            )
+            is None
+        )
+        partial_state = SimpleNamespace(
+            name=default_state["name"],
+            group=default_state["group"],
+            description="",
+            external_source=None,
+            external_id=None,
+        )
+        assert get_default_state_key(partial_state) is None
+
+    def test_triage_resolves_even_when_slug_is_none(self):
+        assert (
+            resolve_default_state_key(
+                name="Triage",
+                group=StateGroup.TRIAGE.value,
+                slug=None,
+            )
+            == "triage"
+        )
+
     def test_custom_description_disables_default_key(self):
         assert (
             resolve_default_state_key(
