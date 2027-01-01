@@ -35,6 +35,8 @@ import { handleTriggerKeyDown } from "@/components/common/trigger-guard";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import { ModuleQuickActions } from "@/components/modules";
 import { ModuleStatusDropdown } from "@/components/modules/module-status-dropdown";
+// helpers
+import { resolveModuleErrorMessage } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useModule } from "@/hooks/store/use-module";
@@ -53,7 +55,7 @@ const handleEventPropagation = (e: SyntheticEvent<HTMLElement>) => {
 
 export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
   const { moduleId } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // refs
   const parentRef = useRef(null);
   // router
@@ -143,7 +145,7 @@ export const ModuleCardItem = observer(function ModuleCardItem(props: Props) {
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.detail ?? t("module_create_update.toasts.update_error"),
+          message: resolveModuleErrorMessage(err, t, currentLocale, t("module_create_update.toasts.update_error")),
         });
         return undefined;
       });

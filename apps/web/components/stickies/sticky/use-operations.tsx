@@ -145,7 +145,7 @@ export const useStickyOperations = (props: TProps) => {
         }
       },
     }),
-    [createSticky, deleteSticky, getWorkspaceStickyIds, stickies, updateSticky, updateStickyPosition, workspaceSlug]
+    [createSticky, deleteSticky, getWorkspaceStickyIds, stickies, t, updateSticky, updateStickyPosition, workspaceSlug]
   );
 
   return {
