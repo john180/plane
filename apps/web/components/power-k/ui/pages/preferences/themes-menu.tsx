@@ -12,7 +12,9 @@ import { THEME_OPTIONS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 // local imports
 import { PowerKModalCommandItem } from "../../modal/command-item";
-import { getPowerKCommandKeywords } from "../../renderer/command";
+import { getPowerKCommandKeywords, usePowerKBilingualNamespace } from "../../renderer/command";
+
+const THEME_SEARCH_NAMESPACE = "common" as const;
 
 type Props = {
   onSelect: (theme: string) => void;
@@ -22,6 +24,7 @@ export const PowerKPreferencesThemesMenu = observer(function PowerKPreferencesTh
   const { onSelect } = props;
   // hooks
   const { t } = useTranslation();
+  usePowerKBilingualNamespace(THEME_SEARCH_NAMESPACE);
   // states
   const [mounted, setMounted] = useState(false);
 

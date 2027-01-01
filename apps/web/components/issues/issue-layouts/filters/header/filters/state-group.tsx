@@ -22,7 +22,7 @@ export const FilterStateGroup = observer(function FilterStateGroup(props: Props)
   const { appliedFilters, handleUpdate } = props;
   const options = Object.values(STATE_GROUPS).map((stateGroup) => ({
     value: stateGroup.key,
-    label: getLocalizedStateGroupLabel(t, stateGroup.key, stateGroup.label),
+    label: getLocalizedStateGroupLabel(t, stateGroup.key),
     icon: <StateGroupIcon stateGroup={stateGroup.key} />,
   }));
 

@@ -1,0 +1,10 @@
+{
+  "ui_a11y": {
+    "power_k": {
+      "suggestions": "命令建议"
+    },
+    "toast": {
+      "notifications": "通知"
+    }
+  }
+}
