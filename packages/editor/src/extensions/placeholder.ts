@@ -8,6 +8,7 @@ import { isNodeEmpty } from "@tiptap/core";
 import { Placeholder } from "@tiptap/extensions";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
+import { onLanguageChanged, translate } from "@plane/i18n";
 // constants
 import { CORE_EXTENSIONS } from "@/constants/extension";
 // types
@@ -18,6 +19,8 @@ type TArgs = {
   showPlaceholderOnEmpty: IEditorProps["showPlaceholderOnEmpty"];
 };
 
+const PLACEHOLDER_PLUGIN_KEY = new PluginKey("placeholder");
+
 // v3 builds placeholders in plugin state from the previous editor state and only rescans the blocks a
 // transaction touched, so focus- and document-dependent placeholders go stale. Build them from the current
 // view state on every update, as v2 did.
@@ -25,7 +28,19 @@ const LivePlaceholder = Placeholder.extend({
   addProseMirrorPlugins() {
     return [
       new Plugin({
-        key: new PluginKey("placeholder"),
+        key: PLACEHOLDER_PLUGIN_KEY,
+        view: (editorView) => {
+          const unsubscribe = onLanguageChanged(() => {
+            if (!editorView.isDestroyed) {
+              editorView.dispatch(editorView.state.tr.setMeta(PLACEHOLDER_PLUGIN_KEY, { languageChanged: true }));
+            }
+          });
+          return {
+            destroy() {
+              unsubscribe();
+            },
+          };
+        },
         props: {
           decorations: ({ doc, selection }) => {
             const { editor, options } = this;
@@ -69,7 +84,8 @@ export const CustomPlaceholderExtension = (args: TArgs) => {
     placeholder: ({ editor, node }) => {
       if (!editor.isEditable) return "";
 
-      if (node.type.name === CORE_EXTENSIONS.HEADING) return `Heading ${node.attrs.level}`;
+      if (node.type.name === CORE_EXTENSIONS.HEADING)
+        return translate("editor_ui.placeholder.heading", { level: node.attrs.level });
 
       const isUploadInProgress = editor.storage.utility?.uploadInProgress;
 
@@ -95,7 +111,7 @@ export const CustomPlaceholderExtension = (args: TArgs) => {
         else return placeholder(editor.isFocused, editor.getHTML());
       }
 
-      return "Press '/' for commands...";
+      return translate("editor_ui.placeholder.commands");
     },
     includeChildren: true,
   });

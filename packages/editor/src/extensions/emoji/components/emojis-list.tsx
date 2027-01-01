@@ -17,6 +17,7 @@ import {
 } from "@makeplane/propel/elements/suggestion-menu";
 // plane imports
 import { useOutsideClickDetector } from "@plane/hooks";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 
 export type EmojiItem = {
@@ -39,6 +40,7 @@ export const EmojisListDropdown = forwardRef(function EmojisListDropdown(
   props: EmojisListDropdownProps,
   ref: React.ForwardedRef<EmojiListRef>
 ) {
+  const { t } = useTranslation();
   const { items, command, query, onClose, forceOpen = false } = props;
   // states
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
@@ -181,7 +183,7 @@ export const EmojisListDropdown = forwardRef(function EmojisListDropdown(
             })}
           </SuggestionMenuGroup>
         ) : (
-          <div className="p-2 text-center text-body-sm-regular text-placeholder">No emojis found</div>
+          <div className="p-2 text-center text-body-sm-regular text-placeholder">{t("editor_ui.emoji.no_results")}</div>
         )}
       </SuggestionMenu>
     </>

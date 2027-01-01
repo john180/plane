@@ -6,6 +6,7 @@
 
 import React from "react";
 // helpers
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 
 type SkeletonProps = {
@@ -14,9 +15,11 @@ type SkeletonProps = {
   ariaLabel?: string;
 };
 
-function SkeletonRoot({ children, className = "", ariaLabel = "Loading content" }: SkeletonProps) {
+function SkeletonRoot({ children, className = "", ariaLabel }: SkeletonProps) {
+  const { t } = useTranslation();
+  const resolvedAriaLabel = ariaLabel ?? t("blocks.skeleton.loading_content");
   return (
-    <div data-slot="skeleton" className={cn("animate-pulse", className)} role="status" aria-label={ariaLabel}>
+    <div data-slot="skeleton" className={cn("animate-pulse", className)} role="status" aria-label={resolvedAriaLabel}>
       {children}
     </div>
   );

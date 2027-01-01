@@ -20,6 +20,7 @@ import { CopyOutline, DeleteOutline } from "@makeplane/propel/icons";
 import { Icon } from "@makeplane/propel/components/icon";
 import { MenuItemContent, MenuItemTitle, MenuPopup } from "@makeplane/propel/elements/menu";
 import type { ISvgIcons } from "@plane/blocks/icons";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // constants
 import { CORE_EXTENSIONS } from "@/constants/extension";
@@ -44,6 +45,7 @@ export type BlockMenuOption = {
 };
 
 export function BlockMenu(props: Props) {
+  const { t } = useTranslation();
   const { editor } = props;
   const [isOpen, setIsOpen] = useState(false);
   const [isAnimatedIn, setIsAnimatedIn] = useState(false);
@@ -154,7 +156,7 @@ export function BlockMenu(props: Props) {
     {
       icon: DeleteOutline,
       key: "delete",
-      label: "Delete",
+      label: t("editor_ui.block_menu.delete"),
       onClick: (_e) => {
         // Execute the delete action
         editor.chain().deleteSelection().focus().run();
@@ -163,7 +165,7 @@ export function BlockMenu(props: Props) {
     {
       icon: CopyOutline,
       key: "duplicate",
-      label: "Duplicate",
+      label: t("editor_ui.block_menu.duplicate"),
       isDisabled:
         editor.state.selection.content().content.firstChild?.type.name === CORE_EXTENSIONS.IMAGE ||
         editor.isActive(CORE_EXTENSIONS.CUSTOM_IMAGE),
@@ -203,7 +205,7 @@ export function BlockMenu(props: Props) {
         }
       },
     },
-    ...getNodeOptions(editor),
+    ...getNodeOptions(editor, t),
   ];
 
   if (!isOpen) {

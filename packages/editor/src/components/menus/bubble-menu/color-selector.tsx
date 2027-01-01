@@ -46,7 +46,7 @@ export function BubbleMenuColorSelector(props: Props) {
       )}
       menuButton={
         <>
-          <ToolbarMenuTriggerLabel>Color</ToolbarMenuTriggerLabel>
+          <ToolbarMenuTriggerLabel>{t("editor.color.label")}</ToolbarMenuTriggerLabel>
           <span
             className={cn("grid size-6 flex-shrink-0 place-items-center rounded-sm border-[0.5px] border-strong", {
               "bg-surface-1": !activeBackgroundColor,

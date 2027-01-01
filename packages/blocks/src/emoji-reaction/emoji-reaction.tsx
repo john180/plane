@@ -71,8 +71,12 @@ const EmojiReaction = React.forwardRef(function EmojiReaction(
     const remainingCount = users.length - displayUsers.length;
 
     // `emoji` is already the rendered character (callers convert the stored code), so use it as is.
-    return [emoji, `${displayUsers.join(", ")}${remainingCount > 0 ? ` and ${remainingCount} more` : ""}`].join(": ");
-  }, [emoji, users]);
+    const usersText =
+      remainingCount > 0
+        ? t("blocks.emoji_reaction.users_more", { users: displayUsers.join(", "), count: remainingCount })
+        : displayUsers.join(", ");
+    return [emoji, usersText].join(": ");
+  }, [emoji, users, t]);
 
   const button = (
     <button

@@ -5,6 +5,7 @@
  */
 
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
+import { translate } from "@plane/i18n";
 
 export interface StrengthInfo {
   message: string;
@@ -12,38 +13,40 @@ export interface StrengthInfo {
   activeFragments: number;
 }
 
+type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
+
 /**
  * Get strength information including message, color, and active fragments
  */
-export const getStrengthInfo = (strength: E_PASSWORD_STRENGTH): StrengthInfo => {
+export const getStrengthInfo = (strength: E_PASSWORD_STRENGTH, t: TranslateFn = translate): StrengthInfo => {
   switch (strength) {
     case E_PASSWORD_STRENGTH.EMPTY:
       return {
-        message: "Please enter your password",
+        message: t("blocks.auth.password.strength.empty"),
         textColor: "text-primary",
         activeFragments: 0,
       };
     case E_PASSWORD_STRENGTH.LENGTH_NOT_VALID:
       return {
-        message: "Password is too short",
+        message: t("blocks.auth.password.strength.too_short"),
         textColor: "text-danger-primary",
         activeFragments: 1,
       };
     case E_PASSWORD_STRENGTH.STRENGTH_NOT_VALID:
       return {
-        message: "Password is weak",
+        message: t("blocks.auth.password.strength.weak"),
         textColor: "text-orange-500",
         activeFragments: 2,
       };
     case E_PASSWORD_STRENGTH.STRENGTH_VALID:
       return {
-        message: "Password is strong",
+        message: t("blocks.auth.password.strength.strong"),
         textColor: "text-success-primary",
         activeFragments: 3,
       };
     default:
       return {
-        message: "Please enter your password",
+        message: t("blocks.auth.password.strength.empty"),
         textColor: "text-primary",
         activeFragments: 0,
       };

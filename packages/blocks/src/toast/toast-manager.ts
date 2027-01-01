@@ -6,6 +6,7 @@
 
 import { createToastManager } from "@makeplane/propel/components/toast";
 import type { ToastAction, ToastData, ToastVariant } from "@makeplane/propel/components/toast";
+import { translate } from "@plane/i18n";
 import type { ReactNode } from "react";
 
 /**
@@ -69,7 +70,7 @@ export type PromiseToastOptions<TData> = {
   error: PromiseToastData<TData>;
 };
 
-const DEFAULT_LOADING_TITLE = "Loading...";
+const getDefaultLoadingTitle = (): string => translate("blocks.loading");
 
 const VARIANT_BY_TYPE: Record<ToastType, ToastVariant> = {
   success: "success",
@@ -166,7 +167,7 @@ export const toastManager = createToastManager<ToastData>();
 export const setToast = (props: SetToastProps): string => {
   if (props.type === "loading") {
     return toastManager.add({
-      title: props.title ?? DEFAULT_LOADING_TITLE,
+      title: props.title ?? getDefaultLoadingTitle(),
       ...timeoutFor(props.type),
       data: toastDataFor(props.type),
     });
@@ -184,7 +185,7 @@ export const setToast = (props: SetToastProps): string => {
 export const updateToast = (id: string, props: SetToastProps): void => {
   if (props.type === "loading") {
     toastManager.update(id, {
-      title: props.title ?? DEFAULT_LOADING_TITLE,
+      title: props.title ?? getDefaultLoadingTitle(),
       ...timeoutFor(props.type),
       data: toastDataFor(props.type),
     });
@@ -205,7 +206,7 @@ export const updateToast = (id: string, props: SetToastProps): void => {
 export const setPromiseToast = <TData>(promise: Promise<TData>, options: PromiseToastOptions<TData>): void => {
   void toastManager.promise(promise, {
     loading: {
-      title: options.loading ?? DEFAULT_LOADING_TITLE,
+      title: options.loading ?? getDefaultLoadingTitle(),
       ...timeoutFor("loading"),
       data: toastDataFor("loading"),
     },

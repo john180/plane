@@ -83,10 +83,15 @@ function ProjectLogo({
   return <ProjectsOutline className={cn("shrink-0 text-primary", slotClassName, className)} />;
 }
 
-function triggerLabel(selected: ProjectOption[], showCountOnMultiple: boolean, placeholder?: string): string {
+function triggerLabel(
+  selected: ProjectOption[],
+  showCountOnMultiple: boolean,
+  t: (key: string, params?: Record<string, unknown>) => string,
+  placeholder?: string
+): string {
   if (selected.length === 0) return placeholder ?? "";
   if (selected.length === 1) return selected[0]?.name ?? "";
-  if (showCountOnMultiple) return `${selected.length} projects`;
+  if (showCountOnMultiple) return t("blocks.property_select.project.selected_count", { count: selected.length });
   return selected.map((project) => project.name).join(", ");
 }
 
@@ -258,7 +263,7 @@ export function ProjectSelect(props: ProjectSelectProps) {
                   {!isSelect && <TriggerLogos selected={projects} />}
                   {(projects.length > 0 || !!placeholder) && (
                     <span className="min-w-0 grow truncate text-left">
-                      {triggerLabel(projects, showCountOnMultiple, placeholder)}
+                      {triggerLabel(projects, showCountOnMultiple, t, placeholder)}
                     </span>
                   )}
                 </>

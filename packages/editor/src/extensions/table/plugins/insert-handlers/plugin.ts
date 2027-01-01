@@ -6,6 +6,7 @@
 
 import type { Editor } from "@tiptap/core";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
+import { onLanguageChanged, translate } from "@plane/i18n";
 // local imports
 import { COL_DRAG_MARKER_CLASS, DROP_MARKER_CLASS, ROW_DRAG_MARKER_CLASS } from "../drag-handles/marker-utils";
 import type { TableInfo } from "./utils";
@@ -84,6 +85,21 @@ export const TableInsertPlugin = (editor: Editor): Plugin => {
     view() {
       setTimeout(updateAllTables, 0);
 
+      const unsubscribeLanguageChange = onLanguageChanged(() => {
+        const columnInsertLabel = translate("editor_ui.table.insert_columns");
+        const rowInsertLabel = translate("editor_ui.table.insert_rows");
+        tableMap.forEach((tableInfo) => {
+          if (tableInfo.columnButtonElement) {
+            tableInfo.columnButtonElement.title = columnInsertLabel;
+            tableInfo.columnButtonElement.ariaLabel = columnInsertLabel;
+          }
+          if (tableInfo.rowButtonElement) {
+            tableInfo.rowButtonElement.title = rowInsertLabel;
+            tableInfo.rowButtonElement.ariaLabel = rowInsertLabel;
+          }
+        });
+      });
+
       return {
         update(view, prevState) {
           // Update when document changes
@@ -92,6 +108,7 @@ export const TableInsertPlugin = (editor: Editor): Plugin => {
           }
         },
         destroy() {
+          unsubscribeLanguageChange();
           // Clean up all tables
           tableMap.forEach((_, tableElement) => {
             cleanupTable(tableElement);

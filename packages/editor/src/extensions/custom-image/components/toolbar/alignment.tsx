@@ -42,7 +42,7 @@ export function ImageAlignmentAction(props: Props) {
 
   return (
     <div ref={dropdownRef} className="relative h-full">
-      <Tooltip disabled={isTouchDevice} label="Align">
+      <Tooltip disabled={isTouchDevice} label={t("editor_ui.image.align")}>
         <ToolbarMenuTriggerButton
           type="button"
           size="sm"
@@ -65,7 +65,7 @@ export function ImageAlignmentAction(props: Props) {
                   type="button"
                   size="sm"
                   labeled={false}
-                  aria-label={t("editor.image.align_option", { alignment: option.value })}
+                  aria-label={option.label}
                   aria-pressed={option.value === activeAlignment}
                   data-pressed={option.value === activeAlignment ? "" : undefined}
                   onClick={() => {

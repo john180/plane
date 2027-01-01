@@ -5,6 +5,7 @@
  */
 
 import { DownloadOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 // plane imports
 import { Icon } from "@makeplane/propel/components/icon";
 import { ToolbarButton } from "@makeplane/propel/elements/toolbar";
@@ -17,16 +18,17 @@ type Props = {
 };
 
 export function ImageDownloadAction(props: Props) {
+  const { t } = useTranslation();
   const { src } = props;
 
   return (
-    <Tooltip label="Download">
+    <Tooltip label={t("editor_ui.image.download")}>
       <ToolbarButton
         type="button"
         size="sm"
         labeled={false}
         onClick={() => openImageInNewTab(src)}
-        aria-label="Download image"
+        aria-label={t("editor_ui.image.download_image")}
       >
         <Icon icon={DownloadOutline} />
       </ToolbarButton>

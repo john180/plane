@@ -6,6 +6,7 @@
 
 import type { Editor } from "@tiptap/core";
 import { AlignCenterOutline, AlignLeftOutline, AlignRightOutline } from "@makeplane/propel/icons";
+import { translate } from "@plane/i18n";
 import type { ComponentType, SVGProps } from "react";
 // local imports
 import { ECustomImageAttributeNames, ECustomImageStatus } from "./types";
@@ -39,22 +40,28 @@ export const ensurePixelString = <TDefault>(
 };
 
 export const IMAGE_ALIGNMENT_OPTIONS: {
-  label: string;
+  readonly label: string;
   value: TCustomImageAlignment;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
 }[] = [
   {
-    label: "Left",
+    get label() {
+      return translate("editor_ui.image.align_left");
+    },
     value: "left",
     icon: AlignLeftOutline,
   },
   {
-    label: "Center",
+    get label() {
+      return translate("editor_ui.image.align_center");
+    },
     value: "center",
     icon: AlignCenterOutline,
   },
   {
-    label: "Right",
+    get label() {
+      return translate("editor_ui.image.align_right");
+    },
     value: "right",
     icon: AlignRightOutline,
   },

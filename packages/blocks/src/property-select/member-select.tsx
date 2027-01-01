@@ -10,6 +10,7 @@ import { AvatarGroup } from "@makeplane/propel/components/avatar-group";
 import type { AvatarGroupSize } from "@makeplane/propel/components/avatar-group";
 import { Badge } from "@makeplane/propel/components/badge";
 import { AssigneeOutline, DeactivatedUserOutline, UserAltOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 import type { TPaginatedResponse } from "@plane/types";
 import { Select } from "../select/select";
 import type { SelectPaginationParams, SelectTooltip, SelectTriggerSize, SelectVariant } from "../select/types";
@@ -135,13 +136,14 @@ export type MemberSelectProps = MemberSelectCommonProps &
 function triggerLabel(
   selected: MemberOption[],
   showCountOnMultiple: boolean,
+  t: (key: string, params?: Record<string, unknown>) => string,
   placeholder?: string,
   multipleLabel?: (count: number) => string
 ): string {
   if (selected.length === 0) return placeholder ?? "";
   if (selected.length === 1) return selected[0]?.display_name ?? "";
   if (multipleLabel) return multipleLabel(selected.length);
-  if (showCountOnMultiple) return `${selected.length} members`;
+  if (showCountOnMultiple) return t("blocks.property_select.member.selected_count", { count: selected.length });
   // Join-names variant: only the first few selected are resolved (the rest are count-only stubs), so list
   // those names and summarise the remainder rather than rendering blanks for the unresolved ids.
   const names = selected
@@ -162,6 +164,7 @@ function triggerLabel(
  * selection never materialises hundreds of avatar nodes.
  */
 export function MemberSelect(props: MemberSelectProps) {
+  const { t } = useTranslation();
   const {
     getValues,
     disabled = false,
@@ -174,9 +177,10 @@ export function MemberSelect(props: MemberSelectProps) {
     filterOption,
     testId,
     tabIndex,
-    suspendedLabel = "Suspended",
+    suspendedLabel: suspendedLabelProp,
     multipleLabel,
   } = props;
+  const suspendedLabel = suspendedLabelProp ?? t("blocks.property_select.member.suspended");
   const clearable = !props.multiple && !!props.clearable;
 
   // `size` drives avatar sizing; `kind` (variant minus its size suffix) drives the member-specific
@@ -189,7 +193,10 @@ export function MemberSelect(props: MemberSelectProps) {
   const isSearchInput = kind === "search-input";
   // `search-input`'s box IS the trigger (no separate label), so `placeholder` doubles as its empty
   // text unless the caller sets a distinct `searchPlaceholder`.
-  const searchPlaceholder = searchPlaceholderProp ?? (isSearchInput ? placeholder : undefined) ?? "Search members...";
+  const searchPlaceholder =
+    searchPlaceholderProp ??
+    (isSearchInput ? placeholder : undefined) ??
+    t("blocks.property_select.member.search_placeholder");
 
   // A single-member pill uses a 16px face to match its sibling glyphs. Multi-member stacks keep 20px
   // faces so their remaining-count badge has room. `avatar-group-*` maps its size onto the face and is not a Select
@@ -215,7 +222,8 @@ export function MemberSelect(props: MemberSelectProps) {
   const selectedList = props.multiple ? props.value : props.value ? [props.value] : [];
   const selectedIds = new Set(selectedList.map((member) => member.id));
 
-  const clearLabel = !props.multiple ? (props.clearLabel ?? (placeholder || "No assignee")) : "No assignee";
+  const defaultNoAssignee = t("blocks.property_select.member.no_assignee");
+  const clearLabel = !props.multiple ? (props.clearLabel ?? (placeholder || defaultNoAssignee)) : defaultNoAssignee;
   const clearOption = useMemo<MemberOption>(
     () => ({ id: CLEAR_OPTION_ID, display_name: clearLabel, avatar_url: null }),
     [clearLabel]
@@ -275,7 +283,7 @@ export function MemberSelect(props: MemberSelectProps) {
       prependIcon={(members) =>
         members.length === 0 ? props.multiple ? <AssigneeOutline /> : <UserAltOutline /> : undefined
       }
-      label={(members) => triggerLabel(members, showCountOnMultiple, placeholder, multipleLabel)}
+      label={(members) => triggerLabel(members, showCountOnMultiple, t, placeholder, multipleLabel)}
       tooltip={tooltip}
     >
       {(members) => (
@@ -295,7 +303,7 @@ export function MemberSelect(props: MemberSelectProps) {
           )}
           {showLabel && (members.length > 0 || !!placeholder) && (
             <span className="min-w-0 grow truncate text-left">
-              {triggerLabel(members, showCountOnMultiple, placeholder, multipleLabel)}
+              {triggerLabel(members, showCountOnMultiple, t, placeholder, multipleLabel)}
             </span>
           )}
         </>

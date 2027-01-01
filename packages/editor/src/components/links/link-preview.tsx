@@ -46,7 +46,7 @@ export function LinkPreview({
             type="button"
             variant="ghost"
             size="sm"
-            aria-label="Copy link"
+            aria-label={t("editor_ui.link.copy")}
             showTooltip={false}
             onClick={copyLinkToClipboard}
             icon={<Icon icon={CopyOutline} />}
