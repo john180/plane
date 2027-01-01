@@ -29,9 +29,17 @@ const ICU: TIcuConstructor =
 
 export const i18nInstance: I18nInstance = createInstance();
 
-const loadLocaleResource = (language: string, namespace: string) => {
+// Both tsdown and Vite must resolve these paths before bundling moves this module to dist/.
+const localeLoaders = import.meta.glob<{ default: Record<string, unknown> }>([
+  "../locales/en/*.json",
+  "../locales/zh-CN/*.json",
+]);
+
+const loadLocaleResource = async (language: string, namespace: string) => {
   const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
-  return import(`../locales/${resolvedLanguage}/${namespace}.json`);
+  const load = localeLoaders[`../locales/${resolvedLanguage}/${namespace}.json`];
+  if (!load) throw new Error(`Missing i18n resource: ${resolvedLanguage}/${namespace}`);
+  return load();
 };
 
 i18nInstance.use(new ICU()).use(initReactI18next).use(resourcesToBackend(loadLocaleResource));
@@ -101,10 +109,7 @@ export async function loadLanguageNamespace(lng: TLanguage, namespace: TNamespac
   if (existingLoad) return existingLoad;
 
   const loadPromise = (async () => {
-    const mod = (await loadLocaleResource(resolvedLanguage, namespace)) as {
-      default?: Record<string, unknown>;
-    };
-    const bundle = mod.default ?? mod;
+    const { default: bundle } = await loadLocaleResource(resolvedLanguage, namespace);
     i18nInstance.addResourceBundle(resolvedLanguage, namespace, bundle, true, false);
   })().finally(() => {
     inFlightNamespaceLoads.delete(cacheKey);

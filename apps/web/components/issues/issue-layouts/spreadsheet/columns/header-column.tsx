@@ -20,6 +20,7 @@ import { useTranslation } from "@plane/i18n";
 // types
 import type { IIssueDisplayFilterOptions, IIssueDisplayProperties, TIssueOrderByOptions } from "@plane/types";
 import { Row } from "@plane/blocks/layout";
+import { getSpreadsheetSortDirectionLabel } from "@/helpers/spreadsheet-sort-i18n.helper";
 import useLocalStorage from "@/hooks/use-local-storage";
 import { SpreadSheetPropertyIcon } from "../../utils";
 
@@ -56,6 +57,8 @@ export function HeaderColumn(props: Props) {
 
   const ascendingMenuItemKey = `${propertyDetails.ascendingOrderKey}_${property}`;
   const descendingMenuItemKey = `${propertyDetails.descendingOrderKey}_${property}`;
+  const ascendingOrderTitle = getSpreadsheetSortDirectionLabel(property, "asc", t);
+  const descendingOrderTitle = getSpreadsheetSortDirectionLabel(property, "desc", t);
 
   return (
     <Menu
@@ -92,13 +95,13 @@ export function HeaderColumn(props: Props) {
       <MenuContent side="bottom" align="start">
         <MenuItem
           icon={<Icon icon={SortDescendingOutline} />}
-          label={`${propertyDetails.ascendingOrderTitle} → ${propertyDetails.descendingOrderTitle}`}
+          label={`${ascendingOrderTitle} → ${descendingOrderTitle}`}
           selected={selectedMenuItem === ascendingMenuItemKey}
           onClick={() => handleOrderBy(propertyDetails.ascendingOrderKey, property)}
         />
         <MenuItem
           icon={<Icon icon={SortAscendingOutline} />}
-          label={`${propertyDetails.descendingOrderTitle} → ${propertyDetails.ascendingOrderTitle}`}
+          label={`${descendingOrderTitle} → ${ascendingOrderTitle}`}
           selected={selectedMenuItem === descendingMenuItemKey}
           onClick={() => handleOrderBy(propertyDetails.descendingOrderKey, property)}
         />

@@ -4,6 +4,7 @@ import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { emojibaseAssetsPlugin } from "@plane/blocks/vite/emojibase-assets";
+import { getLocalDevRedirect } from "./lib/dev-server";
 
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
@@ -24,6 +25,17 @@ export default defineConfig(() => ({
   },
   plugins: [
     emojibaseAssetsPlugin({ resolveFrom: import.meta.url }),
+    {
+      name: "plane-local-login",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const location = getLocalDevRedirect(req, viteEnv);
+          if (!location) return next();
+          res.writeHead(302, { Location: location, "Cache-Control": "no-store" });
+          res.end();
+        });
+      },
+    },
     reactRouter(),
     tsconfigPaths({ projects: [path.resolve(__dirname, "tsconfig.json")] }),
   ],

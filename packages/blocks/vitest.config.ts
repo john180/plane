@@ -10,7 +10,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
+      "@": path.resolve(import.meta.dirname, "../../apps/web"),
       "next/link": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
+      "next/navigation": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/navigation.ts"),
+      "@": path.resolve(import.meta.dirname, "../../apps/web"),
     },
   },
   test: {

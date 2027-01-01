@@ -7,10 +7,9 @@
 import { observable, action, makeObservable, runInAction } from "mobx";
 // plane imports
 import { createLocalizedErrorState } from "@plane/i18n";
+import { InstanceService } from "@plane/services";
 // types
 import type { IInstance, IInstanceConfig } from "@plane/types";
-// services
-import { InstanceService } from "@/services/instance.service";
 
 type TError = {
   status: string;
@@ -60,7 +59,7 @@ export class InstanceStore implements IInstanceStore {
     try {
       this.isLoading = true;
       this.error = undefined;
-      const instanceInfo = await this.instanceService.getInstanceInfo();
+      const instanceInfo = await this.instanceService.info();
       runInAction(() => {
         this.isLoading = false;
         this.instance = instanceInfo.instance;

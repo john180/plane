@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 
 import { SUPPORTED_LANGUAGES } from "../constants/language";
 import { i18nInstance, setLanguage } from "./index";

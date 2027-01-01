@@ -34,8 +34,8 @@ export function GeneratedHookDetails(props: Props) {
       <DialogMain>
         <DialogHeader>
           <DialogHeading>
-            <DialogTitle>{t("workspace_settings.key_created")}</DialogTitle>
-            <DialogDescription>{t("workspace_settings.copy_key")}</DialogDescription>
+            <DialogTitle>{t("ui_copy.webhook_secret_key.generated.title")}</DialogTitle>
+            <DialogDescription>{t("ui_copy.webhook_secret_key.generated.description")}</DialogDescription>
           </DialogHeading>
         </DialogHeader>
         <DialogBody>

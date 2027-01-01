@@ -5,10 +5,13 @@
  */
 
 export { Select } from "./select";
+export { COMBOBOX_A11Y_POPUP_ATTR, ComboboxDismissA11y } from "./combobox-dismiss-a11y";
+export type { ComboboxDismissA11yProps } from "./combobox-dismiss-a11y";
 export { useSelectContext } from "./context";
 export { useSelectEngine } from "./engine-context";
 export type { SelectEngineContextValue } from "./engine-context";
 export { VirtualListBody } from "./virtual-list-body";
+export type { SelectVirtualizer } from "./virtual-list-body";
 export { SelectTriggerChrome } from "./trigger-chrome";
 export type { SelectTriggerChromeProps } from "./trigger-chrome";
 export { SelectDropdownPlacementContext, useSelectDropdownPlacement } from "./dropdown-placement";

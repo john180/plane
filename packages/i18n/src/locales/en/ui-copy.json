@@ -1,0 +1,48 @@
+{
+  "ui_copy": {
+    "list_separator": ", ",
+    "aria": {
+      "remove_item": "Remove: {label}"
+    },
+    "cycles": {
+      "in_your_timezone_range": "In your timezone: {range}",
+      "date_range_placeholder": "Start date - End date"
+    },
+    "project_card": {
+      "members_count": "Members: {count}"
+    },
+    "instance": {
+      "version_label": "Version: {version}"
+    },
+    "labels": {
+      "summary": "Labels: {labels}"
+    },
+    "emoji_reaction": {
+      "aria_label": "Add reaction: {emoji}",
+      "aria_label_with_count": "Add reaction: {emoji} ({count})"
+    },
+    "api_token": {
+      "generated": {
+        "title": "API token created",
+        "description": "Copy and store this API token securely for API authentication. You won't be able to view it again after closing this dialog. A CSV backup download has also been triggered.",
+        "copy_action": "Copy API token",
+        "copied_message": "API token copied to clipboard."
+      }
+    },
+    "webhook_secret_key": {
+      "generated": {
+        "title": "Webhook secret key created",
+        "description": "Copy and store this webhook secret key securely to verify webhook payload signatures. You won't be able to view it again after closing this dialog. A CSV backup download has also been triggered."
+      },
+      "label": "Webhook secret key",
+      "signing_description": "Use this secret key to sign and verify webhook payloads.",
+      "copy_action": "Copy webhook secret key",
+      "view_action": "View webhook secret key",
+      "hide_action": "Hide webhook secret key",
+      "regenerate_action": "Regenerate webhook secret key",
+      "regenerating_action": "Regenerating webhook secret key...",
+      "copied_message": "Webhook secret key copied to clipboard.",
+      "copy_failed_message": "Could not copy the webhook secret key."
+    }
+  }
+}

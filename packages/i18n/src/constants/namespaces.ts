@@ -38,13 +38,17 @@ export const NAMESPACES = [
   "shared-copy",
   "shared-errors",
   "space",
+  "spreadsheet-sort",
   "stickies",
   "stickies-links-errors",
+  "timezone",
   "ui-a11y",
+  "ui-copy",
   "web-shell",
   "work-item",
   "work-item-activity",
   "workspace",
+  "workspace-notifications",
   "workspace-settings",
 ] as const;
 

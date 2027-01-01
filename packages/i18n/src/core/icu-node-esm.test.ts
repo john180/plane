@@ -5,18 +5,38 @@
  */
 
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { pathToFileURL } from "node:url";
+import { build } from "tsdown";
 
-import { i18nInstance, initPromise, loadLanguageNamespace, setLanguage } from "./index";
+let outDir: string;
+let i18nModule: typeof import("../index");
+
+before(async () => {
+  // Build an isolated ESM bundle so `import.meta.glob` is lowered by tsdown and
+  // Node ESM loads the real built output without relying on a pre-existing dist/.
+  outDir = await mkdtemp(join(process.cwd(), ".i18n-icu-esm-"));
+  await build({ outDir, dts: false, exports: false, report: false });
+  i18nModule = await import(pathToFileURL(join(outDir, "index.js")).href);
+  await i18nModule.initPromise;
+});
+
+after(async () => {
+  if (outDir) {
+    await rm(outDir, { recursive: true, force: true });
+  }
+});
 
 test("Node ESM path initializes real i18next-icu with IntlMessageFormat constructor", async () => {
-  await initPromise;
+  const { i18nInstance } = i18nModule;
   const ctor = (i18nInstance as unknown as { IntlMessageFormat?: unknown }).IntlMessageFormat;
   assert.equal(typeof ctor, "function");
 });
 
 test("Node ESM path handles initial language ICU plurals and interpolation", async () => {
-  await initPromise;
+  const { i18nInstance, setLanguage } = i18nModule;
   await setLanguage("en");
   assert.equal(i18nInstance.t("issue.label", { count: 1 }), "Work item");
   assert.equal(i18nInstance.t("issue.label", { count: 2 }), "Work items");
@@ -25,7 +45,7 @@ test("Node ESM path handles initial language ICU plurals and interpolation", asy
 });
 
 test("Node ESM path handles explicit cross-language ICU plurals without mutating active language", async () => {
-  await initPromise;
+  const { i18nInstance, loadLanguageNamespace, setLanguage } = i18nModule;
   await setLanguage("zh-CN");
   await loadLanguageNamespace("en", "work-item");
 

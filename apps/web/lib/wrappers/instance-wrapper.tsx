@@ -7,6 +7,7 @@
 import type { ReactNode } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { InstanceNotRegisteredError } from "@plane/services";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { InstanceNotReady, MaintenanceView } from "@/components/instance";
@@ -36,13 +37,11 @@ const InstanceWrapper = observer(function InstanceWrapper(props: TInstanceWrappe
       </div>
     );
 
-  if (instanceSWRError) return <MaintenanceView />;
-
-  // something went wrong while in the request
-  if (error && error?.status === "error") return <>{children}</>;
+  if (instanceSWRError instanceof InstanceNotRegisteredError) return <InstanceNotReady />;
+  if (instanceSWRError || error || !instance) return <MaintenanceView />;
 
   // instance is not ready and setup is not done
-  if (instance?.is_setup_done === false) return <InstanceNotReady />;
+  if (!instance.is_setup_done) return <InstanceNotReady />;
 
   return <>{children}</>;
 });

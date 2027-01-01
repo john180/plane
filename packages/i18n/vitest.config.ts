@@ -27,7 +27,7 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "scripts/lib/hardcoded.test.ts",
-      "src/core/tour.test.ts",
+      "scripts/bundle.test.ts",
       "src/core/icu-node-esm.test.ts",
     ],
     server: {
