@@ -4,7 +4,8 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
+import { useInRouterContext, useLocation } from "react-router";
 import { useTranslation } from "@plane/i18n";
 import { registerPageHeadTitle, syncDefaultAppMetadata, unregisterPageHeadTitle } from "@/helpers/app-metadata.helper";
 
@@ -13,38 +14,43 @@ type PageHeadTitleProps = {
   description?: string;
 };
 
-export function DefaultAppMetadata() {
-  const { t } = useTranslation();
+function DefaultAppMetadataSync({ routeKey }: { routeKey: string }) {
+  const { t, currentLocale } = useTranslation();
 
   useEffect(() => {
-    syncDefaultAppMetadata(document, t);
-  }, [t]);
+    syncDefaultAppMetadata(document, t, { language: currentLocale });
+  }, [t, currentLocale, routeKey]);
 
   return null;
+}
+
+function RouteAwareDefaultAppMetadata() {
+  const location = useLocation();
+  return <DefaultAppMetadataSync routeKey={`${location.pathname}${location.search}`} />;
+}
+
+export function DefaultAppMetadata() {
+  const inRouter = useInRouterContext();
+  return inRouter ? <RouteAwareDefaultAppMetadata /> : <DefaultAppMetadataSync routeKey="" />;
 }
 
 export function PageHead(props: PageHeadTitleProps) {
   const { title } = props;
   const { t } = useTranslation();
-  const entryIdRef = useRef<symbol | null>(null);
+  const entryId = useId();
   const latestTranslateRef = useRef(t);
-  latestTranslateRef.current = t;
-
-  if (!entryIdRef.current) {
-    entryIdRef.current = Symbol("PageHead");
-  }
 
   useEffect(() => {
-    const id = entryIdRef.current!;
-    registerPageHeadTitle(id, title, document, t);
-  }, [title, t]);
+    latestTranslateRef.current = t;
+    registerPageHeadTitle(entryId, title, document, t);
+  }, [entryId, title, t]);
 
-  useEffect(() => {
-    const id = entryIdRef.current!;
-    return () => {
-      unregisterPageHeadTitle(id, document, latestTranslateRef.current);
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      unregisterPageHeadTitle(entryId, document, latestTranslateRef.current);
+    },
+    [entryId]
+  );
 
   return null;
 }

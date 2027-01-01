@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 import { SWRConfig } from "swr";
 import { PlaneToastProvider } from "@plane/blocks/toast";
 import { TranslationProvider } from "@plane/i18n";
+import { DefaultAdminMetadata } from "@/components/core/default-admin-metadata";
 import { AppProgressBar } from "@/lib/b-progress";
 // local imports
 import { StoreProvider } from "./store.provider";
@@ -30,6 +31,7 @@ export function CoreProviders({ children }: { children: React.ReactNode }) {
       {/* The toast viewport is a provider that calls `useTranslation`. Admin had no i18n provider,
           so TranslationProvider is mounted here for it. */}
       <TranslationProvider>
+        <DefaultAdminMetadata />
         <PlaneToastProvider>
           <SWRConfig value={DEFAULT_SWR_CONFIG}>
             <StoreProvider>

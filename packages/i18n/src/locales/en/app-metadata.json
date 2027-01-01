@@ -1,0 +1,18 @@
+{
+  "app_metadata": {
+    "web": {
+      "manifest_description": "Plane helps you plan your issues, cycles, and product modules.",
+      "routes": {
+        "onboarding_title": "Onboarding",
+        "create_workspace_title": "Create Workspace",
+        "invitations_title": "Invitations",
+        "workspace_invitations_title": "Workspace Invitations",
+        "sign_in": "Sign in",
+        "sign_up": "Sign up"
+      }
+    },
+    "admin": {
+      "manifest_description": "Plane helps you plan your issues, cycles, and product modules."
+    }
+  }
+}
