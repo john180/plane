@@ -72,7 +72,7 @@
         "export_separate_files": "将数据导出为单独的文件",
         "exporting_projects": "正在导出项目",
         "format": "格式",
-        "filters_info": "应用筛选器以根据您的条件导出特定工作项。",
+        "filters_info": "应用筛选条件以根据您的条件导出特定工作项。",
         "modal": {
           "title": "导出到",
           "toasts": {
@@ -127,22 +127,22 @@
         }
       },
       "api_tokens": {
-        "title": "API 令牌",
+        "title": "访问令牌",
         "add_token": "添加访问令牌",
         "create_token": "创建令牌",
         "never_expires": "永不过期",
         "generate_token": "生成令牌",
         "generating": "生成中",
         "delete": {
-          "title": "删除 API 令牌",
+          "title": "删除访问令牌",
           "description": "使用此令牌的任何应用程序将无法再访问 Plane 数据。此操作无法撤消。",
           "success": {
             "title": "成功！",
-            "message": "API 令牌已成功删除"
+            "message": "访问令牌已成功删除"
           },
           "error": {
             "title": "错误！",
-            "message": "无法删除 API 令牌"
+            "message": "无法删除访问令牌"
           }
         },
         "columns": {

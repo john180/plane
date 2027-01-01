@@ -66,12 +66,33 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
   it("enforces core zh-CN glossary terms across all namespaces", () => {
     for (const ns of NAMESPACES) {
       for (const [key, val] of flattenEntries(zhResources[ns])) {
-        expect(val, `${ns}:${key} should use 筛选/筛选条件 instead of 过滤器`).not.toContain("过滤器");
+        expect(val, `${ns}:${key} should use 筛选/筛选条件 instead of 过滤器/过滤/筛选器`).not.toMatch(
+          /过滤器|过滤|筛选器/
+        );
         expect(val, `${ns}:${key} should use 负责人 instead of 受理人/受让人`).not.toMatch(/受理人|受让人/);
         expect(val, `${ns}:${key} should use 可见性 instead of 选择网络`).not.toContain("选择网络");
         expect(val, `${ns}:${key} should use 退出登录 instead of 登出`).not.toContain("登出");
+        expect(val, `${ns}:${key} should use 工作区 instead of 工作空间`).not.toContain("工作空间");
+        expect(val, `${ns}:${key} should use 首页 instead of 主页`).not.toContain("主页");
+        expect(val, `${ns}:${key} should use 邮箱验证码/验证码 instead of 唯一码`).not.toContain("唯一码");
+        expect(val, `${ns}:${key} should keep half-width spaces around URL/ID next to CJK`).not.toMatch(
+          /[\u4e00-\u9fff](?:URL|ID)\b|\b(?:URL|ID)[\u4e00-\u9fff]/
+        );
       }
     }
+
+    // Intake (收集箱) vs Inbox (收件箱) & Sticky/Stickies (便签) vs Sticky toolbar (固定工具栏)
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["intake"]).toBe("收集箱");
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["inbox"]).toBe("收件箱");
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["stickies"]).toBe("便签");
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["home"]).toBe("首页");
+    expect((zhResources["navigation"]["sidebar"] as Record<string, string>)["your_work"]).toBe("我的工作");
+    expect(
+      ((zhResources["page"]["page_editor"] as Record<string, unknown>)["toolbar"] as Record<string, string>)[
+        "sticky_toolbar"
+      ]
+    ).toBe("固定工具栏");
+    expect((zhResources["settings"]["profile"] as Record<string, string>)["page_label"]).toBe("我的工作");
 
     for (const [key, val] of flattenEntries(zhResources["stickies"])) {
       expect(val, `stickies:${key} should use 便签 instead of Sticky/Stickies`).not.toMatch(/\bStick(?:y|ies)\b/i);
@@ -79,6 +100,11 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
 
     for (const [key, val] of flattenEntries(zhResources["inbox"])) {
       expect(val, `inbox:${key} should use 收集箱 instead of untranslated Intake`).not.toMatch(/\bIntake\b/i);
+      expect(val, `inbox:${key} should use 延后/延后处理 instead of 暂停`).not.toContain("暂停");
+    }
+
+    for (const [key, val] of flattenEntries(zhResources["notification"])) {
+      expect(val, `notification:${key} should use 延后提醒 instead of 暂停`).not.toContain("暂停");
     }
 
     for (const [key, val] of flattenEntries(zhResources["settings"])) {
@@ -86,12 +112,17 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     }
   });
 
-  it("avoids half-width commas and exclamation marks adjacent to Chinese characters", () => {
+  it("avoids half-width punctuation adjacent to Chinese characters", () => {
     for (const ns of NAMESPACES) {
       for (const [key, val] of flattenEntries(zhResources[ns])) {
-        const cleaned = stripIcuBraces(val);
+        const cleaned = stripIcuBraces(val)
+          .replace(/https?:\/\/\S+/g, "")
+          .replace(/<\/?[a-zA-Z0-9]+>/g, "");
         expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
         expect(cleaned, `${ns}:${key} has half-width exclamation next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff]!/);
+        expect(cleaned, `${ns}:${key} has half-width parentheses next to CJK: ${val}`).not.toMatch(
+          /[\u4e00-\u9fff]\s*[()]|[()]\s*[\u4e00-\u9fff]/
+        );
       }
     }
   });
@@ -213,5 +244,38 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     expect(switchAccountSrc).toContain('t("onboarding.switch_account.switching")');
     expect(switchAccountSrc).toContain('t("common.cancel")');
     expect(switchAccountSrc).toContain('t("auth.sign_out.toast.error.message")');
+
+    // 4. "Just myself" must keep its original backend value in ORGANIZATION_SIZE while localizing display labels
+    const workspaceConstantsSrc = fs.readFileSync(path.join(repoRoot, "packages/constants/src/workspace.ts"), "utf-8");
+    expect(workspaceConstantsSrc).toContain('"Just myself"');
+
+    for (const relPath of [
+      "apps/web/components/workspace/create-workspace-form.tsx",
+      "apps/web/components/onboarding/create-workspace.tsx",
+      "apps/web/components/onboarding/steps/workspace/create.tsx",
+    ]) {
+      const src = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
+      expect(src, `${relPath} should compare against raw backend value "Just myself"`).toContain('"Just myself"');
+      expect(src, `${relPath} should localize "Just myself" display text`).toContain(
+        't("workspace_creation.form.organization_size.just_myself")'
+      );
+    }
+
+    // 5. forgot-password and set-password must localize error toasts instead of passing through raw English err.error
+    const forgotPasswordSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/account/auth-forms/forgot-password.tsx"),
+      "utf-8"
+    );
+    expect(forgotPasswordSrc).toContain(
+      'getLocalizedAuthToastErrorMessage(err, t, "auth.forgot_password.toast.error.message")'
+    );
+    expect(forgotPasswordSrc).not.toContain("err?.error");
+
+    const setPasswordSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/account/auth-forms/set-password.tsx"),
+      "utf-8"
+    );
+    expect(setPasswordSrc).toContain('getLocalizedAuthToastErrorMessage(error, t, "common.errors.default.message")');
+    expect(setPasswordSrc).not.toContain("err.error");
   });
 });

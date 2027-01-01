@@ -18,6 +18,8 @@ import { InputField } from "@makeplane/propel/components/input-field";
 import { setToast } from "@plane/blocks/toast";
 
 import { checkEmailValidity } from "@plane/utils";
+// helpers
+import { getLocalizedAuthToastErrorMessage } from "@/helpers/authentication.helper";
 // hooks
 import useTimer from "@/hooks/use-timer";
 // services
@@ -59,25 +61,23 @@ export const ForgotPasswordForm = observer(function ForgotPasswordForm() {
   });
 
   const handleForgotPassword = async (formData: TForgotPasswordFormValues) => {
-    await authService
-      .sendResetPasswordLink({
+    try {
+      await authService.sendResetPasswordLink({
         email: formData.email,
-      })
-      .then(() => {
-        setToast({
-          type: "success",
-          title: t("auth.forgot_password.toast.success.title"),
-          message: t("auth.forgot_password.toast.success.message"),
-        });
-        setResendCodeTimer(30);
-      })
-      .catch((err) => {
-        setToast({
-          type: "error",
-          title: t("auth.forgot_password.toast.error.title"),
-          message: err?.error ?? t("auth.forgot_password.toast.error.message"),
-        });
       });
+      setToast({
+        type: "success",
+        title: t("auth.forgot_password.toast.success.title"),
+        message: t("auth.forgot_password.toast.success.message"),
+      });
+      setResendCodeTimer(30);
+    } catch (err) {
+      setToast({
+        type: "error",
+        title: t("auth.forgot_password.toast.error.title"),
+        message: getLocalizedAuthToastErrorMessage(err, t, "auth.forgot_password.toast.error.message"),
+      });
+    }
   };
 
   return (

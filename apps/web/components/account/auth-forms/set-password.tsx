@@ -19,6 +19,8 @@ import { setToast } from "@plane/blocks/toast";
 import { PasswordStrengthIndicator } from "@plane/blocks/auth";
 // components
 import { getPasswordStrength } from "@plane/utils";
+// helpers
+import { getLocalizedAuthToastErrorMessage } from "@/helpers/authentication.helper";
 // hooks
 import { useUser } from "@/hooks/store/user";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -78,11 +80,11 @@ export const SetPasswordForm = observer(function SetPasswordForm() {
 
   const isButtonDisabled = useMemo(
     () =>
-      !!passwordFormData.password &&
-      getPasswordStrength(passwordFormData.password) === E_PASSWORD_STRENGTH.STRENGTH_VALID &&
-      passwordFormData.password === passwordFormData.confirm_password
-        ? false
-        : true,
+      !(
+        !!passwordFormData.password &&
+        getPasswordStrength(passwordFormData.password) === E_PASSWORD_STRENGTH.STRENGTH_VALID &&
+        passwordFormData.password === passwordFormData.confirm_password
+      ),
     [passwordFormData]
   );
 
@@ -93,15 +95,10 @@ export const SetPasswordForm = observer(function SetPasswordForm() {
       await handleSetPassword(csrfToken, { password: passwordFormData.password });
       router.push("/");
     } catch (error: unknown) {
-      let message = undefined;
-      if (error instanceof Error) {
-        const err = error as Error & { error?: string };
-        message = err.error;
-      }
       setToast({
         type: "error",
         title: t("common.errors.default.title"),
-        message: message ?? t("common.errors.default.message"),
+        message: getLocalizedAuthToastErrorMessage(error, t, "common.errors.default.message"),
       });
     }
   };
@@ -141,6 +138,7 @@ export const SetPasswordForm = observer(function SetPasswordForm() {
             onFocus={() => setIsPasswordInputFocused(true)}
             onBlur={() => setIsPasswordInputFocused(false)}
             autoComplete="new-password"
+            // oxlint-disable-next-line jsx-a11y/no-autofocus -- sole primary field of a dedicated auth step; matches standard sign-in flows
             autoFocus
             endIcon={
               <button

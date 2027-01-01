@@ -98,7 +98,7 @@
     },
     "views": {
       "title": "暂无视图",
-      "description": "将工作项添加到项目中并使用视图轻松过滤、排序和监控进度。",
+      "description": "将工作项添加到项目中，使用视图轻松筛选、排序和监控进度。",
       "cta_primary": "添加工作项"
     },
     "drafts": {
@@ -131,8 +131,8 @@
     },
     "tokens": {
       "title": "暂无个人令牌",
-      "description": "生成安全的 API 令牌以将工作空间与外部系统和应用程序连接。",
-      "cta_primary": "添加 API 令牌"
+      "description": "生成安全的 API 令牌以将工作区与外部系统和应用程序连接。",
+      "cta_primary": "添加访问令牌"
     },
     "webhooks": {
       "title": "尚未添加 Webhook",

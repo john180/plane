@@ -9,20 +9,20 @@
       "refresh": "刷新",
       "filters": "收件箱筛选",
       "show_unread": "显示未读",
-      "show_snoozed": "显示已暂停",
+      "show_snoozed": "显示已延后提醒",
       "show_archived": "显示已归档",
       "mark_archive": "归档",
       "mark_unarchive": "取消归档",
-      "mark_snooze": "暂停",
-      "mark_unsnooze": "取消暂停"
+      "mark_snooze": "延后提醒",
+      "mark_unsnooze": "取消延后提醒"
     },
     "toasts": {
       "read": "通知已标记为已读",
       "unread": "通知已标记为未读",
       "archived": "通知已标记为已归档",
       "unarchived": "通知已标记为未归档",
-      "snoozed": "通知已暂停",
-      "unsnoozed": "通知已取消暂停"
+      "snoozed": "通知已延后提醒",
+      "unsnoozed": "通知已取消延后提醒"
     },
     "empty_state": {
       "detail": {
@@ -47,7 +47,7 @@
       "2_weeks": "2 周",
       "custom": "自定义",
       "modal": {
-        "title": "自定义暂停时间",
+        "title": "自定义延后提醒时间",
         "pick_a_date": "选择日期",
         "pick_a_time": "选择时间",
         "select_date": "选择日期",

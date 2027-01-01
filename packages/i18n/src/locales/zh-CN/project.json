@@ -12,7 +12,7 @@
     "update_cycle": "更新周期",
     "create_cycle": "创建周期",
     "no_matching_cycles": "没有匹配的周期",
-    "remove_filters_to_see_all_cycles": "移除筛选器以查看所有周期",
+    "remove_filters_to_see_all_cycles": "移除筛选条件以查看所有周期",
     "remove_search_criteria_to_see_all_cycles": "移除搜索条件以查看所有周期",
     "start_date": "开始日期",
     "end_date": "结束日期",

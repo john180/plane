@@ -517,6 +517,32 @@ export const authErrorHandler = (
   return undefined;
 };
 
+export const getLocalizedAuthToastErrorMessage = (error: unknown, t: TTranslate, fallbackKey: string): string => {
+  const errObj = error as {
+    error_code?: string | number;
+    data?: { error_code?: string | number };
+    response?: { data?: { error_code?: string | number } };
+  } | null;
+
+  const rawCode = errObj?.data?.error_code ?? errObj?.response?.data?.error_code ?? errObj?.error_code;
+
+  if (rawCode !== undefined && rawCode !== null) {
+    const errorCode = String(rawCode) as EAuthenticationErrorCodes;
+    if (errorCode in errorCodeMessages) {
+      const linked = linkedErrorCodes[errorCode];
+      if (linked) {
+        const prefix = getAuthErrorText(t, `auth.errors.${errorCode}.message.prefix`, linked.prefix);
+        const link = getAuthErrorText(t, `auth.errors.${errorCode}.message.link`, linked.link);
+        const suffix = getAuthErrorText(t, `auth.errors.${errorCode}.message.suffix`, linked.suffix);
+        return `${prefix}${link}${suffix}`;
+      }
+      return getSimpleAuthErrorMessage(errorCode, errorCodeMessages[errorCode].message, t);
+    }
+  }
+
+  return t(fallbackKey);
+};
+
 export const passwordErrors = [
   EAuthenticationErrorCodes.PASSWORD_TOO_WEAK,
   EAuthenticationErrorCodes.INVALID_NEW_PASSWORD,
