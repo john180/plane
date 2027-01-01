@@ -4,20 +4,25 @@
  * See the LICENSE file for details.
  */
 
+import { useRef } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { SelectField } from "@makeplane/propel/components/select-field";
-import { isSupportedLanguage, SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
+import { FALLBACK_LANGUAGE, isSupportedLanguage, SUPPORTED_LANGUAGES, useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 // components
 import { TimezoneSelect } from "@/components/global/timezone-select";
 import { StartOfWeekPreference } from "@/components/profile/start-of-week-preference";
 import { SettingsControlItem } from "@/components/settings/control-item";
+// helpers
+import { executeLanguageSwitch } from "@/helpers/language-switch.helper";
 // hooks
 import { useUser, useUserProfile } from "@/hooks/store/user";
 
 export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
   function ProfileSettingsLanguageAndTimezonePreferencesList() {
+    // refs
+    const latestLanguageRequestIdRef = useRef(0);
     // store hooks
     const {
       data: user,
@@ -46,21 +51,21 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
     };
 
     const handleLanguageChange = async (value: string) => {
-      if (!isSupportedLanguage(value)) return;
-      try {
-        await updateUserProfile({ language: value });
-        setToast({
-          title: t("success"),
-          message: t("management.profile.preferences.toasts.language_updated"),
-          type: "success",
-        });
-      } catch (_error) {
-        setToast({
-          title: t("error"),
-          message: t("management.profile.preferences.toasts.language_error"),
-          type: "error",
-        });
-      }
+      await executeLanguageSwitch({
+        targetLanguage: value,
+        savedProfileLanguage: profile?.language,
+        currentLocale,
+        latestRequestIdRef: latestLanguageRequestIdRef,
+        updateUserProfile,
+        fallbackT: t,
+        toastKeys: {
+          successTitle: "success",
+          successMessage: "management.profile.preferences.toasts.language_updated",
+          errorTitle: "error",
+          errorMessage: "management.profile.preferences.toasts.language_error",
+        },
+        onToast: setToast,
+      });
     };
 
     return (
@@ -88,7 +93,7 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
               size="md"
               width="fit"
               options={SUPPORTED_LANGUAGES}
-              value={isSupportedLanguage(profile?.language) ? profile.language : currentLocale}
+              value={isSupportedLanguage(currentLocale) ? currentLocale : FALLBACK_LANGUAGE}
               onValueChange={(value) => {
                 if (value !== null) void handleLanguageChange(value);
               }}
