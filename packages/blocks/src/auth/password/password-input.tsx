@@ -28,7 +28,7 @@ export function PasswordInput({
   label,
   value,
   onChange,
-  placeholder,
+  placeholder = "Enter your password",
   className,
   showToggle = true,
   error = false,
@@ -36,7 +36,6 @@ export function PasswordInput({
 }: TPasswordInputProps) {
   // plane hooks
   const { t } = useTranslation();
-  const resolvedPlaceholder = placeholder ?? t("auth.common.password.placeholder");
   // states
   const [showPassword, setShowPassword] = useState(false);
   return (
@@ -45,14 +44,14 @@ export function PasswordInput({
         size="xl"
         orientation="vertical"
         label={label}
-        aria-label={label ? undefined : resolvedPlaceholder}
+        aria-label={label ? undefined : placeholder}
         data-invalid={error || undefined}
         aria-invalid={error || undefined}
         id={id}
         type={showPassword ? "text" : "password"}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={resolvedPlaceholder}
+        placeholder={placeholder}
         autoComplete={autoComplete}
         endIcon={
           showToggle && (

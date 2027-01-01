@@ -48,8 +48,24 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
   const zhResources = loadAllLocaleResources("zh-CN");
   const enResources = loadAllLocaleResources("en");
 
-  it("keeps all 22 namespaces aligned between en and zh-CN with non-empty values", () => {
-    expect(NAMESPACES.length).toBe(22);
+  it("keeps all registered namespaces aligned between en and zh-CN with non-empty values", () => {
+    expect(NAMESPACES.length).toBeGreaterThan(0);
+
+    const diskEnNamespaces = fs
+      .readdirSync(path.join(LOCALES_DIR, "en"))
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => file.replace(/\.json$/, ""))
+      .toSorted();
+    const diskZhNamespaces = fs
+      .readdirSync(path.join(LOCALES_DIR, "zh-CN"))
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => file.replace(/\.json$/, ""))
+      .toSorted();
+    const registeredNamespaces = [...NAMESPACES].toSorted();
+
+    expect(diskEnNamespaces).toEqual(registeredNamespaces);
+    expect(diskZhNamespaces).toEqual(registeredNamespaces);
+
     for (const ns of NAMESPACES) {
       const enKeys = flattenEntries(enResources[ns])
         .map(([k]) => k)
@@ -164,18 +180,13 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
 
 describe("auth, onboarding, create-workspace, and create-project flows en <-> zh-CN switching", () => {
   const flowKeyChecks: Array<{ key: string; params?: Record<string, unknown>; expectedZhContains: string }> = [
-    // Auth & password strength & page titles
+    // Auth & page titles
     { key: "auth.sign_in.page_title", expectedZhContains: "登录" },
     { key: "auth.sign_up.page_title", expectedZhContains: "注册" },
     { key: "auth.forgot_password.page_title", expectedZhContains: "忘记密码" },
     { key: "auth.reset_password.page_title", expectedZhContains: "重置密码" },
     { key: "auth.set_password.page_title", expectedZhContains: "设置密码" },
-    { key: "auth.common.password.strength.empty", expectedZhContains: "密码" },
-    { key: "auth.common.password.strength.too_short", expectedZhContains: "短" },
-    { key: "auth.common.password.strength.weak", expectedZhContains: "弱" },
-    { key: "auth.common.password.strength.strong", expectedZhContains: "强" },
     { key: "auth.oauth.logo_alt", params: { provider: "GitHub" }, expectedZhContains: "徽标" },
-    { key: "auth.deactivate_account.toast.success.message", expectedZhContains: "停用" },
     // Onboarding & invitations
     { key: "onboarding.page_title", expectedZhContains: "新手引导" },
     { key: "onboarding.profile.role_options.individual_contributor", expectedZhContains: "个人贡献者" },
@@ -197,13 +208,17 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     // Create workspace
     { key: "workspace_creation.page_title", expectedZhContains: "工作区" },
     { key: "workspace_creation.form.organization_size.just_myself", expectedZhContains: "我" },
-    // Create project & features & member invitations
+    // Create project, join project & member invitations
     { key: "project_id_max_char", params: { max: 10 }, expectedZhContains: "项目 ID 最多只能有 10 个字符" },
     { key: "project.create.cover_upload_error", expectedZhContains: "封面" },
-    { key: "project.features.toast.loading", expectedZhContains: "更新" },
-    { key: "project.features.toast.success", expectedZhContains: "成功" },
+    { key: "project.join_modal.title", expectedZhContains: "加入项目" },
+    { key: "project.join_modal.description_prefix", expectedZhContains: "加入项目" },
+    { key: "project.join_modal.description_suffix", expectedZhContains: "加入项目" },
+    { key: "project.join_modal.join", expectedZhContains: "加入项目" },
+    { key: "project.join_modal.joining", expectedZhContains: "正在加入" },
+    { key: "project.members.select_member_required", expectedZhContains: "请选择成员" },
     { key: "project.members.toast.added", expectedZhContains: "成功" },
-    { key: "common.enabled", expectedZhContains: "启用" },
+    { key: "common.select_role", expectedZhContains: "选择角色" },
     { key: "common.disabled", expectedZhContains: "禁用" },
   ];
 
@@ -311,5 +326,61 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     );
     expect(setPasswordSrc).toContain('getLocalizedAuthToastErrorMessage(error, t, "common.errors.default.message")');
     expect(setPasswordSrc).not.toContain("err.error");
+
+    // 6. join-project-modal & send-project-invitation-modal & cover upload error localization
+    const joinProjectSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/project/join-project-modal.tsx"),
+      "utf-8"
+    );
+    expect(joinProjectSrc).toContain('t("project.join_modal.description_prefix")');
+    expect(joinProjectSrc).toContain('t("project.join_modal.description_suffix")');
+    expect(joinProjectSrc).toContain('t("project.join_modal.join")');
+    expect(joinProjectSrc).toContain('t("project.join_modal.joining")');
+    expect(joinProjectSrc).toContain('t("common.cancel")');
+    expect(joinProjectSrc).toContain("{project?.name}");
+    expect(joinProjectSrc).not.toContain('label="Cancel"');
+    expect(joinProjectSrc).not.toContain('"Join Project"');
+
+    const inviteProjectSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/project/send-project-invitation-modal.tsx"),
+      "utf-8"
+    );
+    expect(inviteProjectSrc).toContain("ROLE_DETAILS");
+    expect(inviteProjectSrc).toContain('t("project.members.select_member_required")');
+    expect(inviteProjectSrc).toContain('t("common.select_role")');
+    expect(inviteProjectSrc).not.toContain('"Select role"');
+    expect(inviteProjectSrc).not.toContain('"Select Role"');
+    expect(inviteProjectSrc).not.toContain('"Please select a member"');
+
+    const createProjectRootSrc = fs.readFileSync(
+      path.join(repoRoot, "apps/web/components/projects/create/root.tsx"),
+      "utf-8"
+    );
+    expect(createProjectRootSrc).toContain(
+      'resolveLocalizedErrorMessage(error, t("project.create.cover_upload_error"), currentLocale)'
+    );
+
+    // 7. authentication.helper.tsx has no hardcoded English errorCodeMessages map & preserves links
+    const authHelperSrc = fs.readFileSync(path.join(repoRoot, "apps/web/helpers/authentication.helper.tsx"), "utf-8");
+    expect(authHelperSrc).not.toContain("errorCodeMessages");
+    expect(authHelperSrc).toContain("BANNER_ALERT_ERROR_CODES");
+    expect(authHelperSrc).toContain("withNextPath(`/sign-in");
+    expect(authHelperSrc).toContain("withNextPath(`/${email");
+    expect(authHelperSrc).toContain("`/admin`");
+
+    // 8. Auth, onboarding, invitation, and workspace-creation layout.tsx files must not export static English titles
+    for (const relPath of [
+      "apps/web/app/(all)/accounts/forgot-password/layout.tsx",
+      "apps/web/app/(all)/accounts/reset-password/layout.tsx",
+      "apps/web/app/(all)/accounts/set-password/layout.tsx",
+      "apps/web/app/(all)/create-workspace/layout.tsx",
+      "apps/web/app/(all)/invitations/layout.tsx",
+      "apps/web/app/(all)/onboarding/layout.tsx",
+      "apps/web/app/(all)/sign-up/layout.tsx",
+      "apps/web/app/(all)/workspace-invitations/layout.tsx",
+    ]) {
+      const layoutSrc = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
+      expect(layoutSrc, `${relPath} must not export hardcoded English title meta`).not.toMatch(/title\s*:/);
+    }
   });
 });

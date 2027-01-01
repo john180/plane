@@ -224,7 +224,11 @@
   },
   "project": {
     "join_modal": {
-      "title": "Join Project?"
+      "title": "Join Project?",
+      "description_prefix": "Are you sure you want to join the project ",
+      "description_suffix": "? Please click the 'Join Project' button below to continue.",
+      "join": "Join Project",
+      "joining": "Joining..."
     },
     "applied_filters": {
       "match_count": "{matched} of {total} projects match the applied filters."
@@ -232,14 +236,8 @@
     "create": {
       "cover_upload_error": "Failed to upload cover image"
     },
-    "features": {
-      "toast": {
-        "loading": "Updating project feature...",
-        "success": "Project feature updated successfully.",
-        "error": "Something went wrong while updating project feature. Please try again."
-      }
-    },
     "members": {
+      "select_member_required": "Please select a member",
       "toast": {
         "added": "Members added successfully."
       }

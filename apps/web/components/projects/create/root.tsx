@@ -17,6 +17,7 @@ import ProjectCreateHeader from "@/components/project/create/header";
 import ProjectCreateButtons from "@/components/project/create/project-create-buttons";
 // hooks
 import { getCoverImageType, uploadCoverImage } from "@/helpers/cover-image.helper";
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 import { useProject } from "@/hooks/store/use-project";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // plane web types
@@ -37,7 +38,7 @@ export type TCreateProjectFormProps = {
 export const CreateProjectForm = observer(function CreateProjectForm(props: TCreateProjectFormProps) {
   const { setToFavorite, workspaceSlug, data, onClose, handleNextStep, updateCoverImageStatus } = props;
   // store
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const { addProjectToFavorites, createProject, updateProject } = useProject();
   // states
   const [shouldAutoSyncIdentifier, setShouldAutoSyncIdentifier] = useState(true);
@@ -84,7 +85,7 @@ export const CreateProjectForm = observer(function CreateProjectForm(props: TCre
           setToast({
             type: "error",
             title: t("toast.error"),
-            message: error instanceof Error ? error.message : t("project.create.cover_upload_error"),
+            message: resolveLocalizedErrorMessage(error, t("project.create.cover_upload_error"), currentLocale),
           });
           return Promise.reject(error);
         }

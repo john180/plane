@@ -7,43 +7,43 @@
 import { E_PASSWORD_STRENGTH } from "@plane/constants";
 
 export interface StrengthInfo {
-  i18nKey: string;
+  message: string;
   textColor: string;
   activeFragments: number;
 }
 
 /**
- * Get strength information including i18n key, color, and active fragments
+ * Get strength information including message, color, and active fragments
  */
 export const getStrengthInfo = (strength: E_PASSWORD_STRENGTH): StrengthInfo => {
   switch (strength) {
     case E_PASSWORD_STRENGTH.EMPTY:
       return {
-        i18nKey: "auth.common.password.strength.empty",
+        message: "Please enter your password",
         textColor: "text-primary",
         activeFragments: 0,
       };
     case E_PASSWORD_STRENGTH.LENGTH_NOT_VALID:
       return {
-        i18nKey: "auth.common.password.strength.too_short",
+        message: "Password is too short",
         textColor: "text-danger-primary",
         activeFragments: 1,
       };
     case E_PASSWORD_STRENGTH.STRENGTH_NOT_VALID:
       return {
-        i18nKey: "auth.common.password.strength.weak",
+        message: "Password is weak",
         textColor: "text-orange-500",
         activeFragments: 2,
       };
     case E_PASSWORD_STRENGTH.STRENGTH_VALID:
       return {
-        i18nKey: "auth.common.password.strength.strong",
+        message: "Password is strong",
         textColor: "text-success-primary",
         activeFragments: 3,
       };
     default:
       return {
-        i18nKey: "auth.common.password.strength.empty",
+        message: "Please enter your password",
         textColor: "text-primary",
         activeFragments: 0,
       };

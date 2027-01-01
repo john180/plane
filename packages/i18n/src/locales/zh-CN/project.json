@@ -224,7 +224,11 @@
   },
   "project": {
     "join_modal": {
-      "title": "加入项目？"
+      "title": "加入项目？",
+      "description_prefix": "您确定要加入项目 ",
+      "description_suffix": " 吗？请点击下方的“加入项目”按钮以继续。",
+      "join": "加入项目",
+      "joining": "正在加入..."
     },
     "applied_filters": {
       "match_count": "共有 {matched} / {total} 个项目符合所选筛选条件。"
@@ -232,14 +236,8 @@
     "create": {
       "cover_upload_error": "上传封面图片失败"
     },
-    "features": {
-      "toast": {
-        "loading": "正在更新项目功能...",
-        "success": "项目功能已成功更新。",
-        "error": "更新项目功能时出错，请重试。"
-      }
-    },
     "members": {
+      "select_member_required": "请选择成员",
       "toast": {
         "added": "已成功添加成员。"
       }

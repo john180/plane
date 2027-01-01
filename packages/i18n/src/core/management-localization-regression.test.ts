@@ -296,11 +296,11 @@ describe("management namespace localization regression (Batch F)", () => {
       "utf8"
     );
     expect(projectFormSource).toContain('t("project_id_max_char", { max: 10 })');
-    expect(zhCnCommon.project_id_max_char).toBe("项目ID最多只能有{max}个字符");
+    expect(zhCnCommon.project_id_max_char).toBe("项目 ID 最多只能有 {max} 个字符");
     expect(enCommon.project_id_max_char).toBe("Project ID must at most be of {max} characters");
 
     await setLanguage("zh-CN");
-    expect(["项目ID最多只能有10个字符", zhCnCommon.project_id_max_char]).toContain(
+    expect(["项目 ID 最多只能有 10 个字符", zhCnCommon.project_id_max_char]).toContain(
       i18nInstance.t("project_id_max_char", { max: 10 })
     );
     expect(i18nInstance.t("management.project.settings.project_id")).toBe("项目 ID");

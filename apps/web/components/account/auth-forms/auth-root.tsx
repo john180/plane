@@ -111,6 +111,10 @@ export const AuthRoot = observer(function AuthRoot(props: TAuthRoot) {
     }
   }, [error_code, authMode, currentLocale, t]);
 
+  useEffect(() => {
+    setErrorInfo((prev) => (prev ? authErrorHandler(prev.code, email || undefined, t) : prev));
+  }, [currentLocale, email, t]);
+
   if (!authMode) return <></>;
 
   if (noAuthMethodsAvailable) {
