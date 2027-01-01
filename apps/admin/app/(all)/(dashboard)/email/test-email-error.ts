@@ -6,18 +6,18 @@
 
 export const TEST_EMAIL_FALLBACK_ERROR_KEY = "admin.email.test_modal.send_failed_fallback" as const;
 
-const TEST_EMAIL_ERROR_KEY_MAP: Record<string, string> = {
-  "receiver email is required": "admin.email.test_modal.errors.receiver_email_required",
-  "invalid email header": "admin.email.test_modal.errors.invalid_email_header",
-  "invalid credentials provided": "admin.email.test_modal.errors.invalid_credentials",
-  "could not connect with the smtp server": "admin.email.test_modal.errors.smtp_connect_error",
-  "from address is invalid": "admin.email.test_modal.errors.invalid_from_address",
-  "smtp server disconnected unexpectedly": "admin.email.test_modal.errors.smtp_disconnected",
-  "all recipient addresses were refused": "admin.email.test_modal.errors.recipients_refused",
-  "timeout error while trying to connect to the smtp server": "admin.email.test_modal.errors.smtp_timeout",
-  "network connection error. please check your internet connection": "admin.email.test_modal.errors.network_error",
-  "could not send email. please check your configuration": "admin.email.test_modal.errors.send_failed_check_config",
-};
+const TEST_EMAIL_ERROR_KEY_MAP = new Map<string, string>([
+  ["receiver email is required", "admin.email.test_modal.errors.receiver_email_required"],
+  ["invalid email header", "admin.email.test_modal.errors.invalid_email_header"],
+  ["invalid credentials provided", "admin.email.test_modal.errors.invalid_credentials"],
+  ["could not connect with the smtp server", "admin.email.test_modal.errors.smtp_connect_error"],
+  ["from address is invalid", "admin.email.test_modal.errors.invalid_from_address"],
+  ["smtp server disconnected unexpectedly", "admin.email.test_modal.errors.smtp_disconnected"],
+  ["all recipient addresses were refused", "admin.email.test_modal.errors.recipients_refused"],
+  ["timeout error while trying to connect to the smtp server", "admin.email.test_modal.errors.smtp_timeout"],
+  ["network connection error. please check your internet connection", "admin.email.test_modal.errors.network_error"],
+  ["could not send email. please check your configuration", "admin.email.test_modal.errors.send_failed_check_config"],
+]);
 
 function extractRawErrorMessage(err: unknown): string | undefined {
   if (typeof err !== "object" || err === null) return undefined;
@@ -49,7 +49,7 @@ export function resolveTestEmailErrorKey(err: unknown): string {
   if (!rawError) return TEST_EMAIL_FALLBACK_ERROR_KEY;
 
   const normalized = rawError.trim().replace(/\.+$/, "").toLowerCase();
-  const exactMatch = TEST_EMAIL_ERROR_KEY_MAP[normalized];
+  const exactMatch = TEST_EMAIL_ERROR_KEY_MAP.get(normalized);
   if (exactMatch) return exactMatch;
 
   if (normalized.includes("receiver email") || normalized.includes("recipient email is required")) {

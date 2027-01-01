@@ -235,6 +235,42 @@ describe("admin namespace localization & bilingual switching regression", () => 
     expect(fallbackZh).not.toContain("super-secret-value");
   });
 
+  it('falls back safely to a localized string key when error is "constructor"', async () => {
+    const helperPath = path.join(ADMIN_APP_DIR, "app/(all)/(dashboard)/email/test-email-error.ts");
+    const { resolveTestEmailErrorKey, TEST_EMAIL_FALLBACK_ERROR_KEY } = (await import(helperPath)) as {
+      resolveTestEmailErrorKey: (err: unknown) => string;
+      TEST_EMAIL_FALLBACK_ERROR_KEY: string;
+    };
+
+    const resolvedKey = resolveTestEmailErrorKey({ error: "constructor" });
+    expect(typeof resolvedKey).toBe("string");
+    expect(resolvedKey).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+
+    await setLanguage("en");
+    expect(i18nInstance.t(resolvedKey as never)).toBe(enAdmin[TEST_EMAIL_FALLBACK_ERROR_KEY]);
+
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t(resolvedKey as never)).toBe(zhAdmin[TEST_EMAIL_FALLBACK_ERROR_KEY]);
+  });
+
+  it('falls back safely to a localized string key when error is "__proto__"', async () => {
+    const helperPath = path.join(ADMIN_APP_DIR, "app/(all)/(dashboard)/email/test-email-error.ts");
+    const { resolveTestEmailErrorKey, TEST_EMAIL_FALLBACK_ERROR_KEY } = (await import(helperPath)) as {
+      resolveTestEmailErrorKey: (err: unknown) => string;
+      TEST_EMAIL_FALLBACK_ERROR_KEY: string;
+    };
+
+    const resolvedKey = resolveTestEmailErrorKey({ error: "__proto__" });
+    expect(typeof resolvedKey).toBe("string");
+    expect(resolvedKey).toBe(TEST_EMAIL_FALLBACK_ERROR_KEY);
+
+    await setLanguage("en");
+    expect(i18nInstance.t(resolvedKey as never)).toBe(enAdmin[TEST_EMAIL_FALLBACK_ERROR_KEY]);
+
+    await setLanguage("zh-CN");
+    expect(i18nInstance.t(resolvedKey as never)).toBe(zhAdmin[TEST_EMAIL_FALLBACK_ERROR_KEY]);
+  });
+
   it("uses unified Simplified Chinese terminology for OAuth form labels, descriptions, aria labels, and image settings", async () => {
     await setLanguage("zh-CN");
     expect(i18nInstance.t("admin.authentication.oauth.client_id_label" as never)).toBe("客户端 ID");
