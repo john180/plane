@@ -23,6 +23,8 @@ import { setToast } from "@plane/blocks/toast";
 import { copyTextToClipboard } from "@plane/utils";
 // components
 import { ConfirmWorkspaceMemberRemove } from "@/components/workspace/confirm-workspace-member-remove";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -43,7 +45,19 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
   // states
   const [removeMemberModal, setRemoveMemberModal] = useState(false);
   // plane hooks
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
+  const getLocalizedRoleLabel = (role: number): string => {
+    switch (role) {
+      case EUserPermissions.ADMIN:
+        return t("management.roles.admin");
+      case EUserPermissions.MEMBER:
+        return t("management.roles.member");
+      case EUserPermissions.GUEST:
+        return t("management.roles.guest");
+      default:
+        return ROLE[role as EUserPermissions] ?? "";
+    }
+  };
   // store hooks
   const { allowPermissions, workspaceInfoBySlug } = useUserPermissions();
   const {
@@ -65,7 +79,10 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
   );
   // non-admins can only assign roles up to their own
   const roleOptions: TRoleOption[] = Object.entries(ROLE)
-    .map(([key, label]) => ({ key: parseInt(key, 10), label }))
+    .map(([key]) => {
+      const roleKey = parseInt(key, 10);
+      return { key: roleKey, label: getLocalizedRoleLabel(roleKey) };
+    })
     .filter(
       (role) =>
         !(currentWorkspaceRole && Number(currentWorkspaceRole) !== 20 && Number(currentWorkspaceRole) < role.key)
@@ -78,15 +95,15 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
       await deleteMemberInvitation(workspaceSlug.toString(), invitationDetails.id);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Invitation removed successfully.",
+        title: t("success"),
+        message: t("management.workspace.invitations.removed"),
       });
     } catch (err: unknown) {
       const error = err as { error?: string };
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error || "Something went wrong. Please try again.",
+        title: t("error"),
+        message: resolveLocalizedErrorMessage(error?.error, t("something_went_wrong_please_try_again"), currentLocale),
       });
     }
   };
@@ -164,8 +181,12 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
                   const error = err as { error?: string };
                   setToast({
                     type: "error",
-                    title: "Error!",
-                    message: error?.error || "An error occurred while updating member role. Please try again.",
+                    title: t("error"),
+                    message: resolveLocalizedErrorMessage(
+                      error?.error,
+                      t("management.roles.update_error"),
+                      currentLocale
+                    ),
                   });
                 });
               }}
@@ -180,7 +201,7 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
                 variant="pill-sm"
                 appendIcon={hasRoleChangeAccess ? <ChevronDownOutline /> : undefined}
               >
-                <span className="min-w-0 truncate">{ROLE[invitationDetails.role]}</span>
+                <span className="min-w-0 truncate">{getLocalizedRoleLabel(invitationDetails.role)}</span>
               </Select.Trigger>
             </Select>
           </SelectDropdownPlacementContext.Provider>

@@ -130,7 +130,7 @@ export const AutoCloseAutomation = observer(function AutoCloseAutomation(props: 
         />
         {currentProjectDetails ? (
           <AutomationPanel isOpen={autoCloseStatus}>
-            <AutomationPanelRow label={t("project_settings.automations.auto-close.duration")}>
+            <AutomationPanelRow label={t("management.automations.auto_close.duration")}>
               <Select<TAutomationMonthOption>
                 getValues={() => monthOptions}
                 value={selectedMonthOption}

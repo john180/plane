@@ -48,19 +48,19 @@ export const DeactivateAccountModal = observer(function DeactivateAccountModal(p
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Account deactivated successfully.",
+          title: t("success"),
+          message: t("management.account.deactivate.toasts.success"),
         });
         signOut();
         router.push("/");
         handleClose();
         return;
       })
-      .catch((err: any) => {
+      .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.error,
+          title: t("error"),
+          message: t("management.account.deactivate.toasts.error"),
         });
       })
       .finally(() => setIsDeactivating(false));

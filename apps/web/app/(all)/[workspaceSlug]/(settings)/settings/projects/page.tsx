@@ -24,11 +24,10 @@ function ProjectSettingsPage() {
   const resolvedPath = resolvedTheme === "dark" ? ProjectDarkEmptyState : ProjectLightEmptyState;
   return (
     <div className="mx-auto flex h-full max-w-[480px] flex-col items-center justify-center gap-4">
-      <img src={resolvedPath} alt="No projects yet" />
+      <img src={resolvedPath} alt={t("project_settings.empty_state.no_projects")} />
       <div className="text-body-md-semibold text-tertiary">{t("project_settings.empty_state.no_projects")}</div>
       <div className="text-center text-body-xs-regular text-tertiary">
-        Projects act as the foundation for goal-driven work. They let you manage your teams, tasks, and everything you
-        need to get things done.
+        {t("management.projects.empty_state.description")}
       </div>
       <div className="flex gap-2">
         <Button

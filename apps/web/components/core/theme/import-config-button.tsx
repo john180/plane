@@ -18,6 +18,13 @@ type Props = {
   setValue: UseFormSetValue<IUserTheme>;
 };
 
+class ThemeImportValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ThemeImportValidationError";
+  }
+}
+
 export const CustomThemeImportConfigButton = observer(function CustomThemeImportConfigButton(props: Props) {
   const { handleUpdateTheme, setValue } = props;
   // refs
@@ -31,26 +38,31 @@ export const CustomThemeImportConfigButton = observer(function CustomThemeImport
 
     try {
       const text = await file.text();
-      const config = JSON.parse(text) as IUserTheme;
+      let config: IUserTheme;
+      try {
+        config = JSON.parse(text) as IUserTheme;
+      } catch {
+        throw new ThemeImportValidationError(t("management.theme.validation.invalid_json"));
+      }
 
       // Validate required fields
       if (!config.primary || !config.background) {
-        throw new Error("Missing required fields: primary and background");
+        throw new ThemeImportValidationError(t("management.theme.validation.missing_required_fields"));
       }
 
       // Validate hex color format
       const hexPattern = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/;
       if (!hexPattern.test(config.primary)) {
-        throw new Error("Invalid brand color hex format");
+        throw new ThemeImportValidationError(t("management.theme.validation.invalid_brand_hex"));
       }
       if (!hexPattern.test(config.background)) {
-        throw new Error("Invalid neutral color hex format");
+        throw new ThemeImportValidationError(t("management.theme.validation.invalid_neutral_hex"));
       }
 
       // Validate theme mode
       const themeMode = config.darkPalette ?? false;
       if (typeof themeMode !== "boolean") {
-        throw new Error("Invalid theme mode. Must be a boolean");
+        throw new ThemeImportValidationError(t("management.theme.validation.invalid_theme_mode"));
       }
 
       // Apply the configuration to form
@@ -73,14 +85,15 @@ export const CustomThemeImportConfigButton = observer(function CustomThemeImport
       setToast({
         type: "success",
         title: t("success"),
-        message: "Theme configuration imported successfully",
+        message: t("management.theme.toasts.import_success"),
       });
     } catch (error) {
       console.error("Failed to upload config:", error);
       setToast({
         type: "error",
         title: t("error"),
-        message: error instanceof Error ? error.message : "Failed to import theme configuration",
+        message:
+          error instanceof ThemeImportValidationError ? error.message : t("management.theme.toasts.import_error"),
       });
     } finally {
       // Reset file input

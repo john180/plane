@@ -22,6 +22,7 @@ import type { IUser, IWorkspaceMember } from "@plane/types";
 import { Select } from "@plane/blocks/select";
 // helpers
 import { getFileURL } from "@plane/utils";
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
@@ -108,6 +109,23 @@ export function NameColumn(props: NameProps) {
 
 export const AccountTypeColumn = observer(function AccountTypeColumn(props: AccountTypeProps) {
   const { rowData, workspaceSlug } = props;
+  const { t, currentLocale } = useTranslation();
+  const getLocalizedRoleLabel = (role: number): string => {
+    switch (role) {
+      case EUserPermissions.ADMIN:
+        return t("management.roles.admin");
+      case EUserPermissions.MEMBER:
+        return t("management.roles.member");
+      case EUserPermissions.GUEST:
+        return t("management.roles.guest");
+      default:
+        return ROLE[role as EUserPermissions] ?? "";
+    }
+  };
+  const localizedRoleOptions: TRoleOption[] = ROLE_OPTIONS.map((option) => ({
+    ...option,
+    label: getLocalizedRoleLabel(option.key),
+  }));
   // form info
   const { control } = useForm();
   // store hooks
@@ -128,21 +146,21 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
     <>
       {isSuspended ? (
         <div className="flex w-32">
-          <Badge variant="neutral" size="sm" label="Suspended" />
+          <Badge variant="neutral" size="sm" label={t("management.roles.suspended")} />
         </div>
       ) : isRoleNonEditable ? (
         <div className="flex w-32">
-          <span>{ROLE[rowData.role]}</span>
+          <span>{getLocalizedRoleLabel(rowData.role)}</span>
         </div>
       ) : (
         <Controller
           name="role"
           control={control}
-          rules={{ required: "Role is required." }}
+          rules={{ required: t("management.roles.required") }}
           render={() => (
             <div className="w-32">
               <Select<TRoleOption>
-                value={ROLE_OPTIONS.find((role) => role.key === rowData.role) ?? null}
+                value={localizedRoleOptions.find((role) => role.key === rowData.role) ?? null}
                 onChange={(val) => {
                   if (!workspaceSlug) return;
                   updateMember(workspaceSlug.toString(), rowData.member.id, {
@@ -153,19 +171,23 @@ export const AccountTypeColumn = observer(function AccountTypeColumn(props: Acco
 
                     setToast({
                       type: "error",
-                      title: "Error!",
-                      message: errorString ?? "An error occurred while updating member role. Please try again.",
+                      title: t("error"),
+                      message: resolveLocalizedErrorMessage(
+                        errorString,
+                        t("management.roles.update_error"),
+                        currentLocale
+                      ),
                     });
                   });
                 }}
-                getValues={() => ROLE_OPTIONS}
+                getValues={() => localizedRoleOptions}
                 getOptionValue={(role) => String(role.key)}
                 getOptionLabel={(role) => role.label}
                 showSearch={false}
                 pinSelected={false}
               >
                 <Select.Trigger<TRoleOption> variant="select-ghost-md">
-                  <span className="min-w-0 flex-1 truncate text-left">{ROLE[rowData.role]}</span>
+                  <span className="min-w-0 flex-1 truncate text-left">{getLocalizedRoleLabel(rowData.role)}</span>
                 </Select.Trigger>
               </Select>
             </div>

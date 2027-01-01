@@ -22,7 +22,7 @@ import { EUserProjectRoles, EUserWorkspaceRoles } from "@plane/types";
 
 interface IRoleOption {
   value: string;
-  label: string;
+  i18n_label: string;
 }
 
 type Props = {
@@ -32,16 +32,16 @@ type Props = {
 };
 
 const PROJECT_ROLE_OPTIONS: IRoleOption[] = [
-  { value: String(EUserProjectRoles.ADMIN), label: "Admin" },
-  { value: String(EUserProjectRoles.MEMBER), label: "Member" },
-  { value: String(EUserProjectRoles.GUEST), label: "Guest" },
+  { value: String(EUserProjectRoles.ADMIN), i18n_label: "management.roles.admin" },
+  { value: String(EUserProjectRoles.MEMBER), i18n_label: "management.roles.member" },
+  { value: String(EUserProjectRoles.GUEST), i18n_label: "management.roles.guest" },
 ];
 
 const WORKSPACE_ROLE_OPTIONS: IRoleOption[] = [
-  { value: String(EUserWorkspaceRoles.ADMIN), label: "Admin" },
-  { value: String(EUserWorkspaceRoles.MEMBER), label: "Member" },
-  { value: String(EUserWorkspaceRoles.GUEST), label: "Guest" },
-  { value: "suspended", label: "Suspended" },
+  { value: String(EUserWorkspaceRoles.ADMIN), i18n_label: "management.roles.admin" },
+  { value: String(EUserWorkspaceRoles.MEMBER), i18n_label: "management.roles.member" },
+  { value: String(EUserWorkspaceRoles.GUEST), i18n_label: "management.roles.guest" },
+  { value: "suspended", i18n_label: "management.roles.suspended" },
 ];
 
 // Dropdown component for member list filters
@@ -79,7 +79,7 @@ export const MemberListFiltersDropdown = observer(function MemberListFiltersDrop
           {roleOptions.map((role) => (
             <MenuCheckboxItem
               key={`role-${role.value}`}
-              label={role.label}
+              label={t(role.i18n_label)}
               checked={appliedFilterSet.has(role.value)}
               onCheckedChange={() => handleUpdate(role.value)}
             />

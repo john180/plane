@@ -74,9 +74,9 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
     try {
       await updateWorkspace(currentWorkspace.slug, payload);
       setToast({
-        title: "Success!",
+        title: t("success"),
         type: "success",
-        message: "Workspace updated successfully",
+        message: t("management.workspace.settings.updated"),
       });
     } catch (err: unknown) {
       console.error(err);
@@ -96,14 +96,14 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
       });
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Workspace picture removed successfully.",
+        title: t("success"),
+        message: t("management.workspace.settings.picture_removed"),
       });
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "There was some error in deleting your profile picture. Please try again.",
+        title: t("error"),
+        message: t("management.workspace.settings.picture_remove_error"),
       });
     }
   };
@@ -115,7 +115,7 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
       .then(() => {
         setToast({
           type: "success",
-          title: "Workspace URL copied to the clipboard.",
+          title: t("management.workspace.settings.url_copied"),
         });
         return undefined;
       })
@@ -228,26 +228,32 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
               <Controller
                 name="organization_size"
                 control={control}
-                render={({ field: { value, onChange } }) => (
-                  <Select<string>
-                    value={value || null}
-                    onValueChange={(next) => onChange(next ?? "")}
-                    disabled={!isAdmin}
-                  >
-                    <SelectTrigger
-                      id="workspace-company-size"
-                      size="lg"
-                      placeholder={t("workspace_settings.settings.general.errors.company_size.select_a_range")}
-                    />
-                    <SelectContent side="bottom" align="end">
-                      <SelectList>
-                        {ORGANIZATION_SIZE.map((item) => (
-                          <SelectItem key={item} value={item} size="lg" label={item} />
-                        ))}
-                      </SelectList>
-                    </SelectContent>
-                  </Select>
-                )}
+                render={({ field: { value, onChange } }) => {
+                  const getOrganizationSizeLabel = (size: string) =>
+                    size === "Just myself" ? t("management.workspace.settings.organization_size.just_myself") : size;
+
+                  return (
+                    <Select<string>
+                      value={value || null}
+                      onValueChange={(next) => onChange(next ?? "")}
+                      itemToStringLabel={getOrganizationSizeLabel}
+                      disabled={!isAdmin}
+                    >
+                      <SelectTrigger
+                        id="workspace-company-size"
+                        size="lg"
+                        placeholder={t("workspace_settings.settings.general.errors.company_size.select_a_range")}
+                      />
+                      <SelectContent side="bottom" align="end">
+                        <SelectList>
+                          {ORGANIZATION_SIZE.map((item) => (
+                            <SelectItem key={item} value={item} size="lg" label={getOrganizationSizeLabel(item)} />
+                          ))}
+                        </SelectList>
+                      </SelectContent>
+                    </Select>
+                  );
+                }}
               />
             </div>
             <div className="col-span-1 flex flex-col gap-1.5">

@@ -6,13 +6,13 @@
 
 import { InfoOutline } from "@makeplane/propel/icons";
 // plane imports
-import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
+import { ESTIMATE_SYSTEMS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { TEstimateSystemKeys } from "@plane/types";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
 // helpers
 import { isEstimateSystemEnabled } from "./helper";
+import { formatEstimateTemplatePreview } from "./template-preview.helper";
 import { RadioInput } from "../radio-select";
 
 type TEstimateCreateStageOne = {
@@ -77,8 +77,7 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
             >
               <p className="text-body-sm-medium">{t("project_settings.estimates.create.custom")}</p>
               <p className="text-caption-sm-regular text-tertiary">
-                {/* TODO: Translate here */}
-                Add your own <span className="lowercase">{currentEstimateSystem.name}</span> from scratch.
+                {t("management.estimates.create.add_from_scratch", { system: t(currentEstimateSystem.i18n_name) })}
               </p>
             </button>
           </div>
@@ -96,15 +95,18 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
                     className="space-y-1 rounded-md border border-subtle bg-layer-2 p-3 py-2.5 text-left hover:bg-layer-2-hover"
                     onClick={() => handleEstimatePoints(name)}
                   >
-                    <p className="text-body-sm-medium">{currentEstimateSystem.templates[name]?.title}</p>
+                    <p className="text-body-sm-medium">
+                      {currentEstimateSystem.templates[name]?.i18n_title
+                        ? t(currentEstimateSystem.templates[name].i18n_title)
+                        : currentEstimateSystem.templates[name]?.title}
+                    </p>
                     <p className="text-caption-sm-regular text-tertiary">
-                      {currentEstimateSystem.templates[name]?.values
-                        ?.map((template) =>
-                          estimateSystem === (EEstimateSystem.TIME as TEstimateSystemKeys)
-                            ? convertMinutesToHoursMinutesString(Number(template.value)).trim()
-                            : template.value
-                        )
-                        ?.join(", ")}
+                      {formatEstimateTemplatePreview({
+                        estimateSystem,
+                        templateName: name,
+                        values: currentEstimateSystem.templates[name]?.values ?? [],
+                        t,
+                      })}
                     </p>
                   </button>
                 )
