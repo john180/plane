@@ -2,7 +2,8 @@
   "space": {
     "meta": {
       "title": "Plane Publish | Make your Plane boards public with one-click",
-      "description": "Plane Publish shares public boards and work items."
+      "description": "Plane Publish shares public boards and work items.",
+      "board_description": "Made with Plane, an AI-powered work management platform with publishing capabilities."
     },
     "common": {
       "user": "User",
@@ -68,6 +69,20 @@
       "commented": "commented",
       "timestamp_tooltip": "{date} at {time}",
       "bot_display_name": "{name} Bot"
+    },
+    "editor": {
+      "toolbar": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strikethrough": "Strikethrough",
+        "bulleted_list": "Bulleted list",
+        "numbered_list": "Numbered list",
+        "to_do_list": "To-do list",
+        "quote": "Quote",
+        "code": "Code",
+        "image": "Image"
+      }
     }
   }
 }

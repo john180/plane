@@ -117,6 +117,16 @@ type TTranslate = TTranslationStore["t"];
 const translate = (t: TTranslate | undefined, key: TTranslationKeys, params?: Record<string, unknown>): string =>
   t ? t(key, params) : key;
 
+const translateWithFallback = (
+  t: TTranslate | undefined,
+  key: TTranslationKeys,
+  fallbackKey: TTranslationKeys,
+  params?: Record<string, unknown>
+): string => {
+  const translated = translate(t, key, params);
+  return translated && translated !== key ? translated : translate(t, fallbackKey);
+};
+
 const LINKED_ERROR_CONFIG: Partial<
   Record<
     EAuthenticationErrorCodes,
@@ -161,9 +171,7 @@ const getAuthErrorTitle = (errorCode: EAuthenticationErrorCodes, t?: TTranslate)
   if (errorCode === EAuthenticationErrorCodes.RATE_LIMIT_EXCEEDED) {
     return translate(t, "auth.common.errors.too_many_attempts");
   }
-  return (
-    translate(t, `auth.errors.${errorCode}.title` as TTranslationKeys) || translate(t, "auth.errors.default.title")
-  );
+  return translateWithFallback(t, `auth.errors.${errorCode}.title` as TTranslationKeys, "auth.errors.default.title");
 };
 
 const getAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email?: string, t?: TTranslate): React.ReactNode => {
@@ -192,8 +200,10 @@ const getAuthErrorMessage = (errorCode: EAuthenticationErrorCodes, email?: strin
     return translate(t, "auth.errors.5019.message", { contact });
   }
 
-  return (
-    translate(t, `auth.errors.${errorCode}.message` as TTranslationKeys) || translate(t, "auth.errors.default.message")
+  return translateWithFallback(
+    t,
+    `auth.errors.${errorCode}.message` as TTranslationKeys,
+    "auth.errors.default.message"
   );
 };
 

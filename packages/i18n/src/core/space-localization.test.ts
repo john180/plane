@@ -9,8 +9,10 @@ import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
 import { i18nInstance, setLanguage } from "./index";
+import { getSpaceMeta } from "./space-meta";
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
+const REPO_ROOT = path.resolve(__dirname, "../../../..");
 
 function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
   const result: Record<string, string> = {};
@@ -94,6 +96,129 @@ describe("apps/space i18n localization regression", () => {
       const rendered = i18nInstance.t(key as never);
       expect(rendered, `t("${key}") fell back to raw key in zh-CN`).not.toBe(key);
       expect(rendered, `t("${key}") rendered empty in zh-CN`).toBeTruthy();
+    }
+  });
+
+  it("localizes default SSR/client metadata for en and zh-CN via getSpaceMeta", () => {
+    const enMeta = getSpaceMeta("en");
+    const zhMeta = getSpaceMeta("zh-CN");
+
+    expect(enMeta.title).toContain("Plane Publish");
+    expect(zhMeta.title).toContain("Plane Publish");
+    expect(zhMeta.title).not.toBe(enMeta.title);
+    expect(zhMeta.description).not.toBe(enMeta.description);
+    expect(zhMeta.board_description).not.toBe(enMeta.board_description);
+  });
+
+  it("formats comment timestamp tooltip naturally without English 'at' in zh-CN", async () => {
+    expect(enSpace["space.comments.timestamp_tooltip"]).toBe("{date} at {time}");
+    expect(zhSpace["space.comments.timestamp_tooltip"]).toBe("{date} {time}");
+    expect(zhSpace["space.comments.timestamp_tooltip"]).not.toContain(" at ");
+
+    await setLanguage("en");
+    const enTooltip = i18nInstance.t("space.comments.timestamp_tooltip" as never, {
+      date: "Jan 1, 2027",
+      time: "12:30 PM",
+    });
+    expect(enTooltip).toContain(" at ");
+
+    await setLanguage("zh-CN");
+    const zhTooltip = i18nInstance.t("space.comments.timestamp_tooltip" as never, {
+      date: "2027-01-01",
+      time: "12:30",
+    });
+    expect(zhTooltip).not.toContain(" at ");
+    expect(zhTooltip).not.toBe("space.comments.timestamp_tooltip");
+  });
+
+  it("maps every TOOLBAR_ITEMS.lite renderKey to localized labels without mutating command IDs", async () => {
+    const toolbarSource = fs.readFileSync(path.join(REPO_ROOT, "apps/space/components/editor/toolbar.tsx"), "utf-8");
+    const expectedRenderKeys = [
+      "bold",
+      "italic",
+      "underline",
+      "strikethrough",
+      "text-align-left",
+      "text-align-center",
+      "text-align-right",
+      "bulleted-list",
+      "numbered-list",
+      "to-do-list",
+      "quote",
+      "code",
+      "image",
+    ];
+
+    for (const renderKey of expectedRenderKeys) {
+      expect(toolbarSource, `missing toolbar mapping for ${renderKey}`).toContain(renderKey);
+    }
+
+    const toolbarKeys = [
+      "space.editor.toolbar.bold",
+      "space.editor.toolbar.italic",
+      "space.editor.toolbar.underline",
+      "space.editor.toolbar.strikethrough",
+      "editor.alignment.left",
+      "editor.alignment.center",
+      "editor.alignment.right",
+      "space.editor.toolbar.bulleted_list",
+      "space.editor.toolbar.numbered_list",
+      "space.editor.toolbar.to_do_list",
+      "space.editor.toolbar.quote",
+      "space.editor.toolbar.code",
+      "space.editor.toolbar.image",
+    ];
+
+    await setLanguage("en");
+    const enValues = new Map(toolbarKeys.map((key) => [key, i18nInstance.t(key as never)]));
+
+    await setLanguage("zh-CN");
+    for (const key of toolbarKeys) {
+      const zhValue = i18nInstance.t(key as never);
+      expect(zhValue, `t("${key}") fell back to raw key in zh-CN`).not.toBe(key);
+      expect(zhValue, `t("${key}") stayed English in zh-CN`).not.toBe(enValues.get(key));
+    }
+  });
+
+  it("localizes grouping headers, auth continue/OAuth labels, and all space auth error codes in zh-CN", async () => {
+    await setLanguage("zh-CN");
+
+    const groupingAndAuthKeys = [
+      "default_global_view.all_issues",
+      "common.none",
+      "common.continue",
+      "issue.priority.urgent",
+      "issue.priority.high",
+      "issue.priority.medium",
+      "issue.priority.low",
+      "space.auth.header.sign_in.title",
+      "space.auth.header.sign_up.title",
+      "space.auth.header.default.title",
+    ];
+    for (const key of groupingAndAuthKeys) {
+      const rendered = i18nInstance.t(key as never);
+      expect(rendered, `t("${key}") fell back to raw key in zh-CN`).not.toBe(key);
+      expect(rendered).toBeTruthy();
+    }
+
+    expect(i18nInstance.t("auth.oauth.sign_in_with_provider" as never, { provider: "Google" })).not.toContain(
+      "Continue"
+    );
+    expect(i18nInstance.t("auth.oauth.sign_up_with_provider" as never, { provider: "GitHub" })).not.toContain(
+      "Continue"
+    );
+
+    const authHelperSource = fs.readFileSync(
+      path.join(REPO_ROOT, "apps/space/helpers/authentication.helper.tsx"),
+      "utf-8"
+    );
+    const errorCodes = [...authHelperSource.matchAll(/= "(\d+)"/g)]
+      .map((match) => match[1])
+      .filter((code) => code !== "5066" && code !== "5138");
+
+    for (const code of errorCodes) {
+      const titleKey = code === "5900" ? "auth.common.errors.too_many_attempts" : `auth.errors.${code}.title`;
+      expect(i18nInstance.t(titleKey as never), `missing zh-CN title for auth error ${code}`).not.toBe(titleKey);
     }
   });
 });

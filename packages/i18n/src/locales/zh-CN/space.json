@@ -2,7 +2,8 @@
   "space": {
     "meta": {
       "title": "Plane Publish | 一键公开您的 Plane 看板",
-      "description": "Plane Publish 用于公开分享看板与工作项。"
+      "description": "Plane Publish 用于公开分享看板与工作项。",
+      "board_description": "由 Plane 构建，具备公开分享能力的 AI 工作管理平台。"
     },
     "common": {
       "user": "用户",
@@ -68,6 +69,20 @@
       "commented": "评论了",
       "timestamp_tooltip": "{date} {time}",
       "bot_display_name": "{name} 机器人"
+    },
+    "editor": {
+      "toolbar": {
+        "bold": "加粗",
+        "italic": "斜体",
+        "underline": "下划线",
+        "strikethrough": "删除线",
+        "bulleted_list": "无序列表",
+        "numbered_list": "有序列表",
+        "to_do_list": "待办列表",
+        "quote": "引用",
+        "code": "代码",
+        "image": "图片"
+      }
     }
   }
 }
