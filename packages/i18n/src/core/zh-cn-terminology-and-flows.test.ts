@@ -892,9 +892,10 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       expect(i18nInstance.t("project_id_allowed_char")).not.toContain("非拉丁");
       expect(i18nInstance.t("project_id_allowed_char")).toContain("A-Z");
 
-      // 2. Title & page name 255-character limits (inclusive of 255, unified number spacing)
+      // 2. Title, page name, and label 255-character limits (inclusive of 255, unified number spacing)
       expect(i18nInstance.t("title_should_be_less_than_255_characters")).toBe("标题不能超过 255 个字符");
       expect(i18nInstance.t("page_create_modal.errors.name_max_length")).toBe("名称不能超过 255 个字符");
+      expect(i18nInstance.t("project_settings.labels.label_max_char")).toBe("标签名称不应超过 255 个字符");
 
       // 3. Workspace slug production validation & bilingual error mapping
       expect(utilsValidation.validateSlug("项目_123")).toBe(true);
@@ -935,6 +936,9 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       expect(i18nInstance.t("project_id_allowed_char")).not.toMatch(/non-latin/i);
       expect(i18nInstance.t("title_should_be_less_than_255_characters")).toBe("Title cannot exceed 255 characters");
       expect(i18nInstance.t("page_create_modal.errors.name_max_length")).toBe("Name cannot exceed 255 characters");
+      expect(i18nInstance.t("project_settings.labels.label_max_char")).toBe(
+        "Label name should not exceed 255 characters"
+      );
 
       expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, emptyKey, "required")).toBe(
         "Slug is required"
