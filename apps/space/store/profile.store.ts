@@ -7,6 +7,7 @@
 import { set } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
+import { createLocalizedErrorState } from "@plane/i18n";
 import { UserService } from "@plane/services";
 import type { TUserProfile } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
@@ -99,11 +100,10 @@ export class ProfileStore implements IProfileStore {
     } catch (_error) {
       runInAction(() => {
         this.isLoading = false;
-        this.error = {
-          status: "user-profile-fetch-error",
-          // i18n-ignore: internal store error state, not rendered in UI
-          message: "Failed to fetch user profile",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-fetch-error",
+          "shared_errors.store.user_profile_fetch_failed"
+        );
       });
     }
   };
@@ -132,11 +132,10 @@ export class ProfileStore implements IProfileStore {
         });
       }
       runInAction(() => {
-        this.error = {
-          status: "user-profile-update-error",
-          // i18n-ignore: internal store error state, not rendered in UI
-          message: "Failed to update user profile",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-update-error",
+          "shared_errors.store.user_profile_update_failed"
+        );
       });
     }
   };

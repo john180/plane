@@ -1,0 +1,15 @@
+{
+  "role_auth": {
+    "login_mediums": {
+      "email": "邮箱",
+      "magic_code": "验证码"
+    },
+    "editor": {
+      "suspended_user": "已停用用户"
+    },
+    "member_sort": {
+      "old": "旧",
+      "new": "新"
+    }
+  }
+}

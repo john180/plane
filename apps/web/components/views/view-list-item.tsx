@@ -8,9 +8,11 @@ import { useRef } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
+import { useTranslation } from "@plane/i18n";
 import { ViewsOutline } from "@makeplane/propel/icons";
 // types
 import type { IProjectView } from "@plane/types";
+import { getViewName } from "@plane/utils";
 // components
 import { ListItem } from "@/components/core/list";
 // hooks
@@ -29,6 +31,8 @@ export const ProjectViewListItem = observer(function ProjectViewListItem(props: 
   const parentRef = useRef(null);
   // router
   const { workspaceSlug, projectId } = useParams();
+  // plane hooks
+  const { t } = useTranslation();
   // store hooks
   const { isMobile } = usePlatformOS();
 
@@ -43,7 +47,7 @@ export const ProjectViewListItem = observer(function ProjectViewListItem(props: 
           )}
         </>
       }
-      title={view.name}
+      title={getViewName(view.name, t("untitled"))}
       itemLink={`/${workspaceSlug}/projects/${projectId}/views/${view.id}`}
       actionableItems={<ViewListItemAction parentRef={parentRef} view={view} />}
       quickActionElement={
