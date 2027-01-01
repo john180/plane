@@ -16,7 +16,34 @@ export const TIMEZONE_PARTS_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
   hourCycle: "h23",
 };
 
-const getDateFromTimeZoneParts = (date: Date, formatter: Intl.DateTimeFormat): Date | undefined => {
+type TNumericTimeZoneParts = {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+  second: number;
+};
+
+/**
+ * Safely creates an Intl.DateTimeFormat for extracting numeric wall-clock parts in a timezone.
+ * Returns null if the timezone is empty or invalid instead of throwing RangeError.
+ */
+export const createTimeZonePartsFormatter = (timeZone: string | null | undefined): Intl.DateTimeFormat | null => {
+  if (!timeZone) return null;
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      ...TIMEZONE_PARTS_FORMAT_OPTIONS,
+      timeZone,
+    });
+  } catch {
+    return null;
+  }
+};
+
+const getTimeZoneParts = (date: Date, formatter: Intl.DateTimeFormat): TNumericTimeZoneParts | undefined => {
+  if (Number.isNaN(date.getTime())) return;
+
   const parts = formatter.formatToParts(date);
   const getPart = (type: Intl.DateTimeFormatPartTypes) => {
     const value = parts.find((part) => part.type === type)?.value;
@@ -32,8 +59,15 @@ const getDateFromTimeZoneParts = (date: Date, formatter: Intl.DateTimeFormat): D
 
   if ([year, month, day, hour, minute, second].some(Number.isNaN)) return;
 
-  const zonedDate = new Date(year, month - 1, day, hour, minute, second);
-  zonedDate.setFullYear(year);
+  return { year, month, day, hour, minute, second };
+};
+
+const getDateFromTimeZoneParts = (date: Date, formatter: Intl.DateTimeFormat): Date | undefined => {
+  const parts = getTimeZoneParts(date, formatter);
+  if (!parts) return;
+
+  const zonedDate = new Date(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+  zonedDate.setFullYear(parts.year);
   return zonedDate;
 };
 
@@ -53,4 +87,56 @@ export const formatDateWithTimeZoneParts = (
   const convertedDate = getDateFromTimeZoneParts(parsedDate, formatter);
   if (!convertedDate) return;
   return renderFormattedDate(convertedDate, formatToken, locale);
+};
+
+/**
+ * Formats a start/end date range in a target timezone. Returns undefined if either date or
+ * the timezone formatter is missing/invalid so callers can hide the tooltip instead of
+ * interpolating "undefined → undefined".
+ */
+export const formatDateRangeWithTimeZoneParts = (
+  startDate: string | null | undefined,
+  endDate: string | null | undefined,
+  formatter: Intl.DateTimeFormat | null,
+  formatToken: string = "MMM dd, yyyy",
+  locale?: string
+): string | undefined => {
+  if (!startDate || !endDate || !formatter) return;
+  const formattedStart = formatDateWithTimeZoneParts(startDate, formatter, formatToken, locale);
+  const formattedEnd = formatDateWithTimeZoneParts(endDate, formatter, formatToken, locale);
+  if (!formattedStart || !formattedEnd) return;
+  return `${formattedStart} → ${formattedEnd}`;
+};
+
+/**
+ * Computes a timezone's UTC offset as `UTC ±HH:mm` using numeric Intl parts (preserving DST
+ * semantics and returning undefined for zero UTC offset or invalid/missing timezones).
+ */
+export const getTimeZoneUTCOffset = (
+  formatter: Intl.DateTimeFormat | null,
+  referenceDate: Date = new Date()
+): string | undefined => {
+  if (!formatter || Number.isNaN(referenceDate.getTime())) return;
+
+  const parts = getTimeZoneParts(referenceDate, formatter);
+  if (!parts) return;
+
+  const zonedAsUtcMs = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+  const referenceUtcMs = Date.UTC(
+    referenceDate.getUTCFullYear(),
+    referenceDate.getUTCMonth(),
+    referenceDate.getUTCDate(),
+    referenceDate.getUTCHours(),
+    referenceDate.getUTCMinutes(),
+    referenceDate.getUTCSeconds()
+  );
+
+  const offsetInMinutes = Math.round((zonedAsUtcMs - referenceUtcMs) / 60000);
+  if (!offsetInMinutes) return;
+
+  const absMinutes = Math.abs(offsetInMinutes);
+  const hours = Math.floor(absMinutes / 60);
+  const minutes = absMinutes % 60;
+  const sign = offsetInMinutes > 0 ? "+" : "-";
+  return `UTC ${sign}${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}`;
 };

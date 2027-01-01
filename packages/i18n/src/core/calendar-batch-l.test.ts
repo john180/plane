@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createInstance } from "i18next";
 import { afterEach, describe, expect, it } from "vitest";
 import { i18nInstance, initPromise } from "./instance";
@@ -41,9 +41,32 @@ const zhAutomation = JSON.parse(readFileSync(resolve(localesRoot, "zh-CN/automat
 
 const repoRoot = resolve(currentDir, "../../../..");
 
-function computeSnoozeHours(timeStr: string, period: "AM" | "PM") {
-  const time = timeStr.split(":");
-  return parseInt(`${period === "AM" ? time[0] : parseInt(time[0]) + 12 === 24 ? "00" : parseInt(time[0]) + 12}`);
+type TSnoozePeriod = "AM" | "PM";
+type TSnoozeModalUtilsModule = {
+  buildSnoozeDateTime: (date: Date | undefined, time: string | undefined, period: TSnoozePeriod) => Date | undefined;
+  filterAvailableSnoozeTimeOptions: <T extends { value: string }>(
+    options: readonly T[],
+    selectedDate: Date | undefined,
+    period: TSnoozePeriod,
+    now?: Date
+  ) => T[];
+};
+type TNotificationConstantsModule = {
+  allTimeIn30MinutesInterval12HoursFormat: Array<{ label: string; value: string }>;
+};
+
+async function loadSnoozeModalUtils(): Promise<TSnoozeModalUtilsModule> {
+  const utilsPath = resolve(
+    repoRoot,
+    "apps/web/components/workspace-notifications/sidebar/notification-card/options/snooze/modal.utils.ts"
+  );
+  return (await import(pathToFileURL(utilsPath).href)) as TSnoozeModalUtilsModule;
+}
+
+async function loadNotificationTimeOptions(): Promise<Array<{ label: string; value: string }>> {
+  const constantsPath = resolve(repoRoot, "packages/constants/src/notification.ts");
+  const mod = (await import(pathToFileURL(constantsPath).href)) as TNotificationConstantsModule;
+  return mod.allTimeIn30MinutesInterval12HoursFormat;
 }
 
 async function createCalendarI18n(lng: "en" | "zh-CN") {
@@ -135,8 +158,12 @@ describe("Batch L calendar i18n & setLanguage document.lang synchronization", ()
     expect(i18n.t("automations.trigger.schedule.am", { ns: "automation" })).toBe("上午");
     expect(i18n.t("automations.trigger.schedule.pm", { ns: "automation" })).toBe("下午");
 
+    await i18n.changeLanguage("en");
+    expect(i18n.t("automations.trigger.schedule.am", { ns: "automation" })).toBe("AM");
+    expect(i18n.t("automations.trigger.schedule.pm", { ns: "automation" })).toBe("PM");
+
     // Verify notification snooze modal preserves internal "AM" / "PM" values while displaying localized labels
-    // for both Tabs and the trigger's current period, and computes submitted hours from internal values.
+    // for both Tabs and the trigger's current period, and delegates both filtering and submit to shared utils.
     const snoozeModalSource = readFileSync(
       resolve(
         repoRoot,
@@ -149,13 +176,46 @@ describe("Batch L calendar i18n & setLanguage document.lang synchronization", ()
     expect(snoozeModalSource).toContain('watch("period") === "AM"');
     expect(snoozeModalSource).toContain('? t("automations.trigger.schedule.am")');
     expect(snoozeModalSource).toContain(': t("automations.trigger.schedule.pm")');
-    expect(snoozeModalSource).toContain('period === "AM"');
-    expect(snoozeModalSource).toContain('period === "PM"');
+    expect(snoozeModalSource).toContain("filterAvailableSnoozeTimeOptions(");
+    expect(snoozeModalSource).toContain("buildSnoozeDateTime(");
 
-    expect(computeSnoozeHours("09:30", "AM")).toBe(9);
-    expect(computeSnoozeHours("03:30", "PM")).toBe(15);
-    expect(computeSnoozeHours("12:00", "PM")).toBe(0);
-  });
+    // Execute actual production conversion & filtering logic for boundary and regular times
+    const { buildSnoozeDateTime, filterAvailableSnoozeTimeOptions } = await loadSnoozeModalUtils();
+    const allTimeIn30MinutesInterval12HoursFormat = await loadNotificationTimeOptions();
+    const baseDate = new Date(2027, 0, 2, 0, 0, 0, 0);
+    expect(buildSnoozeDateTime(baseDate, "12:00", "AM")?.getHours()).toBe(0);
+    expect(buildSnoozeDateTime(baseDate, "12:30", "AM")?.getHours()).toBe(0);
+    expect(buildSnoozeDateTime(baseDate, "12:30", "AM")?.getMinutes()).toBe(30);
+    expect(buildSnoozeDateTime(baseDate, "12:00", "PM")?.getHours()).toBe(12);
+    expect(buildSnoozeDateTime(baseDate, "12:30", "PM")?.getHours()).toBe(12);
+    expect(buildSnoozeDateTime(baseDate, "12:30", "PM")?.getMinutes()).toBe(30);
+    expect(buildSnoozeDateTime(baseDate, "09:30", "AM")?.getHours()).toBe(9);
+    expect(buildSnoozeDateTime(baseDate, "03:30", "PM")?.getHours()).toBe(15);
+
+    const morningNow = new Date(2027, 0, 2, 9, 15, 0, 0);
+    const filteredAm = filterAvailableSnoozeTimeOptions(
+      allTimeIn30MinutesInterval12HoursFormat,
+      morningNow,
+      "AM",
+      morningNow
+    ).map((opt) => opt.value);
+    expect(filteredAm).not.toContain("12:00");
+    expect(filteredAm).not.toContain("12:30");
+    expect(filteredAm[0]).toBe("09:30");
+
+    const noonNow = new Date(2027, 0, 2, 12, 15, 0, 0);
+    expect(filterAvailableSnoozeTimeOptions(allTimeIn30MinutesInterval12HoursFormat, noonNow, "AM", noonNow)).toEqual(
+      []
+    );
+    const filteredPm = filterAvailableSnoozeTimeOptions(
+      allTimeIn30MinutesInterval12HoursFormat,
+      noonNow,
+      "PM",
+      noonNow
+    ).map((opt) => opt.value);
+    expect(filteredPm).not.toContain("12:00");
+    expect(filteredPm[0]).toBe("12:30");
+  }, 15_000);
 
   it("wires getCalendarLocaleProps to all five propel Calendar entries across blocks and web", () => {
     const calendarEntries: { path: string; expectedCalendars: number }[] = [
