@@ -18,6 +18,7 @@ import {
   useFilter,
 } from "@makeplane/propel/components/combobox";
 import type { TPaginatedResponse } from "@plane/types";
+import { COMBOBOX_A11Y_POPUP_ATTR, ComboboxDismissA11y } from "./combobox-dismiss-a11y";
 import { SelectContext } from "./context";
 import { useSelectDropdownPlacement } from "./dropdown-placement";
 import { SelectEngineContext } from "./engine-context";
@@ -482,6 +483,7 @@ export function SelectRoot<T>(props: SelectProps<T>) {
       {children}
       <ComboboxContent
         data-select-popup=""
+        {...{ [COMBOBOX_A11Y_POPUP_ATTR]: "" }}
         aria-label={popupLabel}
         sizing={contentSizing}
         side={dropdownPlacement?.side}
@@ -490,6 +492,7 @@ export function SelectRoot<T>(props: SelectProps<T>) {
         search={searchSlot}
         footer={footer}
       >
+        <ComboboxDismissA11y label={t("close")} />
         {positionerZIndex === undefined ? null : <span hidden ref={applyPositionerZIndex} />}
         {/* Both regions stay mounted (base-ui announces their content politely); their chrome
             collapses while childless. */}
