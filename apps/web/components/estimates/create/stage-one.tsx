@@ -77,8 +77,7 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
             >
               <p className="text-body-sm-medium">{t("project_settings.estimates.create.custom")}</p>
               <p className="text-caption-sm-regular text-tertiary">
-                {/* TODO: Translate here */}
-                Add your own <span className="lowercase">{currentEstimateSystem.name}</span> from scratch.
+                {t("management.estimates.create.add_from_scratch", { system: t(currentEstimateSystem.i18n_name) })}
               </p>
             </button>
           </div>

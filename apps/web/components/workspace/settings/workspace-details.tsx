@@ -74,9 +74,9 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
     try {
       await updateWorkspace(currentWorkspace.slug, payload);
       setToast({
-        title: "Success!",
+        title: t("success"),
         type: "success",
-        message: "Workspace updated successfully",
+        message: t("management.workspace.settings.updated"),
       });
     } catch (err: unknown) {
       console.error(err);
@@ -96,14 +96,14 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
       });
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Workspace picture removed successfully.",
+        title: t("success"),
+        message: t("management.workspace.settings.picture_removed"),
       });
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "There was some error in deleting your profile picture. Please try again.",
+        title: t("error"),
+        message: t("management.workspace.settings.picture_remove_error"),
       });
     }
   };
@@ -115,7 +115,7 @@ export const WorkspaceDetails = observer(function WorkspaceDetails() {
       .then(() => {
         setToast({
           type: "success",
-          title: "Workspace URL copied to the clipboard.",
+          title: t("management.workspace.settings.url_copied"),
         });
         return undefined;
       })

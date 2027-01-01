@@ -1,0 +1,403 @@
+{
+  "management": {
+    "account": {
+      "deactivate": {
+        "toasts": {
+          "success": "账号已成功停用。"
+        }
+      }
+    },
+    "api_tokens": {
+      "empty_state": {
+        "description": "创建 API Token，以便与外部应用安全便捷地共享数据，同时保持权限可控与安全。"
+      },
+      "expiry": {
+        "custom": "自定义",
+        "custom_date": "自定义日期",
+        "expires_at": "将于 {date} {time} 过期",
+        "one_month": "1 个月",
+        "one_week": "1 周",
+        "one_year": "1 年",
+        "select_error": "请选择过期日期。",
+        "three_months": "3 个月"
+      }
+    },
+    "automations": {
+      "auto_archive": {
+        "duration": "自动归档已关闭工作项的时间间隔"
+      },
+      "auto_close": {
+        "duration": "自动关闭不活跃工作项的时间间隔"
+      },
+      "month_modal": {
+        "validation_range": "请输入 1 至 12 之间的数值。"
+      },
+      "months_unit": "个月"
+    },
+    "common": {
+      "enabled": "已启用",
+      "removing": "正在移除...",
+      "submit": "提交",
+      "submitting": "正在提交...",
+      "updating_ellipsis": "正在更新..."
+    },
+    "estimates": {
+      "archived": {
+        "description": "估算功能已经过调整，以下为旧版本中未使用且已归档的估算体系。",
+        "read_more_link": "查看详情。",
+        "read_more_prefix": "了解更多信息，请",
+        "title": "已归档的估算"
+      },
+      "create": {
+        "add_from_scratch": "从零开始自定义您的{system}。"
+      },
+      "delete": {
+        "action": "删除估算",
+        "deleting": "正在删除...",
+        "error_message": "无法删除该估算，请重试。",
+        "error_title": "删除估算失败",
+        "success_message": "已从项目中移除该估算。",
+        "success_title": "估算已删除",
+        "warning": "删除估算体系“{name}”将会把其从所有工作项中永久移除，此操作无法撤销。如果后续重新添加估算，您需要重新更新所有工作项。"
+      },
+      "list_title": "估算列表",
+      "search": "搜索估算"
+    },
+    "exporter": {
+      "actions": {
+        "download": "下载",
+        "downloading": "正在下载..."
+      },
+      "columns": {
+        "download": "下载",
+        "exported_by": "导出人",
+        "exported_on": "导出时间",
+        "exported_projects": "导出项目",
+        "format": "格式",
+        "status": "状态"
+      },
+      "export_to": "导出为",
+      "exported_by_user": "由 {name} 导出",
+      "formats": {
+        "excel": "Excel"
+      },
+      "projects_count": "{count, plural, one {# 个项目} other {# 个项目}}",
+      "status": {
+        "completed": "已完成",
+        "expired": "已过期",
+        "failed": "失败",
+        "processing": "处理中",
+        "queued": "排队中",
+        "refreshing": "正在刷新..."
+      }
+    },
+    "image_upload": {
+      "cover_alt": "用户封面图片",
+      "drag_and_drop": "将图片拖放到此处，或点击选择图片",
+      "drop_here": "释放以上传...",
+      "errors": {
+        "cover_process_failed": "处理封面图片失败。",
+        "file_too_large": "请选择小于 5 MB 的文件。",
+        "invalid_format": "请选择 JPG、JPEG、PNG 或 WebP 格式的图片文件。"
+      },
+      "preview_alt": "已上传图片预览",
+      "upload_and_save": "上传并保存",
+      "uploading": "正在上传..."
+    },
+    "labels": {
+      "actions": {
+        "delete": "删除标签",
+        "edit": "编辑标签",
+        "remove_from_group": "从分组中移除"
+      },
+      "delete": {
+        "confirm_description": "确定要删除标签“{name}”吗？此操作会将其从所有工作项以及使用该标签筛选的视图中移除。",
+        "error": "无法删除标签，请重试。",
+        "title": "删除标签"
+      }
+    },
+    "page_titles": {
+      "automations": "{name} - 自动化",
+      "estimates": "{name} - 估算",
+      "feature_settings": "{name} - {feature}设置",
+      "general_settings": "{name} - 常规设置",
+      "labels": "{name} - 标签",
+      "members": "{name} - 成员",
+      "states": "{name} - 状态",
+      "webhook": "{name} - Webhook"
+    },
+    "priority": {
+      "high": "高",
+      "low": "低",
+      "medium": "中",
+      "none": "无",
+      "urgent": "紧急"
+    },
+    "profile": {
+      "activity": {
+        "bot_name": "{name} 机器人",
+        "commented_ago": "评论于 {time}",
+        "created": "创建了"
+      },
+      "general": {
+        "toasts": {
+          "avatar_delete_error": "删除头像时出错，请重试。",
+          "avatar_deleted": "头像已成功移除。",
+          "update_error": "更新个人资料时出错，请重试。",
+          "updated_success": "个人资料已成功更新。"
+        },
+        "validation": {
+          "display_name_required": "请输入显示名称。",
+          "email_required": "请输入电子邮箱。",
+          "first_name_required": "请输入名字。"
+        }
+      },
+      "preferences": {
+        "start_of_week": {
+          "description": "选择日历与日期选择器中每周的起始日。",
+          "title": "每周起始日"
+        },
+        "toasts": {
+          "language_error": "更新语言失败，请重试。",
+          "language_updated": "语言已成功更新。",
+          "timezone_error": "更新时区失败，请重试。",
+          "timezone_updated": "时区已成功更新。"
+        }
+      },
+      "stats": {
+        "assigned": "已分配",
+        "count": "数量",
+        "created": "已创建",
+        "due": "已到期"
+      },
+      "workload": {
+        "not_started": "未开始",
+        "working_on": "进行中"
+      }
+    },
+    "project": {
+      "archive": {
+        "description": "此项目及其工作项、周期、模块和页面将被归档，相关工作项将不再出现在搜索结果中。仅项目管理员可以恢复该项目。",
+        "error_message": "无法归档项目，请重试。",
+        "success_message": "项目“{name}”已成功归档。",
+        "success_title": "归档成功",
+        "title": "归档 {name}"
+      },
+      "copy_link": {
+        "message": "项目链接已复制到剪贴板。",
+        "title": "链接已复制"
+      },
+      "favorites": {
+        "add_error": "无法将项目添加到收藏，请重试。",
+        "added": "项目已添加到收藏。",
+        "adding": "正在将项目添加到收藏...",
+        "remove_error": "无法将项目从收藏中移除，请重试。",
+        "removed": "项目已从收藏中移除。",
+        "removing": "正在将项目从收藏中移除..."
+      },
+      "features": {
+        "update_error": "更新项目功能时出错，请重试。",
+        "updated": "项目功能已成功更新。",
+        "updating": "正在更新项目功能..."
+      },
+      "member_defaults": {
+        "default_assignee": {
+          "description": "选择项目的默认负责人。",
+          "title": "默认负责人"
+        },
+        "guest_access": {
+          "description": "启用后，访客将可以查看该项目中的所有工作项。"
+        },
+        "project_lead": {
+          "description": "选择该项目的项目负责人。",
+          "title": "项目负责人"
+        }
+      },
+      "members": {
+        "leave": {
+          "action": "退出",
+          "description": "确定要退出项目“{project}”吗？如果后续再次收到邀请或该项目为公开项目，您仍可重新加入。",
+          "error_title": "暂时无法退出此项目。",
+          "leaving": "正在退出...",
+          "title": "确定退出项目？"
+        },
+        "remove": {
+          "description": "确定要移除成员“{name}”吗？移除后该成员将无法再访问此项目，此操作无法撤销。",
+          "error_title": "暂时无法从项目中移除该成员。",
+          "removing": "正在移除...",
+          "title": "确定移除 {name}？"
+        }
+      },
+      "publish": {
+        "link_copied": "已发布页面链接已复制到剪贴板。",
+        "publish": "发布",
+        "publishing": "正在发布...",
+        "select_layout_error": "请至少选择一个视图布局以发布项目。",
+        "unpublish": "取消发布",
+        "unpublish_error": "取消发布项目时出错，请重试。",
+        "unpublishing": "正在取消发布...",
+        "update_settings": "更新设置",
+        "update_success": "发布设置已成功更新。",
+        "views": "视图"
+      },
+      "restore": {
+        "description": "恢复项目将会重新激活它，并使其对所有项目成员可见。确定要继续吗？",
+        "error_message": "无法恢复项目，请重试。",
+        "restoring": "正在恢复...",
+        "success_message": "您现在可以在项目列表中找到“{name}”。",
+        "success_title": "恢复成功",
+        "title": "恢复 {name}"
+      },
+      "settings": {
+        "archive_description": "归档项目会将其从侧边导航栏隐藏，但您仍可在项目页面中访问它。您可以随时恢复或删除该项目。",
+        "cover_image_alt": "项目封面图片",
+        "cover_image_error": "处理封面图片失败。",
+        "delete_description": "删除项目将永久移除该项目中的所有数据和资源，且无法恢复。",
+        "identifier": "标识符",
+        "name_max_length": "项目名称不能超过 255 个字符。",
+        "project_id": "项目 ID"
+      }
+    },
+    "projects": {
+      "empty_state": {
+        "description": "项目可帮助团队有序组织工作项、周期、模块和页面。"
+      }
+    },
+    "roles": {
+      "admin": "管理员",
+      "cannot_change_title": "暂时无法更改此角色。",
+      "guest": "访客",
+      "member": "成员",
+      "required": "请选择角色。",
+      "suspended": "已停用",
+      "update_error": "更新成员角色时出错，请重试。"
+    },
+    "state_groups": {
+      "backlog": "待办",
+      "cancelled": "已取消",
+      "completed": "已完成",
+      "started": "进行中",
+      "unstarted": "未开始"
+    },
+    "states": {
+      "create": {
+        "already_exists": "同名状态已存在，请尝试使用其他名称。",
+        "error": "无法创建状态，请重试。",
+        "success": "状态已成功创建。"
+      },
+      "delete": {
+        "cannot_delete_default": "无法删除默认状态。",
+        "cannot_have_empty_group": "状态分组不能为空。",
+        "confirm_description": "确定要删除状态“{name}”吗？与该状态相关的所有数据将被永久移除，此操作无法撤销。",
+        "error": "无法删除状态，请重试。",
+        "has_work_items_error": "该状态下仍包含工作项，请先将其移至其他状态后再删除。"
+      },
+      "form": {
+        "name_required": "请输入名称。"
+      },
+      "mark_as_default": "设为默认",
+      "marking_as_default": "正在设为默认...",
+      "update": {
+        "already_exists": "已存在同名状态，请尝试使用其他名称。",
+        "error": "无法更新状态，请重试。",
+        "success": "状态已成功更新。"
+      }
+    },
+    "theme": {
+      "colors": {
+        "brand_label": "品牌色",
+        "neutral_label": "中性色"
+      },
+      "mode": {
+        "dark": "深色模式",
+        "label": "选择色彩模式",
+        "light": "浅色模式"
+      },
+      "states": {
+        "generating": "正在生成..."
+      },
+      "toasts": {
+        "download_error": "下载主题配置失败。",
+        "download_success": "主题配置已成功下载。",
+        "import_error": "导入主题配置失败。",
+        "import_success": "主题配置已成功导入。",
+        "reloading_to_apply": "正在重新加载以应用新主题...",
+        "update_error": "更新主题失败，请重试。",
+        "updated_title": "主题已更新",
+        "updating": "正在更新主题..."
+      },
+      "validation": {
+        "brand_required": "请输入品牌色。",
+        "invalid_brand_hex": "品牌色格式无效，请输入十六进制色值（例如 #3f76ff）。",
+        "invalid_hex": "请输入有效的十六进制色值（例如 #ffffff）。",
+        "invalid_json": "JSON 文件无效，请检查文件格式后重试。",
+        "invalid_neutral_hex": "中性色格式无效，请输入十六进制色值（例如 #171717）。",
+        "invalid_theme_mode": "主题模式无效，仅支持 \"light\" 或 \"dark\"。",
+        "missing_required_fields": "缺少必填字段：neutral、brand 和 theme。",
+        "neutral_required": "请输入中性色。"
+      }
+    },
+    "webhooks": {
+      "delete": {
+        "description": "确定要删除此 Webhook 吗？删除后后续事件将不再推送至该地址，此操作无法撤销。",
+        "error": "无法删除 Webhook，请重试。",
+        "success": "Webhook 已成功删除。",
+        "title": "删除 Webhook"
+      },
+      "empty_state": {
+        "description": "创建 Webhook 以接收实时更新并触发自动化操作。"
+      },
+      "events": {
+        "cycle": {
+          "description": "周期创建、更新或删除时触发",
+          "label": "周期"
+        },
+        "issue": {
+          "description": "工作项创建、更新、删除或添加到周期/模块时触发",
+          "label": "工作项"
+        },
+        "issue_comment": {
+          "description": "评论发布、更新或删除时触发",
+          "label": "工作项评论"
+        },
+        "module": {
+          "description": "模块创建、更新或删除时触发",
+          "label": "模块"
+        },
+        "project": {
+          "description": "项目创建、更新或删除时触发",
+          "label": "项目"
+        }
+      },
+      "secret_key": {
+        "copy": "复制密钥",
+        "hide": "隐藏密钥",
+        "regenerated": "新密钥已成功重新生成。",
+        "view": "查看密钥"
+      },
+      "toasts": {
+        "updated_success": "Webhook 已成功更新。"
+      }
+    },
+    "workspace": {
+      "edition": {
+        "community": "社区版"
+      },
+      "invitations": {
+        "removed": "邀请已成功移除。"
+      },
+      "members": {
+        "remove": {
+          "description": "确定要移除成员“{name}”吗？移除后该成员将无法再访问此工作区，此操作无法撤销。",
+          "title": "确定移除 {name}？"
+        }
+      },
+      "settings": {
+        "picture_remove_error": "删除工作区图标时出错，请重试。",
+        "picture_removed": "工作区图标已成功移除。",
+        "updated": "工作区已成功更新。",
+        "url_copied": "工作区链接已复制到剪贴板。"
+      }
+    }
+  }
+}

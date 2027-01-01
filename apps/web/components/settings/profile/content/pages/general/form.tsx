@@ -26,6 +26,7 @@ import { CoverImage } from "@/components/common/cover-image";
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
 // helpers
 import { handleCoverImageChange } from "@/helpers/cover-image.helper";
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useUser, useUserProfile } from "@/hooks/store/user";
@@ -59,7 +60,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
   const [deactivateAccountModal, setDeactivateAccountModal] = useState(false);
   const [isChangeEmailModalOpen, setIsChangeEmailModalOpen] = useState(false);
   // language support
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // form info
   const {
     handleSubmit,
@@ -99,8 +100,8 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Profile picture deleted successfully.",
+          title: t("success"),
+          message: t("management.profile.general.toasts.avatar_deleted"),
         });
         setValue("avatar_url", "");
         return;
@@ -108,8 +109,8 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "There was some error in deleting your profile picture. Please try again.",
+          title: t("error"),
+          message: t("management.profile.general.toasts.avatar_delete_error"),
         });
       })
       .finally(() => {
@@ -141,7 +142,11 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: error instanceof Error ? error.message : "Failed to process cover image",
+        message: resolveLocalizedErrorMessage(
+          error instanceof Error ? error.message : error,
+          t("management.image_upload.errors.cover_process_failed"),
+          currentLocale
+        ),
       });
       setIsLoading(false);
       return;
@@ -177,14 +182,14 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
       .finally(() => setIsLoading(false));
 
     setPromiseToast(updatePromise, {
-      loading: "Updating...",
+      loading: t("management.common.updating_ellipsis"),
       success: {
-        title: "Success!",
-        message: () => `Profile updated successfully.`,
+        title: t("success"),
+        message: () => t("management.profile.general.toasts.updated_success"),
       },
       error: {
-        title: "Error!",
-        message: () => `There was some error in updating your profile. Please try again.`,
+        title: t("error"),
+        message: () => t("management.profile.general.toasts.update_error"),
       },
     });
   };
@@ -216,7 +221,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
             <CoverImage
               src={userCover}
               className="absolute inset-0 size-full"
-              alt={currentUser?.first_name ?? "Cover image"}
+              alt={currentUser?.first_name ?? t("management.image_upload.cover_alt")}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/70" />
             <div className="absolute inset-x-4 bottom-4 z-5 flex h-10 items-end justify-between gap-2">
@@ -258,7 +263,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="first_name"
               rules={{
-                required: "Please enter first name",
+                required: t("management.profile.general.validation.first_name_required"),
                 validate: (value) => {
                   const result = validatePersonName(value);
                   return result === true || t(result, { characters: SPECIAL_CHARACTERS });
@@ -314,7 +319,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
               control={control}
               name="display_name"
               rules={{
-                required: "Display name is required.",
+                required: t("management.profile.general.validation.display_name_required"),
                 validate: (value) => {
                   const result = validateDisplayName(value);
                   return result === true || t(result, { characters: SPECIAL_CHARACTERS });
@@ -343,7 +348,7 @@ export const GeneralProfileSettingsForm = observer(function GeneralProfileSettin
                 control={control}
                 name="email"
                 rules={{
-                  required: "Email is required.",
+                  required: t("management.profile.general.validation.email_required"),
                 }}
                 render={({ field: { value, ref } }) => (
                   <InputField

@@ -15,6 +15,8 @@ import { DataTable } from "@/components/common/data-table";
 import { MembersLayoutLoader } from "@/components/ui/loader/layouts/members-layout-loader";
 import { ConfirmWorkspaceMemberRemove } from "@/components/workspace/confirm-workspace-member-remove";
 import type { RowData } from "@/components/workspace/settings/member-columns";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useWorkspace } from "@/hooks/store/use-workspace";
@@ -40,7 +42,7 @@ export const WorkspaceMembersListItem = observer(function WorkspaceMembersListIt
   const { leaveWorkspace } = useUserPermissions();
   const { getWorkspaceRedirectionUrl } = useWorkspace();
   const { fetchCurrentUserSettings } = useUserSettings();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // derived values
 
   const handleLeaveWorkspace = async () => {
@@ -54,8 +56,8 @@ export const WorkspaceMembersListItem = observer(function WorkspaceMembersListIt
       const error = err as { error?: string };
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error || t("something_went_wrong_please_try_again"),
+        title: t("error"),
+        message: resolveLocalizedErrorMessage(error?.error, t("something_went_wrong_please_try_again"), currentLocale),
       });
     }
   };
@@ -69,8 +71,8 @@ export const WorkspaceMembersListItem = observer(function WorkspaceMembersListIt
       const error = err as { error?: string };
       setToast({
         type: "error",
-        title: "Error!",
-        message: error?.error || t("something_went_wrong_please_try_again"),
+        title: t("error"),
+        message: resolveLocalizedErrorMessage(error?.error, t("something_went_wrong_please_try_again"), currentLocale),
       });
     }
   };

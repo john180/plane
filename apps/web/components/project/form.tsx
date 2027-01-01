@@ -27,6 +27,7 @@ import { ImagePickerPopover } from "@/components/core/image-picker-popover";
 import { TimezoneSelect } from "@/components/global";
 // helpers
 import { handleCoverImageChange } from "@/helpers/cover-image.helper";
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { usePlatformOS } from "@/hooks/use-platform-os";
@@ -45,7 +46,7 @@ const projectService = new ProjectService();
 
 export function ProjectDetailsForm(props: IProjectDetailsForm) {
   const { project, workspaceSlug, projectId, isAdmin } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // states
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -183,7 +184,11 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: error instanceof Error ? error.message : "Failed to process cover image",
+        message: resolveLocalizedErrorMessage(
+          error instanceof Error ? error.message : error,
+          t("management.project.settings.cover_image_error"),
+          currentLocale
+        ),
       });
       setIsLoading(false);
       return;
@@ -206,7 +211,11 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="relative h-44 w-full">
         <div className="absolute inset-0 rounded-md bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-        <CoverImage src={coverImage} alt="Project cover image" className="h-44 w-full rounded-md" />
+        <CoverImage
+          src={coverImage}
+          alt={t("management.project.settings.cover_image_alt")}
+          className="h-44 w-full rounded-md"
+        />
         <div className="absolute bottom-4 z-5 flex w-full items-end justify-between gap-3 px-4">
           <div className="flex flex-grow gap-3 truncate">
             <Controller
@@ -282,7 +291,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
             required: t("name_is_required"),
             maxLength: {
               value: 255,
-              message: "Project name should be less than 255 characters",
+              message: t("management.project.settings.name_max_length"),
             },
           }}
           render={({ field: { value, onChange, ref } }) => (
@@ -346,7 +355,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   id="identifier"
                   name="identifier"
                   type="text"
-                  label="Project ID"
+                  label={t("management.project.settings.project_id")}
                   value={value}
                   onChange={handleIdentifierChange}
                   ref={ref}

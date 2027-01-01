@@ -60,7 +60,7 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
       control={control}
       name={name}
       rules={{
-        required: "Select a month between 1 and 12.",
+        required: t("management.automations.month_modal.validation_range"),
         min: 1,
         max: 12,
       }}
@@ -77,8 +77,10 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
           placeholder={t("common.enter_months")}
           min={1}
           max={12}
-          endIcon={<span className="text-body-xs-regular text-secondary">Months</span>}
-          error={errors[name] ? "Select a month between 1 and 12." : undefined}
+          endIcon={
+            <span className="text-body-xs-regular text-secondary">{t("management.automations.months_unit")}</span>
+          }
+          error={errors[name] ? t("management.automations.month_modal.validation_range") : undefined}
         />
       )}
     />
@@ -106,13 +108,13 @@ export function SelectMonthModal({ type, initialValues, isOpen, handleClose, han
             </DialogBody>
           </DialogMain>
           <DialogActions>
-            <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={onClose} />
+            <Button variant="secondary" size="md" stretch="auto" label={t("common.cancel")} onClick={onClose} />
             <Button
               variant="primary"
               size="md"
               stretch="auto"
               type="submit"
-              label={isSubmitting ? "Submitting..." : "Submit"}
+              label={isSubmitting ? t("management.common.submitting") : t("management.common.submit")}
               loading={isSubmitting}
             />
           </DialogActions>

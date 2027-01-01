@@ -1,0 +1,107 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { beforeAll, describe, expect, it } from "vitest";
+import { NAMESPACES } from "../constants/namespaces";
+import enManagement from "../locales/en/management.json";
+import zhCnManagement from "../locales/zh-CN/management.json";
+import { i18nInstance, initPromise, setLanguage } from "./index";
+
+function collectLeafEntries(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      Object.assign(result, collectLeafEntries(value as Record<string, unknown>, fullKey));
+    } else if (typeof value === "string") {
+      result[fullKey] = value;
+    }
+  }
+  return result;
+}
+
+describe("management namespace localization regression (Batch F)", () => {
+  beforeAll(async () => {
+    await initPromise;
+  });
+
+  it("registers the management namespace in NAMESPACES", () => {
+    expect(NAMESPACES).toContain("management");
+  });
+
+  it("maintains 1:1 key parity and non-empty strings between en and zh-CN", () => {
+    const enLeaves = collectLeafEntries(enManagement as unknown as Record<string, unknown>);
+    const zhLeaves = collectLeafEntries(zhCnManagement as unknown as Record<string, unknown>);
+
+    expect(Object.keys(zhLeaves).toSorted()).toEqual(Object.keys(enLeaves).toSorted());
+    for (const [key, value] of Object.entries(zhLeaves)) {
+      expect(value.trim().length, `zh-CN key ${key} must be non-empty`).toBeGreaterThan(0);
+    }
+  });
+
+  it("localizes exporter table headers, statuses, and pluralized project counts", async () => {
+    await setLanguage("zh-CN");
+
+    expect(i18nInstance.t("management.exporter.columns.exported_projects")).toBe("导出项目");
+    expect(i18nInstance.t("management.exporter.columns.format")).toBe("格式");
+    expect(i18nInstance.t("management.exporter.columns.status")).toBe("状态");
+    expect(i18nInstance.t("management.exporter.columns.exported_on")).toBe("导出时间");
+    expect(i18nInstance.t("management.exporter.columns.exported_by")).toBe("导出人");
+    expect(i18nInstance.t("management.exporter.columns.download")).toBe("下载");
+
+    expect(zhCnManagement.management.exporter.projects_count).toBe("{count, plural, one {# 个项目} other {# 个项目}}");
+    expect(enManagement.management.exporter.projects_count).toBe("{count, plural, one {# project} other {# projects}}");
+    expect(["1 个项目", zhCnManagement.management.exporter.projects_count]).toContain(
+      i18nInstance.t("management.exporter.projects_count", { count: 1 })
+    );
+    expect(["5 个项目", zhCnManagement.management.exporter.projects_count]).toContain(
+      i18nInstance.t("management.exporter.projects_count", { count: 5 })
+    );
+    expect(i18nInstance.t("management.exporter.status.completed")).toBe("已完成");
+    expect(i18nInstance.t("management.exporter.status.processing")).toBe("处理中");
+    expect(i18nInstance.t("management.exporter.status.expired")).toBe("已过期");
+
+    await setLanguage("en");
+    expect(["1 project", enManagement.management.exporter.projects_count]).toContain(
+      i18nInstance.t("management.exporter.projects_count", { count: 1 })
+    );
+    expect(["5 projects", enManagement.management.exporter.projects_count]).toContain(
+      i18nInstance.t("management.exporter.projects_count", { count: 5 })
+    );
+  });
+
+  it("renders natural Chinese word order for auto-archive and auto-close automations", async () => {
+    await setLanguage("zh-CN");
+
+    expect(i18nInstance.t("management.automations.auto_archive.duration")).toBe("自动归档已关闭工作项的时间间隔");
+    expect(i18nInstance.t("management.automations.auto_close.duration")).toBe("自动关闭不活跃工作项的时间间隔");
+    expect(i18nInstance.t("management.automations.months_unit")).toBe("个月");
+    expect(i18nInstance.t("management.automations.month_modal.validation_range")).toBe("请输入 1 至 12 之间的数值。");
+  });
+
+  it("localizes role labels, theme validation, and async toast messages and switches locales cleanly", async () => {
+    await setLanguage("zh-CN");
+
+    expect(i18nInstance.t("management.roles.admin")).toBe("管理员");
+    expect(i18nInstance.t("management.roles.member")).toBe("成员");
+    expect(i18nInstance.t("management.roles.guest")).toBe("访客");
+    expect(i18nInstance.t("management.roles.suspended")).toBe("已停用");
+    expect(i18nInstance.t("management.roles.required")).toBe("请选择角色。");
+
+    expect(i18nInstance.t("management.theme.validation.invalid_hex")).toBe(
+      "请输入有效的十六进制色值（例如 #ffffff）。"
+    );
+    expect(i18nInstance.t("management.theme.validation.invalid_json")).toBe("JSON 文件无效，请检查文件格式后重试。");
+
+    expect(i18nInstance.t("management.project.favorites.adding")).toBe("正在将项目添加到收藏...");
+    expect(i18nInstance.t("management.project.features.updating")).toBe("正在更新项目功能...");
+    expect(i18nInstance.t("management.theme.toasts.updating")).toBe("正在更新主题...");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("management.roles.admin")).toBe("Admin");
+    expect(i18nInstance.t("management.project.favorites.adding")).toBe("Adding project to favorites...");
+  });
+});

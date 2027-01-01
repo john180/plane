@@ -7,6 +7,7 @@
 import { useState } from "react";
 // ui
 import { Button } from "@makeplane/propel/components/button";
+import { useTranslation } from "@plane/i18n";
 import type { IExportData } from "@plane/types";
 // helpers
 import { getDate, renderFormattedDate } from "@plane/utils";
@@ -17,11 +18,32 @@ type Props = {
   refreshing: boolean;
 };
 
+const EXPORT_STATUS_KEY_MAP: Record<string, string> = {
+  completed: "management.exporter.status.completed",
+  processing: "management.exporter.status.processing",
+  failed: "management.exporter.status.failed",
+  expired: "management.exporter.status.expired",
+  queued: "management.exporter.status.queued",
+};
+
 export function SingleExport({ service, refreshing }: Props) {
+  const { t } = useTranslation();
   const provider = service.provider;
+  const providerLabel =
+    provider === "csv"
+      ? "CSV"
+      : provider === "xlsx"
+        ? t("management.exporter.formats.excel")
+        : provider === "json"
+          ? "JSON"
+          : "";
 
   const [isLoading] = useState(false);
-  const downloadLabel = isLoading ? "Downloading..." : "Download";
+  const downloadLabel = isLoading
+    ? t("management.exporter.actions.downloading")
+    : t("management.exporter.actions.download");
+  const statusKey = EXPORT_STATUS_KEY_MAP[service.status];
+  const statusLabel = statusKey ? t(statusKey) : service.status;
 
   const checkExpiry = (inputDateString: string) => {
     const currentDate = new Date();
@@ -36,10 +58,7 @@ export function SingleExport({ service, refreshing }: Props) {
       <div>
         <h4 className="flex items-center gap-2 text-body-xs-regular">
           <span>
-            Export to{" "}
-            <span className="font-medium">
-              {provider === "csv" ? "CSV" : provider === "xlsx" ? "Excel" : provider === "json" ? "JSON" : ""}
-            </span>{" "}
+            {t("management.exporter.export_to")} <span className="font-medium">{providerLabel}</span>{" "}
           </span>
           <span
             className={`rounded-sm px-2 py-0.5 text-caption-sm-regular capitalize ${
@@ -54,12 +73,16 @@ export function SingleExport({ service, refreshing }: Props) {
                       : ""
             }`}
           >
-            {refreshing ? "Refreshing..." : service.status}
+            {refreshing ? t("management.exporter.status.refreshing") : statusLabel}
           </span>
         </h4>
         <div className="mt-2 flex items-center gap-2 text-caption-sm-regular text-secondary">
           <span>{renderFormattedDate(service.created_at)}</span>|
-          <span>Exported by {service?.initiated_by_detail?.display_name}</span>
+          <span>
+            {t("management.exporter.exported_by_user", {
+              name: service?.initiated_by_detail?.display_name ?? "",
+            })}
+          </span>
         </div>
       </div>
       {checkExpiry(service.created_at) ? (
@@ -82,7 +105,7 @@ export function SingleExport({ service, refreshing }: Props) {
           )}
         </>
       ) : (
-        <div className="text-caption-sm-regular text-danger-primary">Expired</div>
+        <div className="text-caption-sm-regular text-danger-primary">{t("management.exporter.status.expired")}</div>
       )}
     </div>
   );

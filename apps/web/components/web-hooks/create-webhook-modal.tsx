@@ -16,6 +16,7 @@ import { csvDownload } from "@plane/utils";
 import { WebhookForm } from "./form";
 import { GeneratedHookDetails } from "./generated-hook-details";
 // utils
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 import { getCurrentHookAsCSV } from "./utils";
 
 interface ICreateWebhookModal {
@@ -38,7 +39,7 @@ export function CreateWebhookModal(props: ICreateWebhookModal) {
   const [generatedWebhook, setGeneratedKey] = useState<IWebhook | null>(null);
   // router
   const { workspaceSlug } = useParams();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
 
   const handleCreateWebhook = async (formData: IWebhook, webhookEventType: TWebhookEventTypes) => {
     if (!workspaceSlug) return;
@@ -83,7 +84,11 @@ export function CreateWebhookModal(props: ICreateWebhookModal) {
         setToast({
           type: "error",
           title: t("workspace_settings.settings.webhooks.toasts.not_created.title"),
-          message: error?.error ?? t("workspace_settings.settings.webhooks.toasts.not_created.message"),
+          message: resolveLocalizedErrorMessage(
+            error?.error,
+            t("workspace_settings.settings.webhooks.toasts.not_created.message"),
+            currentLocale
+          ),
         });
       });
   };

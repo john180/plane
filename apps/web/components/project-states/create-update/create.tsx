@@ -8,9 +8,12 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { STATE_GROUPS } from "@plane/constants";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { IState, TStateGroups, TStateOperationsCallbacks } from "@plane/types";
 // components
 import { StateForm } from "@/components/project-states";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 
 type TStateCreate = {
   groupKey: TStateGroups;
@@ -23,6 +26,7 @@ export const StateCreate = observer(function StateCreate(props: TStateCreate) {
 
   // states
   const [loader, setLoader] = useState(false);
+  const { t, currentLocale } = useTranslation();
 
   const onCancel = () => {
     setLoader(false);
@@ -37,25 +41,29 @@ export const StateCreate = observer(function StateCreate(props: TStateCreate) {
 
       setToast({
         type: "success",
-        title: "Success!",
-        message: "State created successfully.",
+        title: t("success"),
+        message: t("management.states.create.success"),
       });
       handleClose();
       return { status: "success" };
     } catch (error) {
-      const errorStatus = error as { status: number; data: { error: string } };
+      const errorStatus = error as { status?: number; data?: { error?: string } };
       if (errorStatus?.status === 400) {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "State with that name already exists. Please try again with another name.",
+          title: t("error"),
+          message: t("management.states.create.already_exists"),
         });
         return { status: "already_exists" };
       } else {
         setToast({
           type: "error",
-          title: "Error!",
-          message: errorStatus.data.error ?? "State could not be created. Please try again.",
+          title: t("error"),
+          message: resolveLocalizedErrorMessage(
+            errorStatus?.data?.error,
+            t("management.states.create.error"),
+            currentLocale
+          ),
         });
         return { status: "error" };
       }
@@ -68,7 +76,7 @@ export const StateCreate = observer(function StateCreate(props: TStateCreate) {
       onSubmit={onSubmit}
       onCancel={onCancel}
       buttonDisabled={loader}
-      buttonTitle={loader ? `Creating` : `Create`}
+      buttonTitle={loader ? t("common.creating") : t("common.create")}
     />
   );
 });

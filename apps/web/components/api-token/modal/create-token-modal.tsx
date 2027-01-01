@@ -9,11 +9,14 @@ import { mutate } from "swr";
 // plane imports
 import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import { APITokenService } from "@plane/services";
 import type { IApiToken } from "@plane/types";
 import { renderFormattedDate, csvDownload } from "@plane/utils";
 // constants
 import { API_TOKENS_LIST } from "@plane/constants";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // local imports
 import { CreateApiTokenForm } from "./form";
 import { GeneratedTokenDetails } from "./generated-token-details";
@@ -31,6 +34,8 @@ export function CreateApiTokenModal(props: Props) {
   // states
   const [neverExpires, setNeverExpires] = useState<boolean>(false);
   const [generatedToken, setGeneratedToken] = useState<IApiToken | null | undefined>(null);
+  // hooks
+  const { t, currentLocale } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -73,8 +78,12 @@ export function CreateApiTokenModal(props: Props) {
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err.message || err.detail,
+          title: t("error"),
+          message: resolveLocalizedErrorMessage(
+            err?.message || err?.detail,
+            t("something_went_wrong_please_try_again"),
+            currentLocale
+          ),
         });
 
         throw err;
