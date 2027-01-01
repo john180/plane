@@ -1,0 +1,14 @@
+{
+  "spreadsheet_sort": {
+    "direction": {
+      "new": "新",
+      "old": "旧",
+      "low": "低",
+      "high": "高",
+      "none": "无",
+      "urgent": "紧急",
+      "most": "多",
+      "least": "少"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "spreadsheet_sort": {
+    "direction": {
+      "new": "New",
+      "old": "Old",
+      "low": "Low",
+      "high": "High",
+      "none": "None",
+      "urgent": "Urgent",
+      "most": "Most",
+      "least": "Least"
+    }
+  }
+}

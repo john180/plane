@@ -36,6 +36,7 @@ export const NAMESPACES = [
   "shared-copy",
   "shared-errors",
   "space",
+  "spreadsheet-sort",
   "stickies",
   "stickies-links-errors",
   "ui-a11y",
