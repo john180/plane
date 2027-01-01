@@ -9,11 +9,24 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "../../apps/web"),
-      "next/link": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
-      "next/navigation": path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/navigation.ts"),
-    },
+    alias: [
+      {
+        find: /^@plane\/blocks\/(?!package\.json$)(.+)$/,
+        replacement: path.resolve(import.meta.dirname, "src/$1"),
+      },
+      {
+        find: "@",
+        replacement: path.resolve(import.meta.dirname, "../../apps/web"),
+      },
+      {
+        find: "next/link",
+        replacement: path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/link.tsx"),
+      },
+      {
+        find: "next/navigation",
+        replacement: path.resolve(import.meta.dirname, "../../apps/web/app/compat/next/navigation.ts"),
+      },
+    ],
   },
   test: {
     server: {
