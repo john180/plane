@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useState, useEffect, useId } from "react";
+import { useState, useEffect, useId, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
@@ -68,16 +68,16 @@ export function WorkspaceCreateForm() {
             .then(async () => {
               setToast({
                 type: "success",
-                title: "Success!",
-                message: "Workspace created successfully.",
+                title: t("admin.common.success_exclamation"),
+                message: t("admin.workspace.create.success_message"),
               });
               router.push(`/workspace`);
             })
             .catch(() => {
               setToast({
                 type: "error",
-                title: "Error!",
-                message: "Workspace could not be created. Please try again.",
+                title: t("admin.common.error_exclamation"),
+                message: t("admin.workspace.create.create_failed_message"),
               });
             });
         } else setSlugError(true);
@@ -85,11 +85,22 @@ export function WorkspaceCreateForm() {
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Some error occurred while creating workspace. Please try again.",
+          title: t("admin.common.error_exclamation"),
+          message: t("admin.workspace.create.generic_error_message"),
         });
       });
   };
+
+  const organizationSizeItems = useMemo(
+    () =>
+      Object.fromEntries(
+        ORGANIZATION_SIZE.map((item) => [
+          item,
+          item === "Just myself" ? t("admin.workspace.create.organization_size_just_myself") : item,
+        ])
+      ),
+    [t]
+  );
 
   useEffect(
     () => () => {
@@ -128,7 +139,7 @@ export function WorkspaceCreateForm() {
                 });
               }}
               ref={ref}
-              placeholder="Something familiar and recognizable is always best."
+              placeholder={t("admin.workspace.create.name_placeholder")}
               error={errors.name?.message}
             />
           )}
@@ -163,9 +174,9 @@ export function WorkspaceCreateForm() {
               placeholder="workspace-name"
               error={
                 slugError
-                  ? "This URL is taken. Try something else."
+                  ? t("admin.workspace.create.url_taken")
                   : invalidSlug
-                    ? "URLs can contain only ( - ), ( _ ) and alphanumeric characters."
+                    ? t("admin.workspace.create.url_invalid")
                     : errors.slug?.message
               }
             />
@@ -182,9 +193,9 @@ export function WorkspaceCreateForm() {
             <Controller
               name="organization_size"
               control={control}
-              rules={{ required: "This is a required field." }}
+              rules={{ required: t("admin.workspace.create.required_field") }}
               render={({ field: { value, onChange } }) => (
-                <Select value={value} onValueChange={onChange}>
+                <Select items={organizationSizeItems} value={value} onValueChange={onChange}>
                   <SelectTrigger
                     variant="secondary"
                     size="lg"
@@ -197,7 +208,7 @@ export function WorkspaceCreateForm() {
                   <SelectContent>
                     <SelectList>
                       {ORGANIZATION_SIZE.map((item) => (
-                        <SelectItem key={item} value={item} label={item} size="lg" />
+                        <SelectItem key={item} value={item} label={organizationSizeItems[item]} size="lg" />
                       ))}
                     </SelectList>
                   </SelectContent>
@@ -220,7 +231,7 @@ export function WorkspaceCreateForm() {
           onClick={handleSubmit(handleCreateWorkspace)}
           disabled={!isValid}
           loading={isSubmitting}
-          label={isSubmitting ? "Creating workspace" : "Create workspace"}
+          label={isSubmitting ? t("admin.workspace.create.creating_button") : t("admin.workspace.create_button")}
         />
         <Button
           variant="secondary"
@@ -228,7 +239,7 @@ export function WorkspaceCreateForm() {
           stretch="auto"
           nativeButton={false}
           render={<Link href="/workspace" />}
-          label="Go back"
+          label={t("admin.common.go_back")}
         />
       </div>
     </div>

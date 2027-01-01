@@ -9,6 +9,7 @@ import { CalendarOutline } from "@makeplane/propel/icons";
 // ui
 import { CalendarAfterIcon, CalendarBeforeIcon } from "@plane/blocks/icons";
 import { Select } from "@plane/blocks/select";
+import { useTranslation } from "@plane/i18n";
 
 type Props = {
   title: string;
@@ -17,33 +18,34 @@ type Props = {
 };
 
 type DueDate = {
-  name: string;
+  i18nKey: string;
   value: string;
   icon: React.ReactNode;
 };
 
 const dueDateRange: DueDate[] = [
   {
-    name: "before",
+    i18nKey: "reporting.filters.before",
     value: "before",
     icon: <CalendarBeforeIcon className="h-4 w-4" />,
   },
   {
-    name: "after",
+    i18nKey: "reporting.filters.after",
     value: "after",
     icon: <CalendarAfterIcon className="h-4 w-4" />,
   },
   {
-    name: "range",
+    i18nKey: "reporting.filters.range",
     value: "range",
     icon: <CalendarOutline className="h-4 w-4" />,
   },
 ];
 
-const formatOptionLabel = (title: string, name: string) => `${title} ${name}`;
-
 export function DateFilterSelect({ title, value, onChange }: Props) {
+  const { t } = useTranslation();
   const selected = dueDateRange.find((item) => item.value === value) ?? null;
+  const formatOptionLabel = (conditionKey?: string) =>
+    conditionKey ? t("reporting.filters.date_option_with_title", { title, condition: t(conditionKey) }) : title;
 
   return (
     <Select<DueDate>
@@ -51,16 +53,16 @@ export function DateFilterSelect({ title, value, onChange }: Props) {
       value={selected}
       onChange={onChange}
       getOptionValue={(option) => option.value}
-      getOptionLabel={(option) => formatOptionLabel(title, option.name)}
+      getOptionLabel={(option) => formatOptionLabel(option.i18nKey)}
       getOptionIcon={(option) => option.icon}
       showSearch={false}
       pinSelected={false}
-      placeholder={formatOptionLabel(title, "")}
+      placeholder={title}
     >
       <Select.Trigger variant="select-md">
         <span className="flex items-center gap-2 text-caption-sm-regular">
           {selected?.icon}
-          <span>{formatOptionLabel(title, selected?.name ?? "")}</span>
+          <span>{formatOptionLabel(selected?.i18nKey)}</span>
         </span>
       </Select.Trigger>
     </Select>

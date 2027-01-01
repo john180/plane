@@ -25,11 +25,14 @@ export const WorkItemsModalHeader = observer(function WorkItemsModalHeader(props
   const { fullScreen, handleClose, setFullScreen, title, cycle, module } = props;
   const { t } = useTranslation();
 
+  const scopeName = cycle?.name ?? module?.name;
+  const modalTitle = scopeName
+    ? t("reporting.analytics.analytics_for_in_scope", { title, scope: scopeName })
+    : t("reporting.analytics.analytics_for", { title });
+
   return (
     <div className="flex items-center justify-between gap-4 bg-surface-1 px-5 py-4 text-body-xs-regular">
-      <h3 className="text-body-md-semibold break-words">
-        Analytics for {title} {cycle && `in ${cycle.name}`} {module && `in ${module.name}`}
-      </h3>
+      <h3 className="text-body-md-semibold break-words">{modalTitle}</h3>
       <div className="flex items-center gap-2">
         <div className="hidden md:block">
           <IconButton

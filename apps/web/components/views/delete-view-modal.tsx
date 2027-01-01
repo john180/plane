@@ -46,14 +46,14 @@ export const DeleteProjectViewModal = observer(function DeleteProjectViewModal(p
       router.push(`/${workspaceSlug}/projects/${projectId}/views`);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "View deleted successfully.",
+        title: t("common.success"),
+        message: t("reporting.views.deleted_success"),
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "View could not be deleted. Please try again.",
+        title: t("common.error.label"),
+        message: t("reporting.views.deleted_error"),
       });
     }
     setIsDeleteLoading(false);

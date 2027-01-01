@@ -6,6 +6,7 @@
 
 export const NAMESPACES = [
   "accessibility",
+  "admin",
   "auth",
   "automation",
   "blocks",
@@ -24,6 +25,7 @@ export const NAMESPACES = [
   "power-k",
   "project",
   "project-settings",
+  "reporting",
   "settings",
   "stickies",
   "work-item",

@@ -175,9 +175,10 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
         isEnabled: isFilterEnabled("state_group"),
         filterIcon: StateOutline,
         getOptionIcon: (stateGroupKey) => <StateGroupIcon stateGroup={stateGroupKey} />,
+        getOptionLabel: (stateGroupKey) => t(`workspace_projects.state.${stateGroupKey}`),
         ...operatorConfigs,
       }),
-    [isFilterEnabled, operatorConfigs, filterLabels.state_group]
+    [isFilterEnabled, operatorConfigs, filterLabels.state_group, t]
   );
 
   // state filter config
@@ -330,9 +331,10 @@ export const useWorkItemFiltersConfig = (props: TUseWorkItemFiltersConfigProps):
         isEnabled: isFilterEnabled("priority"),
         filterIcon: PriorityOutline,
         getOptionIcon: (priority) => <PriorityIcon priority={priority} />,
+        getOptionLabel: (priority) => (priority === "none" ? t("common.none") : t(`issue.priority.${priority}`)),
         ...operatorConfigs,
       }),
-    [isFilterEnabled, operatorConfigs, filterLabels.priority]
+    [isFilterEnabled, operatorConfigs, filterLabels.priority, t]
   );
 
   // start date filter config

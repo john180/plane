@@ -1,10 +1,10 @@
 <!-- templates/csrf_failure.html -->
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CSRF Verification Failed</title>
+    <title>{{ copy.title }}</title>
     <style>
       body {
         font-family: Arial, sans-serif;
@@ -47,19 +47,16 @@
   <body>
     <div class="card">
       <div class="card-header">
-        <h3>CSRF Verification Failed</h3>
+        <h3>{{ copy.heading }}</h3>
       </div>
       <div class="card-body">
-        <p>
-          It looks like your form submission has expired or there was a problem
-          with your request.
-        </p>
-        <p>Please try the following:</p>
+        <p>{{ copy.description }}</p>
+        <p>{{ copy.instructions_intro }}</p>
         <ul>
-          <li>Refresh the page and try submitting the form again.</li>
-          <li>Ensure that cookies are enabled in your browser.</li>
+          <li>{{ copy.step_refresh }}</li>
+          <li>{{ copy.step_cookies }}</li>
         </ul>
-        <a href="{{ root_url }}" class="btn-primary">Go to Home Page</a>
+        <a href="{{ root_url }}" class="btn-primary">{{ copy.home_button }}</a>
       </div>
     </div>
   </body>

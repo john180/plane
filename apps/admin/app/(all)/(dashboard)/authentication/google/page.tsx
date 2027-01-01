@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -18,6 +18,7 @@ import { Skeleton } from "@plane/blocks/skeleton";
 import { setPromiseToast } from "@plane/blocks/toast";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 // local
@@ -27,6 +28,7 @@ const InstanceGoogleAuthenticationPage = observer(function InstanceGoogleAuthent
   _props: Route.ComponentProps
 ) {
   const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.google_auth_title"));
   // store
   const { fetchInstanceConfigurations, formattedConfig, updateInstanceConfigurations } = useInstance();
   // state
@@ -46,14 +48,17 @@ const InstanceGoogleAuthenticationPage = observer(function InstanceGoogleAuthent
     const updateConfigPromise = updateInstanceConfigurations(payload);
 
     setPromiseToast(updateConfigPromise, {
-      loading: "Saving Configuration",
+      loading: t("admin.common.saving_configuration"),
       success: {
-        title: "Configuration saved",
-        message: () => `Google authentication is now ${value === "1" ? "active" : "disabled"}.`,
+        title: t("admin.common.configuration_saved"),
+        message: () =>
+          value === "1"
+            ? t("admin.authentication.provider_enabled", { provider: "Google" })
+            : t("admin.authentication.provider_disabled", { provider: "Google" }),
       },
       error: {
-        title: "Error",
-        message: () => "Failed to save configuration",
+        title: t("admin.common.error"),
+        message: () => t("admin.common.configuration_save_failed"),
       },
     });
 
@@ -71,9 +76,15 @@ const InstanceGoogleAuthenticationPage = observer(function InstanceGoogleAuthent
       customHeader={
         <AuthenticationMethodCard
           name="Google"
-          description="Allow members to login or sign up to plane with their Google
-            accounts."
-          icon={<img src={GoogleLogo} height={24} width={24} alt="Google Logo" />}
+          description={t("admin.authentication.methods.google.description")}
+          icon={
+            <img
+              src={GoogleLogo}
+              height={24}
+              width={24}
+              alt={t("admin.common.provider_logo", { provider: "Google" })}
+            />
+          }
           config={
             <Switch
               aria-label={t("aria_labels.admin.enable_provider_auth", { provider: "Google" })}
@@ -109,6 +120,6 @@ const InstanceGoogleAuthenticationPage = observer(function InstanceGoogleAuthent
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Google Authentication - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.google_auth_title") }];
 
 export default InstanceGoogleAuthenticationPage;

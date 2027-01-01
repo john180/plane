@@ -20,7 +20,9 @@ import { ensureTrailingSlash } from "@/app/compat/next/helper";
 import { useInstance, useTheme } from "@/hooks/store";
 // assets
 
-const helpOptions = WEBSITE_URL ? [{ name: "Documentation", href: WEBSITE_URL, Icon: PagesOutline }] : [];
+const helpOptions = WEBSITE_URL
+  ? [{ nameKey: "admin.common.documentation", href: WEBSITE_URL, Icon: PagesOutline }]
+  : [];
 
 export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection() {
   // plane hooks
@@ -68,14 +70,14 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
       <div className={cn("flex items-center gap-1", isSidebarCollapsed ? "flex-col" : "ml-auto")}>
         {(hasHelpOptions || hasVersionInfo) && (
           <Menu modal={false}>
-            <Tooltip label="Help" side={isSidebarCollapsed ? "right" : "top"}>
+            <Tooltip label={t("admin.common.help")} side={isSidebarCollapsed ? "right" : "top"}>
               <MenuTrigger
                 render={
                   <IconButton
                     type="button"
                     variant="ghost"
                     size="md"
-                    aria-label="Help"
+                    aria-label={t("admin.common.help")}
                     showTooltip={false}
                     icon={<Icon icon={HelpOutline} />}
                   />
@@ -94,13 +96,13 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
               }
             >
               {hasHelpOptions ? (
-                helpOptions.map(({ name, Icon: HelpIcon, href }) => (
+                helpOptions.map(({ nameKey, Icon: HelpIcon, href }) => (
                   <MenuLinkItem
-                    key={name}
+                    key={nameKey}
                     href={ensureTrailingSlash(href)}
                     external
                     target="_blank"
-                    label={name}
+                    label={t(nameKey)}
                     icon={<Icon icon={HelpIcon} tint="secondary" />}
                   />
                 ))
