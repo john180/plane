@@ -6,10 +6,12 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
-import { i18nInstance, setLanguage } from "./index";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { i18nInstance, initPromise, setLanguage } from "./index";
 
 const LOCALES_DIR = path.resolve(__dirname, "../locales");
+const ICU_LEAK_PATTERN = /\{[^}]*,\s*(?:plural|select|selectordinal)\b/;
+const UNREPLACED_PLACEHOLDER_PATTERN = /\{[a-zA-Z_][a-zA-Z0-9_]*\}/;
 
 function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
   const result: Record<string, string> = {};
@@ -30,9 +32,44 @@ function loadWorkItemActivityFlat(locale: "en" | "zh-CN"): Record<string, string
   return flattenObject(raw);
 }
 
+function extractTemplateVars(template: string): string[] {
+  const vars = new Set<string>();
+  let depth = 0;
+  for (let i = 0; i < template.length; i++) {
+    if (template[i] === "{") {
+      if (depth === 0) {
+        let j = i + 1;
+        while (j < template.length && /[a-zA-Z0-9_\s]/.test(template[j])) {
+          j++;
+        }
+        const name = template.slice(i + 1, j).trim();
+        if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(name)) {
+          vars.add(name);
+        }
+      }
+      depth++;
+    } else if (template[i] === "}" && depth > 0) {
+      depth--;
+    }
+  }
+  return [...vars];
+}
+
+function buildSampleParams(vars: string[], countValue = 1): Record<string, string | number> {
+  const params: Record<string, string | number> = {};
+  for (const name of vars) {
+    params[name] = name === "count" ? countValue : `sample_${name}`;
+  }
+  return params;
+}
+
 describe("Batch E work-item-activity i18n regression", () => {
   const enFlat = loadWorkItemActivityFlat("en");
   const zhFlat = loadWorkItemActivityFlat("zh-CN");
+
+  beforeAll(async () => {
+    await initPromise;
+  });
 
   afterAll(async () => {
     await setLanguage("en");
@@ -161,5 +198,79 @@ describe("Batch E work-item-activity i18n regression", () => {
 
     await setLanguage("en");
     expect(i18nInstance.t("work_item_activity.common.saving_ellipsis")).toBe("Saving...");
+  });
+
+  it("renders IssueDetailRoot update/delete toast messages via i18next-icu without leaking raw ICU syntax in zh-CN and en", async () => {
+    await setLanguage("zh-CN");
+    const zhLabel = i18nInstance.t("issue.label", { count: 1 });
+    const zhUpdateFailed = i18nInstance.t("entity.update.failed", { entity: zhLabel });
+    const zhDeleteSuccess = i18nInstance.t("entity.delete.success", { entity: zhLabel });
+    const zhDeleteFailed = i18nInstance.t("entity.delete.failed", { entity: zhLabel });
+
+    expect(zhLabel).toBe("工作项");
+    expect(zhUpdateFailed).toBe("工作项更新失败");
+    expect(zhDeleteSuccess).toBe("工作项删除成功");
+    expect(zhDeleteFailed).toBe("工作项删除失败");
+
+    for (const rendered of [zhLabel, zhUpdateFailed, zhDeleteSuccess, zhDeleteFailed]) {
+      expect(rendered).not.toMatch(ICU_LEAK_PATTERN);
+      expect(rendered).not.toMatch(UNREPLACED_PLACEHOLDER_PATTERN);
+    }
+
+    await setLanguage("en");
+    const enLabelSingle = i18nInstance.t("issue.label", { count: 1 });
+    const enLabelPlural = i18nInstance.t("issue.label", { count: 2 });
+    const enUpdateFailed = i18nInstance.t("entity.update.failed", { entity: enLabelSingle });
+    const enDeleteSuccess = i18nInstance.t("entity.delete.success", { entity: enLabelSingle });
+    const enDeleteFailed = i18nInstance.t("entity.delete.failed", { entity: enLabelSingle });
+
+    expect(enLabelSingle).toBe("Work item");
+    expect(enLabelPlural).toBe("Work items");
+    expect(enUpdateFailed).toBe("Work item update failed");
+    expect(enDeleteSuccess).toBe("Work item deleted successfully");
+    expect(enDeleteFailed).toBe("Work item delete failed");
+
+    for (const rendered of [enLabelSingle, enLabelPlural, enUpdateFailed, enDeleteSuccess, enDeleteFailed]) {
+      expect(rendered).not.toMatch(ICU_LEAK_PATTERN);
+      expect(rendered).not.toMatch(UNREPLACED_PLACEHOLDER_PATTERN);
+    }
+  });
+
+  it("renders all work-item-activity ICU plural and interpolated templates via i18next-icu without leaking raw syntax in en and zh-CN", async () => {
+    const assertLocaleRendering = async (locale: "en" | "zh-CN") => {
+      await setLanguage(locale);
+
+      const pluralCases = [
+        { key: "work_item_activity.header.project_work_item_count", count: 1 },
+        { key: "work_item_activity.header.project_work_item_count", count: 3 },
+        { key: "work_item_activity.spreadsheet.sub_work_items_count", count: 1 },
+        { key: "work_item_activity.spreadsheet.sub_work_items_count", count: 5 },
+        { key: "work_item_activity.label.count", count: 1 },
+        { key: "work_item_activity.label.count", count: 2 },
+      ] as const;
+
+      for (const { key, count } of pluralCases) {
+        const rendered = i18nInstance.t(key, { count });
+        expect(rendered, `${locale}:${key} (count=${count})`).toContain(String(count));
+        expect(rendered, `${locale}:${key} (count=${count})`).not.toMatch(ICU_LEAK_PATTERN);
+        expect(rendered, `${locale}:${key} (count=${count})`).not.toMatch(UNREPLACED_PLACEHOLDER_PATTERN);
+      }
+
+      const flat = locale === "en" ? enFlat : zhFlat;
+      for (const [key, rawTemplate] of Object.entries(flat)) {
+        const vars = extractTemplateVars(rawTemplate);
+        const countsToCheck = vars.includes("count") ? [1, 3] : [1];
+        for (const countValue of countsToCheck) {
+          const rendered =
+            vars.length > 0 ? i18nInstance.t(key, buildSampleParams(vars, countValue)) : i18nInstance.t(key);
+          expect(rendered, `${locale}:${key}`).not.toBe(key);
+          expect(rendered, `${locale}:${key}`).not.toMatch(ICU_LEAK_PATTERN);
+          expect(rendered, `${locale}:${key}`).not.toMatch(UNREPLACED_PLACEHOLDER_PATTERN);
+        }
+      }
+    };
+
+    await assertLocaleRendering("en");
+    await assertLocaleRendering("zh-CN");
   });
 });
