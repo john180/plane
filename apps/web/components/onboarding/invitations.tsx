@@ -124,7 +124,9 @@ export function Invitations(props: Props) {
       </ButtonElement>
       <div className="mx-auto mt-4 flex items-center sm:w-96">
         <hr className="w-full border-strong" />
-        <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">{t("common.or")}</p>
+        <p className="mx-3 flex-shrink-0 text-center text-body-xs-regular text-placeholder">
+          {t("shared_copy.divider.or")}
+        </p>
         <hr className="w-full border-strong" />
       </div>
       <Button

@@ -1,0 +1,18 @@
+{
+  "dashboard": {
+    "duration_filters": {
+      "all_time": "全部时间",
+      "due_today": "今日截止",
+      "due_this_week": "本周截止",
+      "due_this_month": "本月截止",
+      "due_this_year": "今年截止",
+      "custom": "自定义"
+    },
+    "issue_tabs": {
+      "upcoming": "即将到期",
+      "overdue": "已逾期",
+      "marked_completed": "已标记完成",
+      "pending": "待处理"
+    }
+  }
+}

@@ -38,7 +38,7 @@ export const InboxIssueAppliedFiltersPriority = observer(function InboxIssueAppl
       {filteredValues.map((value) => {
         const optionDetail = currentOptionDetail(value);
         if (!optionDetail) return <></>;
-        const priorityLabel = getLocalizedPriorityLabel(t, optionDetail.key, optionDetail.title);
+        const priorityLabel = getLocalizedPriorityLabel(t, optionDetail.key);
         return (
           <RemovableChip
             key={value}

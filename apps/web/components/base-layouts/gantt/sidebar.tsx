@@ -8,6 +8,7 @@ import type { RefObject } from "react";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import type { IBaseLayoutsBaseItem, IBlockUpdateData } from "@plane/types";
+import { useTranslation } from "@plane/i18n";
 import { Loader } from "@plane/blocks/skeleton";
 import { Row } from "@plane/blocks/layout";
 import { cn } from "@plane/utils";
@@ -44,6 +45,7 @@ export const BaseGanttSidebar = observer(function BaseGanttSidebar<T extends IBa
     renderItem,
   } = props;
 
+  const { t } = useTranslation();
   const { getBlockById, updateActiveBlockId, isBlockActive, getNumberOfDaysFromPosition } = useTimeLineChartStore();
 
   const [intersectionElement, setIntersectionElement] = useState<HTMLDivElement | null>(null);
@@ -123,9 +125,7 @@ export const BaseGanttSidebar = observer(function BaseGanttSidebar<T extends IBa
                             <div className="flex-grow truncate">{renderItem(item)}</div>
                             {duration && (
                               <div className="flex-shrink-0 text-body-xs-regular text-secondary">
-                                <span>
-                                  {duration} day{duration > 1 ? "s" : ""}
-                                </span>
+                                <span>{t("shared_copy.duration.days", { count: duration })}</span>
                               </div>
                             )}
                           </div>

@@ -16,6 +16,10 @@ export default defineConfig({
         find: /^@plane\/types$/,
         replacement: fileURLToPath(new URL("../types/src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@plane\/utils$/,
+        replacement: fileURLToPath(new URL("../utils/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {
