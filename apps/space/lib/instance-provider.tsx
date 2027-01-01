@@ -11,6 +11,7 @@ import useSWR from "swr";
 // plane imports
 import { SPACE_BASE_PATH } from "@plane/constants";
 import { PlaneLockup } from "@plane/blocks/icons";
+import { useTranslation } from "@plane/i18n";
 // assets
 import PlaneBackgroundPatternDark from "@/app/assets/auth/background-pattern-dark.svg?url";
 import PlaneBackgroundPattern from "@/app/assets/auth/background-pattern.svg?url";
@@ -25,6 +26,7 @@ export const InstanceProvider = observer(function InstanceProvider({ children }:
   const { fetchInstanceInfo, instance, error } = useInstance();
   const { fetchCurrentUser } = useUser();
   const { resolvedTheme } = useTheme();
+  const { t } = useTranslation();
 
   const patternBackground = resolvedTheme === "dark" ? PlaneBackgroundPatternDark : PlaneBackgroundPattern;
 
@@ -59,7 +61,11 @@ export const InstanceProvider = observer(function InstanceProvider({ children }:
             </div>
           </div>
           <div className="absolute inset-0 z-0">
-            <img src={patternBackground} className="h-full w-screen object-cover" alt="Plane background pattern" />
+            <img
+              src={patternBackground}
+              className="h-full w-screen object-cover"
+              alt={t("space.common.background_pattern_alt")}
+            />
           </div>
           <div className="relative z-10 flex-grow">
             <div className="relative mx-auto flex h-full w-full items-center justify-center overflow-y-auto px-6 py-10">

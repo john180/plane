@@ -5,12 +5,14 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "@plane/i18n";
 
 //TODO: remove temp flag isActive later and use showAlert as the source of truth
 const useReloadConfirmations = (isActive = true, message?: string, defaultShowAlert = false, onLeave?: () => void) => {
+  const { t } = useTranslation();
   const [showAlert, setShowAlert] = useState(defaultShowAlert);
 
-  const alertMessage = message ?? "Are you sure you want to leave? Changes you made may not be saved.";
+  const alertMessage = message ?? t("shared_errors.navigation.unsaved_changes_confirm");
 
   const handleBeforeUnload = useCallback(
     (event: BeforeUnloadEvent) => {
@@ -38,13 +40,13 @@ const useReloadConfirmations = (isActive = true, message?: string, defaultShowAl
       // show confirm dialog
       const isLeaving = confirm(alertMessage);
       if (isLeaving) {
-        onLeave && onLeave();
+        onLeave?.();
       } else {
         event.preventDefault();
         event.stopPropagation();
       }
     },
-    [isActive, showAlert]
+    [isActive, showAlert, alertMessage, onLeave]
   );
 
   useEffect(() => {

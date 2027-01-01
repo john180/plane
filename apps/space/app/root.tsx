@@ -4,7 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { Links, Meta, Outlet, Scripts } from "react-router";
+import { useEffect } from "react";
+import { Links, Meta, Outlet, Scripts, useLocation } from "react-router";
+import { getSpaceMeta, useTranslation } from "@plane/i18n";
 // assets
 import appleTouchIcon from "@/app/assets/favicon/apple-touch-icon.png?url";
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
@@ -12,6 +14,7 @@ import favicon32 from "@/app/assets/favicon/favicon-32x32.png?url";
 import faviconIco from "@/app/assets/favicon/favicon.ico?url";
 import siteWebmanifest from "@/app/assets/favicon/site.webmanifest?url";
 import { LogoSpinner } from "@/components/common/logo-spinner";
+import { getClientLocale, resolveRequestLocale, syncDocumentMeta } from "@/helpers/meta.helper";
 import globalStyles from "@/styles/globals.css?url";
 // types
 import type { Route } from "./+types/root";
@@ -27,8 +30,11 @@ import "@fontsource/material-symbols-rounded";
 // eslint-disable-next-line import/no-unassigned-import
 import "@fontsource/ibm-plex-mono";
 
-const APP_TITLE = "Plane Publish | Make your Plane boards public with one-click";
-const APP_DESCRIPTION = "Plane Publish shares public boards and work items.";
+export function loader({ request }: Route.LoaderArgs) {
+  return {
+    locale: resolveRequestLocale(request),
+  };
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", sizes: "180x180", href: appleTouchIcon },
@@ -74,20 +80,40 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export const meta: Route.MetaFunction = () => [
-  { title: APP_TITLE },
-  { name: "description", content: APP_DESCRIPTION },
-  { property: "og:title", content: APP_TITLE },
-  { property: "og:description", content: APP_DESCRIPTION },
-  {
-    name: "keywords",
-    content:
-      "software development, customer feedback, software, accelerate, code management, release management, project management, work item tracking, agile, scrum, kanban, collaboration",
-  },
-  { name: "twitter:site", content: "@planepowers" },
-];
+export const meta: Route.MetaFunction = ({ loaderData }) => {
+  const locale = loaderData?.locale ?? getClientLocale();
+  const { title, description } = getSpaceMeta(locale);
+
+  return [
+    { title },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    {
+      name: "keywords",
+      content:
+        "software development, customer feedback, software, accelerate, code management, release management, project management, work item tracking, agile, scrum, kanban, collaboration",
+    },
+    { name: "twitter:site", content: "@planepowers" },
+  ];
+};
 
 export default function Root() {
+  const { t, currentLocale } = useTranslation();
+  const location = useLocation();
+
+  useEffect(() => {
+    // Only override the default document metadata on non-board routes so published project metadata stays intact.
+    if (!location.pathname.startsWith("/issues/")) {
+      syncDocumentMeta({
+        title: t("space.meta.title"),
+        description: t("space.meta.description"),
+      });
+    }
+  }, [currentLocale, location.pathname, t]);
+
   return <Outlet />;
 }
 
