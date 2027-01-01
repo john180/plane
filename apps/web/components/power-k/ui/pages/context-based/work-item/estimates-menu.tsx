@@ -9,10 +9,10 @@ import { observer } from "mobx-react";
 import { EstimateOutline } from "@makeplane/propel/icons";
 // plane types
 import { useTranslation } from "@plane/i18n";
-import { EEstimateSystem } from "@plane/types";
 import type { TIssue } from "@plane/types";
 import { Spinner } from "@plane/blocks/spinner";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+// helpers
+import { formatEstimateDisplayValue } from "@/helpers/display-format-i18n.helper";
 // hooks
 import { useEstimate, useProjectEstimates } from "@/hooks/store/estimates";
 // local imports
@@ -55,11 +55,7 @@ export const PowerKWorkItemEstimatesMenu = observer(function PowerKWorkItemEstim
             <PowerKModalCommandItem
               key={estimatePoint.id}
               icon={EstimateOutline}
-              label={
-                currentActiveEstimate?.type === EEstimateSystem.TIME
-                  ? convertMinutesToHoursMinutesString(Number(estimatePoint.value))
-                  : estimatePoint.value
-              }
+              label={formatEstimateDisplayValue(currentActiveEstimate?.type, estimatePoint.value, t)}
               isSelected={workItemDetails.estimate_point === estimatePoint.id}
               onSelect={() => handleSelect(estimatePoint.id ?? null)}
             />

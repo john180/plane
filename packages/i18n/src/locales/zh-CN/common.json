@@ -297,7 +297,7 @@
     "modal": {
       "url": {
         "text": "URL",
-        "required": "URL 无效",
+        "required": "URL 为必填项",
         "placeholder": "输入或粘贴 URL"
       },
       "title": {

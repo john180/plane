@@ -5,6 +5,7 @@
  */
 
 import { Banner } from "@makeplane/propel/components/banner";
+import { useTranslation } from "@plane/i18n";
 // helpers
 import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
 
@@ -15,6 +16,7 @@ type TAuthBanner = {
 
 export function AuthBanner(props: TAuthBanner) {
   const { bannerData, handleBannerData } = props;
+  const { t } = useTranslation();
 
   if (!bannerData) return <></>;
   return (
@@ -22,6 +24,7 @@ export function AuthBanner(props: TAuthBanner) {
       placement="inline"
       variant="info"
       description={bannerData.message}
+      dismissLabel={t("close")}
       onDismiss={() => handleBannerData?.(undefined)}
     />
   );
