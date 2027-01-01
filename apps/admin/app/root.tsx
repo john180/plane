@@ -7,12 +7,13 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts } from "react-router";
 import type { LinksFunction } from "react-router";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import appleTouchIcon from "@/app/assets/favicon/apple-touch-icon.png?url";
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
 import favicon32 from "@/app/assets/favicon/favicon-32x32.png?url";
 import faviconIco from "@/app/assets/favicon/favicon.ico?url";
 import { LogoSpinner } from "@/components/common/logo-spinner";
+import { resolveAdminManifestHref, resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 import globalStyles from "@/styles/globals.css?url";
 import { AppProviders } from "@/providers";
 import type { Route } from "./+types/root";
@@ -30,7 +31,7 @@ export const links: LinksFunction = () => [
   { rel: "icon", type: "image/png", sizes: "32x32", href: favicon32 },
   { rel: "icon", type: "image/png", sizes: "16x16", href: favicon16 },
   { rel: "shortcut icon", href: faviconIco },
-  { rel: "manifest", href: `/site.webmanifest.json` },
+  { rel: "manifest", href: resolveAdminManifestHref("en", import.meta.env.BASE_URL) },
   { rel: "stylesheet", href: globalStyles },
   {
     rel: "preload",
@@ -61,8 +62,8 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export const meta: Route.MetaFunction = () => {
-  const appTitle = i18nInstance.t("admin.meta.app_title");
-  const appDescription = i18nInstance.t("admin.meta.app_description");
+  const appTitle = resolveAdminMetaText("admin.meta.app_title");
+  const appDescription = resolveAdminMetaText("admin.meta.app_description");
   return [
     { title: appTitle },
     { name: "description", content: appDescription },

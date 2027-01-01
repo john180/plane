@@ -19,6 +19,8 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/comp
 import { cn } from "@plane/utils";
 // components
 import { ExistingIssuesListModal } from "@/components/core/modals/existing-issues-list-modal";
+// helpers
+import { resolveQuickAddIssueErrorMessage } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { QuickAddIssueRoot } from "../quick-add";
@@ -35,7 +37,7 @@ export const CalendarQuickAddIssueActions = observer(function CalendarQuickAddIs
   props: TCalendarQuickAddIssueActions
 ) {
   const { prePopulatedData, quickAddCallback, addIssuesToView, onOpen, isEpic = false } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // router
   const { workspaceSlug, projectId, moduleId } = useParams();
   // states
@@ -66,7 +68,14 @@ export const CalendarQuickAddIssueActions = observer(function CalendarQuickAddIs
       },
       error: {
         title: t("toast.error"),
-        message: (err) => err?.message || t("common.errors.default.message"),
+        message: (err) =>
+          resolveQuickAddIssueErrorMessage(
+            err,
+            t,
+            currentLocale,
+            t("stickies_links_errors.quick_add.add_existing_error"),
+            "calendar"
+          ),
       },
     });
   };

@@ -9,7 +9,8 @@ import { useTranslation } from "@plane/i18n";
 import { setToast } from "@plane/blocks/toast";
 import { EFileAssetType } from "@plane/types";
 import type { TCommentsOperations } from "@plane/types";
-import { copyUrlToClipboard, formatTextList, generateWorkItemLink } from "@plane/utils";
+import { copyUrlToClipboard, generateWorkItemLink } from "@plane/utils";
+import { formatLocalizedReactionUsers } from "@/helpers/display-format-i18n.helper";
 import { useEditorAsset } from "@/hooks/store/use-editor-asset";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -206,7 +207,7 @@ export const useWorkItemCommentOperations = (
             return reactionDetails ? getUserDetails(reactionDetails.actor)?.display_name : null;
           })
           .filter((displayName): displayName is string => !!displayName);
-        const formattedUsers = formatTextList(reactionUsers);
+        const formattedUsers = formatLocalizedReactionUsers(reactionUsers, t);
         return formattedUsers;
       },
     };

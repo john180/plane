@@ -49,7 +49,19 @@ export async function setLanguage(lng: TLanguage): Promise<void> {
     }
   }
 
-  await i18nInstance.changeLanguage(targetLanguage);
+  const previousDocumentLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = targetLanguage;
+  }
+
+  try {
+    await i18nInstance.changeLanguage(targetLanguage);
+  } catch (error) {
+    if (typeof document !== "undefined" && previousDocumentLang !== undefined) {
+      document.documentElement.lang = previousDocumentLang;
+    }
+    throw error;
+  }
 
   if (isValidLanguage && typeof window !== "undefined") {
     try {
@@ -58,17 +70,26 @@ export async function setLanguage(lng: TLanguage): Promise<void> {
       // Ignore storage access errors (e.g. restricted or private browsing mode)
     }
   }
-
-  if (typeof document !== "undefined") {
-    document.documentElement.lang = targetLanguage;
-  }
 }
 
 export async function resetLanguagePreference(): Promise<void> {
   const lng = getBrowserPreferredLanguage();
 
   await initPromise;
-  await i18nInstance.changeLanguage(lng);
+
+  const previousDocumentLang = typeof document !== "undefined" ? document.documentElement.lang : undefined;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = lng;
+  }
+
+  try {
+    await i18nInstance.changeLanguage(lng);
+  } catch (error) {
+    if (typeof document !== "undefined" && previousDocumentLang !== undefined) {
+      document.documentElement.lang = previousDocumentLang;
+    }
+    throw error;
+  }
 
   if (typeof window !== "undefined") {
     try {
@@ -76,9 +97,5 @@ export async function resetLanguagePreference(): Promise<void> {
     } catch {
       // Ignore storage access errors (e.g. restricted or private browsing mode)
     }
-  }
-
-  if (typeof document !== "undefined") {
-    document.documentElement.lang = lng;
   }
 }

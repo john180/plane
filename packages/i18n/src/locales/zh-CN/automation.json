@@ -2,8 +2,8 @@
   "automations": {
     "trigger": {
       "schedule": {
-        "am": "AM",
-        "pm": "PM"
+        "am": "上午",
+        "pm": "下午"
       }
     }
   }

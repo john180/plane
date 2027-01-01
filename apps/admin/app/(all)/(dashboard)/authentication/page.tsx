@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { useTheme } from "next-themes";
@@ -19,6 +19,7 @@ import { AuthenticationMethodCard } from "@/components/authentication/authentica
 import { Skeleton } from "@plane/blocks/skeleton";
 import { setPromiseToast, setToast } from "@plane/blocks/toast";
 // helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 import { canDisableAuthMethod } from "@/helpers/authentication";
 // hooks
 import { useAuthenticationModes } from "@/hooks/oauth";
@@ -178,6 +179,6 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.authentication_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.authentication_title") }];
 
 export default InstanceAuthenticationPage;
