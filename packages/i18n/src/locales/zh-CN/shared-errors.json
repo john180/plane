@@ -1,0 +1,38 @@
+{
+  "shared_errors": {
+    "drag_and_drop": {
+      "update_work_item_failed": "更新工作项时出错",
+      "action_failed": "无法执行此操作",
+      "permission_denied": "您无权更新此工作项。",
+      "not_found": "未找到该工作项或目标分组。",
+      "rate_limited": "请求过于频繁，请稍后重试。"
+    },
+    "store": {
+      "estimates_fetch_failed": "获取估算失败",
+      "estimate_create_failed": "创建估算失败",
+      "estimate_delete_failed": "删除估算失败",
+      "instance_fetch_failed": "获取实例信息失败",
+      "current_user_fetch_failed": "获取当前用户信息失败",
+      "current_user_update_failed": "更新当前用户信息失败",
+      "user_profile_fetch_failed": "获取个人资料失败",
+      "user_profile_update_failed": "更新个人资料失败",
+      "user_onboarding_finish_failed": "完成新用户引导失败",
+      "user_tour_update_failed": "更新产品导览状态失败",
+      "user_theme_update_failed": "更新个人资料主题失败",
+      "user_settings_fetch_failed": "获取用户设置失败"
+    },
+    "navigation": {
+      "unsaved_changes_confirm": "您确定要离开吗？您所做的更改可能不会被保存。",
+      "bulk_selection_leave_confirm": "您确定要离开吗？您当前的批量操作选择将会丢失。"
+    },
+    "validation": {
+      "company_name": {
+        "required": "公司名称为必填项",
+        "max_length": "公司名称不能超过 80 个字符",
+        "special_characters": "公司名称不能包含 {characters} 等特殊字符",
+        "allowed_characters": "公司名称只能包含字母、数字、空格、连字符和下划线",
+        "alphanumeric": "公司名称必须至少包含一个字母或数字"
+      }
+    }
+  }
+}

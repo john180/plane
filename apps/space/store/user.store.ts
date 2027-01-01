@@ -8,6 +8,7 @@ import { AxiosError } from "axios";
 import { set } from "lodash-es";
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 // plane imports
+import { createLocalizedErrorState } from "@plane/i18n";
 import { UserService } from "@plane/services";
 import type { ActorDetail, IUser } from "@plane/types";
 // store types
@@ -116,11 +117,7 @@ export class UserStore implements IUserStore {
       runInAction(() => {
         this.isInitializing = false;
         this.isAuthenticated = false;
-        this.error = {
-          status: "user-fetch-error",
-          // i18n-ignore: internal store error state, not rendered in UI
-          message: "Failed to fetch current user",
-        };
+        this.error = createLocalizedErrorState("user-fetch-error", "shared_errors.store.current_user_fetch_failed");
         if (error instanceof AxiosError && error.status === 401) {
           this.data = undefined;
         }
@@ -153,11 +150,7 @@ export class UserStore implements IUserStore {
         });
       }
       runInAction(() => {
-        this.error = {
-          status: "user-update-error",
-          // i18n-ignore: internal store error state, not rendered in UI
-          message: "Failed to update current user",
-        };
+        this.error = createLocalizedErrorState("user-update-error", "shared_errors.store.current_user_update_failed");
       });
       throw error;
     }

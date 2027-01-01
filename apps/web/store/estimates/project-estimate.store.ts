@@ -7,6 +7,8 @@
 import { unset, orderBy, set } from "lodash-es";
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
+// plane imports
+import { createLocalizedErrorState } from "@plane/i18n";
 // types
 import type { IEstimate as IEstimateType, IEstimateFormData, TEstimateSystemKeys } from "@plane/types";
 // plane web services
@@ -203,10 +205,7 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
       return estimates;
     } catch (error) {
       this.loader = undefined;
-      this.error = {
-        status: "error",
-        message: "Error fetching estimates",
-      };
+      this.error = createLocalizedErrorState("error", "shared_errors.store.estimates_fetch_failed");
       throw error;
     }
   };
@@ -243,10 +242,7 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
       return estimates;
     } catch (error) {
       this.loader = undefined;
-      this.error = {
-        status: "error",
-        message: "Error fetching estimates",
-      };
+      this.error = createLocalizedErrorState("error", "shared_errors.store.estimates_fetch_failed");
       throw error;
     }
   };
@@ -290,10 +286,7 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
 
       return estimate;
     } catch (error) {
-      this.error = {
-        status: "error",
-        message: "Error creating estimate",
-      };
+      this.error = createLocalizedErrorState("error", "shared_errors.store.estimate_create_failed");
       throw error;
     }
   };
@@ -309,10 +302,7 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
       await estimateService.deleteEstimate(workspaceSlug, projectId, estimateId);
       runInAction(() => estimateId && unset(this.estimates, [estimateId]));
     } catch (error) {
-      this.error = {
-        status: "error",
-        message: "Error deleting estimate",
-      };
+      this.error = createLocalizedErrorState("error", "shared_errors.store.estimate_delete_failed");
       throw error;
     }
   };
