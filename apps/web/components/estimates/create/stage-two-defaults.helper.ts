@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObject } from "@plane/types";
+import type { TEstimatePointsObject, TEstimateSystemKeys } from "@plane/types";
 import { isEstimatePointValuesRepeated } from "@plane/utils";
 
 export type TStageTwoCategoryTranslationKey =
@@ -15,6 +15,28 @@ export type TStageTwoCategoryTranslationKey =
 
 export type TStageTwoCategoryTranslator = (key: TStageTwoCategoryTranslationKey) => string;
 
+export type TEstimateValidationErrorReason =
+  | "already_exists"
+  | "character"
+  | "empty"
+  | "min_length"
+  | "numeric"
+  | "remove_empty"
+  | "unable_to_process"
+  | "unsaved_changes";
+
+export type TEstimateValidationTranslationKey =
+  | "project_settings.estimates.validation.already_exists"
+  | "project_settings.estimates.validation.character"
+  | "project_settings.estimates.validation.empty"
+  | "project_settings.estimates.validation.min_length"
+  | "project_settings.estimates.validation.numeric"
+  | "project_settings.estimates.validation.remove_empty"
+  | "project_settings.estimates.validation.unable_to_process"
+  | "project_settings.estimates.validation.unsaved_changes";
+
+export type TEstimateValidationTranslator = (key: TEstimateValidationTranslationKey) => string;
+
 export type TEstimateDraftPoint = TEstimatePointsObject & {
   /** Stable unique identity for draft items in step 2; independent of locale, value, and order. */
   draftId?: string;
@@ -24,7 +46,37 @@ export type TEstimateDraftPoint = TEstimatePointsObject & {
   isUserEdited?: boolean;
 };
 
-export type TEstimateDraftErrorMap = Record<string, TEstimateTypeErrorObject> | undefined;
+export type TEstimateDraftErrorEntry = {
+  oldValue: string;
+  newValue: string;
+  reason: TEstimateValidationErrorReason | undefined;
+};
+
+export type TEstimateDraftErrorMap = Record<string, TEstimateDraftErrorEntry> | undefined;
+
+const ESTIMATE_VALIDATION_REASON_KEYS = new Map<TEstimateValidationErrorReason, TEstimateValidationTranslationKey>([
+  ["already_exists", "project_settings.estimates.validation.already_exists"],
+  ["character", "project_settings.estimates.validation.character"],
+  ["empty", "project_settings.estimates.validation.empty"],
+  ["min_length", "project_settings.estimates.validation.min_length"],
+  ["numeric", "project_settings.estimates.validation.numeric"],
+  ["remove_empty", "project_settings.estimates.validation.remove_empty"],
+  ["unable_to_process", "project_settings.estimates.validation.unable_to_process"],
+  ["unsaved_changes", "project_settings.estimates.validation.unsaved_changes"],
+]);
+
+/**
+ * Translates a structured validation reason at render time so error tooltips and alerts
+ * always reflect the active locale without persisting stale translated strings in state.
+ */
+export function resolveEstimateValidationErrorMessage(
+  reason: TEstimateValidationErrorReason | undefined,
+  t: TEstimateValidationTranslator
+): string | undefined {
+  if (!reason) return undefined;
+  const translationKey = ESTIMATE_VALIDATION_REASON_KEYS.get(reason);
+  return translationKey ? t(translationKey) : undefined;
+}
 
 let nextDraftIdSequence = 1;
 
@@ -200,6 +252,27 @@ export function reorderStageTwoEstimateDrafts(
 }
 
 /**
+ * Checks whether a candidate display value duplicates any item in `drafts`
+ * (optionally excluding `excludeIdentity`, e.g. the item currently being edited).
+ */
+export function isEstimateDraftValueRepeated(
+  drafts: ReadonlyArray<TEstimateDraftPoint>,
+  estimateType: TEstimateSystemKeys,
+  candidateValue: string,
+  excludeIdentity?: string
+): boolean {
+  const trimmedCandidate = candidateValue.trim();
+  if (!trimmedCandidate) return false;
+
+  const otherValues = drafts
+    .filter((point) => (excludeIdentity ? getEstimatePointIdentity(point) !== excludeIdentity : true))
+    .map((point) => point.value)
+    .filter((value) => value.trim().length > 0);
+
+  return Boolean(isEstimatePointValuesRepeated(otherValues, estimateType, candidateValue));
+}
+
+/**
  * Finds all draft item identities whose current display value collides with another item
  * under Plane's existing `isEstimatePointValuesRepeated` rules (e.g. after switching locale
  * causes an unedited template default to match a user-edited value).
@@ -225,6 +298,117 @@ export function findDuplicateStageTwoEstimateDraftIds(
   });
 
   return duplicateIds;
+}
+
+/**
+ * Derives the effective structured error map for the current localized `drafts`.
+ * - Re-evaluates `already_exists` reasons against the current list so resolved duplicate
+ *   conflicts clear immediately after a locale switch without discarding unsaved input.
+ * - Merges active list-level duplicate collisions (`duplicateDraftIds`).
+ */
+export function resolveEffectiveEstimateDraftErrors(params: {
+  rawErrors: TEstimateDraftErrorMap;
+  drafts: ReadonlyArray<TEstimateDraftPoint> | undefined;
+  estimateType: TEstimateSystemKeys;
+  duplicateDraftIds: ReadonlySet<string>;
+}): TEstimateDraftErrorMap {
+  const { rawErrors, drafts, estimateType, duplicateDraftIds } = params;
+  if (!rawErrors && duplicateDraftIds.size === 0) return undefined;
+
+  const merged: Record<string, TEstimateDraftErrorEntry> = {};
+
+  if (rawErrors) {
+    Object.entries(rawErrors).forEach(([errorKey, entry]) => {
+      if (!entry) return;
+      const nextReason =
+        entry.reason === "already_exists" && drafts
+          ? isEstimateDraftValueRepeated(drafts, estimateType, entry.newValue, errorKey)
+            ? "already_exists"
+            : undefined
+          : entry.reason;
+      merged[errorKey] = {
+        oldValue: entry.oldValue,
+        newValue: entry.newValue,
+        reason: nextReason,
+      };
+    });
+  }
+
+  if (drafts && duplicateDraftIds.size > 0) {
+    drafts.forEach((point) => {
+      const identity = getEstimatePointIdentity(point);
+      if (!duplicateDraftIds.has(identity)) return;
+      const existing = merged[identity];
+      if (!existing?.reason) {
+        merged[identity] = {
+          oldValue: existing?.oldValue ?? point.value,
+          newValue: existing?.newValue ?? point.value,
+          reason: "already_exists",
+        };
+      }
+    });
+  }
+
+  return Object.keys(merged).length > 0 ? merged : undefined;
+}
+
+/**
+ * Returns true if any duplicate collision, active validation error, empty draft input,
+ * or unsaved edit blocks creating the estimate.
+ */
+export function hasBlockingEstimateDraftErrors(params: {
+  effectiveErrors: TEstimateDraftErrorMap;
+  drafts: ReadonlyArray<TEstimateDraftPoint> | undefined;
+  duplicateDraftIds: ReadonlySet<string>;
+}): boolean {
+  const { effectiveErrors, drafts, duplicateDraftIds } = params;
+  if (duplicateDraftIds.size > 0) return true;
+  if (!effectiveErrors) return false;
+
+  const currentValueByIdentity = new Map<string, string>();
+  drafts?.forEach((point) => {
+    currentValueByIdentity.set(getEstimatePointIdentity(point), point.value);
+  });
+
+  return Object.entries(effectiveErrors).some(([errorKey, entry]) => {
+    if (!entry) return false;
+    const currentSavedValue = currentValueByIdentity.get(errorKey) ?? entry.oldValue;
+    return entry.reason !== undefined || entry.newValue === "" || entry.newValue !== currentSavedValue;
+  });
+}
+
+/**
+ * Updates raw error entries when submission is blocked, assigning structured
+ * `remove_empty` or `unsaved_changes` reasons where no active error reason is present.
+ */
+export function applySubmitValidationReasons(params: {
+  rawErrors: TEstimateDraftErrorMap;
+  effectiveErrors: TEstimateDraftErrorMap;
+  drafts: ReadonlyArray<TEstimateDraftPoint> | undefined;
+}): TEstimateDraftErrorMap {
+  const { rawErrors, effectiveErrors, drafts } = params;
+  if (!rawErrors) return rawErrors;
+
+  const currentValueByIdentity = new Map<string, string>();
+  drafts?.forEach((point) => {
+    currentValueByIdentity.set(getEstimatePointIdentity(point), point.value);
+  });
+
+  const nextErrors: Record<string, TEstimateDraftErrorEntry> = {};
+  Object.entries(rawErrors).forEach(([errorKey, entry]) => {
+    if (!entry) return;
+    const effectiveReason = effectiveErrors?.[errorKey]?.reason;
+    const currentSavedValue = currentValueByIdentity.get(errorKey) ?? entry.oldValue;
+    if (entry.newValue !== "" && entry.newValue === currentSavedValue && !effectiveReason) {
+      return;
+    }
+    nextErrors[errorKey] = {
+      ...entry,
+      reason: effectiveReason ?? (entry.newValue === "" ? "remove_empty" : "unsaved_changes"),
+    };
+  });
+
+  return nextErrors;
 }
 
 /**

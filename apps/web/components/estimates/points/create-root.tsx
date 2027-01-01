@@ -21,6 +21,7 @@ import {
   getEstimatePointIdentity,
   type TEstimateDraftErrorMap,
   type TEstimateDraftPoint,
+  type TEstimateValidationErrorReason,
 } from "../create/stage-two-defaults.helper";
 import { EstimatePointCreate } from "./create";
 import { EstimatePointItemPreview } from "./preview";
@@ -41,7 +42,7 @@ type TEstimatePointCreateRoot = {
     errorKey: string,
     oldValue: string,
     newValue: string,
-    message: string | undefined,
+    reason: TEstimateValidationErrorReason | undefined,
     mode: "add" | "delete"
   ) => void;
 };
@@ -178,11 +179,11 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
                 estimatePointError={estimatePointError?.[pointIdentity] || undefined}
                 handleEstimatePointError={(
                   newValue: string,
-                  message: string | undefined,
+                  reason: TEstimateValidationErrorReason | undefined,
                   mode: "add" | "delete" = "add"
                 ) =>
                   handleEstimatePointError &&
-                  handleEstimatePointError(pointIdentity, value.value, newValue, message, mode)
+                  handleEstimatePointError(pointIdentity, value.value, newValue, reason, mode)
                 }
               />
             );
@@ -215,11 +216,11 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
               estimatePointError={estimatePointError?.[createIdentity] || undefined}
               handleEstimatePointError={(
                 newValue: string,
-                message: string | undefined,
+                reason: TEstimateValidationErrorReason | undefined,
                 mode: "add" | "delete" = "add"
               ) =>
                 handleEstimatePointError &&
-                handleEstimatePointError(createIdentity, estimatePoint.value, newValue, message, mode)
+                handleEstimatePointError(createIdentity, estimatePoint.value, newValue, reason, mode)
               }
             />
           );

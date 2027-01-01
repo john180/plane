@@ -9,35 +9,52 @@ import { describe, it } from "node:test";
 import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
 import { isEstimatePointValuesRepeated } from "@plane/utils";
 import enManagement from "../../../../../packages/i18n/src/locales/en/management.json";
+import enProjectSettings from "../../../../../packages/i18n/src/locales/en/project-settings.json";
 import zhCnManagement from "../../../../../packages/i18n/src/locales/zh-CN/management.json";
+import zhCnProjectSettings from "../../../../../packages/i18n/src/locales/zh-CN/project-settings.json";
 import {
   addStageTwoEstimateDraft,
+  applySubmitValidationReasons,
   createStageTwoEstimateDrafts,
   findDuplicateStageTwoEstimateDraftIds,
   getEstimatePointIdentity,
+  hasBlockingEstimateDraftErrors,
   removeStageTwoEstimateDraft,
   reorderStageTwoEstimateDrafts,
+  resolveEffectiveEstimateDraftErrors,
+  resolveEstimateValidationErrorMessage,
   syncStageTwoEstimateDraftsForLocale,
   toEstimatePointsSubmissionPayload,
   updateStageTwoEstimateDraft,
+  type TEstimateDraftErrorMap,
+  type TEstimateValidationErrorReason,
+  type TEstimateValidationTranslationKey,
+  type TEstimateValidationTranslator,
   type TStageTwoCategoryTranslationKey,
   type TStageTwoCategoryTranslator,
 } from "./stage-two-defaults.helper";
 
+function lookupKey(root: Record<string, unknown>, key: string): string {
+  const raw = key.split(".").reduce<unknown>((acc, segment) => {
+    if (acc && typeof acc === "object" && Object.prototype.hasOwnProperty.call(acc, segment)) {
+      return (acc as Record<string, unknown>)[segment];
+    }
+    return undefined;
+  }, root);
+  if (typeof raw !== "string") {
+    throw new Error(`Missing translation key: ${key}`);
+  }
+  return raw;
+}
+
 function createTranslator(locale: "en" | "zh-CN"): TStageTwoCategoryTranslator {
   const root = locale === "zh-CN" ? zhCnManagement : enManagement;
-  return (key: TStageTwoCategoryTranslationKey) => {
-    const raw = key.split(".").reduce<unknown>((acc, segment) => {
-      if (acc && typeof acc === "object" && Object.prototype.hasOwnProperty.call(acc, segment)) {
-        return (acc as Record<string, unknown>)[segment];
-      }
-      return undefined;
-    }, root);
-    if (typeof raw !== "string") {
-      throw new Error(`Missing translation key: ${key}`);
-    }
-    return raw;
-  };
+  return (key: TStageTwoCategoryTranslationKey) => lookupKey(root, key);
+}
+
+function createValidationTranslator(locale: "en" | "zh-CN"): TEstimateValidationTranslator {
+  const root = locale === "zh-CN" ? zhCnProjectSettings : enProjectSettings;
+  return (key: TEstimateValidationTranslationKey) => lookupKey(root, key);
 }
 
 describe("Batch U runtime regression: category estimate step-two defaults", () => {
@@ -366,5 +383,192 @@ describe("Batch U runtime regression: category estimate step-two defaults", () =
       ]
     );
     assert.equal(findDuplicateStageTwoEstimateDraftIds(syncedBackZh, EEstimateSystem.CATEGORIES).size, 0);
+  });
+
+  it("re-evaluates duplicate edit/add errors across en -> zh-CN -> en without stale English messages or lost unsaved state", () => {
+    const tValEn = createValidationTranslator("en");
+    const tValZh = createValidationTranslator("zh-CN");
+
+    // 1. Start in en with easy_to_hard: ["Easy", "Medium", "Hard", "Very Hard"]
+    const enDrafts = createStageTwoEstimateDrafts({
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      templateValues: ESTIMATE_SYSTEMS.categories.templates.easy_to_hard.values,
+      t: tEn,
+    });
+    const mediumId = getEstimatePointIdentity(enDrafts[1]);
+    const addDraftId = "estimate-create-test-1";
+
+    // User edits Medium -> "Hard" (collides with item 3 "Hard") AND adds new item "Easy" (collides with item 1 "Easy")
+    let rawErrors: TEstimateDraftErrorMap = {
+      [mediumId]: { oldValue: "Medium", newValue: "Hard", reason: "already_exists" },
+      [addDraftId]: { oldValue: "", newValue: "Easy", reason: "already_exists" },
+    };
+
+    const effectiveEn1 = resolveEffectiveEstimateDraftErrors({
+      rawErrors,
+      drafts: enDrafts,
+      estimateType: EEstimateSystem.CATEGORIES,
+      duplicateDraftIds: findDuplicateStageTwoEstimateDraftIds(enDrafts, EEstimateSystem.CATEGORIES),
+    });
+    assert.equal(
+      resolveEstimateValidationErrorMessage(effectiveEn1?.[mediumId]?.reason, tValEn),
+      "Estimate value already exists."
+    );
+    assert.equal(
+      resolveEstimateValidationErrorMessage(effectiveEn1?.[addDraftId]?.reason, tValEn),
+      "Estimate value already exists."
+    );
+    assert.equal(
+      hasBlockingEstimateDraftErrors({
+        effectiveErrors: effectiveEn1,
+        drafts: enDrafts,
+        duplicateDraftIds: new Set(),
+      }),
+      true
+    );
+
+    // 2. Switch locale en -> zh-CN while edit & add forms remain open
+    const zhDrafts = syncStageTwoEstimateDraftsForLocale({
+      drafts: enDrafts,
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      t: tZh,
+    });
+    assert.deepEqual(
+      zhDrafts.map((d) => d.value),
+      ["简单", "中等", "困难", "非常困难"]
+    );
+
+    // Neither "Hard" nor "Easy" duplicates the Chinese list -> already_exists clears, while unsaved inputs remain tracked
+    const effectiveZh = resolveEffectiveEstimateDraftErrors({
+      rawErrors,
+      drafts: zhDrafts,
+      estimateType: EEstimateSystem.CATEGORIES,
+      duplicateDraftIds: findDuplicateStageTwoEstimateDraftIds(zhDrafts, EEstimateSystem.CATEGORIES),
+    });
+    assert.equal(effectiveZh?.[mediumId]?.reason, undefined);
+    assert.equal(effectiveZh?.[mediumId]?.newValue, "Hard");
+    assert.equal(effectiveZh?.[addDraftId]?.reason, undefined);
+    assert.equal(effectiveZh?.[addDraftId]?.newValue, "Easy");
+    assert.equal(resolveEstimateValidationErrorMessage(effectiveZh?.[mediumId]?.reason, tValZh), undefined);
+    assert.equal(resolveEstimateValidationErrorMessage(effectiveZh?.[addDraftId]?.reason, tValZh), undefined);
+
+    // Submission is STILL blocked because both inputs are unsaved
+    assert.equal(
+      hasBlockingEstimateDraftErrors({
+        effectiveErrors: effectiveZh,
+        drafts: zhDrafts,
+        duplicateDraftIds: new Set(),
+      }),
+      true
+    );
+
+    // 3. Switch back zh-CN -> en before clicking Create: duplicate conflicts automatically re-appear in English
+    const enDraftsAgain = syncStageTwoEstimateDraftsForLocale({
+      drafts: zhDrafts,
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "easy_to_hard",
+      t: tEn,
+    });
+    const effectiveEn2 = resolveEffectiveEstimateDraftErrors({
+      rawErrors,
+      drafts: enDraftsAgain,
+      estimateType: EEstimateSystem.CATEGORIES,
+      duplicateDraftIds: findDuplicateStageTwoEstimateDraftIds(enDraftsAgain, EEstimateSystem.CATEGORIES),
+    });
+    assert.equal(
+      resolveEstimateValidationErrorMessage(effectiveEn2?.[mediumId]?.reason, tValEn),
+      "Estimate value already exists."
+    );
+    assert.equal(
+      resolveEstimateValidationErrorMessage(effectiveEn2?.[addDraftId]?.reason, tValEn),
+      "Estimate value already exists."
+    );
+
+    // 4. Clicking Create in zh-CN (when duplicate conflict is resolved) writes structured `unsaved_changes`,
+    // which translates live across zh-CN -> en without reverting to stale `already_exists`
+    rawErrors = applySubmitValidationReasons({
+      rawErrors,
+      effectiveErrors: effectiveZh,
+      drafts: zhDrafts,
+    });
+    assert.equal(rawErrors?.[mediumId]?.reason, "unsaved_changes");
+    assert.equal(rawErrors?.[addDraftId]?.reason, "unsaved_changes");
+    assert.equal(
+      resolveEstimateValidationErrorMessage(rawErrors?.[mediumId]?.reason, tValZh),
+      "您有未保存的更改，请在点击完成前保存。"
+    );
+    assert.equal(
+      resolveEstimateValidationErrorMessage(rawErrors?.[mediumId]?.reason, tValEn),
+      "You have some unsaved changes, Please save them before clicking on done"
+    );
+  });
+
+  it("translates persistent duplicate, empty, unsaved, and type validation reasons live across en -> zh-CN -> en", () => {
+    const tValEn = createValidationTranslator("en");
+    const tValZh = createValidationTranslator("zh-CN");
+
+    // T-shirt sizes keep the same values in en and zh-CN, so editing "S" -> "M" stays duplicate across locales
+    const tshirtDrafts = createStageTwoEstimateDrafts({
+      estimateSystem: EEstimateSystem.CATEGORIES,
+      templateType: "t_shirt_sizes",
+      templateValues: ESTIMATE_SYSTEMS.categories.templates.t_shirt_sizes.values,
+      t: tEn,
+    });
+    const sId = getEstimatePointIdentity(tshirtDrafts[1]);
+    const emptyAddId = "estimate-create-empty";
+    const unsavedAddId = "estimate-create-unsaved";
+
+    let rawErrors: TEstimateDraftErrorMap = {
+      [sId]: { oldValue: "S", newValue: "M", reason: "already_exists" },
+      [emptyAddId]: { oldValue: "", newValue: "", reason: undefined },
+      [unsavedAddId]: { oldValue: "", newValue: "XXXL", reason: undefined },
+    };
+
+    const effectiveEn = resolveEffectiveEstimateDraftErrors({
+      rawErrors,
+      drafts: tshirtDrafts,
+      estimateType: EEstimateSystem.CATEGORIES,
+      duplicateDraftIds: new Set(),
+    });
+    assert.equal(
+      hasBlockingEstimateDraftErrors({
+        effectiveErrors: effectiveEn,
+        drafts: tshirtDrafts,
+        duplicateDraftIds: new Set(),
+      }),
+      true
+    );
+
+    // Attempt submit in en -> assigns remove_empty & unsaved_changes while keeping persistent already_exists
+    rawErrors = applySubmitValidationReasons({
+      rawErrors,
+      effectiveErrors: effectiveEn,
+      drafts: tshirtDrafts,
+    });
+    assert.equal(rawErrors?.[sId]?.reason, "already_exists");
+    assert.equal(rawErrors?.[emptyAddId]?.reason, "remove_empty");
+    assert.equal(rawErrors?.[unsavedAddId]?.reason, "unsaved_changes");
+
+    // Verify en -> zh-CN -> en live translation for all structured validation reasons
+    const reasonsToCheck: TEstimateValidationErrorReason[] = [
+      "already_exists",
+      "remove_empty",
+      "unsaved_changes",
+      "empty",
+      "character",
+      "numeric",
+      "min_length",
+      "unable_to_process",
+    ];
+    for (const reason of reasonsToCheck) {
+      const enText = resolveEstimateValidationErrorMessage(reason, tValEn);
+      const zhText = resolveEstimateValidationErrorMessage(reason, tValZh);
+      assert.ok(enText && enText.length > 0, `Expected non-empty en message for ${reason}`);
+      assert.ok(zhText && zhText.length > 0, `Expected non-empty zh-CN message for ${reason}`);
+      assert.notEqual(enText, zhText, `Expected distinct localized messages for ${reason}`);
+      assert.equal(resolveEstimateValidationErrorMessage(reason, tValEn), enText);
+    }
   });
 });

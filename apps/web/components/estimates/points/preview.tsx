@@ -13,10 +13,15 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/comp
 // plane imports
 import { estimateCount } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
-import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObject } from "@plane/types";
+import type { TEstimatePointsObject, TEstimateSystemKeys } from "@plane/types";
 import { cn } from "@plane/utils";
 // helpers
 import { formatEstimateDisplayValue } from "@/helpers/display-format-i18n.helper";
+import {
+  resolveEstimateValidationErrorMessage,
+  type TEstimateDraftErrorEntry,
+  type TEstimateValidationErrorReason,
+} from "../create/stage-two-defaults.helper";
 // local imports
 import { EstimatePointUpdate } from "./update";
 
@@ -30,8 +35,12 @@ type TEstimatePointItemPreview = {
   estimatePoints: TEstimatePointsObject[];
   handleEstimatePointValueUpdate?: (estimateValue: string) => void;
   handleEstimatePointValueRemove?: () => void;
-  estimatePointError?: TEstimateTypeErrorObject | undefined;
-  handleEstimatePointError?: (newValue: string, message: string | undefined, mode?: "add" | "delete") => void;
+  estimatePointError?: TEstimateDraftErrorEntry | undefined;
+  handleEstimatePointError?: (
+    newValue: string,
+    reason: TEstimateValidationErrorReason | undefined,
+    mode?: "add" | "delete"
+  ) => void;
 };
 
 export const EstimatePointItemPreview = observer(function EstimatePointItemPreview(props: TEstimatePointItemPreview) {
@@ -50,6 +59,7 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
   } = props;
   // i18n
   const { t } = useTranslation();
+  const errorMessage = resolveEstimateValidationErrorMessage(estimatePointError?.reason, t);
   // state
   const [estimatePointEditToggle, setEstimatePointEditToggle] = useState(false);
   const [estimatePointDeleteToggle, setEstimatePointDeleteToggle] = useState(false);
@@ -76,7 +86,7 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
             className={cn(
               "group relative my-1 flex min-w-0 items-center justify-between gap-2 rounded-lg border border-subtle-1 bg-layer-2 px-3 py-2 text-primary hover:bg-layer-2-hover",
               {
-                "border-danger-strong": Boolean(estimatePointError?.message),
+                "border-danger-strong": Boolean(errorMessage),
               }
             )}
           >
@@ -125,9 +135,9 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
               </MenuContent>
             </Menu>
           </div>
-          {estimatePointError?.message && (
+          {errorMessage && (
             <p role="alert" className="px-1 text-caption-sm-regular text-danger-primary">
-              {estimatePointError.message}
+              {errorMessage}
             </p>
           )}
         </div>

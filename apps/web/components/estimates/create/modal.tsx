@@ -32,16 +32,19 @@ import { EstimatePointCreateRoot } from "../points";
 import { EstimateCreateStageOne } from "./stage-one";
 import {
   addStageTwoEstimateDraft,
+  applySubmitValidationReasons,
   createStageTwoEstimateDrafts,
   findDuplicateStageTwoEstimateDraftIds,
-  getEstimatePointIdentity,
+  hasBlockingEstimateDraftErrors,
   removeStageTwoEstimateDraft,
   reorderStageTwoEstimateDrafts,
+  resolveEffectiveEstimateDraftErrors,
   syncStageTwoEstimateDraftsForLocale,
   toEstimatePointsSubmissionPayload,
   updateStageTwoEstimateDraft,
   type TEstimateDraftErrorMap,
   type TEstimateDraftPoint,
+  type TEstimateValidationErrorReason,
 } from "./stage-two-defaults.helper";
 
 type TCreateEstimateModal = {
@@ -103,39 +106,27 @@ const CreateEstimateModalContent = observer(function CreateEstimateModalContent(
     [estimateSystem, localizedEstimatePoints]
   );
 
-  const effectiveEstimatePointError = useMemo<TEstimateDraftErrorMap>(() => {
-    if (!estimatePointError && duplicateDraftIds.size === 0) return undefined;
-    const merged: Record<string, NonNullable<TEstimateDraftErrorMap>[string]> = { ...estimatePointError };
-
-    if (localizedEstimatePoints && duplicateDraftIds.size > 0) {
-      const duplicateMessage = t("project_settings.estimates.validation.already_exists");
-      localizedEstimatePoints.forEach((point) => {
-        const identity = getEstimatePointIdentity(point);
-        if (!duplicateDraftIds.has(identity)) return;
-        const existing = merged[identity];
-        if (!existing?.message) {
-          merged[identity] = {
-            oldValue: existing?.oldValue ?? point.value,
-            newValue: existing?.newValue ?? point.value,
-            message: duplicateMessage,
-          };
-        }
-      });
-    }
-
-    return Object.keys(merged).length > 0 ? merged : undefined;
-  }, [duplicateDraftIds, estimatePointError, localizedEstimatePoints, t]);
+  const effectiveEstimatePointError = useMemo<TEstimateDraftErrorMap>(
+    () =>
+      resolveEffectiveEstimateDraftErrors({
+        rawErrors: estimatePointError,
+        drafts: localizedEstimatePoints,
+        estimateType: estimateSystem,
+        duplicateDraftIds,
+      }),
+    [duplicateDraftIds, estimatePointError, estimateSystem, localizedEstimatePoints]
+  );
 
   const handleEstimatePointError = (
     errorKey: string,
     oldValue: string,
     newValue: string,
-    message: string | undefined,
+    reason: TEstimateValidationErrorReason | undefined,
     mode: "add" | "delete" = "add"
   ) => {
     setEstimatePointError((prev) => {
       if (mode === "add") {
-        return { ...prev, [errorKey]: { oldValue, newValue, message } };
+        return { ...prev, [errorKey]: { oldValue, newValue, reason } };
       } else {
         if (!prev || !(errorKey in prev)) return prev;
         const newError = { ...prev };
@@ -145,20 +136,12 @@ const CreateEstimateModalContent = observer(function CreateEstimateModalContent(
     });
   };
 
-  const validateEstimatePointError = () => {
-    if (duplicateDraftIds.size > 0) return true;
-    let estimateError = false;
-    if (!estimatePointError) return estimateError;
-
-    Object.keys(estimatePointError).forEach((errorKey) => {
-      const entry = estimatePointError[errorKey];
-      if (entry?.oldValue != entry?.newValue || entry?.newValue === "" || entry?.message) {
-        estimateError = true;
-      }
+  const validateEstimatePointError = () =>
+    hasBlockingEstimateDraftErrors({
+      effectiveErrors: effectiveEstimatePointError,
+      drafts: localizedEstimatePoints,
+      duplicateDraftIds,
     });
-
-    return estimateError;
-  };
 
   const handleCreateEstimate = async () => {
     if (!validateEstimatePointError()) {
@@ -190,26 +173,13 @@ const CreateEstimateModalContent = observer(function CreateEstimateModalContent(
         });
       }
     } else {
-      setEstimatePointError((prev) => {
-        if (!prev) return prev;
-        const newError = { ...prev };
-        Object.keys(newError).forEach((errorKey) => {
-          const entry = newError[errorKey];
-          if (entry?.newValue != "" && entry?.oldValue === entry?.newValue && !entry?.message) {
-            delete newError[errorKey];
-          } else if (entry) {
-            newError[errorKey] = {
-              ...entry,
-              message:
-                entry.message ||
-                (entry.newValue === ""
-                  ? t("project_settings.estimates.validation.remove_empty")
-                  : t("project_settings.estimates.validation.unsaved_changes")),
-            };
-          }
-        });
-        return newError;
-      });
+      setEstimatePointError((prev) =>
+        applySubmitValidationReasons({
+          rawErrors: prev,
+          effectiveErrors: effectiveEstimatePointError,
+          drafts: localizedEstimatePoints,
+        })
+      );
     }
   };
 
