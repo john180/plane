@@ -8,6 +8,7 @@ import { endOfMonth, endOfWeek, endOfYear, startOfMonth, startOfWeek, startOfYea
 // helpers
 // types
 import { DURATION_FILTER_OPTIONS, EDurationFilters } from "@plane/constants";
+import { i18nInstance } from "@plane/i18n";
 import type { TIssuesListTypes } from "@plane/types";
 // constants
 import { renderFormattedDate, renderFormattedPayloadDate } from "@plane/utils";
@@ -87,15 +88,23 @@ export const getTabKey = (duration: EDurationFilters, tab: TIssuesListTypes | un
  * @param duration
  * @param customDates
  */
-export const getDurationFilterDropdownLabel = (duration: EDurationFilters, customDates: string[]): string => {
-  if (duration !== "custom") return DURATION_FILTER_OPTIONS.find((option) => option.key === duration)?.label ?? "";
-  else {
+export const getDurationFilterDropdownLabel = (
+  duration: EDurationFilters,
+  customDates: string[],
+  t: (key: string, params?: Record<string, any>) => string = i18nInstance.t.bind(i18nInstance)
+): string => {
+  if (duration !== "custom") {
+    const option = DURATION_FILTER_OPTIONS.find((item) => item.key === duration);
+    return option ? t(option.i18n_label) : "";
+  } else {
     const afterDate = customDates.find((date) => date.includes("after"))?.split(";")[0];
     const beforeDate = customDates.find((date) => date.includes("before"))?.split(";")[0];
 
     if (afterDate && beforeDate) return `${renderFormattedDate(afterDate)} - ${renderFormattedDate(beforeDate)}`;
-    else if (afterDate) return `After ${renderFormattedDate(afterDate)}`;
-    else if (beforeDate) return `Before ${renderFormattedDate(beforeDate)}`;
-    else return "";
+    else if (afterDate) {
+      return t("work_item_activity.filters.date_options.after_date", { date: renderFormattedDate(afterDate) });
+    } else if (beforeDate) {
+      return t("work_item_activity.filters.date_options.before_date", { date: renderFormattedDate(beforeDate) });
+    } else return "";
   }
 };

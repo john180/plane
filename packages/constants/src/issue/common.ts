@@ -33,6 +33,7 @@ export enum EIssueGroupByToServerOptions {
   "cycle" = "cycle_id",
   "module" = "issue_module__module_id",
   "target_date" = "target_date",
+  // oxlint-disable-next-line typescript/no-duplicate-enum-values
   "project" = "project_id",
   "created_by" = "created_by",
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
@@ -66,27 +67,27 @@ export enum EIssueListRow {
 
 export const ISSUE_PRIORITIES: {
   key: TIssuePriorities;
-  title: string;
+  i18n_title: string;
 }[] = [
   {
     key: "urgent",
-    title: "Urgent",
+    i18n_title: "work_item_activity.priority.urgent",
   },
   {
     key: "high",
-    title: "High",
+    i18n_title: "work_item_activity.priority.high",
   },
   {
     key: "medium",
-    title: "Medium",
+    i18n_title: "work_item_activity.priority.medium",
   },
   {
     key: "low",
-    title: "Low",
+    i18n_title: "work_item_activity.priority.low",
   },
   {
     key: "none",
-    title: "None",
+    i18n_title: "work_item_activity.priority.none",
   },
 ];
 

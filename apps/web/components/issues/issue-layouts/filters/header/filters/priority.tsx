@@ -22,7 +22,7 @@ export const FilterPriority = observer(function FilterPriority(props: Props) {
   const { t } = useTranslation();
   const options = ISSUE_PRIORITIES.map((priority) => ({
     value: priority.key,
-    label: getLocalizedPriorityLabel(t, priority.key, priority.title),
+    label: getLocalizedPriorityLabel(t, priority.key),
     icon: <PriorityIcon priority={priority.key} className="h-3.5 w-3.5" />,
   }));
 

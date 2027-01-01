@@ -108,7 +108,7 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
               const longLabel = getLocalizedCalendarMonth(t, monthNumber, "long");
               return (
                 <Toggle
-                  key={month.shortTitle}
+                  key={monthNumber}
                   size="xs"
                   label={shortLabel}
                   aria-label={t("work_item_activity.calendar.formats.month_year", {
