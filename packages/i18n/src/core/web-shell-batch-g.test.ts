@@ -387,9 +387,7 @@ describe("Batch G (web-shell) localization & behavioral regression", () => {
         enColorLabels.get(color.key)
       );
       expect(webZhColor).not.toBe(toolbarI18n.EDITOR_COLOR_I18N_KEYS[color.key]);
-      if (color.key !== "peach") {
-        expect(color.label, `zh-CN color mismatch for ${color.key}`).toBe(webZhColor);
-      }
+      expect(color.label, `zh-CN color mismatch for ${color.key}`).toBe(webZhColor);
     }
     const colorByKey = new Map(editorConstants.COLORS_LIST.map((color) => [color.key, color]));
     expect(toolbarI18n.getEditorColorLabel(colorByKey.get("gray")!, tZh)).toBe("灰色");

@@ -56,7 +56,7 @@ export type TSlashCommandSection = {
 
 const COLOR_ZH_SEARCH_ALIASES: Record<string, string[]> = {
   gray: ["灰色", "灰"],
-  peach: ["桃色", "桃"],
+  peach: ["蜜桃色", "桃色", "桃"],
   pink: ["粉色", "粉"],
   orange: ["橙色", "橙"],
   green: ["绿色", "绿"],
