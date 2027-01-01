@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
 import enDashboard from "../locales/en/dashboard.json";
 import zhCnDashboard from "../locales/zh-CN/dashboard.json";
-import { i18nInstance, initPromise, setLanguage } from "./index";
+import { i18nInstance, initPromise, loadLanguageNamespace, setLanguage } from "./index";
 
 describe("Batch P dashboard namespace & shared constants i18n keys", () => {
   beforeAll(async () => {
@@ -17,6 +17,34 @@ describe("Batch P dashboard namespace & shared constants i18n keys", () => {
 
   afterAll(async () => {
     await setLanguage("en");
+  });
+
+  it("loads only work-item-activity for zh-CN on English cold start without switching active language", async () => {
+    expect(i18nInstance.language).toBe("en");
+    expect(i18nInstance.hasResourceBundle("zh-CN", "work-item-activity")).toBe(false);
+    expect(i18nInstance.hasResourceBundle("zh-CN", "common")).toBe(false);
+    expect(i18nInstance.hasResourceBundle("zh-CN", "dashboard")).toBe(false);
+
+    await loadLanguageNamespace("zh-CN", "work-item-activity");
+
+    expect(i18nInstance.language).toBe("en");
+    expect(i18nInstance.hasResourceBundle("zh-CN", "work-item-activity")).toBe(true);
+    expect(i18nInstance.hasResourceBundle("zh-CN", "common")).toBe(false);
+    expect(i18nInstance.hasResourceBundle("zh-CN", "dashboard")).toBe(false);
+
+    const priorityPairs: Array<[string, string, string]> = [
+      ["work_item_activity.priority.urgent", "Urgent", "紧急"],
+      ["work_item_activity.priority.high", "High", "高"],
+      ["work_item_activity.priority.medium", "Medium", "中"],
+      ["work_item_activity.priority.low", "Low", "低"],
+      ["work_item_activity.priority.none", "None", "无"],
+    ];
+
+    for (const [key, expectedEn, expectedZh] of priorityPairs) {
+      expect(i18nInstance.t(key)).toBe(expectedEn);
+      expect(i18nInstance.t(key, { lng: "en" })).toBe(expectedEn);
+      expect(i18nInstance.t(key, { lng: "zh-CN" })).toBe(expectedZh);
+    }
   });
 
   it("registers the dashboard namespace and keeps en/zh-CN keys strictly aligned", () => {

@@ -6,8 +6,8 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { EDurationFilters, ISSUE_PRIORITIES } from "@plane/constants";
-import { i18nInstance, initPromise, setLanguage } from "@plane/i18n";
+import { EDurationFilters, ISSUE_PRIORITIES, MONTHS_LIST } from "@plane/constants";
+import { i18nInstance, initPromise, loadLanguageNamespace, setLanguage } from "@plane/i18n";
 import { filterPowerKCommand, getPowerKCommandKeywords } from "../components/power-k/ui/renderer/bilingual-search";
 import { getDurationFilterDropdownLabel } from "./dashboard.helper";
 
@@ -15,6 +15,52 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
   afterEach(async () => {
     await initPromise;
     await setLanguage("en");
+  });
+
+  it("matches all 5 priorities by zh-CN and en keywords on genuine English cold start", async () => {
+    await initPromise;
+
+    // Verify genuine English cold start before any setLanguage("zh-CN") call
+    assert.equal(i18nInstance.language, "en");
+    assert.equal(i18nInstance.hasResourceBundle("zh-CN", "work-item-activity"), false);
+    assert.equal(i18nInstance.hasResourceBundle("zh-CN", "common"), false);
+
+    // Mirrors PowerKWorkItemPrioritiesMenu mount-time targeted load
+    await loadLanguageNamespace("zh-CN", "work-item-activity");
+
+    // Global active language stays English and unrelated zh-CN namespaces stay unloaded
+    assert.equal(i18nInstance.language, "en");
+    assert.equal(i18nInstance.hasResourceBundle("zh-CN", "work-item-activity"), true);
+    assert.equal(i18nInstance.hasResourceBundle("zh-CN", "common"), false);
+    assert.equal(i18nInstance.hasResourceBundle("zh-CN", "dashboard"), false);
+
+    const expected: Array<[string, string, string]> = [
+      ["urgent", "Urgent", "紧急"],
+      ["high", "High", "高"],
+      ["medium", "Medium", "中"],
+      ["low", "Low", "低"],
+      ["none", "None", "无"],
+    ];
+
+    assert.deepEqual(
+      ISSUE_PRIORITIES.map((p) => p.key),
+      expected.map(([key]) => key)
+    );
+
+    for (const [index, [priorityKey, expectedEn, expectedZh]] of expected.entries()) {
+      const priority = ISSUE_PRIORITIES[index];
+      const label = i18nInstance.t(priority.i18n_title);
+      const keywords = getPowerKCommandKeywords(priority.i18n_title, label, [priority.key], (key, options) =>
+        i18nInstance.t(key, options)
+      );
+
+      assert.equal(priority.key, priorityKey);
+      assert.equal(label, expectedEn);
+      assert.equal(filterPowerKCommand(label, expectedZh, keywords), 1);
+      assert.equal(filterPowerKCommand(label, expectedEn, keywords), 1);
+      assert.equal(filterPowerKCommand(label, priorityKey, keywords), 1);
+      assert.equal(filterPowerKCommand(label, "unrelated-query", keywords), 0);
+    }
   });
 
   it("returns localized duration labels and custom date range prefixes in en and zh-CN", async () => {
@@ -40,7 +86,7 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
     assert.match(getDurationFilterDropdownLabel(EDurationFilters.CUSTOM, ["2026-03-10;before"]), /早于/);
   });
 
-  it("supports Power K bilingual search for all 5 priorities when switching languages", async () => {
+  it("supports Power K bilingual search for all 5 priorities when hot-switching languages", async () => {
     await initPromise;
 
     await setLanguage("zh-CN");
@@ -61,5 +107,57 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
       assert.equal(filterPowerKCommand(label, zhQuery, keywords), 1);
       assert.equal(filterPowerKCommand(label, enQuery, keywords), 1);
     }
+
+    await setLanguage("en");
+    for (const [index, [enQuery, zhQuery]] of [
+      ["Urgent", "紧急"],
+      ["High", "高"],
+      ["Medium", "中"],
+      ["Low", "低"],
+      ["None", "无"],
+    ].entries()) {
+      const priority = ISSUE_PRIORITIES[index];
+      const label = i18nInstance.t(priority.i18n_title);
+      const keywords = getPowerKCommandKeywords(priority.i18n_title, label, [priority.key], (key, options) =>
+        i18nInstance.t(key, options)
+      );
+
+      assert.equal(label, enQuery);
+      assert.equal(filterPowerKCommand(label, zhQuery, keywords), 1);
+      assert.equal(filterPowerKCommand(label, enQuery, keywords), 1);
+    }
+  });
+
+  it("maps MONTHS_LIST entries 1..12 with stable i18n_title keys, selected state, and cross-year dates", () => {
+    const entries = Object.entries(MONTHS_LIST);
+    assert.equal(entries.length, 12);
+
+    const stableKeys = entries.map(([, month]) => month.i18n_title);
+    assert.equal(new Set(stableKeys).size, 12);
+
+    const activeMonthDate = new Date(2026, 11, 1); // Dec 2026
+    const mapped = entries.map(([monthKey, month]) => {
+      const monthNumber = Number(monthKey);
+      const monthIndex = monthNumber - 1;
+      return {
+        key: month.i18n_title,
+        monthNumber,
+        monthIndex,
+        pressed: activeMonthDate.getMonth() === monthIndex,
+        nextYearDate: new Date(activeMonthDate.getFullYear() + 1, monthIndex, 1),
+        prevYearDate: new Date(activeMonthDate.getFullYear() - 1, monthIndex, 1),
+      };
+    });
+
+    assert.deepEqual(
+      mapped.map((m) => m.monthNumber),
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    );
+    assert.equal(mapped.filter((m) => m.pressed).length, 1);
+    assert.equal(mapped[11].pressed, true);
+    assert.equal(mapped[0].nextYearDate.getFullYear(), 2027);
+    assert.equal(mapped[0].nextYearDate.getMonth(), 0);
+    assert.equal(mapped[11].prevYearDate.getFullYear(), 2025);
+    assert.equal(mapped[11].prevYearDate.getMonth(), 11);
   });
 });

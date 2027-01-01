@@ -102,22 +102,23 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
             />
           </div>
           <div className="grid grid-cols-4 items-stretch justify-items-stretch gap-4 pt-3">
-            {Object.values(MONTHS_LIST).map((month, index) => {
-              const monthNumber = index + 1;
+            {Object.entries(MONTHS_LIST).map(([monthKey, month]) => {
+              const monthNumber = Number(monthKey);
+              const monthIndex = monthNumber - 1;
               const shortLabel = getLocalizedCalendarMonth(t, monthNumber, "short");
               const longLabel = getLocalizedCalendarMonth(t, monthNumber, "long");
               return (
                 <Toggle
-                  key={monthNumber}
+                  key={month.i18n_title}
                   size="xs"
                   label={shortLabel}
                   aria-label={t("work_item_activity.calendar.formats.month_year", {
                     month: longLabel,
                     year: activeMonthDate.getFullYear(),
                   })}
-                  pressed={activeMonthDate.getMonth() === index}
+                  pressed={activeMonthDate.getMonth() === monthIndex}
                   onClick={() => {
-                    const newDate = new Date(activeMonthDate.getFullYear(), index, 1);
+                    const newDate = new Date(activeMonthDate.getFullYear(), monthIndex, 1);
                     handleDateChange(newDate);
                   }}
                 />
