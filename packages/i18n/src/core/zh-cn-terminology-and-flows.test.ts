@@ -40,6 +40,10 @@ function loadAllLocaleResources(locale: "en" | "zh-CN"): Record<string, Record<s
   return res;
 }
 
+function isIconPickerAliasKey(ns: string, key: string): boolean {
+  return ns === "icon-picker" && key.startsWith("icon_picker.aliases.");
+}
+
 function stripIcuBraces(value: string): string {
   // Remove ICU expression headers like `{count, plural, one {...} other {...}}` braces/commas
   // so we only check natural-language Chinese punctuation.
@@ -191,8 +195,8 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
         expect(val, `${ns}:${key} should use 可见性 instead of 选择网络`).not.toContain("选择网络");
         expect(val, `${ns}:${key} should use 退出登录 instead of 登出`).not.toContain("登出");
         expect(val, `${ns}:${key} should use 工作区 instead of 工作空间`).not.toContain("工作空间");
-        // icon_picker.aliases.* stores search-only synonym keywords (e.g. "主页" for the "首页" icon), not visible UI copy.
-        if (!(ns === "icon-picker" && key.startsWith("icon_picker.aliases."))) {
+        // Only the exact icon_picker.aliases.* subtree stores search-only synonym keywords (e.g. "主页" for the "首页" icon), not visible UI copy.
+        if (!isIconPickerAliasKey(ns, key)) {
           expect(val, `${ns}:${key} should use 首页 instead of 主页`).not.toContain("主页");
         }
         expect(val, `${ns}:${key} should use 邮箱验证码/验证码 instead of 唯一码`).not.toContain("唯一码");
@@ -212,6 +216,17 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     expect(
       (zhResources["power-k"]["power_k"] as Record<string, Record<string, string>>)["navigation_actions"]["nav_home"]
     ).toBe("转到首页");
+    // Visible Home icon labels in both icon libraries must stay aligned with 首页
+    expect(
+      ((zhResources["icon-picker"]["icon_picker"] as Record<string, unknown>)["lucide"] as Record<string, string>)[
+        "Home"
+      ]
+    ).toBe("首页");
+    expect(
+      ((zhResources["icon-picker"]["icon_picker"] as Record<string, unknown>)["material"] as Record<string, string>)[
+        "home"
+      ]
+    ).toBe("首页");
     expect(zhResources["common"]["active_cycles"]).toBe("Active Cycles");
     expect(zhResources["common"]["intake"]).toBe("Intake");
     expect((zhResources["common"]["common"] as Record<string, string>)["you"]).toBe("您");
@@ -273,8 +288,8 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
     for (const ns of NAMESPACES) {
       for (const [key, val] of flattenEntries(zhResources[ns])) {
         const cleaned = stripIcuBraces(val).replace(/https?:\/\/\S+/g, "");
-        // icon_picker.aliases.* is split on ASCII "," by packages/blocks/src/emoji-icon-picker/icon/icon-i18n.ts.
-        if (!(ns === "icon-picker" && key.startsWith("icon_picker.aliases."))) {
+        // Only the exact icon_picker.aliases.* subtree is split on ASCII "," by packages/blocks/src/emoji-icon-picker/icon/icon-i18n.ts.
+        if (!isIconPickerAliasKey(ns, key)) {
           expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
         }
         expect(cleaned, `${ns}:${key} has half-width exclamation next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff]!/);
@@ -283,6 +298,62 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
         );
       }
     }
+  });
+
+  it("validates icon_picker.aliases retrieval format and search matching without weakening visible copy rules", async () => {
+    const zhIconPicker = zhResources["icon-picker"]["icon_picker"] as Record<string, unknown>;
+    const enIconPicker = enResources["icon-picker"]["icon_picker"] as Record<string, unknown>;
+    const zhAliases = zhIconPicker["aliases"] as Record<string, Record<string, string>>;
+    const enAliases = enIconPicker["aliases"] as Record<string, Record<string, string>>;
+
+    expect(Object.keys(zhAliases["lucide"] ?? {}).length).toBeGreaterThan(0);
+    expect(Object.keys(zhAliases["material"] ?? {}).length).toBeGreaterThan(0);
+
+    for (const [localeLabel, aliasRoot] of [
+      ["zh-CN", zhAliases],
+      ["en", enAliases],
+    ] as const) {
+      for (const [key, val] of flattenEntries(aliasRoot, "icon_picker.aliases")) {
+        expect(val.trim().length, `${localeLabel} ${key} must be non-empty`).toBeGreaterThan(0);
+        expect(val, `${localeLabel} ${key} must use ASCII comma delimiter instead of full-width ，`).not.toContain(
+          "，"
+        );
+        const terms = val.split(",").map((term) => term.trim());
+        expect(terms.length, `${localeLabel} ${key} must contain at least one search term`).toBeGreaterThan(0);
+        for (const term of terms) {
+          expect(
+            term.length,
+            `${localeLabel} ${key} must not contain empty comma-separated term: ${val}`
+          ).toBeGreaterThan(0);
+        }
+        const normalizedTerms = terms.map((term) => term.toLowerCase());
+        expect(
+          new Set(normalizedTerms).size,
+          `${localeLabel} ${key} must not contain duplicate search terms: ${val}`
+        ).toBe(normalizedTerms.length);
+      }
+    }
+
+    // Preserve search synonyms like "主页" and comma-separated keywords like "铃铛, 提醒" while keeping visible Home = 首页
+    expect(zhAliases["lucide"]["Home"]).toContain("主页");
+    expect(zhAliases["material"]["home"]).toContain("主页");
+    expect(zhAliases["lucide"]["Bell"]).toBe("铃铛, 提醒");
+
+    const repoRoot = path.resolve(__dirname, "../../../..");
+    const iconI18n = (await import(
+      pathToFileURL(path.join(repoRoot, "packages/blocks/src/emoji-icon-picker/icon/icon-i18n.ts")).href
+    )) as {
+      matchesIconQuery: (rawName: string, localizedLabel: string, query: string, searchAliases?: string) => boolean;
+    };
+
+    const zhLucide = zhIconPicker["lucide"] as Record<string, string>;
+    const zhMaterial = zhIconPicker["material"] as Record<string, string>;
+    expect(iconI18n.matchesIconQuery("Home", zhLucide["Home"], "首页", zhAliases["lucide"]["Home"])).toBe(true);
+    expect(iconI18n.matchesIconQuery("Home", zhLucide["Home"], "主页", zhAliases["lucide"]["Home"])).toBe(true);
+    expect(iconI18n.matchesIconQuery("home", zhMaterial["home"], "首页", zhAliases["material"]["home"])).toBe(true);
+    expect(iconI18n.matchesIconQuery("home", zhMaterial["home"], "主页", zhAliases["material"]["home"])).toBe(true);
+    expect(iconI18n.matchesIconQuery("Bell", zhLucide["Bell"], "铃铛", zhAliases["lucide"]["Bell"])).toBe(true);
+    expect(iconI18n.matchesIconQuery("Bell", zhLucide["Bell"], "提醒", zhAliases["lucide"]["Bell"])).toBe(true);
   });
 });
 
@@ -458,18 +529,66 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
   it("verifies project_id_max_char interpolation, profile-setup backend role values, and switch-account modal localization", () => {
     const repoRoot = path.resolve(__dirname, "../../../..");
 
-    // 1. Both project create & edit forms must pass { max: 10 } to project_id_max_char
+    // 1. Both project create & edit forms must derive maxLength, error, tooltip, and aria-label from the same max=10 source
     for (const relPath of [
       "apps/web/components/project/create/common-attributes.tsx",
       "apps/web/components/project/form.tsx",
     ]) {
-      const src = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
-      expect(src, `${relPath} should pass { max: 10 } to project_id_max_char`).toContain(
-        't("project_id_max_char", { max: 10 })'
-      );
-      expect(src, `${relPath} should not call project_id_max_char without params`).not.toContain(
-        't("project_id_max_char")'
-      );
+      const formAst = parseTsxFile(path.join(repoRoot, relPath));
+      let declaredMaxLength: number | undefined;
+      let foundMaxCharWithParam = false;
+      let foundTooltipWithParam = false;
+      let foundBareProjectIdMaxOrTooltip = false;
+
+      const visitProjectForm = (node: ts.Node): void => {
+        if (
+          ts.isVariableDeclaration(node) &&
+          ts.isIdentifier(node.name) &&
+          node.name.text === "PROJECT_IDENTIFIER_MAX_LENGTH" &&
+          node.initializer &&
+          ts.isNumericLiteral(node.initializer)
+        ) {
+          declaredMaxLength = Number(node.initializer.text);
+        }
+        if (
+          ts.isCallExpression(node) &&
+          ts.isIdentifier(node.expression) &&
+          node.expression.text === "t" &&
+          node.arguments.length >= 1 &&
+          ts.isStringLiteral(node.arguments[0])
+        ) {
+          const keyArg = node.arguments[0].text;
+          if (keyArg === "project_id_max_char" || keyArg === "project_id_tooltip_content") {
+            const secondArg = node.arguments[1];
+            const hasMaxProp =
+              Boolean(secondArg) &&
+              ts.isObjectLiteralExpression(secondArg) &&
+              secondArg.properties.some(
+                (prop) =>
+                  ts.isPropertyAssignment(prop) &&
+                  ((ts.isIdentifier(prop.name) && prop.name.text === "max") ||
+                    (ts.isStringLiteral(prop.name) && prop.name.text === "max"))
+              );
+            if (!hasMaxProp) {
+              foundBareProjectIdMaxOrTooltip = true;
+            } else if (keyArg === "project_id_max_char") {
+              foundMaxCharWithParam = true;
+            } else {
+              foundTooltipWithParam = true;
+            }
+          }
+        }
+        ts.forEachChild(node, visitProjectForm);
+      };
+      visitProjectForm(formAst);
+
+      expect(declaredMaxLength, `${relPath} should define PROJECT_IDENTIFIER_MAX_LENGTH = 10`).toBe(10);
+      expect(foundMaxCharWithParam, `${relPath} should pass { max } to project_id_max_char`).toBe(true);
+      expect(foundTooltipWithParam, `${relPath} should pass { max } to project_id_tooltip_content`).toBe(true);
+      expect(
+        foundBareProjectIdMaxOrTooltip,
+        `${relPath} must not call project_id_max_char or project_id_tooltip_content without { max }`
+      ).toBe(false);
     }
 
     // 2. profile-setup.tsx must preserve backend USER_ROLE / USER_DOMAIN values and render accessible semantic buttons
@@ -732,4 +851,121 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       "apps/web/components/auth-screens/header.tsx must not hardcode or concatenate '- Plane'"
     ).toBe(false);
   });
+
+  it("aligns project ID rules, 255-character limits, and workspace slug validation errors across en and zh-CN", async () => {
+    await initPromise;
+    const repoRoot = path.resolve(__dirname, "../../../..");
+
+    const utilsProject = (await import(pathToFileURL(path.join(repoRoot, "packages/utils/src/project.ts")).href)) as {
+      projectIdentifierSanitizer: (identifier: string) => string;
+    };
+    const utilsValidation = (await import(
+      pathToFileURL(path.join(repoRoot, "packages/utils/src/validation.ts")).href
+    )) as {
+      SPECIAL_CHARACTERS: string;
+      validateSlug: (slug: string) => true | string;
+    };
+    const workspaceSlugHelper = (await import(
+      pathToFileURL(path.join(repoRoot, "apps/web/helpers/workspace-slug.helper.ts")).href
+    )) as {
+      getWorkspaceSlugValidationErrorKey: (slug: string) => string | null;
+      translateWorkspaceSlugError: (
+        t: typeof i18nInstance.t,
+        validationErrorKey: string | null | undefined,
+        fieldErrorType?: string,
+        fallbackFieldMessage?: string
+      ) => string | null;
+    };
+
+    try {
+      // 1. Project ID production sanitizer & bilingual tooltip/allowed-char copy
+      expect(utilsProject.projectIdentifierSanitizer("AB示例Ç01")).toBe("ABÇ01");
+
+      await setLanguage("zh-CN");
+      expect(i18nInstance.t("project_id_tooltip_content", { max: 10 })).toBe(
+        "帮助您唯一标识项目中的工作项。最多 10 个字符。"
+      );
+      expect(i18nInstance.t("project_id_tooltip_content", { max: 10 })).not.toContain("50");
+      expect(i18nInstance.t("project_id_max_char", { max: 10 })).toBe("项目 ID 最多只能有 10 个字符");
+      expect(i18nInstance.t("only_alphanumeric_non_latin_characters_allowed")).not.toContain("非拉丁");
+      expect(i18nInstance.t("only_alphanumeric_non_latin_characters_allowed")).toContain("Ç");
+      expect(i18nInstance.t("project_id_allowed_char")).not.toContain("非拉丁");
+      expect(i18nInstance.t("project_id_allowed_char")).toContain("A-Z");
+
+      // 2. Title & page name 255-character limits (inclusive of 255, unified number spacing)
+      expect(i18nInstance.t("title_should_be_less_than_255_characters")).toBe("标题不能超过 255 个字符");
+      expect(i18nInstance.t("page_create_modal.errors.name_max_length")).toBe("名称不能超过 255 个字符");
+
+      // 3. Workspace slug production validation & bilingual error mapping
+      expect(utilsValidation.validateSlug("项目_123")).toBe(true);
+      expect(workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("项目_123")).toBeNull();
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, null)).toBeNull();
+
+      const emptyKey = workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("   ");
+      expect(emptyKey).toBe("validation.slug.required");
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, emptyKey, "required")).toBe(
+        "URL 为必填项"
+      );
+
+      const overLimitKey = workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("a".repeat(49));
+      expect(overLimitKey).toBe("validation.slug.max_length");
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, overLimitKey, "maxLength")).toBe(
+        "URL 不能超过 48 个字符"
+      );
+
+      const specialCharKey = workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("team<1>");
+      expect(specialCharKey).toBe("validation.slug.special_characters");
+      const zhSpecialMsg = workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, specialCharKey);
+      expect(zhSpecialMsg).toContain(utilsValidation.SPECIAL_CHARACTERS);
+      expect(zhSpecialMsg).not.toContain("{characters}");
+
+      const disallowedCharKey = workspaceSlugHelper.getWorkspaceSlugValidationErrorKey("team.1");
+      expect(disallowedCharKey).toBe("validation.slug.allowed_characters");
+      const zhAllowedMsg = workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, disallowedCharKey);
+      expect(zhAllowedMsg).toBe("URL 只能包含字母、数字、连字符和下划线");
+
+      // Dynamic locale switch zh-CN -> en re-translates all three categories accurately
+      await setLanguage("en");
+      expect(i18nInstance.t("project_id_tooltip_content", { max: 10 })).toBe(
+        "Helps you identify work items in the project uniquely. Max 10 characters."
+      );
+      expect(i18nInstance.t("project_id_tooltip_content", { max: 10 })).not.toContain("50");
+      expect(i18nInstance.t("only_alphanumeric_non_latin_characters_allowed")).not.toMatch(/non-latin/i);
+      expect(i18nInstance.t("only_alphanumeric_non_latin_characters_allowed")).toContain("Ç");
+      expect(i18nInstance.t("project_id_allowed_char")).not.toMatch(/non-latin/i);
+      expect(i18nInstance.t("title_should_be_less_than_255_characters")).toBe("Title cannot exceed 255 characters");
+      expect(i18nInstance.t("page_create_modal.errors.name_max_length")).toBe("Name cannot exceed 255 characters");
+
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, emptyKey, "required")).toBe(
+        "Slug is required"
+      );
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, overLimitKey, "maxLength")).toBe(
+        "Slug must be 48 characters or less"
+      );
+      const enSpecialMsg = workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, specialCharKey);
+      expect(enSpecialMsg).toContain(utilsValidation.SPECIAL_CHARACTERS);
+      expect(enSpecialMsg).not.toContain("{characters}");
+      expect(workspaceSlugHelper.translateWorkspaceSlugError(i18nInstance.t, disallowedCharKey)).toBe(
+        "Slug can only contain letters, numbers, hyphens, and underscores"
+      );
+
+      // Verify all three workspace creation forms delegate slug validation display to the shared helper
+      for (const relPath of [
+        "apps/web/components/onboarding/create-workspace.tsx",
+        "apps/web/components/onboarding/steps/workspace/create.tsx",
+        "apps/web/components/workspace/create-workspace-form.tsx",
+      ]) {
+        const src = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
+        expect(src, `${relPath} should use getWorkspaceSlugValidationErrorKey`).toContain(
+          "getWorkspaceSlugValidationErrorKey"
+        );
+        expect(src, `${relPath} should use translateWorkspaceSlugError`).toContain("translateWorkspaceSlugError");
+        expect(src, `${relPath} should not collapse all slug failures into url_alphanumeric`).not.toContain(
+          "workspace_creation.errors.validation.url_alphanumeric"
+        );
+      }
+    } finally {
+      await setLanguage("en");
+    }
+  }, 20_000);
 });

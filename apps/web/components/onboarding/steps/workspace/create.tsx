@@ -17,7 +17,9 @@ import { Toggle } from "@makeplane/propel/components/toggle";
 import { TickCircleOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import type { IUser, IWorkspace } from "@plane/types";
-import { SPECIAL_CHARACTERS, validateWorkspaceName, validateSlug } from "@plane/utils";
+import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
+// helpers
+import { getWorkspaceSlugValidationErrorKey, translateWorkspaceSlugError } from "@/helpers/workspace-slug.helper";
 // hooks
 import { useInstance } from "@/hooks/store/use-instance";
 import { useWorkspace } from "@/hooks/store/use-workspace";
@@ -44,7 +46,8 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
 }: Props) {
   // states
   const [slugError, setSlugError] = useState(false);
-  const [invalidSlug, setInvalidSlug] = useState(false);
+  const [slugValidationErrorKey, setSlugValidationErrorKey] = useState<string | null>(null);
+  const invalidSlug = Boolean(slugValidationErrorKey);
   // plane hooks
   const { t } = useTranslation();
   // store hooks
@@ -115,6 +118,12 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
   };
 
   const isButtonDisabled = !isValid || invalidSlug || isSubmitting;
+  const slugValidationErrorMessage = translateWorkspaceSlugError(
+    t,
+    slugValidationErrorKey,
+    errors.slug?.type,
+    errors.slug?.message
+  );
 
   if (isWorkspaceCreationDisabled) {
     return (
@@ -197,9 +206,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               type="text"
               value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
               onChange={(e) => {
-                const validation = validateSlug(e.target.value);
-                if (validation === true) setInvalidSlug(false);
-                else setInvalidSlug(true);
+                setSlugValidationErrorKey(getWorkspaceSlugValidationErrorKey(e.target.value));
                 onChange(e.target.value.toLowerCase());
               }}
               ref={ref}
@@ -214,15 +221,12 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
               }
               hint={t("workspace_creation.form.url.edit_slug")}
               error={
-                slugError || invalidSlug || errors.slug ? (
+                slugError || slugValidationErrorMessage ? (
                   <>
                     {slugError && (
                       <span className="block">{t("workspace_creation.errors.validation.url_already_taken")}</span>
                     )}
-                    {invalidSlug && (
-                      <span className="block">{t("workspace_creation.errors.validation.url_alphanumeric")}</span>
-                    )}
-                    {errors.slug && <span className="block">{errors.slug.message}</span>}
+                    {slugValidationErrorMessage && <span className="block">{slugValidationErrorMessage}</span>}
                   </>
                 ) : undefined
               }

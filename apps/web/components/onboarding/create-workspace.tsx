@@ -19,7 +19,9 @@ import type { IUser, IWorkspace, TOnboardingSteps } from "@plane/types";
 // ui
 import { Select } from "@plane/blocks/select";
 import { Spinner } from "@plane/blocks/spinner";
-import { SPECIAL_CHARACTERS, validateWorkspaceName, validateSlug } from "@plane/utils";
+import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
+// helpers
+import { getWorkspaceSlugValidationErrorKey, translateWorkspaceSlugError } from "@/helpers/workspace-slug.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useUserProfile, useUserSettings } from "@/hooks/store/user";
@@ -40,7 +42,8 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
   const { stepChange, user, invitedWorkspaces, handleCurrentViewChange } = props;
   // states
   const [slugError, setSlugError] = useState(false);
-  const [invalidSlug, setInvalidSlug] = useState(false);
+  const [slugValidationErrorKey, setSlugValidationErrorKey] = useState<string | null>(null);
+  const invalidSlug = Boolean(slugValidationErrorKey);
   // plane hooks
   const { t } = useTranslation();
   // store hooks
@@ -102,6 +105,12 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
   };
 
   const isButtonDisabled = !isValid || invalidSlug || isSubmitting;
+  const slugValidationErrorMessage = translateWorkspaceSlugError(
+    t,
+    slugValidationErrorKey,
+    errors.slug?.type,
+    errors.slug?.message
+  );
 
   return (
     <div className="space-y-4">
@@ -210,9 +219,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
                     type="text"
                     value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
                     onChange={(e) => {
-                      const validation = validateSlug(e.target.value);
-                      if (validation === true) setInvalidSlug(false);
-                      else setInvalidSlug(true);
+                      setSlugValidationErrorKey(getWorkspaceSlugValidationErrorKey(e.target.value));
                       onChange(e.target.value.toLowerCase());
                     }}
                     ref={ref}
@@ -228,12 +235,9 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
               {t("workspace_creation.errors.validation.url_already_taken")}
             </p>
           )}
-          {invalidSlug && (
-            <p className="text-body-xs-regular text-danger-primary">
-              {t("workspace_creation.errors.validation.url_alphanumeric")}
-            </p>
+          {slugValidationErrorMessage && (
+            <p className="text-body-xs-regular text-danger-primary">{slugValidationErrorMessage}</p>
           )}
-          {errors.slug && <span className="text-body-xs-regular text-danger-primary">{errors.slug.message}</span>}
         </div>
         <hr className="w-full border-strong" />
         <div className="space-y-1">

@@ -17,7 +17,9 @@ import { setToast } from "@plane/blocks/toast";
 import type { IWorkspace } from "@plane/types";
 // ui
 import { Select } from "@plane/blocks/select";
-import { SPECIAL_CHARACTERS, validateWorkspaceName, validateSlug } from "@plane/utils";
+import { SPECIAL_CHARACTERS, validateWorkspaceName } from "@plane/utils";
+// helpers
+import { getWorkspaceSlugValidationErrorKey, translateWorkspaceSlugError } from "@/helpers/workspace-slug.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
 import { useAppRouter } from "@/hooks/use-app-router";
@@ -55,7 +57,8 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
   } = props;
   // states
   const [slugError, setSlugError] = useState(false);
-  const [invalidSlug, setInvalidSlug] = useState(false);
+  const [slugValidationErrorKey, setSlugValidationErrorKey] = useState<string | null>(null);
+  const invalidSlug = Boolean(slugValidationErrorKey);
   // router
   const router = useAppRouter();
   // store hooks
@@ -68,6 +71,13 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
     getValues,
     formState: { errors, isSubmitting, isValid },
   } = useForm<IWorkspace>({ defaultValues, mode: "onChange" });
+
+  const slugValidationErrorMessage = translateWorkspaceSlugError(
+    t,
+    slugValidationErrorKey,
+    errors.slug?.type,
+    errors.slug?.message
+  );
 
   const handleCreateWorkspace = async (formData: IWorkspace) => {
     try {
@@ -190,9 +200,7 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                     type="text"
                     value={value.toLocaleLowerCase().trim().replace(/ /g, "-")}
                     onChange={(e) => {
-                      const validation = validateSlug(e.target.value);
-                      if (validation === true) setInvalidSlug(false);
-                      else setInvalidSlug(true);
+                      setSlugValidationErrorKey(getWorkspaceSlugValidationErrorKey(e.target.value));
                       onChange(e.target.value.toLowerCase());
                     }}
                     ref={ref}
@@ -207,12 +215,9 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
               {t("workspace_creation.errors.validation.url_already_taken")}
             </p>
           )}
-          {invalidSlug && (
-            <p className="text-body-xs-regular text-danger-primary">
-              {t("workspace_creation.errors.validation.url_alphanumeric")}
-            </p>
+          {slugValidationErrorMessage && (
+            <p className="text-body-xs-regular text-danger-primary">{slugValidationErrorMessage}</p>
           )}
-          {errors.slug && <span className="text-caption-sm-regular text-danger-primary">{errors.slug.message}</span>}
         </div>
         <div className="flex flex-col gap-2 text-body-xs-regular">
           <span>

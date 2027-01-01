@@ -26,7 +26,7 @@
       },
       "validation": {
         "name_length": "名称限制在 80 个字符以内。",
-        "url_alphanumeric": "URL 只能包含（“-”）和字母数字字符。",
+        "url_alphanumeric": "URL 只能包含字母、数字、连字符（“-”）和下划线（“_”）。",
         "url_length": "URL 限制在 48 个字符以内。",
         "url_already_taken": "工作区 URL 已被占用！"
       }
