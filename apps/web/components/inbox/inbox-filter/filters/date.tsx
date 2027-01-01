@@ -11,6 +11,7 @@ import { PAST_DURATION_FILTER_OPTIONS } from "@plane/constants";
 import type { TInboxIssueFilterDateKeys } from "@plane/types";
 // components
 import { DateFilterSubmenu, isCustomDateFilterValue } from "@/components/common/filters/date-filter-submenu";
+import { localizeDateFilterOptions } from "@/components/issues/issue-layouts/filters/i18n-helpers";
 // hooks
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 
@@ -30,7 +31,7 @@ export const FilterDate = observer(function FilterDate(props: Props) {
   return (
     <DateFilterSubmenu
       label={label ?? t("created_date")}
-      options={PAST_DURATION_FILTER_OPTIONS}
+      options={localizeDateFilterOptions(t, PAST_DURATION_FILTER_OPTIONS)}
       appliedFilters={filterValue}
       // intake keeps a single date value: picking a preset replaces whatever was applied
       onToggleOption={(value) => handleInboxIssueFilters(filterKey, filterValue.includes(value) ? [] : [value])}

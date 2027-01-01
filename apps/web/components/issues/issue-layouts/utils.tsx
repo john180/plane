@@ -28,6 +28,7 @@ import {
 // plane types
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { EIconSize, ISSUE_PRIORITIES, STATE_GROUPS } from "@plane/constants";
+import { i18nInstance } from "@plane/i18n";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
 import type { ISvgIcons } from "@plane/blocks/icons";
 import { CycleGroupIcon, PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
@@ -73,6 +74,7 @@ import {
   SpreadsheetSubIssueColumn,
   SpreadsheetUpdatedOnColumn,
 } from "@/components/issues/issue-layouts/spreadsheet/columns";
+import { getLocalizedPriorityLabel, getLocalizedStateGroupLabel } from "./filters/i18n-helpers";
 
 export const HIGHLIGHT_CLASS = "highlight";
 export const HIGHLIGHT_WITH_LINE = "highlight-with-line";
@@ -124,15 +126,19 @@ export const getGroupByColumns = ({
   isEpic = false,
   projectId,
   allLabel,
-  noneLabel = "None",
-  completedCycleDropErrorMessage = "Work item cannot be moved to completed cycles",
+  noneLabel = i18nInstance.t("common.none"),
+  completedCycleDropErrorMessage = i18nInstance.t("issue.layouts.move.completed_cycle"),
 }: TGetGroupByColumns): IGroupByColumn[] | undefined => {
   // If no groupBy is specified and includeNone is true, return "All Issues" group
   if (!groupBy && includeNone) {
     return [
       {
         id: "All Issues",
-        name: allLabel ?? `All ${isEpic ? "Epics" : "work items"}`,
+        name:
+          allLabel ??
+          i18nInstance.t("entity.all", {
+            entity: i18nInstance.t(isEpic ? "common.epics" : "common.work_items"),
+          }),
         payload: {},
         icon: undefined,
       },
@@ -149,12 +155,12 @@ export const getGroupByColumns = ({
   > = {
     project: getProjectColumns,
     cycle: () => getCycleColumns({ completedCycleDropErrorMessage, noneLabel }),
-    module: getModuleColumns,
+    module: () => getModuleColumns(noneLabel),
     state: getStateColumns,
     "state_detail.group": getStateGroupColumns,
     priority: getPriorityColumns,
-    labels: getLabelsColumns,
-    assignees: getAssigneeColumns,
+    labels: (params) => getLabelsColumns({ ...params, noneLabel }),
+    assignees: (params) => getAssigneeColumns({ ...params, noneLabel }),
     created_by: getCreatedByColumns,
     team_project: getTeamProjectColumns,
   };
@@ -215,14 +221,14 @@ const getCycleColumns = ({
   });
   cycles.push({
     id: "None",
-    name: "None",
+    name: noneLabel,
     icon: <CyclesOutline className="h-3.5 w-3.5" />,
     payload: {},
   });
   return cycles;
 };
 
-const getModuleColumns = (): IGroupByColumn[] | undefined => {
+const getModuleColumns = (noneLabel: string): IGroupByColumn[] | undefined => {
   // get current project details
   const { currentProjectDetails } = store.projectRoot.project;
   if (!currentProjectDetails || !currentProjectDetails?.id) return;
@@ -242,7 +248,7 @@ const getModuleColumns = (): IGroupByColumn[] | undefined => {
   });
   modules.push({
     id: "None",
-    name: "None",
+    name: noneLabel,
     icon: <ModuleOutline className="h-3.5 w-3.5" />,
     payload: {},
   });
@@ -271,7 +277,7 @@ const getStateGroupColumns = (): IGroupByColumn[] => {
   // map state groups to group by columns
   return Object.values(stateGroups).map((stateGroup) => ({
     id: stateGroup.key,
-    name: stateGroup.label,
+    name: getLocalizedStateGroupLabel(i18nInstance.t.bind(i18nInstance), stateGroup.key, stateGroup.label),
     icon: (
       <div className="size-4 rounded-full">
         <StateGroupIcon stateGroup={stateGroup.key} size={EIconSize.LG} />
@@ -286,18 +292,21 @@ const getPriorityColumns = (): IGroupByColumn[] => {
   // map priorities to group by columns
   return priorities.map((priority) => ({
     id: priority.key,
-    name: priority.title,
+    name: getLocalizedPriorityLabel(i18nInstance.t.bind(i18nInstance), priority.key, priority.title),
     icon: <PriorityIcon priority={priority?.key} />,
     payload: { priority: priority.key },
   }));
 };
 
-const getLabelsColumns = ({ isWorkspaceLevel: workspaceLevel }: TGetColumns): IGroupByColumn[] => {
+const getLabelsColumns = ({
+  isWorkspaceLevel: workspaceLevel,
+  noneLabel,
+}: TGetColumns & { noneLabel: string }): IGroupByColumn[] => {
   const { workspaceLabels, projectLabels } = store.label;
   // map labels to group by columns
   const labels = [
     ...(workspaceLevel ? workspaceLabels || [] : projectLabels || []),
-    { id: "None", name: "None", color: "#666" },
+    { id: "None", name: noneLabel, color: "#666" },
   ];
   // map labels to group by columns
   return labels.map((label) => ({
@@ -313,7 +322,8 @@ const getLabelsColumns = ({ isWorkspaceLevel: workspaceLevel }: TGetColumns): IG
 const getAssigneeColumns = ({
   isWorkspaceLevel: workspaceLevel,
   projectId,
-}: TGetColumns): IGroupByColumn[] | undefined => {
+  noneLabel,
+}: TGetColumns & { noneLabel: string }): IGroupByColumn[] | undefined => {
   // store values
   const { getUserDetails } = store.memberRoot;
   // derived values
@@ -340,7 +350,7 @@ const getAssigneeColumns = ({
     });
   });
   if (includeNone) {
-    assigneeColumns.push({ id: "None", name: "None", icon: <Avatar size="xs" />, payload: {} });
+    assigneeColumns.push({ id: "None", name: noneLabel, icon: <Avatar size="xs" />, payload: {} });
   }
 
   return assigneeColumns;
@@ -740,7 +750,8 @@ export function getApproximateCardHeight(displayProperties: IIssueDisplayPropert
  */
 export const getBlockViewDetails = (
   block: { start_date: string | undefined | null; target_date: string | undefined | null } | undefined | null,
-  backgroundColor: string
+  backgroundColor: string,
+  translate: (key: string, params?: Record<string, unknown>) => string = (key, params) => i18nInstance.t(key, params)
 ) => {
   const isBlockVisibleOnChart = block?.start_date || block?.target_date;
   const isBlockComplete = block?.start_date && block?.target_date;
@@ -752,14 +763,17 @@ export const getBlockViewDetails = (
 
   if (isBlockVisibleOnChart && !isBlockComplete) {
     if (block?.start_date) {
-      message = `From ${renderFormattedDate(block.start_date)}`;
+      message = translate("work_item_activity.date_range.from", { date: renderFormattedDate(block.start_date) });
       blockStyle.maskImage = `linear-gradient(to right, ${backgroundColor} 50%, transparent 95%)`;
     } else if (block?.target_date) {
-      message = `Till ${renderFormattedDate(block.target_date)}`;
+      message = translate("work_item_activity.date_range.till", { date: renderFormattedDate(block.target_date) });
       blockStyle.maskImage = `linear-gradient(to left, ${backgroundColor} 50%, transparent 95%)`;
     }
   } else if (isBlockComplete) {
-    message = `${renderFormattedDate(block?.start_date)} to ${renderFormattedDate(block?.target_date)}`;
+    message = translate("work_item_activity.date_range.between", {
+      startDate: renderFormattedDate(block?.start_date),
+      endDate: renderFormattedDate(block?.target_date),
+    });
   }
 
   return {

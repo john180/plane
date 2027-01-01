@@ -16,6 +16,7 @@ import { setToast } from "@plane/blocks/toast";
 import type { TBaseIssue, TIssue } from "@plane/types";
 import { EIssuesStoreType } from "@plane/types";
 // hooks
+import { getLocalizedWorkItemErrorMessage } from "@/components/issues/issue-layouts/filters/i18n-helpers";
 import { useIssueModal } from "@/hooks/context/use-issue-modal";
 import { useCycle } from "@/hooks/store/use-cycle";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -254,7 +255,12 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
       setToast({
         type: "error",
         title: t("error"),
-        message: error?.error ?? t(is_draft_issue ? "draft_creation_failed" : "issue_creation_failed"),
+        message: getLocalizedWorkItemErrorMessage(
+          t,
+          error,
+          t(is_draft_issue ? "draft_creation_failed" : "issue_creation_failed"),
+          "work_item"
+        ),
       });
       throw error;
     }
@@ -355,7 +361,7 @@ export const CreateUpdateIssueModalBase = observer(function CreateUpdateIssueMod
       setToast({
         type: "error",
         title: t("error"),
-        message: error?.error ?? t("issue_could_not_be_updated"),
+        message: getLocalizedWorkItemErrorMessage(t, error, t("issue_could_not_be_updated"), "work_item"),
       });
     }
   };

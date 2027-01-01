@@ -9,6 +9,7 @@ import { mutate } from "swr";
 // plane imports
 import { Dialog, DialogContent } from "@makeplane/propel/components/dialog";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import { APITokenService } from "@plane/services";
 import type { IApiToken } from "@plane/types";
 import { renderFormattedDate, csvDownload } from "@plane/utils";
@@ -31,6 +32,8 @@ export function CreateApiTokenModal(props: Props) {
   // states
   const [neverExpires, setNeverExpires] = useState<boolean>(false);
   const [generatedToken, setGeneratedToken] = useState<IApiToken | null | undefined>(null);
+  // hooks
+  const { t } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -73,8 +76,8 @@ export function CreateApiTokenModal(props: Props) {
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err.message || err.detail,
+          title: t("error"),
+          message: t("management.api_tokens.create.error"),
         });
 
         throw err;

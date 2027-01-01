@@ -23,9 +23,9 @@ export function WebhooksEmptyState(props: Props) {
       className={`mx-auto flex w-full items-center justify-center rounded-xs border border-subtle bg-surface-2 px-16 py-10 lg:w-3/4`}
     >
       <div className="flex w-full flex-col items-center text-center">
-        <img src={EmptyWebhook} className="w-52 object-cover sm:w-60" alt="empty" />
+        <img src={EmptyWebhook} className="w-52 object-cover sm:w-60" alt={t("webhook.empty_state.title")} />
         <h6 className="mt-6 mb-3 text-h5-semibold sm:mt-8">{t("webhook.empty_state.title")}</h6>
-        <p className="mb-7 text-tertiary sm:mb-8">Create webhooks to receive real-time updates and automate actions</p>
+        <p className="mb-7 text-tertiary sm:mb-8">{t("management.webhooks.empty_state.description")}</p>
         <Button variant="primary" size="sm" stretch="auto" label={t("webhook.empty_state.add")} onClick={onClick} />
       </div>
     </div>

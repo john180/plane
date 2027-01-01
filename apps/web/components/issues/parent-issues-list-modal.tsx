@@ -22,6 +22,10 @@ import { generateWorkItemLink, getTabIndex } from "@plane/utils";
 import { SelectionDialogList, SelectionDialogSearch } from "@/components/common/selection-dialog-layout";
 import { IssueSearchModalEmptyState } from "@/components/core/modals/issue-search-modal-empty-state";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
+import {
+  makeSlotToken,
+  renderLocalizedTemplate,
+} from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 // hooks
 import useDebounce from "@/hooks/use-debounce";
 import { usePlatformOS } from "@/hooks/use-platform-os";
@@ -133,13 +137,20 @@ export function ParentIssuesListModal({
           <SelectionDialogList className="h-92 border-b-0">
             {searchTerm !== "" && (
               <h5 className="px-3 py-1 text-body-xs-regular text-secondary">
-                Search results for{" "}
-                <span className="text-primary">
-                  {'"'}
-                  {searchTerm}
-                  {'"'}
-                </span>{" "}
-                in project:
+                {renderLocalizedTemplate(
+                  t("work_item_activity.search.results_in_project_rich", {
+                    query: makeSlotToken("query"),
+                  }),
+                  {
+                    query: (
+                      <span className="text-primary">
+                        {'"'}
+                        {searchTerm}
+                        {'"'}
+                      </span>
+                    ),
+                  }
+                )}
               </h5>
             )}
 

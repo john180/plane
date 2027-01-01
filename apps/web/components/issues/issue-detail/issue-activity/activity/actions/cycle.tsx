@@ -7,9 +7,11 @@
 import { observer } from "mobx-react";
 // hooks
 import { CyclesOutline } from "@makeplane/propel/icons";
+import { useTranslation } from "@plane/i18n";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // components
 import { IssueActivityBlockComponent } from "./";
+import { makeSlotToken, renderLocalizedTemplate } from "./helpers/activity";
 // icons
 
 type TIssueCycleActivity = { activityId: string; ends: "top" | "bottom" | undefined };
@@ -17,6 +19,7 @@ type TIssueCycleActivity = { activityId: string; ends: "top" | "bottom" | undefi
 export const IssueCycleActivity = observer(function IssueCycleActivity(props: TIssueCycleActivity) {
   const { activityId, ends } = props;
   // hooks
+  const { t } = useTranslation();
   const {
     activity: { getActivityById },
   } = useIssueDetail();
@@ -24,51 +27,44 @@ export const IssueCycleActivity = observer(function IssueCycleActivity(props: TI
   const activity = getActivityById(activityId);
 
   if (!activity) return <></>;
+
+  const isCreated = activity.verb === "created";
+  const isUpdated = activity.verb === "updated";
+  const cycleId = isCreated || isUpdated ? activity.new_identifier : activity.old_identifier;
+  const cycleName =
+    (isCreated || isUpdated ? activity.new_value : activity.old_value || activity.new_value) ||
+    t("work_item_activity.common.unknown_cycle");
+
+  const cycleNode = (
+    <a
+      href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/cycles/${cycleId}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 truncate font-medium text-primary hover:underline"
+    >
+      <span className="truncate">{cycleName}</span>
+    </a>
+  );
+
+  const template = isCreated
+    ? t("work_item_activity.issue_activity.cycle_added", {
+        issue: t("work_item_activity.common.this_work_item"),
+        cycle: makeSlotToken("cycle"),
+      })
+    : isUpdated
+      ? t("work_item_activity.issue_activity.cycle_set", { cycle: makeSlotToken("cycle") })
+      : t("work_item_activity.issue_activity.cycle_removed", {
+          issue: t("work_item_activity.common.this_work_item"),
+          cycle: makeSlotToken("cycle"),
+        });
+
   return (
     <IssueActivityBlockComponent
       icon={<CyclesOutline className="h-4 w-4 flex-shrink-0 text-secondary" />}
       activityId={activityId}
       ends={ends}
     >
-      <>
-        {activity.verb === "created" ? (
-          <>
-            <span>added this work item to the cycle </span>
-            <a
-              href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/cycles/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 truncate font-medium text-primary hover:underline"
-            >
-              <span className="truncate">{activity.new_value}</span>
-            </a>
-          </>
-        ) : activity.verb === "updated" ? (
-          <>
-            <span>set the cycle to </span>
-            <a
-              href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/cycles/${activity.new_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 truncate font-medium text-primary hover:underline"
-            >
-              <span className="truncate"> {activity.new_value}</span>
-            </a>
-          </>
-        ) : (
-          <>
-            <span>removed the work item from the cycle </span>
-            <a
-              href={`/${activity.workspace_detail?.slug}/projects/${activity.project}/cycles/${activity.old_identifier}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 truncate font-medium text-primary hover:underline"
-            >
-              <span className="truncate"> {activity.new_value}</span>
-            </a>
-          </>
-        )}
-      </>
+      {renderLocalizedTemplate(template, { cycle: cycleNode })}
     </IssueActivityBlockComponent>
   );
 });

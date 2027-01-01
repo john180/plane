@@ -15,6 +15,10 @@ import { EIssueServiceType } from "@plane/types";
 import { ConfirmDialog } from "@plane/blocks/dialog";
 // helper
 import { getFileName } from "@plane/utils";
+import {
+  makeSlotToken,
+  renderLocalizedTemplate,
+} from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // types
@@ -70,14 +74,12 @@ export const IssueAttachmentDeleteModal = observer(function IssueAttachmentDelet
       isSubmitting={loader}
       isOpen={isOpen}
       title={t("attachment.delete")}
-      content={
-        <>
-          {/* TODO: Translate here */}
-          Are you sure you want to delete attachment-{" "}
-          <span className="font-bold">{getFileName(attachment.attributes.name)}</span>? This attachment will be
-          permanently removed. This action cannot be undone.
-        </>
-      }
+      content={renderLocalizedTemplate(
+        t("work_item_activity.attachment.delete_confirm", { name: makeSlotToken("name") }),
+        {
+          name: <span className="font-bold">{getFileName(attachment.attributes.name)}</span>,
+        }
+      )}
     />
   );
 });

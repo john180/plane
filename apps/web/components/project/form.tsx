@@ -100,6 +100,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
           title: t("toast.success"),
           message: t("project_settings.general.toast.success"),
         });
+        return undefined;
       })
       .catch((err) => {
         try {
@@ -183,7 +184,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
       setToast({
         type: "error",
         title: t("toast.error"),
-        message: error instanceof Error ? error.message : "Failed to process cover image",
+        message: t("management.project.settings.cover_image_error"),
       });
       setIsLoading(false);
       return;
@@ -195,6 +196,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
         .then(async (res) => {
           if (res.exists) setError("identifier", { message: t("common.identifier_already_exists") });
           else await handleUpdateChange(payload);
+          return undefined;
         });
     else await handleUpdateChange(payload);
     setTimeout(() => {
@@ -206,7 +208,11 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="relative h-44 w-full">
         <div className="absolute inset-0 rounded-md bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-        <CoverImage src={coverImage} alt="Project cover image" className="h-44 w-full rounded-md" />
+        <CoverImage
+          src={coverImage}
+          alt={t("management.project.settings.cover_image_alt")}
+          className="h-44 w-full rounded-md"
+        />
         <div className="absolute bottom-4 z-5 flex w-full items-end justify-between gap-3 px-4">
           <div className="flex flex-grow gap-3 truncate">
             <Controller
@@ -282,7 +288,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
             required: t("name_is_required"),
             maxLength: {
               value: 255,
-              message: "Project name should be less than 255 characters",
+              message: t("management.project.settings.name_max_length"),
             },
           }}
           render={({ field: { value, onChange, ref } }) => (
@@ -336,7 +342,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                 },
                 maxLength: {
                   value: 10,
-                  message: t("project_id_max_char"),
+                  message: t("project_id_max_char", { max: 10 }),
                 },
               }}
               render={({ field: { value, ref } }) => (
@@ -346,7 +352,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                   id="identifier"
                   name="identifier"
                   type="text"
-                  label="Project ID"
+                  label={t("management.project.settings.project_id")}
                   value={value}
                   onChange={handleIdentifierChange}
                   ref={ref}
@@ -430,8 +436,8 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
                     fieldLabel={t("common.project_timezone")}
                     errorMessage={errors.timezone?.message}
                     value={value}
-                    onChange={(value: string) => {
-                      onChange(value);
+                    onChange={(nextValue: string) => {
+                      onChange(nextValue);
                     }}
                     label={t("common.project_timezone")}
                     error={Boolean(errors.timezone)}

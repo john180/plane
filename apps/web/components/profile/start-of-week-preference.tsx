@@ -13,6 +13,8 @@ import { setToast } from "@plane/blocks/toast";
 import type { EStartOfTheWeek } from "@plane/types";
 // components
 import { SettingsControlItem } from "@/components/settings/control-item";
+// helpers
+import { getStartOfWeekLabelKey } from "@/helpers/start-of-week.helper";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
 
@@ -40,6 +42,11 @@ export const StartOfWeekPreference = observer(function StartOfWeekPreference(pro
     }
   };
 
+  const startOfWeekOptions = START_OF_THE_WEEK_OPTIONS.map((option) => ({
+    value: option.value,
+    label: t(getStartOfWeekLabelKey(option.value)),
+  }));
+
   return (
     <SettingsControlItem
       title={props.option.title}
@@ -49,7 +56,7 @@ export const StartOfWeekPreference = observer(function StartOfWeekPreference(pro
           aria-label={props.option.title}
           size="md"
           width="fit"
-          options={START_OF_THE_WEEK_OPTIONS}
+          options={startOfWeekOptions}
           value={userProfile.start_of_the_week}
           onValueChange={(value) => {
             if (value !== null) void handleStartOfWeekChange(value);
