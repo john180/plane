@@ -23,7 +23,7 @@
       "label": "活动周期",
       "progress": "进度",
       "priority_issue": "优先工作项",
-      "assignees": "受理人",
+      "assignees": "负责人",
       "issue_burndown": "工作项燃尽",
       "labels": "标签"
     },
@@ -147,8 +147,8 @@
   "disabled_project": {
     "empty_state": {
       "inbox": {
-        "title": "项目未启用收集功能。",
-        "description": "收集功能帮助您管理项目的传入请求，并将其添加为工作流中的工作项。从项目设置启用收集功能以管理请求。",
+        "title": "项目未启用收集箱。",
+        "description": "收集箱可帮助您管理项目的传入请求，并将其添加为工作流中的工作项。请在项目设置中启用收集箱以管理请求。",
         "primary_button": {
           "text": "管理功能"
         }
@@ -228,6 +228,21 @@
     },
     "applied_filters": {
       "match_count": "共有 {matched} / {total} 个项目符合所选筛选条件。"
+    },
+    "create": {
+      "cover_upload_error": "上传封面图片失败"
+    },
+    "features": {
+      "toast": {
+        "loading": "正在更新项目功能...",
+        "success": "项目功能已成功更新。",
+        "error": "更新项目功能时出错，请重试。"
+      }
+    },
+    "members": {
+      "toast": {
+        "added": "已成功添加成员。"
+      }
     }
   }
 }

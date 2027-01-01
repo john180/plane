@@ -14,7 +14,8 @@
       },
       "organization_size": {
         "label": "有多少人将使用这个工作区？",
-        "placeholder": "选择一个范围"
+        "placeholder": "选择一个范围",
+        "just_myself": "仅我自己"
       }
     },
     "errors": {
@@ -47,7 +48,8 @@
         "title": "错误",
         "message": "工作区创建失败。请重试。"
       }
-    }
+    },
+    "page_title": "创建工作区"
   },
   "workspace_analytics": {
     "label": "分析",
@@ -71,7 +73,7 @@
       "label": "添加项目"
     },
     "network": {
-      "label": "网络",
+      "label": "可见性",
       "private": {
         "title": "私有",
         "description": "仅限邀请访问"
@@ -199,7 +201,49 @@
           "message": "个人资料设置失败。请重试！"
         }
       },
-      "new_password_placeholder": "新密码..."
+      "new_password_placeholder": "新密码...",
+      "choose_image": "选择图片",
+      "first_name": {
+        "label": "名字",
+        "placeholder": "明",
+        "errors": {
+          "required": "名字为必填项",
+          "max_length": "名字不能超过 50 个字符。"
+        }
+      },
+      "last_name": {
+        "label": "姓氏",
+        "placeholder": "张",
+        "errors": {
+          "required": "姓氏为必填项",
+          "max_length": "姓氏不能超过 50 个字符。"
+        }
+      },
+      "set_password_label": "设置密码",
+      "passwords_mismatch": "两次输入的密码不一致",
+      "user_details_error": "用户信息更新失败，请重试！",
+      "role_question": "您的工作角色是什么？请选择一项。",
+      "role_options": {
+        "individual_contributor": "个人贡献者",
+        "senior_leader": "高级管理者",
+        "manager": "经理",
+        "executive": "高管",
+        "freelancer": "自由职业者",
+        "student": "学生"
+      },
+      "domain_question": "您的专业领域是什么？请选择一项或多项。",
+      "domain_options": {
+        "engineering": "工程研发",
+        "product": "产品",
+        "marketing": "市场营销",
+        "sales": "销售",
+        "operations": "运营",
+        "legal": "法务",
+        "finance": "财务",
+        "human_resources": "人力资源",
+        "project": "项目管理",
+        "other": "其他"
+      }
     },
     "role": {
       "title": "您的角色是什么？",
@@ -221,6 +265,13 @@
       "select_one_or_more": "选择一项或多项",
       "errors": {
         "required": "请至少选择一个选项"
+      },
+      "options": {
+        "roadmaps": "规划和跟踪产品路线图",
+        "sprints": "管理研发迭代",
+        "cross_functional": "协同跨职能项目",
+        "replace_tool": "替换现有工具",
+        "exploring": "先逛逛看看"
       }
     },
     "workspace": {
@@ -232,7 +283,8 @@
       "join_invites": {
         "title": "加入邀请或创建工作区",
         "empty": "未找到邀请"
-      }
+      },
+      "join_invited_workspaces": "我想加入受邀的工作区"
     },
     "team": {
       "title": "邀请您的团队成员",
@@ -249,11 +301,20 @@
     "invitations": {
       "title": "您收到了邀请！",
       "select_label": "选择工作区邀请",
-      "create_own_workspace": "创建您自己的工作区"
+      "create_own_workspace": "创建您自己的工作区",
+      "description": "接受邀请以与您的团队协作。",
+      "continue_to_workspace": "进入工作区"
     },
     "switch_account": {
       "wrong_email": "邮箱地址有误？",
-      "title": "切换账户"
+      "title": "切换账户",
+      "description_prefix": "如果您不小心通过 ",
+      "description_suffix": " 注册了账号，您可以在此处切换到其他账号。",
+      "switching": "正在切换..."
+    },
+    "page_title": "新手引导",
+    "toast": {
+      "finish_error": "无法完成新手引导，请稍后重试。"
     }
   },
   "workspace_invitation": {
@@ -266,13 +327,20 @@
     "ignore": "忽略",
     "continue_to_home": "继续前往首页",
     "start_empty_project": "或从空项目开始",
-    "sign_in_to_continue": "登录以继续"
+    "sign_in_to_continue": "登录以继续",
+    "page_title": "工作区邀请"
   },
   "workspace": {
     "not_found": {
       "title": "未找到工作区",
       "description": "未找到该 URL 对应的工作区。它可能不存在，或者您无权查看。"
     },
-    "check_pending_invites": "查看待处理邀请"
+    "check_pending_invites": "查看待处理邀请",
+    "not_a_member": {
+      "description": "您不是此工作区的成员。请联系工作区管理员获取邀请，或查看您的待处理邀请。"
+    }
+  },
+  "invitations": {
+    "page_title": "邀请"
   }
 }

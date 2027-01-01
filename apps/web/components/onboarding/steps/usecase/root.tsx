@@ -25,6 +25,14 @@ type Props = {
   handleStepChange: (step: EOnboardingSteps, skipInvites?: boolean) => void;
 };
 
+const USE_CASE_I18N_KEYS: Record<string, string> = {
+  "Plan and track product roadmaps": "onboarding.use_case.options.roadmaps",
+  "Manage engineering sprints": "onboarding.use_case.options.sprints",
+  "Coordinate cross-functional projects": "onboarding.use_case.options.cross_functional",
+  "Replace our current tool": "onboarding.use_case.options.replace_tool",
+  "Just exploring": "onboarding.use_case.options.exploring",
+};
+
 const defaultValues = {
   use_case: [] as string[],
 };
@@ -151,7 +159,7 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
                         "text-primary": !isSelected,
                       })}
                     >
-                      {useCase}
+                      {USE_CASE_I18N_KEYS[useCase] ? t(USE_CASE_I18N_KEYS[useCase]) : useCase}
                     </span>
                   </button>
                 );

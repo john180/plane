@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 // plane imports
-import { ROLE } from "@plane/constants";
+import { ROLE, ROLE_DETAILS } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
 import type { IWorkspaceMemberInvitation } from "@plane/types";
 import { Checkbox } from "@makeplane/propel/components/checkbox";
@@ -113,7 +113,11 @@ export function WorkspaceJoinInvitesStep(props: Props) {
                   <span aria-hidden="true" className="w-full truncate text-body-sm-medium text-primary">
                     {truncateText(invitedWorkspace?.name, 30)}
                   </span>
-                  <span className="w-full truncate text-body-xs-regular text-tertiary">{ROLE[invitation.role]}</span>
+                  <span className="w-full truncate text-body-xs-regular text-tertiary">
+                    {ROLE_DETAILS[invitation.role]?.i18n_title
+                      ? t(ROLE_DETAILS[invitation.role].i18n_title)
+                      : ROLE[invitation.role]}
+                  </span>
                 </span>
               </label>
             );

@@ -1,0 +1,150 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { NAMESPACES } from "../constants/namespaces";
+import { i18nInstance, setLanguage } from "./index";
+
+const LOCALES_DIR = path.resolve(__dirname, "../locales");
+
+function loadNamespace(locale: "en" | "zh-CN", ns: string): Record<string, unknown> {
+  const filePath = path.join(LOCALES_DIR, locale, `${ns}.json`);
+  return JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<string, unknown>;
+}
+
+function flattenEntries(obj: Record<string, unknown>, prefix = ""): Array<[string, string]> {
+  const entries: Array<[string, string]> = [];
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") {
+      entries.push([fullKey, value]);
+    } else if (value && typeof value === "object" && !Array.isArray(value)) {
+      entries.push(...flattenEntries(value as Record<string, unknown>, fullKey));
+    }
+  }
+  return entries;
+}
+
+function loadAllLocaleResources(locale: "en" | "zh-CN"): Record<string, Record<string, unknown>> {
+  const res: Record<string, Record<string, unknown>> = {};
+  for (const ns of NAMESPACES) {
+    res[ns] = loadNamespace(locale, ns);
+  }
+  return res;
+}
+
+function stripIcuBraces(value: string): string {
+  // Remove ICU expression headers like `{count, plural, one {...} other {...}}` braces/commas
+  // so we only check natural-language Chinese punctuation.
+  return value.replace(/\{[a-zA-Z0-9_]+,\s*(?:plural|select|selectordinal),/g, "{");
+}
+
+describe("zh-CN full-namespace terminology, punctuation, and register invariants", () => {
+  const zhResources = loadAllLocaleResources("zh-CN");
+  const enResources = loadAllLocaleResources("en");
+
+  it("keeps all 22 namespaces aligned between en and zh-CN with non-empty values", () => {
+    expect(NAMESPACES.length).toBe(22);
+    for (const ns of NAMESPACES) {
+      const enKeys = flattenEntries(enResources[ns])
+        .map(([k]) => k)
+        .toSorted();
+      const zhEntries = flattenEntries(zhResources[ns]);
+      const zhKeys = zhEntries.map(([k]) => k).toSorted();
+      expect(zhKeys, `namespace ${ns} keys should match en`).toEqual(enKeys);
+      for (const [key, val] of zhEntries) {
+        expect(val.trim().length, `zh-CN ${ns}:${key} must be non-empty`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("enforces core zh-CN glossary terms across all namespaces", () => {
+    for (const ns of NAMESPACES) {
+      for (const [key, val] of flattenEntries(zhResources[ns])) {
+        expect(val, `${ns}:${key} should use 筛选/筛选条件 instead of 过滤器`).not.toContain("过滤器");
+        expect(val, `${ns}:${key} should use 负责人 instead of 受理人/受让人`).not.toMatch(/受理人|受让人/);
+        expect(val, `${ns}:${key} should use 可见性 instead of 选择网络`).not.toContain("选择网络");
+        expect(val, `${ns}:${key} should use 退出登录 instead of 登出`).not.toContain("登出");
+      }
+    }
+
+    for (const [key, val] of flattenEntries(zhResources["stickies"])) {
+      expect(val, `stickies:${key} should use 便签 instead of Sticky/Stickies`).not.toMatch(/\bStick(?:y|ies)\b/i);
+    }
+
+    for (const [key, val] of flattenEntries(zhResources["inbox"])) {
+      expect(val, `inbox:${key} should use 收集箱 instead of untranslated Intake`).not.toMatch(/\bIntake\b/i);
+    }
+
+    for (const [key, val] of flattenEntries(zhResources["settings"])) {
+      expect(val, `settings:${key} should use 您的 instead of 你的`).not.toContain("你的");
+    }
+  });
+
+  it("avoids half-width commas and exclamation marks adjacent to Chinese characters", () => {
+    for (const ns of NAMESPACES) {
+      for (const [key, val] of flattenEntries(zhResources[ns])) {
+        const cleaned = stripIcuBraces(val);
+        expect(cleaned, `${ns}:${key} has half-width comma next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff],/);
+        expect(cleaned, `${ns}:${key} has half-width exclamation next to CJK: ${val}`).not.toMatch(/[\u4e00-\u9fff]!/);
+      }
+    }
+  });
+});
+
+describe("auth, onboarding, create-workspace, and create-project flows en <-> zh-CN switching", () => {
+  const flowKeyChecks: Array<{ key: string; params?: Record<string, unknown>; expectedZhContains: string }> = [
+    // Auth & password strength & page titles
+    { key: "auth.sign_in.page_title", expectedZhContains: "登录" },
+    { key: "auth.sign_up.page_title", expectedZhContains: "注册" },
+    { key: "auth.forgot_password.page_title", expectedZhContains: "忘记密码" },
+    { key: "auth.reset_password.page_title", expectedZhContains: "重置密码" },
+    { key: "auth.set_password.page_title", expectedZhContains: "设置密码" },
+    { key: "auth.common.password.strength.empty", expectedZhContains: "密码" },
+    { key: "auth.common.password.strength.too_short", expectedZhContains: "短" },
+    { key: "auth.common.password.strength.weak", expectedZhContains: "弱" },
+    { key: "auth.common.password.strength.strong", expectedZhContains: "强" },
+    { key: "auth.oauth.logo_alt", params: { provider: "GitHub" }, expectedZhContains: "徽标" },
+    { key: "auth.deactivate_account.toast.success.message", expectedZhContains: "停用" },
+    // Onboarding & invitations
+    { key: "onboarding.page_title", expectedZhContains: "新手引导" },
+    { key: "onboarding.profile.role_options.individual_contributor", expectedZhContains: "个人贡献者" },
+    { key: "onboarding.profile.domain_options.engineering", expectedZhContains: "工程" },
+    { key: "onboarding.use_case.options.roadmaps", expectedZhContains: "路线图" },
+    { key: "onboarding.switch_account.title", expectedZhContains: "切换账户" },
+    { key: "workspace_invitation.page_title", expectedZhContains: "邀请" },
+    { key: "invitations.page_title", expectedZhContains: "邀请" },
+    // Create workspace
+    { key: "workspace_creation.page_title", expectedZhContains: "工作区" },
+    { key: "workspace_creation.form.organization_size.just_myself", expectedZhContains: "我" },
+    // Create project & features & member invitations
+    { key: "project.create.cover_upload_error", expectedZhContains: "封面" },
+    { key: "project.features.toast.loading", expectedZhContains: "更新" },
+    { key: "project.features.toast.success", expectedZhContains: "成功" },
+    { key: "project.members.toast.added", expectedZhContains: "成功" },
+    { key: "common.enabled", expectedZhContains: "启用" },
+    { key: "common.disabled", expectedZhContains: "禁用" },
+  ];
+
+  it("resolves all critical flow keys in zh-CN and switches cleanly to en", async () => {
+    await setLanguage("zh-CN");
+
+    for (const { key, params, expectedZhContains } of flowKeyChecks) {
+      const zhValue = params ? i18nInstance.t(key, params) : i18nInstance.t(key);
+      expect(zhValue, `zh-CN key ${key} should not return raw key`).not.toBe(key);
+      expect(zhValue, `zh-CN key ${key} should contain ${expectedZhContains}`).toContain(expectedZhContains);
+    }
+
+    await setLanguage("en");
+    for (const { key, params } of flowKeyChecks) {
+      const enValue = params ? i18nInstance.t(key, params) : i18nInstance.t(key);
+      expect(enValue, `en key ${key} should not return raw key`).not.toBe(key);
+      expect(enValue.trim().length, `en key ${key} should be non-empty`).toBeGreaterThan(0);
+    }
+  });
+});

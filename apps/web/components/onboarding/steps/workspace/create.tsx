@@ -243,7 +243,7 @@ export const WorkspaceCreateStep = observer(function WorkspaceCreateStep({
                   {ORGANIZATION_SIZE.map((size) => (
                     <Toggle
                       key={size}
-                      label={size}
+                      label={size === "Just myself" ? t("workspace_creation.form.organization_size.just_myself") : size}
                       size="md"
                       startIcon={<Icon icon={TickCircleOutline} />}
                       pressed={value === size}

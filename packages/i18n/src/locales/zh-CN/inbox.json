@@ -30,12 +30,12 @@
       "delete": {
         "title": "删除工作项",
         "success": "工作项删除成功",
-        "removed_from_intake": "工作项已从 Intake 中移除",
+        "removed_from_intake": "工作项已从收集箱中移除",
         "confirm": {
           "prefix": "确定要删除工作项 ",
           "suffix": " 吗？",
           "deletes_work_item": "该工作项将被永久删除。此操作无法撤销。",
-          "removes_from_intake": "它将从 Intake 中移除，但仍保留在项目中。此操作无法撤销。"
+          "removes_from_intake": "它将从收集箱中移除，但仍保留在项目中。此操作无法撤销。"
         }
       }
     },
@@ -63,9 +63,9 @@
       "updated_at": "更新时间",
       "id": "ID"
     },
-    "page_label": "{workspace} - Intake",
+    "page_label": "{workspace} - 收集箱",
     "modal": {
-      "title": "创建 Intake 工作项",
+      "title": "创建收集箱工作项",
       "editor_processing": "编辑器仍在处理更改。请稍候再继续。"
     },
     "tabs": {
@@ -74,7 +74,7 @@
     },
     "source": {
       "in-app": "应用内",
-      "forms_user": "Intake 表单用户"
+      "forms_user": "收集箱表单用户"
     },
     "filters": {
       "created_date": "创建日期",

@@ -48,8 +48,8 @@ export function SwitchAccountModal(props: Props) {
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Failed to sign out. Please try again.",
+        title: t("common.error.label"),
+        message: t("auth.sign_out.toast.error.message"),
       });
     } finally {
       setSwitchingAccount(false);
@@ -67,12 +67,17 @@ export function SwitchAccountModal(props: Props) {
       content={
         userData?.email ? (
           <>
-            If you have signed up via <span className="text-accent-primary">{userData.email}</span> un-intentionally,
-            you can switch your account to a different one from here.
+            {t("onboarding.switch_account.description_prefix")}
+            <span className="text-accent-primary">{userData.email}</span>
+            {t("onboarding.switch_account.description_suffix")}
           </>
         ) : null
       }
-      primaryButtonText={{ loading: "Switching...", default: "Switch account" }}
+      primaryButtonText={{
+        loading: t("onboarding.switch_account.switching"),
+        default: t("onboarding.switch_account.title"),
+      }}
+      secondaryButtonText={t("common.cancel")}
     />
   );
 }

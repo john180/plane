@@ -89,17 +89,17 @@
       "webhooks": {
         "description": "在项目事件发生时自动向外部服务发送通知。",
         "title": "Webhooks",
-        "add_webhook": "添加 webhook",
+        "add_webhook": "添加 Webhook",
         "modal": {
-          "title": "创建 webhook",
+          "title": "创建 Webhook",
           "details": "Webhook 详情",
           "payload": "负载 URL",
-          "question": "您希望触发此 webhook 的事件有哪些？",
+          "question": "您希望触发此 Webhook 的事件有哪些？",
           "error": "URL 为必填项"
         },
         "secret_key": {
           "title": "密钥",
-          "message": "生成令牌以登录 webhook 负载"
+          "message": "生成令牌以为 Webhook 负载签名"
         },
         "options": {
           "all": "发送所有内容",
@@ -112,11 +112,11 @@
           },
           "not_created": {
             "title": "Webhook 未创建",
-            "message": "无法创建 webhook"
+            "message": "无法创建 Webhook"
           },
           "not_updated": {
             "title": "Webhook 未更新",
-            "message": "无法更新 webhook"
+            "message": "无法更新 Webhook"
           },
           "secret_key_copied": {
             "message": "密钥已复制到剪贴板。"

@@ -593,7 +593,10 @@
     },
     "completion_percentage": "Completion percentage",
     "set_date": "Set date",
-    "enter_months": "Enter Months"
+    "enter_months": "Enter Months",
+    "or": "or",
+    "enabled": "Enabled",
+    "failed": "Failed"
   },
   "form": {
     "title": {

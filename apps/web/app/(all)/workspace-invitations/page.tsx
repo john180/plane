@@ -18,6 +18,7 @@ import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
+import { PageHead } from "@/components/core/page-title";
 // constants
 import { WORKSPACE_INVITATION } from "@plane/constants";
 import { SLUG_REGEX } from "@plane/utils";
@@ -106,6 +107,7 @@ function WorkspaceInvitationPage() {
 
   return (
     <AuthenticationWrapper pageType={EPageTypes.PUBLIC}>
+      <PageHead title={t("workspace_invitation.page_title")} />
       <div className="flex h-full w-full flex-col items-center justify-center px-3">
         {invitationDetail && !invitationDetail.responded_at ? (
           error ? (

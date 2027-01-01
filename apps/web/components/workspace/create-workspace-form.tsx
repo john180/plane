@@ -230,7 +230,9 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                   onChange={onChange}
                   getValues={() => ORGANIZATION_SIZE}
                   getOptionValue={(item) => item}
-                  getOptionLabel={(item) => item}
+                  getOptionLabel={(item) =>
+                    item === "Just myself" ? t("workspace_creation.form.organization_size.just_myself") : item
+                  }
                   showSearch={false}
                   pinSelected={false}
                   placeholder={t("workspace_creation.form.organization_size.placeholder")}
@@ -238,7 +240,11 @@ export const CreateWorkspaceForm = observer(function CreateWorkspaceForm(props: 
                   <Select.Trigger<string> variant="select-2xl">
                     {(selected) => (
                       <span className="grow truncate text-left">
-                        {selected[0] ?? t("workspace_creation.form.organization_size.placeholder")}
+                        {selected[0]
+                          ? selected[0] === "Just myself"
+                            ? t("workspace_creation.form.organization_size.just_myself")
+                            : selected[0]
+                          : t("workspace_creation.form.organization_size.placeholder")}
                       </span>
                     )}
                   </Select.Trigger>

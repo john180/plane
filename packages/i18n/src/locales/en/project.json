@@ -228,6 +228,21 @@
     },
     "applied_filters": {
       "match_count": "{matched} of {total} projects match the applied filters."
+    },
+    "create": {
+      "cover_upload_error": "Failed to upload cover image"
+    },
+    "features": {
+      "toast": {
+        "loading": "Updating project feature...",
+        "success": "Project feature updated successfully.",
+        "error": "Something went wrong while updating project feature. Please try again."
+      }
+    },
+    "members": {
+      "toast": {
+        "added": "Members added successfully."
+      }
     }
   }
 }
