@@ -5,9 +5,11 @@
  */
 
 import { observer } from "mobx-react";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
@@ -31,6 +33,6 @@ const WorkspaceCreatePage = observer(function WorkspaceCreatePage(_props: Route.
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.workspace_create_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.workspace_create_title") }];
 
 export default WorkspaceCreatePage;

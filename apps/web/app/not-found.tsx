@@ -11,11 +11,19 @@ import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
 // components
 import { PageHead } from "@/components/core/page-title";
+import { resolveMetaTranslation, resolveWebMetaFallback } from "@/helpers/app-metadata.helper";
 // types
 import type { Route } from "./+types/not-found";
 
 export const meta: Route.MetaFunction = () => [
-  { title: i18nInstance.t("web_shell.app.not_found_title") },
+  {
+    title: resolveMetaTranslation(
+      (key) => i18nInstance.t(key),
+      "web_shell.app.not_found_title",
+      resolveWebMetaFallback("web_shell.app.not_found_title"),
+      (key) => i18nInstance.exists(key)
+    ),
+  },
   { name: "robots", content: "noindex, nofollow" },
 ];
 
