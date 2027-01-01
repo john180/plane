@@ -103,8 +103,8 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
     if (!data.delete_issue_ids || data.delete_issue_ids.length === 0) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Please select at least one work item.",
+        title: t("common.error.label"),
+        message: t("issue.relation.select_at_least_one"),
       });
       return;
     }
@@ -115,16 +115,16 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
       .then(() => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Work items deleted successfully!",
+          title: t("common.success"),
+          message: t("work_item_activity.bulk_delete.success_message"),
         });
         handleClose();
       })
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Something went wrong. Please try again.",
+          title: t("common.error.label"),
+          message: t("something_went_wrong_please_try_again"),
         })
       );
   };
@@ -208,12 +208,16 @@ export const BulkDeleteIssuesModal = observer(function BulkDeleteIssuesModal(pro
           </Combobox>
           {issues.length > 0 && (
             <DialogActions>
-              <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={handleClose} />
+              <Button variant="secondary" size="md" stretch="auto" label={t("cancel")} onClick={handleClose} />
               <Button
                 variant="danger"
                 size="md"
                 stretch="auto"
-                label={isSubmitting ? "Deleting..." : "Delete selected work items"}
+                label={
+                  isSubmitting
+                    ? t("work_item_activity.common.deleting_ellipsis")
+                    : t("work_item_activity.bulk_delete.delete_selected")
+                }
                 onClick={() => void handleSubmit(handleDelete)()}
                 loading={isSubmitting}
               />

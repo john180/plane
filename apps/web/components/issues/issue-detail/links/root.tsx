@@ -14,6 +14,7 @@ import { EIssueServiceType } from "@plane/types";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
+import { getLocalizedWorkItemErrorMessage } from "../../issue-layouts/filters/i18n-helpers";
 import { IssueLinkCreateUpdateModal } from "./create-update-link-modal";
 import { IssueLinkList } from "./links";
 import { useTranslation } from "@plane/i18n";
@@ -61,7 +62,7 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
           toggleIssueLinkModal(false);
         } catch (error: any) {
           setToast({
-            message: error?.data?.error ?? t("issue.links.toasts.create.error_message"),
+            message: getLocalizedWorkItemErrorMessage(t, error, t("issue.links.toasts.create.error_message"), "link"),
             type: "error",
             title: t("issue.links.toasts.create.error_title"),
           });
@@ -80,7 +81,7 @@ export function IssueLinkRoot(props: TIssueLinkRoot) {
           toggleIssueLinkModal(false);
         } catch (error) {
           setToast({
-            message: t("issue.links.toasts.update.error_message"),
+            message: getLocalizedWorkItemErrorMessage(t, error, t("issue.links.toasts.update.error_message"), "link"),
             type: "error",
             title: t("issue.links.toasts.update.error_title"),
           });

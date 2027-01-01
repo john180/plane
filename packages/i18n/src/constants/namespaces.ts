@@ -28,6 +28,7 @@ export const NAMESPACES = [
   "stickies",
   "web-shell",
   "work-item",
+  "work-item-activity",
   "workspace",
   "workspace-settings",
 ] as const;
