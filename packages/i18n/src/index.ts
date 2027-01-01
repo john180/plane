@@ -33,3 +33,6 @@ export {
   resolveDragDropErrorKey,
   resolveDragDropErrorMessage,
 } from "./core/localized-errors";
+
+// Timezone bilingual search index
+export { getTimezoneSearchAliases } from "./core/timezone-search-index";
