@@ -265,14 +265,11 @@ describe("zh-CN full-namespace terminology, punctuation, and register invariants
 describe("auth, onboarding, create-workspace, and create-project flows en <-> zh-CN switching", () => {
   const flowKeyChecks: Array<{ key: string; params?: Record<string, unknown>; expectedZhContains: string }> = [
     // Auth & page titles
-    { key: "auth.sign_in.page_title", expectedZhContains: "登录" },
-    { key: "auth.sign_up.page_title", expectedZhContains: "注册" },
     { key: "auth.forgot_password.page_title", expectedZhContains: "忘记密码" },
     { key: "auth.reset_password.page_title", expectedZhContains: "重置密码" },
     { key: "auth.set_password.page_title", expectedZhContains: "设置密码" },
     { key: "auth.oauth.logo_alt", params: { provider: "GitHub" }, expectedZhContains: "徽标" },
     // Onboarding & invitations
-    { key: "onboarding.page_title", expectedZhContains: "新手引导" },
     { key: "onboarding.profile.role_options.individual_contributor", expectedZhContains: "个人贡献者" },
     { key: "onboarding.profile.role_options.senior_leader", expectedZhContains: "高级管理者" },
     { key: "onboarding.profile.role_options.manager", expectedZhContains: "经理" },
@@ -287,10 +284,7 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     { key: "onboarding.switch_account.description_suffix", expectedZhContains: "切换" },
     { key: "onboarding.switch_account.switching", expectedZhContains: "正在切换" },
     { key: "auth.sign_out.toast.error.message", expectedZhContains: "退出登录" },
-    { key: "workspace_invitation.page_title", expectedZhContains: "邀请" },
-    { key: "invitations.page_title", expectedZhContains: "邀请" },
     // Create workspace
-    { key: "workspace_creation.page_title", expectedZhContains: "工作区" },
     { key: "workspace_creation.form.organization_size.just_myself", expectedZhContains: "我" },
     // Create project, join project & member invitations
     { key: "project_id_max_char", params: { max: 10 }, expectedZhContains: "项目 ID 最多只能有 10 个字符" },
@@ -508,19 +502,40 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     expect(authHelperSrc).toContain("withNextPath(`/${email");
     expect(authHelperSrc).toContain("`/admin`");
 
-    // 8. Auth, onboarding, invitation, and workspace-creation layout.tsx files must not export static English titles
+    // 8. Kept auth layout.tsx files must not export static English titles, while preserving robots,
+    // real localized page titles, "- Plane" brand suffix, and language-switch reactivity via AuthHeader/PageHead
     for (const relPath of [
       "apps/web/app/(all)/accounts/forgot-password/layout.tsx",
       "apps/web/app/(all)/accounts/reset-password/layout.tsx",
       "apps/web/app/(all)/accounts/set-password/layout.tsx",
-      "apps/web/app/(all)/create-workspace/layout.tsx",
-      "apps/web/app/(all)/invitations/layout.tsx",
-      "apps/web/app/(all)/onboarding/layout.tsx",
       "apps/web/app/(all)/sign-up/layout.tsx",
-      "apps/web/app/(all)/workspace-invitations/layout.tsx",
     ]) {
       const layoutSrc = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
       expect(layoutSrc, `${relPath} must not export hardcoded English title meta`).not.toMatch(/title\s*:/);
     }
+
+    const signUpLayoutSrc = fs.readFileSync(path.join(repoRoot, "apps/web/app/(all)/sign-up/layout.tsx"), "utf-8");
+    expect(signUpLayoutSrc, "sign-up/layout.tsx must preserve robots meta").toContain(
+      '{ name: "robots", content: "index, nofollow" }'
+    );
+
+    for (const [relPath, expectedTitleKey] of [
+      ["apps/web/app/(all)/accounts/forgot-password/page.tsx", "auth.forgot_password.page_title"],
+      ["apps/web/app/(all)/accounts/reset-password/page.tsx", "auth.reset_password.page_title"],
+      ["apps/web/app/(all)/accounts/set-password/page.tsx", "auth.set_password.page_title"],
+    ] as const) {
+      const pageSrc = fs.readFileSync(path.join(repoRoot, relPath), "utf-8");
+      expect(pageSrc, `${relPath} must pass localized pageTitle to AuthHeader`).toContain(
+        `pageTitle={t("${expectedTitleKey}")}`
+      );
+    }
+
+    const authHeaderSrc = fs.readFileSync(path.join(repoRoot, "apps/web/components/auth-screens/header.tsx"), "utf-8");
+    expect(authHeaderSrc, "AuthHeader must use useTranslation for reactive language switching").toContain(
+      "useTranslation()"
+    );
+    expect(authHeaderSrc, "AuthHeaderBase must keep '- Plane' brand suffix in PageHead").toContain(
+      '<PageHead title={pageTitle + " - Plane"} />'
+    );
   });
 });

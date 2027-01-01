@@ -48,8 +48,7 @@
         "title": "错误",
         "message": "工作区创建失败。请重试。"
       }
-    },
-    "page_title": "创建工作区"
+    }
   },
   "workspace_analytics": {
     "label": "分析",
@@ -312,7 +311,6 @@
       "description_suffix": " 注册了账号，您可以在此处切换到其他账号。",
       "switching": "正在切换..."
     },
-    "page_title": "新手引导",
     "toast": {
       "finish_error": "无法完成新手引导，请稍后重试。"
     }
@@ -327,8 +325,7 @@
     "ignore": "忽略",
     "continue_to_home": "继续前往首页",
     "start_empty_project": "或从空项目开始",
-    "sign_in_to_continue": "登录以继续",
-    "page_title": "工作区邀请"
+    "sign_in_to_continue": "登录以继续"
   },
   "workspace": {
     "not_found": {
@@ -339,8 +336,5 @@
     "not_a_member": {
       "description": "您不是此工作区的成员。请联系工作区管理员获取邀请，或查看您的待处理邀请。"
     }
-  },
-  "invitations": {
-    "page_title": "邀请"
   }
 }

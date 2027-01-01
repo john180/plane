@@ -48,8 +48,7 @@
         "title": "Error",
         "message": "Workspace could not be created. Please try again."
       }
-    },
-    "page_title": "Create Workspace"
+    }
   },
   "workspace_analytics": {
     "label": "Analytics",
@@ -312,7 +311,6 @@
       "description_suffix": " un-intentionally, you can switch your account to a different one from here.",
       "switching": "Switching..."
     },
-    "page_title": "Onboarding",
     "toast": {
       "finish_error": "Failed to finish onboarding. Please try again later."
     }
@@ -327,8 +325,7 @@
     "ignore": "Ignore",
     "continue_to_home": "Continue to home",
     "start_empty_project": "Or start from an empty project",
-    "sign_in_to_continue": "Sign in to continue",
-    "page_title": "Workspace Invitations"
+    "sign_in_to_continue": "Sign in to continue"
   },
   "workspace": {
     "not_found": {
@@ -339,8 +336,5 @@
     "not_a_member": {
       "description": "You're not a member of this workspace. Please contact the workspace admin to get an invitation or check your pending invitations."
     }
-  },
-  "invitations": {
-    "page_title": "Invitations"
   }
 }
