@@ -5,6 +5,11 @@
  */
 
 import { capitalizeFirstLetter, renderFormattedDate } from "@plane/utils";
+import {
+  collectNormalizedErrorTexts,
+  extractErrorHttpStatus,
+  isDateOrderValidationError,
+} from "../../../../helpers/module-quick-add-error.helper";
 
 type TTranslateFn = (key: string, params?: Record<string, any>) => string;
 
@@ -79,40 +84,14 @@ export const formatLocalizedCustomDateFilterLabel = (t: TTranslateFn, value: str
 
 type TWorkItemErrorScenario = "link" | "calendar" | "work_item" | "description_generate";
 
-const extractRawApiErrorMessage = (error: unknown): string => {
-  if (!error || typeof error !== "object") return "";
-  const errObj = error as {
-    data?: { error?: unknown; detail?: unknown };
-    response?: { data?: { error?: unknown; detail?: unknown } };
-    error?: unknown;
-    detail?: unknown;
-  };
-  const candidate =
-    errObj.data?.error ??
-    errObj.data?.detail ??
-    errObj.response?.data?.error ??
-    errObj.response?.data?.detail ??
-    errObj.error ??
-    errObj.detail;
-  return typeof candidate === "string" ? candidate.trim().toLowerCase() : "";
-};
-
-const extractApiErrorStatus = (error: unknown): number | undefined => {
-  if (!error || typeof error !== "object") return undefined;
-  const errObj = error as { status?: unknown; response?: { status?: unknown } };
-  if (typeof errObj.status === "number") return errObj.status;
-  if (typeof errObj.response?.status === "number") return errObj.response.status;
-  return undefined;
-};
-
 export const getLocalizedWorkItemErrorMessage = (
   t: TTranslateFn,
   error: unknown,
   fallbackMessage: string,
   scenario: TWorkItemErrorScenario = "work_item"
 ): string => {
-  const status = extractApiErrorStatus(error);
-  const rawMessage = extractRawApiErrorMessage(error);
+  const status = extractErrorHttpStatus(error);
+  const texts = collectNormalizedErrorTexts(error);
 
   if (scenario === "description_generate" && status === 429) {
     return t("issue.description.generate.rate_limit");
@@ -123,18 +102,15 @@ export const getLocalizedWorkItemErrorMessage = (
   }
 
   if (scenario === "link") {
-    if (rawMessage.includes("invalid url")) {
+    if (texts.some((text) => text.includes("invalid url"))) {
       return t("work_item_activity.errors.invalid_url");
     }
-    if (rawMessage.includes("url already exists")) {
+    if (texts.some((text) => text.includes("url already exists"))) {
       return t("work_item_activity.errors.duplicate_url");
     }
   }
 
-  if (
-    scenario === "calendar" &&
-    (rawMessage.includes("start_date") || rawMessage.includes("target_date") || rawMessage.includes("due date"))
-  ) {
+  if ((scenario === "calendar" || scenario === "work_item") && isDateOrderValidationError(texts)) {
     return t("issue.layouts.calendar.due_before_start");
   }
 

@@ -28,10 +28,10 @@ import { CloseOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
 import { DateSelect } from "@plane/blocks/property-select";
 import { Select } from "@plane/blocks/select";
-// components
-import { getDate } from "@plane/utils";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+import type { TSnoozePeriod } from "./modal.utils";
+import { buildSnoozeDateTime, filterAvailableSnoozeTimeOptions } from "./modal.utils";
 
 type TNotificationSnoozeModal = {
   isOpen: boolean;
@@ -42,7 +42,7 @@ type TNotificationSnoozeModal = {
 type FormValues = {
   time: string | undefined;
   date: Date | undefined;
-  period: "AM" | "PM";
+  period: TSnoozePeriod;
 };
 
 const defaultValues: FormValues = {
@@ -91,45 +91,16 @@ export function NotificationSnoozeModal(props: TNotificationSnoozeModal) {
   const getTimeStamp = () => {
     const today = new Date();
     const formDataDate = watch("date");
+    const period = watch("period");
 
-    if (!formDataDate) return timeStamps;
-
-    const isToday = today.toDateString() === getDate(formDataDate)?.toDateString();
-
-    if (!isToday) return timeStamps;
-
-    const hours = today.getHours();
-    const minutes = today.getMinutes();
-
-    return timeStamps.filter((optionTime) => {
-      let optionHours = parseInt(optionTime.value.split(":")[0]);
-      const optionMinutes = parseInt(optionTime.value.split(":")[1]);
-
-      const period = watch("period");
-
-      if (period === "PM" && optionHours !== 12) optionHours += 12;
-
-      if (optionHours < hours) return false;
-      if (optionHours === hours && optionMinutes < minutes) return false;
-
-      return true;
-    });
+    return filterAvailableSnoozeTimeOptions(timeStamps, formDataDate, period, today);
   };
 
   const onSubmit = async (formData: FormValues) => {
     if (!workspaceSlug || !formData.date || !formData.time) return;
 
-    const period = formData.period;
-
-    const time = formData.time.split(":");
-    const hours = parseInt(
-      `${period === "AM" ? time[0] : parseInt(time[0]) + 12 === 24 ? "00" : parseInt(time[0]) + 12}`
-    );
-    const minutes = parseInt(time[1]);
-
-    const dateTime: Date | undefined = getDate(formData?.date);
-    dateTime?.setHours(hours);
-    dateTime?.setMinutes(minutes);
+    const dateTime = buildSnoozeDateTime(formData.date, formData.time, formData.period);
+    if (!dateTime) return;
 
     await handleSubmitSnooze(dateTime);
     handleClose();

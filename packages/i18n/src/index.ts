@@ -25,3 +25,11 @@ export { i18nInstance, initPromise, loadLanguageNamespace } from "./core";
 
 // Constants
 export { FALLBACK_LANGUAGE, SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from "./constants/language";
+
+// Localized error utilities
+export {
+  createLocalizedErrorState,
+  LocalizedErrorState,
+  resolveDragDropErrorKey,
+  resolveDragDropErrorMessage,
+} from "./core/localized-errors";

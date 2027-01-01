@@ -10,6 +10,8 @@ import { observer } from "mobx-react";
 import type { TDocumentInfo } from "@plane/editor";
 import { useTranslation } from "@plane/i18n";
 import { getReadTimeFromWordsCount } from "@plane/utils";
+// helpers
+import { formatDocumentReadTime } from "@/helpers/display-format-i18n.helper";
 // store
 import type { TPageInstance } from "@/store/pages/base-page";
 
@@ -48,8 +50,8 @@ export const PageNavigationPaneInfoTabDocumentInfo = observer(function PageNavig
   const secondsToReadableTime = useCallback(() => {
     const wordsCount = documentInfo.words;
     const readTimeInSeconds = Number(getReadTimeFromWordsCount(wordsCount).toFixed(0));
-    return readTimeInSeconds < 60 ? `${readTimeInSeconds}s` : `${Math.ceil(readTimeInSeconds / 60)}m`;
-  }, [documentInfo.words]);
+    return formatDocumentReadTime(readTimeInSeconds, t);
+  }, [documentInfo.words, t]);
 
   const documentInfoCards = useMemo(
     () => [

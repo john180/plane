@@ -22,6 +22,8 @@ import { InputField } from "@makeplane/propel/components/input-field";
 import { setToast } from "@plane/blocks/toast";
 import type { ILinkDetails, ModuleLink } from "@plane/types";
 import { useTranslation } from "@plane/i18n";
+// helpers
+import { getLinkUrlFieldError, resolveModuleLinkErrorMessage } from "@/helpers/module-quick-add-error.helper";
 
 type Props = {
   createLink: (formData: ModuleLink) => Promise<void>;
@@ -38,7 +40,7 @@ const defaultValues: ModuleLink = {
 
 export function CreateUpdateModuleLinkModal(props: Props) {
   const { isOpen, handleClose, createLink, updateLink, data } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // form info
   const {
     formState: { errors, isSubmitting },
@@ -81,7 +83,7 @@ export function CreateUpdateModuleLinkModal(props: Props) {
       setToast({
         type: "error",
         title: t("common.error.label"),
-        message: error?.data?.error ?? t("common.error.message"),
+        message: resolveModuleLinkErrorMessage(error, t, currentLocale, t("common.error.message")),
       });
     }
   };
@@ -116,7 +118,7 @@ export function CreateUpdateModuleLinkModal(props: Props) {
                   control={control}
                   name="url"
                   rules={{
-                    required: "URL is required",
+                    required: t("link.modal.url.required"),
                   }}
                   render={({ field: { value, onChange, ref } }) => (
                     <InputField
@@ -124,11 +126,11 @@ export function CreateUpdateModuleLinkModal(props: Props) {
                       type="text"
                       size="lg"
                       orientation="vertical"
-                      label="URL"
+                      label={t("link.modal.url.text")}
                       value={value}
                       onChange={onChange}
                       ref={ref}
-                      error={errors.url?.message}
+                      error={getLinkUrlFieldError(errors.url, t)}
                       placeholder={t("link.modal.url.placeholder")}
                     />
                   )}

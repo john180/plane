@@ -530,7 +530,8 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
       menuRow: {
         icon: <Icon icon={EstimateOutline} />,
         label: t("common.estimate"),
-        preview: (issue.estimate_point && getEstimatePointDisplayValue(activeEstimate, issue.estimate_point)) || none,
+        preview:
+          (issue.estimate_point && getEstimatePointDisplayValue(activeEstimate, issue.estimate_point, t)) || none,
         disabled: isReadOnly,
         editor: ({ onEditorClose }) => renderEstimate(getPropertyEditorProps(onEditorClose)),
       },

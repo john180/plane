@@ -22,6 +22,8 @@ import {
   DialogTitle,
 } from "@makeplane/propel/components/dialog";
 import { InputField } from "@makeplane/propel/components/input-field";
+// helpers
+import { getLinkUrlFieldError } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // types
@@ -103,7 +105,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
                 control={control}
                 name="url"
                 rules={{
-                  required: "URL is required",
+                  required: t("link.modal.url.required"),
                 }}
                 render={({ field: { value, onChange, ref } }) => (
                   <InputField
@@ -115,7 +117,7 @@ export const IssueLinkCreateUpdateModal = observer(function IssueLinkCreateUpdat
                     value={value}
                     onChange={onChange}
                     ref={ref}
-                    error={errors.url ? t("common.url_is_invalid") : undefined}
+                    error={getLinkUrlFieldError(errors.url, t)}
                     placeholder={t("common.type_or_paste_a_url")}
                   />
                 )}

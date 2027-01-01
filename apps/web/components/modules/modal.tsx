@@ -14,6 +14,8 @@ import { useTranslation } from "@plane/i18n";
 import type { IModule } from "@plane/types";
 // components
 import { ModuleForm } from "@/components/modules";
+// helpers
+import { resolveModuleErrorMessage } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useModule } from "@/hooks/store/use-module";
 import { useProject } from "@/hooks/store/use-project";
@@ -37,7 +39,7 @@ const defaultValues: Partial<IModule> = {
 
 export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal(props: Props) {
   const { isOpen, onClose, data, workspaceSlug, projectId } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // states
   const [activeProject, setActiveProject] = useState<string | null>(null);
   // plane hooks
@@ -73,7 +75,7 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.detail ?? err?.error ?? t("module_create_update.toasts.create_error"),
+          message: resolveModuleErrorMessage(err, t, currentLocale, t("module_create_update.toasts.create_error")),
         });
         return undefined;
       });
@@ -98,7 +100,7 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
         setToast({
           type: "error",
           title: t("common.error.label"),
-          message: err?.detail ?? err?.error ?? t("module_create_update.toasts.update_error"),
+          message: resolveModuleErrorMessage(err, t, currentLocale, t("module_create_update.toasts.update_error")),
         });
         return undefined;
       });

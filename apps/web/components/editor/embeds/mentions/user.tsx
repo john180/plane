@@ -9,9 +9,11 @@ import { useParams } from "next/navigation";
 import { Link } from "react-router";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
-import { ROLE } from "@plane/constants";
 import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/components/popover";
+import { useTranslation } from "@plane/i18n";
 import { cn, getFileURL } from "@plane/utils";
+// helpers
+import { getLocalizedRoleLabel } from "@/helpers/role-auth-i18n.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUser } from "@/hooks/store/user";
@@ -22,6 +24,8 @@ type Props = {
 
 export const EditorUserMention = observer(function EditorUserMention(props: Props) {
   const { id } = props;
+  // i18n
+  const { t } = useTranslation();
   // router
   const { projectId } = useParams();
   // params
@@ -40,7 +44,7 @@ export const EditorUserMention = observer(function EditorUserMention(props: Prop
   if (!userDetails) {
     return (
       <div className="not-prose inline rounded-sm bg-layer-1 px-1 py-0.5 text-tertiary no-underline">
-        @suspended user
+        @{t("role_auth.editor.suspended_user")}
       </div>
     );
   }
@@ -78,7 +82,11 @@ export const EditorUserMention = observer(function EditorUserMention(props: Prop
               >
                 {userDetails?.first_name} {userDetails?.last_name}
               </Link>
-              {roleDetails && <p className="truncate text-caption-sm-regular text-secondary">{ROLE[roleDetails]}</p>}
+              {roleDetails && (
+                <p className="truncate text-caption-sm-regular text-secondary">
+                  {getLocalizedRoleLabel(roleDetails, t)}
+                </p>
+              )}
             </div>
           </div>
         </PopoverContent>

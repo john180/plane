@@ -297,7 +297,7 @@
     "modal": {
       "url": {
         "text": "URL",
-        "required": "URL is invalid",
+        "required": "URL is required",
         "placeholder": "Type or paste a URL"
       },
       "title": {

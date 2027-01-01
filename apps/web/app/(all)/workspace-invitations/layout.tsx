@@ -5,10 +5,21 @@
  */
 
 import { Outlet } from "react-router";
+import { useTranslation } from "@plane/i18n";
+import { PageHead } from "@/components/core/page-title";
+import { buildWebRouteTitleMeta } from "@/helpers/app-metadata.helper";
 import type { Route } from "./+types/layout";
 
 export default function WorkspaceInvitationsLayout() {
-  return <Outlet />;
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <PageHead title={t("app_metadata.web.routes.workspace_invitations_title")} />
+      <Outlet />
+    </>
+  );
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "Workspace Invitations" }];
+export const meta: Route.MetaFunction = () =>
+  buildWebRouteTitleMeta("app_metadata.web.routes.workspace_invitations_title");

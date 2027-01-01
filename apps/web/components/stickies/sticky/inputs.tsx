@@ -10,10 +10,13 @@ import { Controller, useForm } from "react-hook-form";
 // plane imports
 import type { EditorRefApi } from "@plane/editor";
 import type { TSticky } from "@plane/types";
-import { cn, isCommentEmpty } from "@plane/utils";
+import { cn } from "@plane/utils";
 import { StickyEditor } from "@/components/editor/sticky-editor";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
+import { resolveStickyEditorPlaceholder } from "./placeholder";
+
+export { resolveStickyEditorPlaceholder };
 
 // const StickyEditor = dynamic(() => import("../../editor/sticky-editor").then((mod) => mod.StickyEditor), {
 //   ssr: false,
@@ -80,11 +83,7 @@ export function StickyInput(props: TProps) {
               onChange(description_html);
               handleSubmit(handleFormSubmit)();
             }}
-            placeholder={(_, value) => {
-              const isContentEmpty = isCommentEmpty(value);
-              if (!isContentEmpty) return "";
-              return "Click to type here";
-            }}
+            placeholder={resolveStickyEditorPlaceholder}
             containerClassName={cn(
               "vertical-scrollbar scrollbar-sm max-h-[540px] min-h-[256px] w-full overflow-y-scroll p-4 text-body-sm-regular",
               {

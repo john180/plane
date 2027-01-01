@@ -6,10 +6,12 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
+// helpers
+import { resolveAdminMetaText } from "@/helpers/app-metadata.helper";
 // hooks
 import { useInstance } from "@/hooks/store";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -49,6 +51,6 @@ const InstanceAIPage = observer(function InstanceAIPage(_props: Route.ComponentP
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.ai_title") }];
+export const meta: Route.MetaFunction = () => [{ title: resolveAdminMetaText("admin.meta.ai_title") }];
 
 export default InstanceAIPage;

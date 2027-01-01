@@ -9,16 +9,11 @@ import type { ReactNode } from "react";
 import { useTranslation } from "@plane/i18n";
 import type { TTranslationStore } from "@plane/i18n";
 import type { TNotification } from "@plane/types";
-import {
-  cn,
-  convertMinutesToHoursMinutesString,
-  renderFormattedDate,
-  sanitizeCommentForNotification,
-  stripAndTruncateHTML,
-} from "@plane/utils";
+import { cn, renderFormattedDate, sanitizeCommentForNotification, stripAndTruncateHTML } from "@plane/utils";
 // components
 import { LiteTextEditor } from "@/components/editor/lite-text";
 import { getLocalizedPriority } from "@/components/issues/issue-detail/issue-activity/activity/actions/helpers/activity";
+import { formatTimeEstimateValue } from "@/helpers/display-format-i18n.helper";
 import {
   ADDITIONAL_NOTIFICATION_CONTENT_MAP,
   renderAdditionalAction,
@@ -134,11 +129,8 @@ export const BASE_NOTIFICATION_CONTENT_MAP: TNotificationContentMap = {
     value: stripAndTruncateHTML(newValue || "", 55),
     showConnector: true,
   }),
-  estimate_time: ({ newValue, oldValue }) => ({
-    value:
-      newValue !== ""
-        ? convertMinutesToHoursMinutesString(Number(newValue))
-        : convertMinutesToHoursMinutesString(Number(oldValue)),
+  estimate_time: ({ newValue, oldValue, t }) => ({
+    value: formatTimeEstimateValue(newValue !== "" ? newValue : oldValue, t),
     showConnector: true,
   }),
 };

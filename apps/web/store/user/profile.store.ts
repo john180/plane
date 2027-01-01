@@ -7,7 +7,7 @@
 import { cloneDeep, set } from "lodash-es";
 import { action, makeObservable, observable, runInAction } from "mobx";
 // plane imports
-import { FALLBACK_LANGUAGE, isSupportedLanguage, setLanguage } from "@plane/i18n";
+import { createLocalizedErrorState, FALLBACK_LANGUAGE, isSupportedLanguage, setLanguage } from "@plane/i18n";
 // types
 import type { IUserTheme, TUserProfile } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
@@ -132,10 +132,10 @@ export class ProfileStore implements IUserProfileStore {
     } catch (error) {
       runInAction(() => {
         this.isLoading = false;
-        this.error = {
-          status: "user-profile-fetch-error",
-          message: "Failed to fetch user profile",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-fetch-error",
+          "shared_errors.store.user_profile_fetch_failed"
+        );
       });
       throw error;
     }
@@ -149,10 +149,10 @@ export class ProfileStore implements IUserProfileStore {
   updateUserProfile = async (data: Partial<TUserProfile>): Promise<TUserProfile | undefined> => {
     if ("language" in data && !isSupportedLanguage(data.language)) {
       runInAction(() => {
-        this.error = {
-          status: "user-profile-update-error",
-          message: "Failed to update user profile", // i18n-ignore: internal store error state matching existing profile store convention
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-update-error",
+          "shared_errors.store.user_profile_update_failed"
+        );
       });
       return undefined;
     }
@@ -185,10 +185,10 @@ export class ProfileStore implements IUserProfileStore {
           set(this.data, key, pending.savedValue);
           delete this.unsavedFields[key];
         });
-        this.error = {
-          status: "user-profile-update-error",
-          message: "Failed to update user profile",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-update-error",
+          "shared_errors.store.user_profile_update_failed"
+        );
       });
     } finally {
       // once no language update is pending, the UI follows the saved language
@@ -237,10 +237,10 @@ export class ProfileStore implements IUserProfileStore {
       });
     } catch (error) {
       runInAction(() => {
-        this.error = {
-          status: "user-profile-onboard-finish-error",
-          message: "Failed to finish user onboarding",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-onboard-finish-error",
+          "shared_errors.store.user_onboarding_finish_failed"
+        );
       });
       throw error;
     }
@@ -259,10 +259,10 @@ export class ProfileStore implements IUserProfileStore {
     } catch (error) {
       runInAction(() => {
         this.mutateUserProfile({ is_tour_completed: isUserProfileTourCompleted });
-        this.error = {
-          status: "user-profile-tour-complete-error",
-          message: "Failed to update user profile is_tour_completed",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-tour-complete-error",
+          "shared_errors.store.user_tour_update_failed"
+        );
       });
       throw error;
     }
@@ -291,10 +291,10 @@ export class ProfileStore implements IUserProfileStore {
           const userKey: keyof IUserTheme = key as keyof IUserTheme;
           if (currentProfileTheme) set(this.data.theme, userKey, currentProfileTheme[userKey]);
         });
-        this.error = {
-          status: "user-profile-theme-update-error",
-          message: "Failed to update user profile theme",
-        };
+        this.error = createLocalizedErrorState(
+          "user-profile-theme-update-error",
+          "shared_errors.store.user_theme_update_failed"
+        );
       });
       throw error;
     }
