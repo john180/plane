@@ -4,8 +4,10 @@
  * See the LICENSE file for details.
  */
 
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { TranslationProvider, setLanguage, useTranslation } from "@plane/i18n";
+import { calculateTimeAgo, renderFormattedDate, renderFormattedTime } from "@plane/utils";
 import { ActivityCommentCard, ActivityCommentHeader } from "./comment-card";
 import { ActivityTimelineItem, ActivityTimelineTimestamp } from "./timeline";
 
@@ -79,5 +81,71 @@ describe("ActivityCommentCard", () => {
       </ActivityCommentCard>
     );
     expect(container.querySelectorAll(".border-accent-strong").length).toBeGreaterThan(0);
+  });
+
+  it("refreshes localized comment action and edited timestamp across en -> zh-CN -> en", async () => {
+    const createdAt = "2026-03-15T14:30:00.000Z";
+
+    function LocalizedCommentCard() {
+      const { t, currentLocale } = useTranslation();
+      const date = renderFormattedDate(createdAt) ?? "";
+      const time = renderFormattedTime(createdAt);
+      const tooltip = t("shared_copy.comment.timestamp_tooltip", { date, time });
+      const timeAgo = calculateTimeAgo(createdAt, currentLocale);
+      const timestampLabel = t("shared_copy.comment.edited_time_ago", { timeAgo });
+
+      return (
+        <ActivityCommentCard
+          id="localized-comment-card"
+          avatar={<span data-testid="avatar" />}
+          header={
+            <ActivityCommentHeader
+              author="张测试"
+              action={t("work_item_activity.notification.commented")}
+              timestamp={<ActivityTimelineTimestamp tooltip={tooltip}>{timestampLabel}</ActivityTimelineTimestamp>}
+            />
+          }
+        >
+          <p>测试评论内容</p>
+        </ActivityCommentCard>
+      );
+    }
+
+    await setLanguage("en");
+    const { container } = render(
+      <TranslationProvider>
+        <LocalizedCommentCard />
+      </TranslationProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("commented")).toBeTruthy();
+    });
+    expect(screen.getByText("张测试")).toBeTruthy();
+    expect(container.textContent).toContain("(edited)");
+    expect(container.textContent).toContain("ago");
+
+    await act(async () => {
+      await setLanguage("zh-CN");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText("发表了评论")).toBeTruthy();
+    });
+    expect(screen.queryByText("commented")).toBeNull();
+    expect(screen.getByText("张测试")).toBeTruthy();
+    expect(container.textContent).toContain("（已编辑）");
+    expect(container.textContent).not.toContain("(edited)");
+    expect(container.textContent).toContain("前");
+
+    await act(async () => {
+      await setLanguage("en");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText("commented")).toBeTruthy();
+    });
+    expect(screen.queryByText("发表了评论")).toBeNull();
+    expect(container.textContent).toContain("(edited)");
   });
 });

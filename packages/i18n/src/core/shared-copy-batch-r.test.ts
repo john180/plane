@@ -64,6 +64,7 @@ type TSpaceMentionHelperModule = {
 };
 
 type TCommentDisplayHelperModule = {
+  getCommentActionLabel: (t: TTranslateFn) => string;
   formatCommentTimestampTooltip: (createdAt: string | Date | undefined | null, t: TTranslateFn) => string;
   formatCommentTimestampLabel: (
     createdAt: string | number | Date | null,
@@ -304,8 +305,9 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     expect(formatEditorUserMentionLabel("Alice Zhang", true, enAgainStrict.t)).toBe("@Alice Zhang");
   });
 
-  it("localizes comment timestamp tooltip and edited label and refreshes across en -> zh-CN -> en", async () => {
-    const { formatCommentTimestampTooltip, formatCommentTimestampLabel } = await loadCommentDisplayHelper();
+  it("localizes comment action, timestamp tooltip, and edited label and refreshes across en -> zh-CN -> en", async () => {
+    const { getCommentActionLabel, formatCommentTimestampTooltip, formatCommentTimestampLabel } =
+      await loadCommentDisplayHelper();
     const createdAt = "2026-03-15T14:30:00.000Z";
     const editedAt = "2026-03-15T15:00:00.000Z";
 
@@ -320,6 +322,7 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
     try {
       await setLanguage("en");
       const enStrict = createStrictTranslator();
+      expect(getCommentActionLabel(enStrict.t)).toBe("commented");
       const enTooltip = formatCommentTimestampTooltip(createdAt, enStrict.t);
       expect(enTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
       const enUnedited = formatCommentTimestampLabel(createdAt, null, enStrict.t, i18nInstance.language);
@@ -330,6 +333,7 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
 
       await setLanguage("zh-CN");
       const zhStrict = createStrictTranslator();
+      expect(getCommentActionLabel(zhStrict.t)).toBe("发表了评论");
       const zhTooltip = formatCommentTimestampTooltip(createdAt, zhStrict.t);
       expect(zhTooltip).toMatch(/2026年3月15日 \d{2}:\d{2}/);
       expect(zhTooltip).not.toContain(" at ");
@@ -342,6 +346,7 @@ describe("Batch R: short words, counts, and drag-overlay interpolation regressio
 
       await setLanguage("en");
       const enAgainStrict = createStrictTranslator();
+      expect(getCommentActionLabel(enAgainStrict.t)).toBe("commented");
       const enAgainTooltip = formatCommentTimestampTooltip(createdAt, enAgainStrict.t);
       expect(enAgainTooltip).toMatch(/Mar 15, 2026 at \d{2}:\d{2}/);
       const enAgainUnedited = formatCommentTimestampLabel(createdAt, null, enAgainStrict.t, i18nInstance.language);

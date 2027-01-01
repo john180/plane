@@ -8,6 +8,10 @@ import { calculateTimeAgo, renderFormattedDate, renderFormattedTime } from "@pla
 
 export type TCommentTranslator = (key: string, params?: Record<string, unknown>) => string;
 
+export function getCommentActionLabel(t: TCommentTranslator): string {
+  return t("work_item_activity.notification.commented");
+}
+
 export function formatCommentTimestampTooltip(
   createdAt: string | Date | undefined | null,
   t: TCommentTranslator

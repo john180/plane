@@ -22,7 +22,7 @@ import { getFileURL } from "@plane/utils";
 import { LiteTextEditor } from "@/components/editor/lite-text";
 // local imports
 import { CommentReactions } from "../comment-reaction";
-import { formatCommentTimestampLabel, formatCommentTimestampTooltip } from "./display.helpers";
+import { formatCommentTimestampLabel, formatCommentTimestampTooltip, getCommentActionLabel } from "./display.helpers";
 import { CommentCardEditForm } from "./edit-form";
 import { EmojiReactionButton, EmojiReactionPicker } from "@plane/blocks/emoji-reaction";
 import { useMember } from "@/hooks/store/use-member";
@@ -127,7 +127,7 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
       header={
         <ActivityCommentHeader
           author={displayName}
-          action="commented"
+          action={getCommentActionLabel(t)}
           visibilityIcon={
             showAccessSpecifier ? (
               comment.access === EIssueCommentAccessSpecifier.INTERNAL ? (
