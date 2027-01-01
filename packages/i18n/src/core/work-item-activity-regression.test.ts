@@ -117,10 +117,35 @@ describe("Batch E work-item-activity i18n regression", () => {
     expect(blockedByRemoved).toContain("解除");
     expect(blockedByRemoved).toContain("被");
     expect(blockedByRemoved).toContain("阻塞的关系");
+    expect(
+      i18nInstance.t("work_item_activity.issue_activity.relation.blocking_removed", {
+        issue: "PROJ-1",
+        target: "PROJ-2",
+      })
+    ).toBe("解除了 PROJ-1 对 PROJ-2 的阻塞关系。");
+    expect(
+      i18nInstance.t("work_item_activity.issue_activity.relation.blocked_by_removed", {
+        issue: "PROJ-1",
+        target: "PROJ-2",
+      })
+    ).toBe("解除了 PROJ-1 被 PROJ-2 阻塞的关系。");
     expect(duplicateAdded).toContain("重复项");
     expect(relatesToAdded).toContain("关联");
     expect(fallbackAdded).toContain("{target}");
     expect(fallbackRemoved).toContain("{target}");
+
+    await setLanguage("en");
+    const enBlockingRemoved = i18nInstance.t("work_item_activity.issue_activity.relation.blocking_removed", {
+      issue: "PROJ-1",
+      target: "PROJ-2",
+    });
+    const enBlockedByRemoved = i18nInstance.t("work_item_activity.issue_activity.relation.blocked_by_removed", {
+      issue: "PROJ-1",
+      target: "PROJ-2",
+    });
+    expect(enBlockingRemoved).toBe("unmarked PROJ-1 as blocking PROJ-2.");
+    expect(enBlockedByRemoved).toBe("unmarked PROJ-1 as blocked by PROJ-2.");
+    expect(enBlockingRemoved).not.toBe(enBlockedByRemoved);
   });
 
   it("localizes Intake status, project activity verbs, and fallback templates in zh-CN", async () => {
@@ -310,11 +335,36 @@ describe("Batch E work-item-activity i18n regression", () => {
     ).toBe("2025年12月 - 2026年1月");
     expect(i18nInstance.t("work_item_activity.calendar.formats.prev_year_aria", { year: 2025 })).toBe("上一年 2025年");
     expect(i18nInstance.t("work_item_activity.calendar.formats.next_year_aria", { year: 2027 })).toBe("下一年 2027年");
+    const zhFullDate = i18nInstance.t("work_item_activity.calendar.formats.full_date", {
+      day: 15,
+      month: i18nInstance.t("work_item_activity.calendar.months.long.3"),
+      year: 2026,
+    });
+    expect(zhFullDate).toBe("2026年3月15日");
+    expect(i18nInstance.t("work_item_activity.calendar.formats.select_date_aria", { date: zhFullDate })).toBe(
+      "选择 2026年3月15日"
+    );
 
     await setLanguage("en");
     expect(i18nInstance.t("work_item_activity.calendar.months.long.1")).toBe("January");
+    expect(i18nInstance.t("work_item_activity.calendar.months.short.12")).toBe("Dec");
     expect(i18nInstance.t("work_item_activity.calendar.days.short.0")).toBe("Sun");
+    expect(i18nInstance.t("work_item_activity.calendar.days.short.1")).toBe("Mon");
     expect(i18nInstance.t("work_item_activity.calendar.layouts.month")).toBe("Month layout");
+    expect(i18nInstance.t("work_item_activity.calendar.layouts.week")).toBe("Week layout");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.month_year", {
+        month: i18nInstance.t("work_item_activity.calendar.months.long.3"),
+        year: 2026,
+      })
+    ).toBe("March 2026");
+    expect(
+      i18nInstance.t("work_item_activity.calendar.formats.week_range_same_year", {
+        startMonth: i18nInstance.t("work_item_activity.calendar.months.short.3"),
+        endMonth: i18nInstance.t("work_item_activity.calendar.months.short.4"),
+        year: 2026,
+      })
+    ).toBe("Mar - Apr 2026");
     expect(
       i18nInstance.t("work_item_activity.calendar.formats.week_range_cross_year", {
         startMonth: i18nInstance.t("work_item_activity.calendar.months.short.12"),
@@ -323,9 +373,22 @@ describe("Batch E work-item-activity i18n regression", () => {
         endYear: 2026,
       })
     ).toBe("Dec 2025 - Jan 2026");
+    const enFullDate = i18nInstance.t("work_item_activity.calendar.formats.full_date", {
+      day: 15,
+      month: i18nInstance.t("work_item_activity.calendar.months.long.3"),
+      year: 2026,
+    });
+    expect(enFullDate).toBe("15 March, 2026");
+    expect(i18nInstance.t("work_item_activity.calendar.formats.select_date_aria", { date: enFullDate })).toBe(
+      "Select 15 March, 2026"
+    );
+    expect(i18nInstance.t("work_item_activity.calendar.formats.prev_year_aria", { year: 2025 })).toBe(
+      "Previous year 2025"
+    );
+    expect(i18nInstance.t("work_item_activity.calendar.formats.next_year_aria", { year: 2027 })).toBe("Next year 2027");
   });
 
-  it("localizes system priority, state-group, date filter presets, custom date chips, and API error fallbacks in zh-CN", async () => {
+  it("localizes system priority, state-group, date filter presets, custom date chips, and API error fallbacks in zh-CN and en", async () => {
     await setLanguage("zh-CN");
     expect(i18nInstance.t("work_item_activity.priority.urgent")).toBe("紧急");
     expect(i18nInstance.t("work_item_activity.priority.none")).toBe("无");
@@ -343,5 +406,27 @@ describe("Batch E work-item-activity i18n regression", () => {
     expect(i18nInstance.t("work_item_activity.errors.invalid_url")).toBe("链接地址格式无效。");
     expect(i18nInstance.t("work_item_activity.errors.duplicate_url")).toBe("此工作项中已存在该链接。");
     expect(i18nInstance.t("work_item_activity.errors.permission_denied")).toBe("您没有权限执行此操作。");
+
+    await setLanguage("en");
+    expect(i18nInstance.t("work_item_activity.priority.urgent")).toBe("Urgent");
+    expect(i18nInstance.t("work_item_activity.priority.none")).toBe("None");
+    expect(i18nInstance.t("workspace_projects.state.backlog")).toBe("Backlog");
+    expect(i18nInstance.t("workspace_projects.state.cancelled")).toBe("Cancelled");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.1_weeks_after")).toBe("1 week from now");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.last_7_days")).toBe("Last 7 days");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.custom")).toBe("Custom");
+    expect(i18nInstance.t("work_item_activity.filters.date_options.after_date", { date: "2026-01-01" })).toBe(
+      "After 2026-01-01"
+    );
+    expect(i18nInstance.t("work_item_activity.filters.date_options.before_date", { date: "2026-01-31" })).toBe(
+      "Before 2026-01-31"
+    );
+    expect(i18nInstance.t("work_item_activity.errors.invalid_url")).toBe("Invalid URL format.");
+    expect(i18nInstance.t("work_item_activity.errors.duplicate_url")).toBe(
+      "This URL already exists for this work item."
+    );
+    expect(i18nInstance.t("work_item_activity.errors.permission_denied")).toBe(
+      "You do not have permission to perform this action."
+    );
   });
 });
