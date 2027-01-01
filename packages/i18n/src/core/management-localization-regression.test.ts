@@ -238,6 +238,26 @@ describe("management namespace localization regression (Batch F)", () => {
     ]);
     expect(i18nInstance.t("project_settings.estimates.systems.points.label")).toBe("点数");
     expect(i18nInstance.t("project_settings.estimates.systems.categories.label")).toBe("类别");
+    expect(
+      [
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.easy"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.medium"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.hard"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.very_hard"),
+      ].join(i18nInstance.t("management.estimates.create.preview_separator"))
+    ).toBe("简单、中等、困难、非常困难");
+    expect(zhCnManagement.management.estimates.create.duration.hours).toBe("{hours} 小时");
+    expect(zhCnManagement.management.estimates.create.duration.minutes).toBe("{minutes} 分钟");
+    expect(zhCnManagement.management.estimates.create.duration.hours_minutes).toBe("{hours} 小时 {minutes} 分钟");
+    expect(["1 小时", zhCnManagement.management.estimates.create.duration.hours]).toContain(
+      i18nInstance.t("management.estimates.create.duration.hours", { hours: 1 })
+    );
+    expect(["30 分钟", zhCnManagement.management.estimates.create.duration.minutes]).toContain(
+      i18nInstance.t("management.estimates.create.duration.minutes", { minutes: 30 })
+    );
+    expect(["1 小时 30 分钟", zhCnManagement.management.estimates.create.duration.hours_minutes]).toContain(
+      i18nInstance.t("management.estimates.create.duration.hours_minutes", { hours: 1, minutes: 30 })
+    );
 
     await setLanguage("en");
     expect(templateKeys.map((key) => i18nInstance.t(key))).toEqual([
@@ -248,6 +268,26 @@ describe("management namespace localization regression (Batch F)", () => {
       "Easy to hard",
       "Hours",
     ]);
+    expect(
+      [
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.easy"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.medium"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.hard"),
+        i18nInstance.t("management.estimates.create.templates.easy_to_hard.very_hard"),
+      ].join(i18nInstance.t("management.estimates.create.preview_separator"))
+    ).toBe("Easy, Medium, Hard, Very Hard");
+    expect(enManagement.management.estimates.create.duration.hours).toBe("{hours}h");
+    expect(enManagement.management.estimates.create.duration.minutes).toBe("{minutes}m");
+    expect(enManagement.management.estimates.create.duration.hours_minutes).toBe("{hours}h {minutes}m");
+    expect(["1h", enManagement.management.estimates.create.duration.hours]).toContain(
+      i18nInstance.t("management.estimates.create.duration.hours", { hours: 1 })
+    );
+    expect(["30m", enManagement.management.estimates.create.duration.minutes]).toContain(
+      i18nInstance.t("management.estimates.create.duration.minutes", { minutes: 30 })
+    );
+    expect(["1h 30m", enManagement.management.estimates.create.duration.hours_minutes]).toContain(
+      i18nInstance.t("management.estimates.create.duration.hours_minutes", { hours: 1, minutes: 30 })
+    );
   });
 
   it("interpolates project_id_max_char max parameter and localizes project settings form keys", async () => {

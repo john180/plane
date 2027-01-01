@@ -61,7 +61,7 @@ function collectErrorCodes(rawError: unknown, codes: Set<string>): void {
   if (rawError && typeof rawError === "object") {
     const candidate = rawError as Record<string, unknown>;
     for (const field of ["error_code", "code", "reason", "error"]) {
-      if (field in candidate) {
+      if (Object.prototype.hasOwnProperty.call(candidate, field)) {
         collectErrorCodes(candidate[field], codes);
       }
     }
@@ -69,12 +69,15 @@ function collectErrorCodes(rawError: unknown, codes: Set<string>): void {
 }
 
 function matchKnownErrorMessage(rawError: unknown, knownErrorMessages?: Record<string, string>): string | undefined {
-  if (!knownErrorMessages) return undefined;
+  if (!knownErrorMessages || typeof knownErrorMessages !== "object") return undefined;
   const codes = new Set<string>();
   collectErrorCodes(rawError, codes);
   for (const code of codes) {
+    if (!Object.prototype.hasOwnProperty.call(knownErrorMessages, code)) continue;
     const matched = knownErrorMessages[code];
-    if (matched) return matched;
+    if (typeof matched === "string" && matched.trim().length > 0) {
+      return matched;
+    }
   }
   return undefined;
 }

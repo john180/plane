@@ -6,13 +6,13 @@
 
 import { InfoOutline } from "@makeplane/propel/icons";
 // plane imports
-import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
+import { ESTIMATE_SYSTEMS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import type { TEstimateSystemKeys } from "@plane/types";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
 // helpers
 import { isEstimateSystemEnabled } from "./helper";
+import { formatEstimateTemplatePreview } from "./template-preview.helper";
 import { RadioInput } from "../radio-select";
 
 type TEstimateCreateStageOne = {
@@ -101,13 +101,12 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
                         : currentEstimateSystem.templates[name]?.title}
                     </p>
                     <p className="text-caption-sm-regular text-tertiary">
-                      {currentEstimateSystem.templates[name]?.values
-                        ?.map((template) =>
-                          estimateSystem === (EEstimateSystem.TIME as TEstimateSystemKeys)
-                            ? convertMinutesToHoursMinutesString(Number(template.value)).trim()
-                            : template.value
-                        )
-                        ?.join(", ")}
+                      {formatEstimateTemplatePreview({
+                        estimateSystem,
+                        templateName: name,
+                        values: currentEstimateSystem.templates[name]?.values ?? [],
+                        t,
+                      })}
                     </p>
                   </button>
                 )

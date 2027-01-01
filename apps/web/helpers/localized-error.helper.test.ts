@@ -95,6 +95,66 @@ describe("resolveLocalizedErrorMessage", () => {
     );
   });
 
+  it("ignores prototype properties and non-string/blank values in knownErrorMessages", () => {
+    const knownErrorMessages = {
+      PROJECT_NAME_ALREADY_EXIST: "项目名称已被使用。",
+      BLANK_MESSAGE: "   ",
+      EMPTY_MESSAGE: "",
+      NON_STRING: 123 as unknown as string,
+    };
+
+    // Prototype keys must never return functions or objects
+    assert.equal(resolveLocalizedErrorMessage("constructor", zhFallback, "zh-CN", { knownErrorMessages }), zhFallback);
+    assert.equal(resolveLocalizedErrorMessage("constructor", enFallback, "en", { knownErrorMessages }), "constructor");
+    assert.equal(
+      resolveLocalizedErrorMessage({ error_code: "constructor" }, zhFallback, "zh-CN", { knownErrorMessages }),
+      zhFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ error_code: "constructor" }, enFallback, "en", { knownErrorMessages }),
+      enFallback
+    );
+    assert.equal(resolveLocalizedErrorMessage("__proto__", zhFallback, "zh-CN", { knownErrorMessages }), zhFallback);
+    assert.equal(resolveLocalizedErrorMessage("__proto__", enFallback, "en", { knownErrorMessages }), "__proto__");
+    assert.equal(
+      resolveLocalizedErrorMessage({ code: "__proto__" }, zhFallback, "zh-CN", { knownErrorMessages }),
+      zhFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ code: "__proto__" }, enFallback, "en", { knownErrorMessages }),
+      enFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage(
+        { error_code: "toString", error: 'Project "测试项目" already exists' },
+        zhFallback,
+        "zh-CN",
+        {
+          knownErrorMessages,
+        }
+      ),
+      zhFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ reason: "valueOf" }, enFallback, "en", { knownErrorMessages }),
+      enFallback
+    );
+
+    // Blank, empty, or non-string own values must fall back instead of matching
+    assert.equal(
+      resolveLocalizedErrorMessage({ error_code: "BLANK_MESSAGE" }, zhFallback, "zh-CN", { knownErrorMessages }),
+      zhFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ error_code: "EMPTY_MESSAGE" }, enFallback, "en", { knownErrorMessages }),
+      enFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ error_code: "NON_STRING" }, zhFallback, "zh-CN", { knownErrorMessages }),
+      zhFallback
+    );
+  });
+
   it("returns fallback for empty, null, undefined, or unrecognized payloads", () => {
     assert.equal(resolveLocalizedErrorMessage("", zhFallback, "zh-CN"), zhFallback);
     assert.equal(resolveLocalizedErrorMessage("   ", enFallback, "en"), enFallback);

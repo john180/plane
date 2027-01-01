@@ -53,7 +53,21 @@
         "title": "已归档的估算"
       },
       "create": {
-        "add_from_scratch": "从零开始自定义您的{system}。"
+        "add_from_scratch": "从零开始自定义您的{system}。",
+        "duration": {
+          "hours": "{hours} 小时",
+          "hours_minutes": "{hours} 小时 {minutes} 分钟",
+          "minutes": "{minutes} 分钟"
+        },
+        "preview_separator": "、",
+        "templates": {
+          "easy_to_hard": {
+            "easy": "简单",
+            "hard": "困难",
+            "medium": "中等",
+            "very_hard": "非常困难"
+          }
+        }
       },
       "delete": {
         "action": "删除估算",

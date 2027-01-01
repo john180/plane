@@ -53,7 +53,21 @@
         "title": "Archived estimates"
       },
       "create": {
-        "add_from_scratch": "Add your own {system} from scratch."
+        "add_from_scratch": "Add your own {system} from scratch.",
+        "duration": {
+          "hours": "{hours}h",
+          "hours_minutes": "{hours}h {minutes}m",
+          "minutes": "{minutes}m"
+        },
+        "preview_separator": ", ",
+        "templates": {
+          "easy_to_hard": {
+            "easy": "Easy",
+            "hard": "Hard",
+            "medium": "Medium",
+            "very_hard": "Very Hard"
+          }
+        }
       },
       "delete": {
         "action": "Delete estimate",
