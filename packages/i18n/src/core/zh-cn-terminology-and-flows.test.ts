@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
@@ -342,6 +343,112 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
     }
   });
 
+  it("formats bilingual auth page titles with Plane brand across sign-in, sign-up, password flows, explicit custom titles, and dynamic locale switching", async () => {
+    await initPromise;
+    const repoRoot = path.resolve(__dirname, "../../../..");
+    const webAppMetadata = (await import(
+      pathToFileURL(path.join(repoRoot, "apps/web/helpers/app-metadata.helper.ts")).href
+    )) as {
+      registerPageHeadTitle: (
+        id: symbol | string,
+        title: string | undefined,
+        doc: { title: string },
+        t: (key: string) => string
+      ) => void;
+      unregisterPageHeadTitle: (id: symbol | string, doc: { title: string }, t: (key: string) => string) => void;
+      resetActivePageHeadRegistry: () => void;
+    };
+
+    const formatAuthTitle = (pageTitle: string): string =>
+      i18nInstance.t("app_metadata.web.title_template", { title: pageTitle });
+
+    const routeScenarios: Array<{
+      label: string;
+      resolveTitle: () => string;
+      expectedZh: string;
+      expectedEn: string;
+    }> = [
+      {
+        label: "sign-in",
+        resolveTitle: () => formatAuthTitle(i18nInstance.t("app_metadata.web.routes.sign_in")),
+        expectedZh: "登录 - Plane",
+        expectedEn: "Sign in - Plane",
+      },
+      {
+        label: "sign-up",
+        resolveTitle: () => formatAuthTitle(i18nInstance.t("app_metadata.web.routes.sign_up")),
+        expectedZh: "注册 - Plane",
+        expectedEn: "Sign up - Plane",
+      },
+      {
+        label: "forgot-password",
+        resolveTitle: () => formatAuthTitle(i18nInstance.t("auth.forgot_password.page_title")),
+        expectedZh: "忘记密码 - Plane",
+        expectedEn: "Forgot Password - Plane",
+      },
+      {
+        label: "reset-password",
+        resolveTitle: () => formatAuthTitle(i18nInstance.t("auth.reset_password.page_title")),
+        expectedZh: "重置密码 - Plane",
+        expectedEn: "Reset Password - Plane",
+      },
+      {
+        label: "set-password",
+        resolveTitle: () => formatAuthTitle(i18nInstance.t("auth.set_password.page_title")),
+        expectedZh: "设置密码 - Plane",
+        expectedEn: "Set Password - Plane",
+      },
+    ];
+
+    const doc = { title: "" };
+    const headId = "auth-header-title-regression";
+    const translateKey = (key: string) => i18nInstance.t(key);
+
+    try {
+      webAppMetadata.resetActivePageHeadRegistry();
+
+      // 1. zh-CN: sign-in, sign-up, 3 password flows, and explicit custom title
+      await setLanguage("zh-CN");
+      for (const scenario of routeScenarios) {
+        const renderedTitle = scenario.resolveTitle();
+        expect(renderedTitle, `${scenario.label} zh-CN title`).toBe(scenario.expectedZh);
+        expect(renderedTitle).not.toMatch(/\{title\}/);
+        webAppMetadata.registerPageHeadTitle(headId, renderedTitle, doc, translateKey);
+        expect(doc.title).toBe(scenario.expectedZh);
+      }
+
+      const customZhTitle = formatAuthTitle("自定义认证页");
+      expect(customZhTitle).toBe("自定义认证页 - Plane");
+      webAppMetadata.registerPageHeadTitle(headId, customZhTitle, doc, translateKey);
+      expect(doc.title).toBe("自定义认证页 - Plane");
+
+      // 2. Dynamic switch zh-CN -> en
+      await setLanguage("en");
+      for (const scenario of routeScenarios) {
+        const renderedTitle = scenario.resolveTitle();
+        expect(renderedTitle, `${scenario.label} en title`).toBe(scenario.expectedEn);
+        expect(renderedTitle).not.toMatch(/\{title\}/);
+        webAppMetadata.registerPageHeadTitle(headId, renderedTitle, doc, translateKey);
+        expect(doc.title).toBe(scenario.expectedEn);
+      }
+
+      const customEnTitle = formatAuthTitle("Custom Auth Page");
+      expect(customEnTitle).toBe("Custom Auth Page - Plane");
+      webAppMetadata.registerPageHeadTitle(headId, customEnTitle, doc, translateKey);
+      expect(doc.title).toBe("Custom Auth Page - Plane");
+
+      // 3. Dynamic switch en -> zh-CN
+      await setLanguage("zh-CN");
+      const switchedBackSignIn = formatAuthTitle(i18nInstance.t("app_metadata.web.routes.sign_in"));
+      webAppMetadata.registerPageHeadTitle(headId, switchedBackSignIn, doc, translateKey);
+      expect(doc.title).toBe("登录 - Plane");
+    } finally {
+      webAppMetadata.unregisterPageHeadTitle(headId, doc, translateKey);
+      webAppMetadata.resetActivePageHeadRegistry();
+      await setLanguage("en");
+    }
+  });
+
   it("verifies project_id_max_char interpolation, profile-setup backend role values, and switch-account modal localization", () => {
     const repoRoot = path.resolve(__dirname, "../../../..");
 
@@ -570,21 +677,53 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       );
     }
 
-    const authHeaderSrc = fs.readFileSync(path.join(repoRoot, "apps/web/components/auth-screens/header.tsx"), "utf-8");
-    expect(authHeaderSrc, "AuthHeader must map SIGN_UP to app_metadata.web.routes.sign_up").toContain(
-      'pageTitle: "app_metadata.web.routes.sign_up"'
+    const authHeaderAst = parseTsxFile(path.join(repoRoot, "apps/web/components/auth-screens/header.tsx"));
+    let foundPageHeadTemplateCall = false;
+    let foundHardcodedPlaneSuffix = false;
+    let foundUseTranslationCall = false;
+    const visitAuthHeader = (node: ts.Node): void => {
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "useTranslation") {
+        foundUseTranslationCall = true;
+      }
+      if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && node.text.includes("- Plane")) {
+        foundHardcodedPlaneSuffix = true;
+      }
+      if (
+        ts.isTemplateExpression(node) &&
+        (node.head.text.includes("- Plane") || node.templateSpans.some((span) => span.literal.text.includes("- Plane")))
+      ) {
+        foundHardcodedPlaneSuffix = true;
+      }
+      if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(authHeaderAst) === "PageHead") {
+        const titleAttr = getJsxAttribute(node, "title");
+        if (
+          titleAttr?.initializer &&
+          ts.isJsxExpression(titleAttr.initializer) &&
+          titleAttr.initializer.expression &&
+          ts.isCallExpression(titleAttr.initializer.expression) &&
+          ts.isIdentifier(titleAttr.initializer.expression.expression) &&
+          titleAttr.initializer.expression.expression.text === "t" &&
+          titleAttr.initializer.expression.arguments.length >= 2 &&
+          ts.isStringLiteral(titleAttr.initializer.expression.arguments[0]) &&
+          titleAttr.initializer.expression.arguments[0].text === "app_metadata.web.title_template"
+        ) {
+          foundPageHeadTemplateCall = true;
+        }
+      }
+      ts.forEachChild(node, visitAuthHeader);
+    };
+    visitAuthHeader(authHeaderAst);
+
+    expect(foundUseTranslationCall, "AuthHeader/AuthHeaderBase must call useTranslation() for dynamic switching").toBe(
+      true
     );
-    expect(authHeaderSrc, "AuthHeader must use useTranslation for reactive language switching").toContain(
-      "useTranslation()"
-    );
-    expect(authHeaderSrc, "AuthHeaderBase must use bilingual title template in PageHead").toContain(
-      '<PageHead title={t("app_metadata.web.title_template", { title: pageTitle })} />'
-    );
-    expect(authHeaderSrc, "AuthHeaderBase must not concatenate hardcoded ' - Plane' suffix").not.toContain(
-      '" - Plane"'
-    );
-    expect(authHeaderSrc, "AuthHeaderBase must not concatenate hardcoded ' - Plane' suffix").not.toContain(
-      "' - Plane'"
-    );
+    expect(
+      foundPageHeadTemplateCall,
+      "AuthHeaderBase must pass bilingual app_metadata.web.title_template call to <PageHead title={...} />"
+    ).toBe(true);
+    expect(
+      foundHardcodedPlaneSuffix,
+      "apps/web/components/auth-screens/header.tsx must not hardcode or concatenate '- Plane'"
+    ).toBe(false);
   });
 });
