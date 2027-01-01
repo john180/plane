@@ -6,34 +6,21 @@
 
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { getLocalizedWorkItemErrorMessage } from "../../../../apps/web/components/issues/issue-layouts/filters/i18n-helpers";
+import { resolveStickyEditorPlaceholder } from "../../../../apps/web/components/stickies/sticky/placeholder";
 import {
-  getStickyEditorPlaceholder,
   resolveModuleErrorMessage,
   resolveQuickAddIssueErrorMessage,
 } from "../../../../apps/web/helpers/module-quick-add-error.helper";
 import { i18nInstance, initPromise, setLanguage } from "../../src/core/index";
 
-const isEmptyHtml = (html?: string | null): boolean => {
-  if (!html) return true;
-  let inTag = false;
-  for (let i = 0; i < html.length; i += 1) {
-    const ch = html[i];
-    if (ch === "<") {
-      inTag = true;
-    } else if (ch === ">") {
-      inTag = false;
-    } else if (!inTag && !/\s/.test(ch)) {
-      return false;
-    }
-  }
-  return true;
-};
-
-vi.mock("@plane/utils", () => ({
-  capitalizeFirstLetter: (value: string) => (value ? `${value[0].toUpperCase()}${value.slice(1)}` : value),
-  renderFormattedDate: (value: string) => value,
-  isCommentEmpty: (html?: string | null) => isEmptyHtml(html),
-}));
+vi.mock("@plane/utils", async () => {
+  const stringUtils = await import("../../../utils/src/string");
+  return {
+    capitalizeFirstLetter: stringUtils.capitalizeFirstLetter,
+    isCommentEmpty: stringUtils.isCommentEmpty,
+    renderFormattedDate: (value: string) => value,
+  };
+});
 
 describe("apps/web date-order error helpers and open Sticky editor live placeholder regression", () => {
   beforeAll(async () => {
@@ -147,9 +134,6 @@ describe("apps/web date-order error helpers and open Sticky editor live placehol
   });
 
   it("updates open Sticky editor placeholder via metadata-only decoration refresh without rewriting content or undo stack", async () => {
-    const stablePlaceholderCallback = (_isFocused: boolean, value: string) =>
-      getStickyEditorPlaceholder(isEmptyHtml(value), (key) => i18nInstance.t(key));
-
     // Editor harness mirroring #18 LivePlaceholder's metadata-only transaction on languageChanged
     const createOpenStickyEditorHarness = (initialHtml: string) => {
       let html = initialHtml;
@@ -159,12 +143,12 @@ describe("apps/web date-order error helpers and open Sticky editor live placehol
       let setContentCalls = 0;
       let onChangeCalls = 0;
       let metadataTransactions = 0;
-      let placeholderAttr = stablePlaceholderCallback(focused, html);
+      let placeholderAttr = resolveStickyEditorPlaceholder(focused, html);
 
       const handleLanguageChanged = () => {
         // #18 LivePlaceholder dispatches a metadata-only transaction (docChanged === false)
         metadataTransactions += 1;
-        placeholderAttr = stablePlaceholderCallback(focused, html);
+        placeholderAttr = resolveStickyEditorPlaceholder(focused, html);
       };
       i18nInstance.on("languageChanged", handleLanguageChanged);
 
@@ -182,7 +166,7 @@ describe("apps/web date-order error helpers and open Sticky editor live placehol
           html = nextHtml;
           undoStack.push(nextHtml);
           onChangeCalls += 1;
-          placeholderAttr = stablePlaceholderCallback(focused, html);
+          placeholderAttr = resolveStickyEditorPlaceholder(focused, html);
         },
         destroy: () => {
           i18nInstance.off("languageChanged", handleLanguageChanged);

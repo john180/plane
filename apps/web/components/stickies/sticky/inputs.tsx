@@ -9,21 +9,18 @@ import { usePathname } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 // plane imports
 import type { EditorRefApi } from "@plane/editor";
-import { i18nInstance } from "@plane/i18n";
 import type { TSticky } from "@plane/types";
-import { cn, isCommentEmpty } from "@plane/utils";
+import { cn } from "@plane/utils";
 import { StickyEditor } from "@/components/editor/sticky-editor";
-// helpers
-import { getStickyEditorPlaceholder } from "@/helpers/module-quick-add-error.helper";
 // hooks
 import { useWorkspace } from "@/hooks/store/use-workspace";
+import { resolveStickyEditorPlaceholder } from "./placeholder";
+
+export { resolveStickyEditorPlaceholder };
 
 // const StickyEditor = dynamic(() => import("../../editor/sticky-editor").then((mod) => mod.StickyEditor), {
 //   ssr: false,
 // });
-
-export const resolveStickyEditorPlaceholder = (_isFocused: boolean, value: string): string =>
-  getStickyEditorPlaceholder(isCommentEmpty(value), (key) => i18nInstance.t(key));
 
 type TProps = {
   stickyData: Partial<TSticky> | undefined;
