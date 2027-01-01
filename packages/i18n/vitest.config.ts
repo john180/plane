@@ -8,6 +8,14 @@ export default defineConfig({
         find: /^@plane\/i18n$/,
         replacement: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
       },
+      {
+        find: /^@plane\/constants$/,
+        replacement: fileURLToPath(new URL("../constants/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@plane\/types$/,
+        replacement: fileURLToPath(new URL("../types/src/index.ts", import.meta.url)),
+      },
     ],
   },
   test: {

@@ -25,6 +25,7 @@ export const NAMESPACES = [
   "project",
   "project-settings",
   "reporting",
+  "role-auth",
   "settings",
   "shared-errors",
   "space",

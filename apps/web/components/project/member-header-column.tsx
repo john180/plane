@@ -19,6 +19,8 @@ import type { IProjectMemberDisplayProperties, TMemberOrderByOptions } from "@pl
 import { MEMBER_PROPERTY_DETAILS } from "@plane/constants";
 // i18n
 import { useTranslation } from "@plane/i18n";
+// helpers
+import { getMemberSortDirectionLabel } from "@/helpers/role-auth-i18n.helper";
 // types
 import type { IMemberFilters } from "@/store/member/utils";
 
@@ -46,6 +48,9 @@ export const MemberHeaderColumn = observer(function MemberHeaderColumn(props: Pr
   };
 
   if (!propertyDetails) return null;
+
+  const ascendingOrderTitle = getMemberSortDirectionLabel(property, "asc", t);
+  const descendingOrderTitle = getMemberSortDirectionLabel(property, "desc", t);
 
   return (
     <Menu>
@@ -78,13 +83,13 @@ export const MemberHeaderColumn = observer(function MemberHeaderColumn(props: Pr
           <>
             <MenuItem
               icon={<Icon icon={SortDescendingOutline} />}
-              label={`${propertyDetails.ascendingOrderTitle} \u2192 ${propertyDetails.descendingOrderTitle}`}
+              label={`${ascendingOrderTitle} \u2192 ${descendingOrderTitle}`}
               selected={activeSortingProperty === propertyDetails.ascendingOrderKey}
               onClick={() => handleOrderBy(propertyDetails.ascendingOrderKey, property)}
             />
             <MenuItem
               icon={<Icon icon={SortAscendingOutline} />}
-              label={`${propertyDetails.descendingOrderTitle} \u2192 ${propertyDetails.ascendingOrderTitle}`}
+              label={`${descendingOrderTitle} \u2192 ${ascendingOrderTitle}`}
               selected={activeSortingProperty === propertyDetails.descendingOrderKey}
               onClick={() => handleOrderBy(propertyDetails.descendingOrderKey, property)}
             />

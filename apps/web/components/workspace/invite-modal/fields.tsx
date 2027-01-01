@@ -15,6 +15,8 @@ import { useTranslation } from "@plane/i18n";
 import { CloseOutline } from "@makeplane/propel/icons";
 import { Select } from "@plane/blocks/select";
 import { cn } from "@plane/utils";
+// helpers
+import { getLocalizedRoleLabel } from "@/helpers/role-auth-i18n.helper";
 // hooks
 import { useUserPermissions } from "@/hooks/store/user";
 import type { InvitationFormValues } from "@/hooks/use-workspace-invitation";
@@ -47,7 +49,10 @@ export const InvitationFields = observer(function InvitationFields(props: TInvit
   const currentWorkspaceRole = workspaceInfoBySlug(workspaceSlug.toString())?.role;
   // A member can only invite at or below their own role.
   const roleOptions: TRoleOption[] = Object.entries(ROLE)
-    .map(([key, label]) => ({ key: parseInt(key), label }))
+    .map(([key]) => {
+      const roleKey = parseInt(key, 10);
+      return { key: roleKey, label: getLocalizedRoleLabel(roleKey, t) };
+    })
     .filter((role) => !!currentWorkspaceRole && currentWorkspaceRole >= role.key);
 
   return (
@@ -112,7 +117,7 @@ export const InvitationFields = observer(function InvitationFields(props: TInvit
                     >
                       <Select.Trigger<TRoleOption> variant="select-2xl">
                         <span className="min-w-0 flex-1 truncate text-left text-caption-sm-regular sm:text-body-xs-regular">
-                          {ROLE[value]}
+                          {getLocalizedRoleLabel(value, t)}
                         </span>
                       </Select.Trigger>
                     </Select>
@@ -124,6 +129,7 @@ export const InvitationFields = observer(function InvitationFields(props: TInvit
               <div className="flex-item flex w-6">
                 <button
                   type="button"
+                  aria-label={t("remove")}
                   className="place-items-center self-center rounded-sm"
                   onClick={() => remove(index)}
                 >
