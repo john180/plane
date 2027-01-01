@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
 import { i18nInstance, initPromise, setLanguage } from "./index";
@@ -42,6 +43,89 @@ function stripIcuBraces(value: string): string {
   // Remove ICU expression headers like `{count, plural, one {...} other {...}}` braces/commas
   // so we only check natural-language Chinese punctuation.
   return value.replace(/\{[a-zA-Z0-9_]+,\s*(?:plural|select|selectordinal),/g, "{");
+}
+
+function parseTsxFile(filePath: string): ts.SourceFile {
+  const sourceText = fs.readFileSync(filePath, "utf-8");
+  return ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+}
+
+function extractValueI18nPairs(sourceFile: ts.SourceFile, arrayName: string): Array<[string, string]> {
+  const pairs: Array<[string, string]> = [];
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.name.text === arrayName &&
+      node.initializer &&
+      ts.isArrayLiteralExpression(node.initializer)
+    ) {
+      for (const element of node.initializer.elements) {
+        if (!ts.isObjectLiteralExpression(element)) continue;
+        let valueStr: string | undefined;
+        let i18nKeyStr: string | undefined;
+        for (const prop of element.properties) {
+          if (!ts.isPropertyAssignment(prop) || !ts.isStringLiteral(prop.initializer)) continue;
+          const propName = ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name) ? prop.name.text : undefined;
+          if (propName === "value") valueStr = prop.initializer.text;
+          if (propName === "i18nKey") i18nKeyStr = prop.initializer.text;
+        }
+        if (valueStr !== undefined && i18nKeyStr !== undefined) {
+          pairs.push([valueStr, i18nKeyStr]);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return pairs;
+}
+
+function getJsxAttribute(opening: ts.JsxOpeningLikeElement, attrName: string): ts.JsxAttribute | undefined {
+  for (const prop of opening.attributes.properties) {
+    if (ts.isJsxAttribute(prop) && ts.isIdentifier(prop.name) && prop.name.text === attrName) {
+      return prop;
+    }
+  }
+  return undefined;
+}
+
+function getJsxStringAttrValue(attr: ts.JsxAttribute | undefined): string | undefined {
+  if (!attr?.initializer) return undefined;
+  if (ts.isStringLiteral(attr.initializer)) return attr.initializer.text;
+  if (
+    ts.isJsxExpression(attr.initializer) &&
+    attr.initializer.expression &&
+    ts.isStringLiteral(attr.initializer.expression)
+  ) {
+    return attr.initializer.expression.text;
+  }
+  return undefined;
+}
+
+function findMapCallbackJsxElements(sourceFile: ts.SourceFile, arrayName: string): ts.JsxElement[] {
+  const elements: ts.JsxElement[] = [];
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      ts.isIdentifier(node.expression.expression) &&
+      node.expression.expression.text === arrayName &&
+      node.expression.name.text === "map" &&
+      node.arguments.length > 0
+    ) {
+      const collectJsx = (child: ts.Node): void => {
+        if (ts.isJsxElement(child)) {
+          elements.push(child);
+        }
+        ts.forEachChild(child, collectJsx);
+      };
+      collectJsx(node.arguments[0]);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return elements;
 }
 
 describe("zh-CN full-namespace terminology, punctuation, and register invariants", () => {
@@ -263,11 +347,8 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       );
     }
 
-    // 2. profile-setup.tsx must preserve backend USER_ROLE values while localizing display labels
-    const profileSetupSrc = fs.readFileSync(
-      path.join(repoRoot, "apps/web/components/onboarding/profile-setup.tsx"),
-      "utf-8"
-    );
+    // 2. profile-setup.tsx must preserve backend USER_ROLE / USER_DOMAIN values and render accessible semantic buttons
+    const profileSetupAst = parseTsxFile(path.join(repoRoot, "apps/web/components/onboarding/profile-setup.tsx"));
     const expectedRoleMappings: Array<[string, string]> = [
       ["Individual contributor", "onboarding.profile.role_options.individual_contributor"],
       ["Senior Leader", "onboarding.profile.role_options.senior_leader"],
@@ -276,11 +357,70 @@ describe("auth, onboarding, create-workspace, and create-project flows en <-> zh
       ["Freelancer", "onboarding.profile.role_options.freelancer"],
       ["Student", "onboarding.profile.role_options.student"],
     ];
-    for (const [backendValue, i18nKey] of expectedRoleMappings) {
-      expect(profileSetupSrc).toContain(`value: "${backendValue}", i18nKey: "${i18nKey}"`);
+    expect(extractValueI18nPairs(profileSetupAst, "USER_ROLE")).toEqual(expectedRoleMappings);
+
+    const expectedDomainMappings: Array<[string, string]> = [
+      ["Engineering", "onboarding.profile.domain_options.engineering"],
+      ["Product", "onboarding.profile.domain_options.product"],
+      ["Marketing", "onboarding.profile.domain_options.marketing"],
+      ["Sales", "onboarding.profile.domain_options.sales"],
+      ["Operations", "onboarding.profile.domain_options.operations"],
+      ["Legal", "onboarding.profile.domain_options.legal"],
+      ["Finance", "onboarding.profile.domain_options.finance"],
+      ["Human Resources", "onboarding.profile.domain_options.human_resources"],
+      ["Project", "onboarding.profile.domain_options.project"],
+      ["Other", "onboarding.profile.domain_options.other"],
+    ];
+    expect(extractValueI18nPairs(profileSetupAst, "USER_DOMAIN")).toEqual(expectedDomainMappings);
+
+    for (const [arrayName, itemVar] of [
+      ["USER_ROLE", "userRole"],
+      ["USER_DOMAIN", "userDomain"],
+    ] as const) {
+      const optionElements = findMapCallbackJsxElements(profileSetupAst, arrayName);
+      expect(optionElements.length, `${arrayName}.map should render an option element`).toBeGreaterThan(0);
+
+      for (const element of optionElements) {
+        const tagName = element.openingElement.tagName.getText(profileSetupAst);
+        expect(tagName, `${arrayName}.map option must be a semantic <button>`).toBe("button");
+        expect(
+          getJsxStringAttrValue(getJsxAttribute(element.openingElement, "type")),
+          `${arrayName}.map option button must specify type="button"`
+        ).toBe("button");
+        expect(
+          getJsxAttribute(element.openingElement, "aria-pressed"),
+          `${arrayName}.map option button must expose aria-pressed`
+        ).toBeDefined();
+        expect(
+          getJsxAttribute(element.openingElement, "onClick"),
+          `${arrayName}.map option button must handle onClick`
+        ).toBeDefined();
+        expect(element.getText(profileSetupAst)).toContain(`t(${itemVar}.i18nKey)`);
+        expect(element.getText(profileSetupAst)).toContain(`${itemVar}.value`);
+      }
     }
-    expect(profileSetupSrc).toContain("onClick={() => onChange(userRole.value)}");
-    expect(profileSetupSrc).toContain("{t(userRole.i18nKey)}");
+
+    // 2b. onboarding/root.tsx must not use an inline array literal default for invitations prop
+    const onboardingRootAst = parseTsxFile(path.join(repoRoot, "apps/web/components/onboarding/root.tsx"));
+    let foundInvitationsDefault = false;
+    const checkInvitationsDefault = (node: ts.Node): void => {
+      if (
+        ts.isBindingElement(node) &&
+        ts.isIdentifier(node.name) &&
+        node.name.text === "invitations" &&
+        node.initializer
+      ) {
+        foundInvitationsDefault = true;
+        expect(
+          ts.isArrayLiteralExpression(node.initializer),
+          "OnboardingRoot invitations default prop must use a stable module-level constant, not an inline []"
+        ).toBe(false);
+        expect(ts.isIdentifier(node.initializer)).toBe(true);
+      }
+      ts.forEachChild(node, checkInvitationsDefault);
+    };
+    checkInvitationsDefault(onboardingRootAst);
+    expect(foundInvitationsDefault).toBe(true);
 
     // 3. switch-account-modal.tsx must localize modal copy and error toast
     const switchAccountSrc = fs.readFileSync(

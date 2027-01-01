@@ -510,21 +510,26 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                   }}
                   render={({ field: { value, onChange } }) => (
                     <div className="flex flex-wrap gap-2 overflow-auto py-2 break-all">
-                      {USER_ROLE.map((userRole) => (
-                        <div
-                          key={userRole.value}
-                          className={cn(
-                            "shrink-0 rounded border-[0.5px] px-3 py-1.5 text-body-xs-medium hover:cursor-pointer hover:bg-surface-2",
-                            {
-                              "border-accent-strong": value === userRole.value,
-                              "border-strong": value !== userRole.value,
-                            }
-                          )}
-                          onClick={() => onChange(userRole.value)}
-                        >
-                          {t(userRole.i18nKey)}
-                        </div>
-                      ))}
+                      {USER_ROLE.map((userRole) => {
+                        const isSelected = value === userRole.value;
+                        return (
+                          <button
+                            key={userRole.value}
+                            type="button"
+                            aria-pressed={isSelected}
+                            className={cn(
+                              "shrink-0 rounded border-[0.5px] px-3 py-1.5 text-body-xs-medium hover:cursor-pointer hover:bg-surface-2",
+                              {
+                                "border-accent-strong": isSelected,
+                                "border-strong": !isSelected,
+                              }
+                            )}
+                            onClick={() => onChange(userRole.value)}
+                          >
+                            {t(userRole.i18nKey)}
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
                 />
@@ -549,8 +554,10 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                       {USER_DOMAIN.map((userDomain) => {
                         const isSelected = value?.includes(userDomain.value) || false;
                         return (
-                          <div
+                          <button
                             key={userDomain.value}
+                            type="button"
+                            aria-pressed={isSelected}
                             className={`flex-shrink-0 border-[0.5px] hover:cursor-pointer hover:bg-surface-2 ${
                               isSelected ? "border-accent-strong" : "border-strong"
                             } rounded px-3 py-1.5 text-body-xs-medium`}
@@ -564,7 +571,7 @@ export const ProfileSetup = observer(function ProfileSetup(props: Props) {
                             }}
                           >
                             {t(userDomain.i18nKey)}
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
