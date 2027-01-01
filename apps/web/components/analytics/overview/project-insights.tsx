@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
@@ -21,7 +21,7 @@ import { AnalyticsService } from "@/services/analytics.service";
 import AnalyticsSectionWrapper from "../analytics-section-wrapper";
 import { ANALYTICS_CHART_HEIGHT_CLASSNAME } from "../constants";
 import { ProjectInsightsLoader } from "../loaders";
-import { getProjectInsightsRadars } from "./project-insights.helpers";
+import { getProjectInsightsRadars, localizeProjectInsightsData } from "./project-insights.helpers";
 
 const RadarChart = lazy(function RadarChart() {
   return import("@plane/blocks/charts/radar-chart").then((mod) => ({
@@ -33,7 +33,7 @@ const analyticsService = new AnalyticsService();
 
 const ProjectInsights = observer(function ProjectInsights() {
   const params = useParams();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const workspaceSlug = params.workspaceSlug.toString();
   const { selectedDuration, selectedDurationLabel, selectedProjects, selectedCycle, selectedModule, isPeekView } =
     useAnalytics();
@@ -54,6 +54,12 @@ const ProjectInsights = observer(function ProjectInsights() {
       )
   );
 
+  const localizedProjectInsightsData = useMemo(() => {
+    void currentLocale;
+    if (!projectInsightsData) return undefined;
+    return localizeProjectInsightsData(projectInsightsData, t);
+  }, [projectInsightsData, t, currentLocale]);
+
   return (
     <AnalyticsSectionWrapper
       title={`${t("workspace_analytics.project_insights")}`}
@@ -62,7 +68,7 @@ const ProjectInsights = observer(function ProjectInsights() {
     >
       {isLoadingProjectInsight ? (
         <ProjectInsightsLoader />
-      ) : projectInsightsData && projectInsightsData?.length == 0 ? (
+      ) : localizedProjectInsightsData && localizedProjectInsightsData?.length == 0 ? (
         <EmptyStateCompact
           assetKey="unknown"
           assetClassName="size-20"
@@ -71,11 +77,11 @@ const ProjectInsights = observer(function ProjectInsights() {
         />
       ) : (
         <div className="gap-8 xl:flex">
-          {projectInsightsData && (
+          {localizedProjectInsightsData && (
             <Suspense fallback={<ProjectInsightsLoader />}>
               <RadarChart
                 className={cn(ANALYTICS_CHART_HEIGHT_CLASSNAME, "w-full text-accent-primary xl:w-3/5")}
-                data={projectInsightsData}
+                data={localizedProjectInsightsData}
                 dataKey="key"
                 radars={getProjectInsightsRadars(t("reporting.analytics.count"))}
                 margin={{ top: 0, right: 40, bottom: 10, left: 40 }}
@@ -94,7 +100,7 @@ const ProjectInsights = observer(function ProjectInsights() {
                 <div>{t("workspace_analytics.trend_on_charts")}</div>
                 <div>{t("common.work_items")}</div>
               </div>
-              {projectInsightsData?.map((item) => (
+              {localizedProjectInsightsData?.map((item) => (
                 <div key={item.key} className="flex items-center justify-between text-body-xs-regular text-primary">
                   <div>{item.name}</div>
                   <div className="flex items-center gap-1">

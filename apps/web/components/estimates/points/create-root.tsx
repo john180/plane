@@ -13,9 +13,16 @@ import { ESTIMATE_SYSTEMS, estimateCount } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { AddOutline } from "@makeplane/propel/icons";
-import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeError } from "@plane/types";
+import type { TEstimatePointsObject, TEstimateSystemKeys } from "@plane/types";
 import { Sortable } from "@plane/blocks/common";
 // local imports
+import {
+  createEstimateDraftId,
+  getEstimatePointIdentity,
+  type TEstimateDraftErrorMap,
+  type TEstimateDraftPoint,
+  type TEstimateValidationErrorReason,
+} from "../create/stage-two-defaults.helper";
 import { EstimatePointCreate } from "./create";
 import { EstimatePointItemPreview } from "./preview";
 
@@ -24,14 +31,18 @@ type TEstimatePointCreateRoot = {
   projectId: string;
   estimateId: string | undefined;
   estimateType: TEstimateSystemKeys;
-  estimatePoints: TEstimatePointsObject[];
-  setEstimatePoints: Dispatch<SetStateAction<TEstimatePointsObject[] | undefined>>;
-  estimatePointError?: TEstimateTypeError;
+  estimatePoints: TEstimateDraftPoint[];
+  setEstimatePoints: Dispatch<SetStateAction<TEstimateDraftPoint[] | undefined>>;
+  onAddEstimatePoint?: (point: TEstimateDraftPoint) => void;
+  onUpdateEstimatePoint?: (identity: string, value: string) => void;
+  onRemoveEstimatePoint?: (identity: string) => void;
+  onReorderEstimatePoints?: (points: TEstimateDraftPoint[]) => void;
+  estimatePointError?: TEstimateDraftErrorMap;
   handleEstimatePointError?: (
-    key: number,
+    errorKey: string,
     oldValue: string,
     newValue: string,
-    message: string | undefined,
+    reason: TEstimateValidationErrorReason | undefined,
     mode: "add" | "delete"
   ) => void;
 };
@@ -46,54 +57,80 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
     estimateType,
     estimatePoints,
     setEstimatePoints,
+    onAddEstimatePoint,
+    onUpdateEstimatePoint,
+    onRemoveEstimatePoint,
+    onReorderEstimatePoints,
     estimatePointError,
     handleEstimatePointError,
   } = props;
   // states
-  const [estimatePointCreate, setEstimatePointCreate] = useState<TEstimatePointsObject[] | undefined>(undefined);
+  const [estimatePointCreate, setEstimatePointCreate] = useState<TEstimateDraftPoint[] | undefined>(undefined);
 
   const handleEstimatePoint = useCallback(
-    (mode: "add" | "remove" | "update", value: TEstimatePointsObject) => {
+    (mode: "add" | "remove" | "update", value: TEstimateDraftPoint) => {
+      const pointIdentity = getEstimatePointIdentity(value);
       switch (mode) {
         case "add":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return [...prevValue, value];
-          });
+          if (onAddEstimatePoint) {
+            onAddEstimatePoint(value);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return [...prevValue, value];
+            });
+          }
           break;
         case "update":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return prevValue.map((item) => (item.key === value.key ? { ...item, value: value.value } : item));
-          });
+          if (onUpdateEstimatePoint) {
+            onUpdateEstimatePoint(pointIdentity, value.value);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return prevValue.map((item) =>
+                getEstimatePointIdentity(item) === pointIdentity ? { ...item, value: value.value } : item
+              );
+            });
+          }
           break;
         case "remove":
-          setEstimatePoints((prevValue) => {
-            prevValue = prevValue ? [...prevValue] : [];
-            return prevValue.filter((item) => item.key !== value.key);
-          });
+          if (onRemoveEstimatePoint) {
+            onRemoveEstimatePoint(pointIdentity);
+          } else {
+            setEstimatePoints((prevValue) => {
+              prevValue = prevValue ? [...prevValue] : [];
+              return prevValue.filter((item) => getEstimatePointIdentity(item) !== pointIdentity);
+            });
+          }
           break;
         default:
           break;
       }
     },
-    [setEstimatePoints]
+    [onAddEstimatePoint, onRemoveEstimatePoint, onUpdateEstimatePoint, setEstimatePoints]
   );
 
-  const handleEstimatePointCreate = (mode: "add" | "remove", value: TEstimatePointsObject) => {
+  const handleEstimatePointCreate = (mode: "add" | "remove", value: TEstimateDraftPoint) => {
+    const createIdentity = getEstimatePointIdentity(value);
     switch (mode) {
       case "add":
         setEstimatePointCreate((prevValue) => [...(prevValue ?? []), value]);
         break;
       case "remove":
-        setEstimatePointCreate((prevValue) => (prevValue ?? []).filter((item) => item.key !== value.key));
+        setEstimatePointCreate((prevValue) =>
+          (prevValue ?? []).filter((item) => getEstimatePointIdentity(item) !== createIdentity)
+        );
         break;
       default:
         break;
     }
   };
 
-  const handleDragEstimatePoints = (updatedEstimatedOrder: TEstimatePointsObject[]) => {
+  const handleDragEstimatePoints = (updatedEstimatedOrder: TEstimateDraftPoint[]) => {
+    if (onReorderEstimatePoints) {
+      onReorderEstimatePoints(updatedEstimatedOrder);
+      return;
+    }
     const updatedEstimateKeysOrder = updatedEstimatedOrder.map((item, index) => ({ ...item, key: index + 1 }));
     setEstimatePoints(() => updatedEstimateKeysOrder);
   };
@@ -101,12 +138,14 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
   const handleCreate = () => {
     if (estimatePoints && estimatePoints.length + (estimatePointCreate?.length || 0) <= estimateCount.max - 1) {
       const currentKey = estimatePoints.length + (estimatePointCreate?.length || 0) + 1;
+      const createDraftId = createEstimateDraftId("estimate-create");
       handleEstimatePointCreate("add", {
         id: undefined,
         key: currentKey,
         value: "",
+        draftId: createDraftId,
       });
-      handleEstimatePointError?.(currentKey, "", "", undefined, "add");
+      handleEstimatePointError?.(createDraftId, "", "", undefined, "add");
     }
   };
 
@@ -122,55 +161,70 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
       <div>
         <Sortable
           data={estimatePoints}
-          render={(value: TEstimatePointsObject) => (
-            <EstimatePointItemPreview
-              workspaceSlug={workspaceSlug}
-              projectId={projectId}
-              estimateId={estimateId}
-              estimateType={estimateType}
-              estimatePointId={value?.id}
-              estimatePoints={estimatePoints}
-              estimatePoint={value}
-              handleEstimatePointValueUpdate={(estimatePointValue: string) =>
-                handleEstimatePoint("update", { ...value, value: estimatePointValue })
-              }
-              handleEstimatePointValueRemove={() => handleEstimatePoint("remove", value)}
-              estimatePointError={estimatePointError?.[value.key] || undefined}
-              handleEstimatePointError={(
-                newValue: string,
-                message: string | undefined,
-                mode: "add" | "delete" = "add"
-              ) =>
-                handleEstimatePointError && handleEstimatePointError(value.key, value.value, newValue, message, mode)
-              }
-            />
-          )}
-          onChange={(data: TEstimatePointsObject[]) => handleDragEstimatePoints(data)}
-          keyExtractor={(item: TEstimatePointsObject) => item?.id?.toString() || item.value.toString()}
+          render={(value: TEstimateDraftPoint) => {
+            const pointIdentity = getEstimatePointIdentity(value);
+            return (
+              <EstimatePointItemPreview
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                estimateId={estimateId}
+                estimateType={estimateType}
+                estimatePointId={value?.id}
+                estimatePoints={estimatePoints}
+                estimatePoint={value}
+                handleEstimatePointValueUpdate={(estimatePointValue: string) =>
+                  handleEstimatePoint("update", { ...value, value: estimatePointValue })
+                }
+                handleEstimatePointValueRemove={() => handleEstimatePoint("remove", value)}
+                estimatePointError={estimatePointError?.[pointIdentity] || undefined}
+                handleEstimatePointError={(
+                  newValue: string,
+                  reason: TEstimateValidationErrorReason | undefined,
+                  mode: "add" | "delete" = "add"
+                ) =>
+                  handleEstimatePointError &&
+                  handleEstimatePointError(pointIdentity, value.value, newValue, reason, mode)
+                }
+              />
+            );
+          }}
+          onChange={(data: TEstimatePointsObject[]) => handleDragEstimatePoints(data as TEstimateDraftPoint[])}
+          keyExtractor={(item: TEstimateDraftPoint) => getEstimatePointIdentity(item)}
         />
       </div>
 
       {estimatePointCreate &&
-        estimatePointCreate.map((estimatePoint) => (
-          <EstimatePointCreate
-            key={estimatePoint?.key}
-            workspaceSlug={workspaceSlug}
-            projectId={projectId}
-            estimateId={estimateId}
-            estimateType={estimateType}
-            estimatePoints={estimatePoints}
-            handleEstimatePointValue={(estimatePointValue: string) =>
-              handleEstimatePoint("add", { ...estimatePoint, value: estimatePointValue })
-            }
-            closeCallBack={() => handleEstimatePointCreate("remove", estimatePoint)}
-            handleCreateCallback={() => estimatePointCreate.length === 1 && handleCreate()}
-            estimatePointError={estimatePointError?.[estimatePoint.key] || undefined}
-            handleEstimatePointError={(newValue: string, message: string | undefined, mode: "add" | "delete" = "add") =>
-              handleEstimatePointError &&
-              handleEstimatePointError(estimatePoint.key, estimatePoint.value, newValue, message, mode)
-            }
-          />
-        ))}
+        estimatePointCreate.map((estimatePoint) => {
+          const createIdentity = getEstimatePointIdentity(estimatePoint);
+          return (
+            <EstimatePointCreate
+              key={createIdentity}
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              estimateId={estimateId}
+              estimateType={estimateType}
+              estimatePoints={estimatePoints}
+              handleEstimatePointValue={(estimatePointValue: string) =>
+                handleEstimatePoint("add", {
+                  ...estimatePoint,
+                  draftId: createEstimateDraftId(),
+                  value: estimatePointValue,
+                })
+              }
+              closeCallBack={() => handleEstimatePointCreate("remove", estimatePoint)}
+              handleCreateCallback={() => estimatePointCreate.length === 1 && handleCreate()}
+              estimatePointError={estimatePointError?.[createIdentity] || undefined}
+              handleEstimatePointError={(
+                newValue: string,
+                reason: TEstimateValidationErrorReason | undefined,
+                mode: "add" | "delete" = "add"
+              ) =>
+                handleEstimatePointError &&
+                handleEstimatePointError(createIdentity, estimatePoint.value, newValue, reason, mode)
+              }
+            />
+          );
+        })}
       {estimatePoints && estimatePoints.length + (estimatePointCreate?.length || 0) <= estimateCount.max - 1 && (
         <div className="self-start">
           <Button
