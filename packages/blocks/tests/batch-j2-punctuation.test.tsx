@@ -399,7 +399,13 @@ describe("Batch J2: bilingual punctuation & summary regression tests", () => {
             <CustomPieChartTooltip
               dotColor="#3b82f6"
               label="Status"
-              payload={[{ dataKey: "todo", value: 5, name: SPECIAL_B }]}
+              payload={[
+                { dataKey: "todo", value: 5, name: SPECIAL_B },
+                { dataKey: "zero-name", value: 11, name: 0 },
+                { dataKey: "empty-name", value: 13, name: "" },
+                { dataKey: "undefined-name", value: 17, name: undefined },
+                { dataKey: "null-name", value: 19, name: null as unknown as string },
+              ]}
             />
           </div>
         </TranslationProvider>
@@ -408,15 +414,29 @@ describe("Batch J2: bilingual punctuation & summary regression tests", () => {
       const { rerender } = render(renderCharts());
       expect(screen.getByText(`${SPECIAL_A}:`)).toBeTruthy();
       expect(screen.getByText(`${SPECIAL_B}:`)).toBeTruthy();
+      expect(screen.getByText("0:")).toBeTruthy();
       expect(screen.getByText("7")).toBeTruthy();
       expect(screen.getByText("5")).toBeTruthy();
+      expect(screen.getByText("11")).toBeTruthy();
+      expect(screen.getByText("13")).toBeTruthy();
+      expect(screen.getByText("17")).toBeTruthy();
+      expect(screen.getByText("19")).toBeTruthy();
+      expect(screen.queryByText(":")).toBeNull();
+      expect(screen.queryByText("：")).toBeNull();
 
       await switchLang("zh-CN");
       rerender(renderCharts());
       expect(screen.getByText(`${SPECIAL_A}：`)).toBeTruthy();
       expect(screen.getByText(`${SPECIAL_B}：`)).toBeTruthy();
+      expect(screen.getByText("0：")).toBeTruthy();
       expect(screen.getByText("7")).toBeTruthy();
       expect(screen.getByText("5")).toBeTruthy();
+      expect(screen.getByText("11")).toBeTruthy();
+      expect(screen.getByText("13")).toBeTruthy();
+      expect(screen.getByText("17")).toBeTruthy();
+      expect(screen.getByText("19")).toBeTruthy();
+      expect(screen.queryByText(":")).toBeNull();
+      expect(screen.queryByText("：")).toBeNull();
     });
   });
 
