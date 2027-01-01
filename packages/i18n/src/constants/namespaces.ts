@@ -27,6 +27,7 @@ export const NAMESPACES = [
   "reporting",
   "role-auth",
   "settings",
+  "space",
   "stickies",
   "web-shell",
   "work-item",

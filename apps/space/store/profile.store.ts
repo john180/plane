@@ -101,6 +101,7 @@ export class ProfileStore implements IProfileStore {
         this.isLoading = false;
         this.error = {
           status: "user-profile-fetch-error",
+          // i18n-ignore: internal store error state, not rendered in UI
           message: "Failed to fetch user profile",
         };
       });
@@ -133,6 +134,7 @@ export class ProfileStore implements IProfileStore {
       runInAction(() => {
         this.error = {
           status: "user-profile-update-error",
+          // i18n-ignore: internal store error state, not rendered in UI
           message: "Failed to update user profile",
         };
       });

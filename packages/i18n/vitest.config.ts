@@ -1,12 +1,22 @@
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "@plane/constants": path.resolve(import.meta.dirname, "../constants/src/index.ts"),
-      "@plane/types": path.resolve(import.meta.dirname, "../types/src/index.ts"),
-    },
+    alias: [
+      {
+        find: /^@plane\/i18n$/,
+        replacement: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@plane\/constants$/,
+        replacement: fileURLToPath(new URL("../constants/src/index.ts", import.meta.url)),
+      },
+      {
+        find: /^@plane\/types$/,
+        replacement: fileURLToPath(new URL("../types/src/index.ts", import.meta.url)),
+      },
+    ],
   },
   test: {
     environment: "node",
