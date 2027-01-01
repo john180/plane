@@ -4,7 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { Links, Meta, Outlet, Scripts } from "react-router";
+import { useEffect } from "react";
+import { Links, Meta, Outlet, Scripts, useLocation } from "react-router";
+import { useTranslation } from "@plane/i18n";
 // assets
 import appleTouchIcon from "@/app/assets/favicon/apple-touch-icon.png?url";
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
@@ -27,7 +29,9 @@ import "@fontsource/material-symbols-rounded";
 // eslint-disable-next-line import/no-unassigned-import
 import "@fontsource/ibm-plex-mono";
 
+// i18n-ignore: SSR meta fallback; client document.title is synced via useTranslation in Root
 const APP_TITLE = "Plane Publish | Make your Plane boards public with one-click";
+// i18n-ignore: SSR meta description fallback
 const APP_DESCRIPTION = "Plane Publish shares public boards and work items.";
 
 export const links: Route.LinksFunction = () => [
@@ -88,6 +92,16 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export default function Root() {
+  const { t, currentLocale } = useTranslation();
+  const location = useLocation();
+
+  useEffect(() => {
+    // Only override the default document title on non-board routes so published project names stay intact.
+    if (!location.pathname.startsWith("/issues/")) {
+      document.title = t("space.meta.title");
+    }
+  }, [currentLocale, location.pathname, t]);
+
   return <Outlet />;
 }
 

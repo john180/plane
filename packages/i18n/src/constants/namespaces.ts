@@ -23,6 +23,7 @@ export const NAMESPACES = [
   "project",
   "project-settings",
   "settings",
+  "space",
   "stickies",
   "work-item",
   "workspace",

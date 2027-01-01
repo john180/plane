@@ -51,9 +51,10 @@ export const PeekOverviewIssueProperties = observer(function PeekOverviewIssuePr
     copyTextToClipboard(urlToCopy).then(() => {
       setToast({
         type: "info",
-        title: "Link copied!",
-        message: "Work item link copied to clipboard",
+        title: t("common.link_copied"),
+        message: t("common.copied_to_clipboard"),
       });
+      return;
     });
   };
 

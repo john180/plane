@@ -19,7 +19,9 @@ import { usePublish, usePublishList } from "@/hooks/store/publish";
 import { useIssueFilter } from "@/hooks/store/use-issue-filter";
 import type { Route } from "./+types/layout";
 
+// i18n-ignore: product brand name
 const DEFAULT_TITLE = "Plane";
+// i18n-ignore: SSR meta description fallback when published board has no custom description
 const DEFAULT_DESCRIPTION = "Made with Plane, an AI-powered work management platform with publishing capabilities.";
 
 interface IssueMetadata {
