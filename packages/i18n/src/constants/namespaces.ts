@@ -38,6 +38,7 @@ export const NAMESPACES = [
   "space",
   "stickies",
   "stickies-links-errors",
+  "timezone",
   "ui-a11y",
   "ui-copy",
   "ui-punctuation",
@@ -45,6 +46,7 @@ export const NAMESPACES = [
   "work-item",
   "work-item-activity",
   "workspace",
+  "workspace-notifications",
   "workspace-settings",
 ] as const;
 

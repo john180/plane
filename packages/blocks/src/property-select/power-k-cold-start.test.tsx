@@ -109,8 +109,8 @@ describe("Power K English cold-start bilingual search with real cmdk@1.1.1 & i18
   let CommandRenderer: TCommandRendererModule["CommandRenderer"];
 
   beforeAll(async () => {
-    await initPromise;
-    const [cmdkMod, searchMod, itemMod, prioritiesMod, themesMod, commandMod] = await Promise.all([
+    const [, cmdkMod, searchMod, itemMod, prioritiesMod, themesMod, commandMod] = await Promise.all([
+      initPromise,
       importFromWeb<TCmdkModule>("apps/web/node_modules/cmdk/dist/index.mjs"),
       importFromWeb<TBilingualSearchModule>("apps/web/components/power-k/ui/renderer/bilingual-search.ts"),
       importFromWeb<TCommandItemModule>("apps/web/components/power-k/ui/modal/command-item.tsx"),
@@ -127,7 +127,7 @@ describe("Power K English cold-start bilingual search with real cmdk@1.1.1 & i18
     PowerKWorkItemPrioritiesMenu = prioritiesMod.PowerKWorkItemPrioritiesMenu;
     PowerKPreferencesThemesMenu = themesMod.PowerKPreferencesThemesMenu;
     CommandRenderer = commandMod.CommandRenderer;
-  });
+  }, 30_000);
 
   afterAll(async () => {
     await setLanguage("en");
