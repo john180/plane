@@ -1,0 +1,21 @@
+{
+  "shared_copy": {
+    "divider": {
+      "or": "or"
+    },
+    "onboarding": {
+      "step_progress": "{currentStep} of {totalSteps} {totalSteps, plural, one {step} other {steps}}"
+    },
+    "progress": {
+      "percentage_of_total": "{percentage}% of {total}"
+    },
+    "duration": {
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
+    "drag_overlay": {
+      "ordered_by": "This layout is ordered by {orderBy}.",
+      "entity_epic": "epic",
+      "entity_work_item": "work item"
+    }
+  }
+}

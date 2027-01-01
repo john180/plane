@@ -27,6 +27,7 @@ export const NAMESPACES = [
   "reporting",
   "role-auth",
   "settings",
+  "shared-copy",
   "shared-errors",
   "space",
   "stickies",
