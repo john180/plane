@@ -8,6 +8,7 @@ import { set } from "lodash-es";
 import { observable, action, makeObservable, runInAction, computed } from "mobx";
 import { computedFn } from "mobx-utils";
 // types
+import { i18nInstance } from "@plane/i18n";
 import type { IProjectView, TViewFilters } from "@plane/types";
 // constants
 // helpers
@@ -28,7 +29,7 @@ export interface IProjectViewStore {
   projectViewIds: string[] | null;
   // computed actions
   getProjectViews: (projectId: string) => IProjectView[] | undefined;
-  getFilteredProjectViews: (projectId: string) => IProjectView[] | undefined;
+  getFilteredProjectViews: (projectId: string, untitledLabel?: string) => IProjectView[] | undefined;
   getViewById: (viewId: string) => IProjectView;
   // fetch actions
   fetchViews: (workspaceSlug: string, projectId: string) => Promise<undefined | IProjectView[]>;
@@ -116,15 +117,16 @@ export class ProjectViewStore implements IProjectViewStore {
   /**
    * returns viewsIds of issues
    */
-  getFilteredProjectViews = computedFn((projectId: string) => {
+  getFilteredProjectViews = computedFn((projectId: string, untitledLabel?: string) => {
     if (!this.fetchedMap[projectId]) return undefined;
 
+    const resolvedUntitledLabel = untitledLabel ?? i18nInstance.t("untitled");
     const ViewsList = Object.values(this.viewMap ?? {});
     // helps to filter views based on the projectId, searchQuery and filters
     let filteredViews = ViewsList.filter(
       (view) =>
         view?.project === projectId &&
-        getViewName(view.name).toLowerCase().includes(this.filters.searchQuery.toLowerCase()) &&
+        getViewName(view.name, resolvedUntitledLabel).toLowerCase().includes(this.filters.searchQuery.toLowerCase()) &&
         shouldFilterView(view, this.filters.filters)
     );
     filteredViews = orderViews(filteredViews, this.filters.sortKey, this.filters.sortBy);
