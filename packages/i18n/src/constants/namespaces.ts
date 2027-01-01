@@ -6,6 +6,7 @@
 
 export const NAMESPACES = [
   "accessibility",
+  "active-cycles-preview",
   "admin",
   "app-metadata",
   "auth",
