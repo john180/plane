@@ -27,11 +27,25 @@ export const AppliedFiltersList = observer(function AppliedFiltersList(props: Pr
   const { appliedFilters = {}, handleRemoveAllFilters, handleRemoveFilter } = props;
   const { t } = useTranslation();
 
+  const getFilterLabel = (filterKey: keyof TFilters): string => {
+    switch (filterKey) {
+      case "priority":
+        return t("common.priority");
+      case "state":
+        return t("common.state");
+      case "labels":
+        return t("common.labels");
+      default:
+        return replaceUnderscoreIfSnakeCase(filterKey);
+    }
+  };
+
   return (
     <div className="flex flex-wrap items-stretch gap-2">
       {Object.entries(appliedFilters).map(([key, value]) => {
         const filterKey = key as keyof TFilters;
         const filterValue = value as TFilters[keyof TFilters];
+        const filterLabel = getFilterLabel(filterKey);
 
         if (!filterValue) return;
 
@@ -40,7 +54,7 @@ export const AppliedFiltersList = observer(function AppliedFiltersList(props: Pr
             key={filterKey}
             className="flex flex-wrap items-center gap-2 rounded-md border border-subtle px-2 py-1 capitalize"
           >
-            <span className="text-caption-sm-regular text-tertiary">{replaceUnderscoreIfSnakeCase(filterKey)}</span>
+            <span className="text-caption-sm-regular text-tertiary">{filterLabel}</span>
             <div className="flex flex-wrap items-center gap-1">
               {filterKey === "priority" && (
                 <AppliedPriorityFilters
@@ -59,7 +73,7 @@ export const AppliedFiltersList = observer(function AppliedFiltersList(props: Pr
               <IconButton
                 variant="ghost"
                 size="xs"
-                aria-label={`${t("common.remove")} ${replaceUnderscoreIfSnakeCase(filterKey)}`}
+                aria-label={`${t("common.remove")} ${filterLabel}`}
                 showTooltip={false}
                 icon={<Icon icon={CloseOutline} />}
                 onClick={() => handleRemoveFilter(filterKey, null)}

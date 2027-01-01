@@ -1,0 +1,88 @@
+{
+  "space": {
+    "meta": {
+      "title": "Plane Publish | Make your Plane boards public with one-click",
+      "description": "Plane Publish shares public boards and work items.",
+      "board_description": "Made with Plane, an AI-powered work management platform with publishing capabilities."
+    },
+    "common": {
+      "user": "User",
+      "sign_in": "Sign in",
+      "powered_by": "Powered by",
+      "loading_logo_alt": "Plane loading logo",
+      "background_pattern_alt": "Plane background pattern"
+    },
+    "error_page": {
+      "title": "Yikes! That doesn't look good.",
+      "description": "Something went wrong while loading this page. Please refresh and contact your administrator if the problem persists.",
+      "refresh": "Refresh"
+    },
+    "instance_failure": {
+      "image_alt": "Plane instance failure image",
+      "title": "Unable to fetch instance details.",
+      "description_line_1": "We were unable to fetch the details of the instance.",
+      "description_line_2": "Fret not, it might just be a connectivity issue."
+    },
+    "public_board": {
+      "not_found_description": "The public board does not exist. Please check the URL."
+    },
+    "auth": {
+      "header": {
+        "sign_in": {
+          "title": "Sign in to upvote or comment",
+          "subtitle": "Contribute in nudging the features you want to get built."
+        },
+        "sign_up": {
+          "title": "View, comment, and do more",
+          "subtitle": "Sign up or log in to work with Plane work items and Pages."
+        },
+        "default": {
+          "title": "Comment or react to work items",
+          "subtitle": "Use Plane to add your valuable inputs to features."
+        }
+      },
+      "oauth": {
+        "provider_logo_alt": "{provider} logo"
+      },
+      "unique_code": {
+        "resend_in_short": "Resend in {seconds}s"
+      },
+      "terms": {
+        "sign_up_prefix": "By creating an account, you agree to our",
+        "sign_in_prefix": "By signing in, you agree to our"
+      },
+      "logged_in": {
+        "image_alt": "User already logged in",
+        "title": "Nice! Just one more step.",
+        "description": "Enter the public-share URL or link of the view or Page you are trying to see in the browser's address bar."
+      }
+    },
+    "filters": {
+      "dropdown": "Dropdown",
+      "view_all": "View all",
+      "view_less": "View less"
+    },
+    "comments": {
+      "placeholder": "Add comment...",
+      "post_error": "Comment could not be posted. Please try again.",
+      "sign_in_to_comment": "Sign in to add your comment",
+      "commented": "commented",
+      "timestamp_tooltip": "{date} at {time}",
+      "bot_display_name": "{name} Bot"
+    },
+    "editor": {
+      "toolbar": {
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strikethrough": "Strikethrough",
+        "bulleted_list": "Bulleted list",
+        "numbered_list": "Numbered list",
+        "to_do_list": "To-do list",
+        "quote": "Quote",
+        "code": "Code",
+        "image": "Image"
+      }
+    }
+  }
+}

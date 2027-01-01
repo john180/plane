@@ -7,6 +7,7 @@
 import type { MutableRefObject } from "react";
 import { forwardRef, useCallback, useRef, useState } from "react";
 import { observer } from "mobx-react";
+import { useTranslation } from "@plane/i18n";
 //types
 import type {
   TGroupedIssues,
@@ -65,6 +66,7 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
   } = props;
 
   // hooks
+  const { t } = useTranslation();
   const [intersectionElement, setIntersectionElement] = useState<HTMLSpanElement | null>(null);
   const columnRef = useRef<HTMLDivElement | null>(null);
 
@@ -101,7 +103,7 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
       onClick={loadMoreIssuesInThisGroup}
     >
       {" "}
-      Load More &darr;
+      {t("common.load_more")} &darr;
     </button>
   );
 
@@ -128,8 +130,8 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
           <>{loadMore}</>
         ) : (
           <div className="flex flex-col gap-2">
-            {Array.from({ length: 2 }).map((_, index) => (
-              <KanbanIssueBlockLoader key={index} />
+            {["loader-1", "loader-2"].map((loaderKey) => (
+              <KanbanIssueBlockLoader key={loaderKey} />
             ))}
             <KanbanIssueBlockLoader ref={setIntersectionElement} />
           </div>

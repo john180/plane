@@ -19,6 +19,7 @@ import { Tooltip, TooltipProvider } from "@makeplane/propel/components/tooltip";
 import { TOOLBAR_ITEMS } from "@plane/editor";
 import type { ToolbarMenuItem, EditorRefApi } from "@plane/editor";
 import { useTranslation } from "@plane/i18n";
+import type { TTranslationKeys, TTranslationStore } from "@plane/i18n";
 
 type Props = {
   executeCommand: (item: ToolbarMenuItem) => void;
@@ -29,7 +30,30 @@ type Props = {
   editorRef: EditorRefApi | null;
 };
 
+type TTranslate = TTranslationStore["t"];
+
 const toolbarItems = TOOLBAR_ITEMS.lite;
+
+export const TOOLBAR_ITEM_LABEL_KEYS: Record<string, TTranslationKeys> = {
+  bold: "space.editor.toolbar.bold",
+  italic: "space.editor.toolbar.italic",
+  underline: "space.editor.toolbar.underline",
+  strikethrough: "space.editor.toolbar.strikethrough",
+  "text-align-left": "editor.alignment.left",
+  "text-align-center": "editor.alignment.center",
+  "text-align-right": "editor.alignment.right",
+  "bulleted-list": "space.editor.toolbar.bulleted_list",
+  "numbered-list": "space.editor.toolbar.numbered_list",
+  "to-do-list": "space.editor.toolbar.to_do_list",
+  quote: "space.editor.toolbar.quote",
+  code: "space.editor.toolbar.code",
+  image: "space.editor.toolbar.image",
+};
+
+export const getToolbarItemLabel = (item: Pick<ToolbarMenuItem, "renderKey" | "name">, t: TTranslate): string => {
+  const translationKey = TOOLBAR_ITEM_LABEL_KEYS[item.renderKey];
+  return translationKey ? t(translationKey) : item.name;
+};
 
 // keep focus (and the current selection) inside the editor when a toolbar control is pressed, so
 // formatting commands don't run against a lost selection
@@ -82,27 +106,30 @@ export function IssueCommentToolbar(props: Props) {
               <React.Fragment key={key}>
                 {index > 0 && <ToolbarSeparator />}
                 <ToolbarGroup>
-                  {toolbarItems[key].map((item) => (
-                    <Tooltip key={item.renderKey} label={item.name} shortcut={item.shortcut?.join(" + ")}>
-                      {key === "complex" ? (
-                        <ToolbarButton
-                          aria-label={item.name}
-                          icon={<Icon icon={item.icon} />}
-                          onMouseDown={preserveEditorFocus}
-                          onClick={() => executeCommand(item)}
-                        />
-                      ) : (
-                        <ToolbarToggle
-                          aria-label={item.name}
-                          render={<button className="data-pressed:text-icon-secondary!" />}
-                          icon={<Icon icon={item.icon} />}
-                          pressed={!!activeStates[item.renderKey]}
-                          onMouseDown={preserveEditorFocus}
-                          onPressedChange={() => executeCommand(item)}
-                        />
-                      )}
-                    </Tooltip>
-                  ))}
+                  {toolbarItems[key].map((item) => {
+                    const itemLabel = getToolbarItemLabel(item, t);
+                    return (
+                      <Tooltip key={item.renderKey} label={itemLabel} shortcut={item.shortcut?.join(" + ")}>
+                        {key === "complex" ? (
+                          <ToolbarButton
+                            aria-label={itemLabel}
+                            icon={<Icon icon={item.icon} />}
+                            onMouseDown={preserveEditorFocus}
+                            onClick={() => executeCommand(item)}
+                          />
+                        ) : (
+                          <ToolbarToggle
+                            aria-label={itemLabel}
+                            render={<button className="data-pressed:text-icon-secondary!" />}
+                            icon={<Icon icon={item.icon} />}
+                            pressed={!!activeStates[item.renderKey]}
+                            onMouseDown={preserveEditorFocus}
+                            onPressedChange={() => executeCommand(item)}
+                          />
+                        )}
+                      </Tooltip>
+                    );
+                  })}
                 </ToolbarGroup>
               </React.Fragment>
             ))}

@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react";
 import { useSearchParams } from "next/navigation";
 // plane imports
@@ -13,7 +13,6 @@ import { useTranslation } from "@plane/i18n";
 import type { IEmailCheckData } from "@plane/types";
 import { OAuthOptions } from "@plane/blocks/auth";
 // helpers
-import type { TAuthErrorInfo } from "@/helpers/authentication.helper";
 import { EErrorAlertType, authErrorHandler, EAuthenticationErrorCodes } from "@/helpers/authentication.helper";
 // hooks
 import { useOAuthConfig } from "@/hooks/oauth";
@@ -40,59 +39,63 @@ export const AuthRoot = observer(function AuthRoot() {
   const [authMode, setAuthMode] = useState<EAuthModes>(EAuthModes.SIGN_UP);
   const [authStep, setAuthStep] = useState<EAuthSteps>(EAuthSteps.EMAIL);
   const [email, setEmail] = useState(emailParam ? emailParam.toString() : "");
-  const [errorInfo, setErrorInfo] = useState<TAuthErrorInfo | undefined>(undefined);
+  const [errorContext, setErrorContext] = useState<
+    { code?: EAuthenticationErrorCodes | string; email?: string } | undefined
+  >(undefined);
   const [isPasswordAutoset, setIsPasswordAutoset] = useState(true);
   // hooks
   const { config } = useInstance();
   const { t } = useTranslation();
 
+  const errorInfo = useMemo(
+    () => (errorContext ? authErrorHandler(errorContext.code, errorContext.email, t) : undefined),
+    [errorContext, t]
+  );
+
   useEffect(() => {
     if (error_code) {
-      const errorhandler = authErrorHandler(error_code?.toString() as EAuthenticationErrorCodes, undefined, t);
-      if (errorhandler) {
-        if (
-          [
-            EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
-            EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
-          ].includes(errorhandler.code)
-        ) {
-          setAuthMode(EAuthModes.SIGN_IN);
-          setAuthStep(EAuthSteps.PASSWORD);
-        }
-        if (errorhandler.code === EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_UP) {
-          setAuthMode(EAuthModes.SIGN_UP);
-          setAuthStep(EAuthSteps.PASSWORD);
-        }
-        if (
-          [
-            EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_IN,
-            EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_IN,
-            EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN,
-          ].includes(errorhandler.code)
-        ) {
-          setAuthMode(EAuthModes.SIGN_IN);
-          setAuthStep(EAuthSteps.UNIQUE_CODE);
-        }
-        if (
-          [
-            EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_UP,
-            EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_UP,
-            EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP,
-          ].includes(errorhandler.code)
-        ) {
-          setAuthMode(EAuthModes.SIGN_UP);
-          setAuthStep(EAuthSteps.UNIQUE_CODE);
-        }
-        setErrorInfo(errorhandler);
+      const parsedCode = error_code.toString();
+      if (
+        [
+          EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_IN,
+          EAuthenticationErrorCodes.PASSWORD_SIGN_IN_LIMITED,
+        ].includes(parsedCode as EAuthenticationErrorCodes)
+      ) {
+        setAuthMode(EAuthModes.SIGN_IN);
+        setAuthStep(EAuthSteps.PASSWORD);
       }
+      if (parsedCode === EAuthenticationErrorCodes.AUTHENTICATION_FAILED_SIGN_UP) {
+        setAuthMode(EAuthModes.SIGN_UP);
+        setAuthStep(EAuthSteps.PASSWORD);
+      }
+      if (
+        [
+          EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_IN,
+          EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_IN,
+          EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_IN,
+        ].includes(parsedCode as EAuthenticationErrorCodes)
+      ) {
+        setAuthMode(EAuthModes.SIGN_IN);
+        setAuthStep(EAuthSteps.UNIQUE_CODE);
+      }
+      if (
+        [
+          EAuthenticationErrorCodes.INVALID_MAGIC_CODE_SIGN_UP,
+          EAuthenticationErrorCodes.EXPIRED_MAGIC_CODE_SIGN_UP,
+          EAuthenticationErrorCodes.EMAIL_CODE_ATTEMPT_EXHAUSTED_SIGN_UP,
+        ].includes(parsedCode as EAuthenticationErrorCodes)
+      ) {
+        setAuthMode(EAuthModes.SIGN_UP);
+        setAuthStep(EAuthSteps.UNIQUE_CODE);
+      }
+      setErrorContext({ code: parsedCode });
     }
   }, [error_code]);
 
   const isSMTPConfigured = config?.is_smtp_configured || false;
   const isMagicLoginEnabled = config?.is_magic_login_enabled || false;
   const isEmailPasswordEnabled = config?.is_email_password_enabled || false;
-  const oAuthActionText = authMode === EAuthModes.SIGN_UP ? "Sign up" : "Sign in";
-  const { isOAuthEnabled, oAuthOptions } = useOAuthConfig(oAuthActionText);
+  const { isOAuthEnabled, oAuthOptions } = useOAuthConfig(authMode);
 
   // submit handler- email verification
   const handleEmailVerification = async (data: IEmailCheckData) => {
@@ -118,8 +121,7 @@ export const AuthRoot = observer(function AuthRoot() {
             setIsPasswordAutoset(false);
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
-            const errorhandler = authErrorHandler("5005" as EAuthenticationErrorCodes, undefined, t);
-            setErrorInfo(errorhandler);
+            setErrorContext({ code: EAuthenticationErrorCodes.INVALID_EMAIL });
           }
         } else {
           if (isSMTPConfigured && isMagicLoginEnabled && response.status === "MAGIC_CODE") {
@@ -128,15 +130,14 @@ export const AuthRoot = observer(function AuthRoot() {
           } else if (isEmailPasswordEnabled) {
             setAuthStep(EAuthSteps.PASSWORD);
           } else {
-            const errorhandler = authErrorHandler("5006" as EAuthenticationErrorCodes, undefined, t);
-            setErrorInfo(errorhandler);
+            setErrorContext({ code: "5006" });
           }
         }
         return;
       })
       .catch((error) => {
-        const errorhandler = authErrorHandler(error?.error_code?.toString(), data?.email || undefined, t);
-        if (errorhandler?.type) setErrorInfo(errorhandler);
+        const parsedCode = error?.error_code?.toString();
+        setErrorContext({ code: parsedCode, email: data?.email || undefined });
       });
   };
 
@@ -147,8 +148,8 @@ export const AuthRoot = observer(function AuthRoot() {
       .generateUniqueCode(payload)
       .then(() => ({ code: "" }))
       .catch((error) => {
-        const errorhandler = authErrorHandler(error?.error_code.toString(), undefined, t);
-        if (errorhandler?.type) setErrorInfo(errorhandler);
+        const parsedCode = error?.error_code?.toString();
+        setErrorContext({ code: parsedCode });
         throw error;
       });
   };
@@ -157,7 +158,7 @@ export const AuthRoot = observer(function AuthRoot() {
     <div className="mt-10 flex w-full flex-grow flex-col items-center justify-center py-6">
       <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">
         {errorInfo && errorInfo?.type === EErrorAlertType.BANNER_ALERT && (
-          <AuthBanner bannerData={errorInfo} handleBannerData={(value) => setErrorInfo(value)} />
+          <AuthBanner bannerData={errorInfo} handleBannerData={(value) => !value && setErrorContext(undefined)} />
         )}
         <AuthHeader authMode={authMode} />
         {isOAuthEnabled && <OAuthOptions options={oAuthOptions} compact={authStep === EAuthSteps.PASSWORD} />}
