@@ -25,6 +25,21 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
     assert.equal(i18nInstance.hasResourceBundle("zh-CN", "work-item-activity"), false);
     assert.equal(i18nInstance.hasResourceBundle("zh-CN", "common"), false);
 
+    const safeTranslate = (key: string, options?: { lng?: string }) => {
+      if (options?.lng) {
+        if (!i18nInstance.exists(key, { lng: options.lng, fallbackLng: false })) return "";
+        return i18nInstance.t(key, { lng: options.lng, fallbackLng: false });
+      }
+      return i18nInstance.t(key);
+    };
+
+    // First render happens BEFORE zh-CN bundle is loaded: must not pollute i18next-icu cache
+    for (const priority of ISSUE_PRIORITIES) {
+      const label = i18nInstance.t(priority.i18n_title);
+      const preLoadKeywords = getPowerKCommandKeywords(priority.i18n_title, label, [priority.key], safeTranslate);
+      assert.equal(filterPowerKCommand(label, label, preLoadKeywords), 1);
+    }
+
     // Mirrors PowerKWorkItemPrioritiesMenu mount-time targeted load
     await loadLanguageNamespace("zh-CN", "work-item-activity");
 
@@ -50,9 +65,7 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
     for (const [index, [priorityKey, expectedEn, expectedZh]] of expected.entries()) {
       const priority = ISSUE_PRIORITIES[index];
       const label = i18nInstance.t(priority.i18n_title);
-      const keywords = getPowerKCommandKeywords(priority.i18n_title, label, [priority.key], (key, options) =>
-        i18nInstance.t(key, options)
-      );
+      const keywords = getPowerKCommandKeywords(priority.i18n_title, label, [priority.key], safeTranslate);
 
       assert.equal(priority.key, priorityKey);
       assert.equal(label, expectedEn);
@@ -61,6 +74,12 @@ describe("Batch P web helpers (dashboard duration & Power K priority search)", (
       assert.equal(filterPowerKCommand(label, priorityKey, keywords), 1);
       assert.equal(filterPowerKCommand(label, "unrelated-query", keywords), 0);
     }
+
+    // Switching to zh-CN after pre-load keyword calls must display real Chinese (no stale ICU fallback)
+    await setLanguage("zh-CN");
+    assert.equal(i18nInstance.t("work_item_activity.priority.urgent"), "紧急");
+    await setLanguage("en");
+    assert.equal(i18nInstance.t("work_item_activity.priority.urgent"), "Urgent");
   });
 
   it("returns localized duration labels and custom date range prefixes in en and zh-CN", async () => {
