@@ -13,6 +13,18 @@ const ALLOWED_LOCALES = ["en", "zh"];
 const ALLOWED_FILES = ["data.json", "messages.json"];
 const ALLOWED_ASSET_PATTERN = /^\/emojibase\/(en|zh)\/(data|messages)\.json$/;
 
+function stripLeadingAndTrailingSlashes(value) {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) === 47) {
+    start += 1;
+  }
+  while (end > start && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(start, end);
+}
+
 function normalizeBasePrefix(base) {
   const trimmed = base.trim();
   if (!trimmed || trimmed === "/" || trimmed === "./" || trimmed === ".") return "";
@@ -23,7 +35,7 @@ function normalizeBasePrefix(base) {
       return "";
     }
   }
-  const normalized = trimmed.replace(/^\/+|\/+$/g, "");
+  const normalized = stripLeadingAndTrailingSlashes(trimmed);
   return normalized ? `/${normalized}` : "";
 }
 

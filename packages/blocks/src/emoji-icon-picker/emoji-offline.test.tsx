@@ -36,17 +36,42 @@ type RecordedRequest = {
   method: string;
 };
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return end === value.length ? value : value.slice(0, end);
+}
+
 function resolveFetchUrl(url: string): URL {
   return new URL(url, document.baseURI);
 }
 
-function isSameOriginRequest(url: string): boolean {
-  return resolveFetchUrl(url).origin === window.location.origin;
+function expectStrictLocalEmojiRequests(
+  requests: RecordedRequest[],
+  expectedPathnames: readonly string[],
+  expectedOrigin = window.location.origin
+) {
+  expect(requests.length).toBeGreaterThan(0);
+  const allowedPathnames = new Set(expectedPathnames);
+  const observedPathnames = new Set<string>();
+
+  for (const request of requests) {
+    const parsed = resolveFetchUrl(request.url);
+    expect(parsed.origin).toBe(expectedOrigin);
+    expect(allowedPathnames.has(parsed.pathname)).toBe(true);
+    observedPathnames.add(parsed.pathname);
+  }
+
+  for (const expectedPath of expectedPathnames) {
+    expect(observedPathnames.has(expectedPath)).toBe(true);
+  }
 }
 
 function installLocalEmojibaseFetchInterceptor(allowedPrefix = "/emojibase") {
   const requests: RecordedRequest[] = [];
-  const normalizedPrefix = allowedPrefix.replace(/\/+$/, "");
+  const normalizedPrefix = stripTrailingSlashes(allowedPrefix);
   const assetRegex = new RegExp(
     `^${normalizedPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/(en|zh)/(data|messages)\\.json$`
   );
@@ -178,6 +203,12 @@ describe("resolveEmojibaseUrl", () => {
     expect(resolveEmojibaseUrlFromSources({ pageOrigin: undefined, viteBaseUrl: "/spaces/" })).toBe(
       "/spaces/emojibase"
     );
+    expect(resolveEmojibaseUrlFromSources({ pageOrigin: origin, routerBasename: `/spaces${"/".repeat(2000)}` })).toBe(
+      `${origin}/spaces/emojibase`
+    );
+    expect(
+      resolveEmojibaseUrlFromSources({ pageOrigin: origin, documentBaseHref: `/subpath/${"/".repeat(2000)}` })
+    ).toBe(`${origin}/subpath/${"/".repeat(2000)}emojibase`);
   });
 
   it("rejects cross-origin <base href>, Vite absolute/protocol-relative URLs, and router basenames and anchors to page origin", () => {
@@ -261,9 +292,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText(/Smileys & emotion/i)).toBeDefined();
     });
 
-    expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/en/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
+    expectStrictLocalEmojiRequests(requests, ["/emojibase/en/data.json", "/emojibase/en/messages.json"]);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "rocket" } });
@@ -296,9 +325,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText("笑脸")).toBeDefined();
     });
 
-    expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
-    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/zh/"))).toBe(true);
+    expectStrictLocalEmojiRequests(requests, ["/emojibase/zh/data.json", "/emojibase/zh/messages.json"]);
   });
 
   it("loads Chinese categories and Chinese search offline via local /emojibase/zh/* while keeping app locale zh-CN", async () => {
@@ -321,9 +348,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText("笑脸")).toBeDefined();
     });
 
-    expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/emojibase/zh/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
+    expectStrictLocalEmojiRequests(requests, ["/emojibase/zh/data.json", "/emojibase/zh/messages.json"]);
 
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "火箭" } });
@@ -376,13 +401,12 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText(/Smileys & emotion/i)).toBeDefined();
     });
 
-    expect(
-      requests.every((r) => {
-        const pathname = resolveFetchUrl(r.url).pathname;
-        return pathname.startsWith("/emojibase/en/") || pathname.startsWith("/emojibase/zh/");
-      })
-    ).toBe(true);
-    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
+    expectStrictLocalEmojiRequests(requests, [
+      "/emojibase/en/data.json",
+      "/emojibase/en/messages.json",
+      "/emojibase/zh/data.json",
+      "/emojibase/zh/messages.json",
+    ]);
   });
 
   it("supports non-root base paths via EmojiPicker and preserves icon tab switching", async () => {
@@ -407,9 +431,7 @@ describe("EmojiRoot offline self-hosted emojibase-data", () => {
       expect(screen.getByText("笑脸")).toBeDefined();
     });
 
-    expect(requests.length).toBeGreaterThan(0);
-    expect(requests.every((r) => resolveFetchUrl(r.url).pathname.startsWith("/spaces/emojibase/zh/"))).toBe(true);
-    expect(requests.every((r) => isSameOriginRequest(r.url))).toBe(true);
+    expectStrictLocalEmojiRequests(requests, ["/spaces/emojibase/zh/data.json", "/spaces/emojibase/zh/messages.json"]);
 
     // Verify icon tab switching remains intact
     const iconsTab = screen.getByRole("tab", { name: "图标" });
