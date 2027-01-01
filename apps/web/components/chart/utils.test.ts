@@ -232,6 +232,99 @@ describe("Batch H runtime regression: applied date chips and analytics chart loc
     assert.equal(parsedCustom.schema["label-1"], "Customer Bug");
   });
 
+  it("localizes backend null-sentinel buckets (ASSIGNEES -> Unassigned, other dimensions -> None) without touching user entities named 'None'", () => {
+    const ungroupedAssignees = {
+      data: [
+        { key: "user-1", name: "Alice", count: 5 },
+        { key: "None", name: "None", count: 3 },
+      ],
+      schema: {},
+    } as unknown as TChart;
+
+    setRuntimeLocale("zh-CN");
+    const zhAssignees = parseChartData(
+      ungroupedAssignees,
+      ChartXAxisProperty.ASSIGNEES,
+      undefined,
+      undefined,
+      translate
+    );
+    assert.deepEqual(
+      zhAssignees.data.map((d) => ({ key: d.key, name: d.name })),
+      [
+        { key: "user-1", name: "Alice" },
+        { key: "None", name: "未分配" },
+      ]
+    );
+
+    setRuntimeLocale("en");
+    const enAssignees = parseChartData(
+      ungroupedAssignees,
+      ChartXAxisProperty.ASSIGNEES,
+      undefined,
+      undefined,
+      translate
+    );
+    assert.deepEqual(
+      enAssignees.data.map((d) => ({ key: d.key, name: d.name })),
+      [
+        { key: "user-1", name: "Alice" },
+        { key: "None", name: "Unassigned" },
+      ]
+    );
+
+    // Grouped chart: x_axis=LABELS with null bucket + group_by=ASSIGNEES with null bucket + real label literally named "None"
+    const groupedChart = {
+      data: [
+        { key: "none", name: "None", count: 4, none: 2, "user-1": 2 },
+        { key: "label-uuid-1", name: "None", count: 1, none: 1, "user-1": 0 },
+      ],
+      schema: {
+        none: "None",
+        "user-1": "Alice",
+      },
+    } as unknown as TChart;
+
+    setRuntimeLocale("zh-CN");
+    const zhGrouped = parseChartData(
+      groupedChart,
+      ChartXAxisProperty.LABELS,
+      ChartXAxisProperty.ASSIGNEES,
+      undefined,
+      translate
+    );
+    assert.equal(zhGrouped.data[0].key, "none");
+    assert.equal(zhGrouped.data[0].name, "无");
+    // Real user label with UUID key and name "None" is preserved verbatim
+    assert.equal(zhGrouped.data[1].key, "label-uuid-1");
+    assert.equal(zhGrouped.data[1].name, "None");
+    assert.equal(zhGrouped.schema.none, "未分配");
+    assert.equal(zhGrouped.schema["user-1"], "Alice");
+
+    // Non-assignee group_by null bucket uses "无" / "None"
+    const groupedByCycle = {
+      data: [{ key: "cycle-1", name: "Sprint 1", count: 3, none: 3 }],
+      schema: { none: "None" },
+    } as unknown as TChart;
+    const zhCycleGroup = parseChartData(
+      groupedByCycle,
+      ChartXAxisProperty.CYCLES,
+      ChartXAxisProperty.MODULES,
+      undefined,
+      translate
+    );
+    assert.equal(zhCycleGroup.schema.none, "无");
+    setRuntimeLocale("en");
+    const enCycleGroup = parseChartData(
+      groupedByCycle,
+      ChartXAxisProperty.CYCLES,
+      ChartXAxisProperty.MODULES,
+      undefined,
+      translate
+    );
+    assert.equal(enCycleGroup.schema.none, "None");
+  });
+
   it("formats cross-year chart MONTH grouping naturally in zh-CN and preserves English format", () => {
     const crossYearChart = {
       data: [{ key: "2024-01-15", name: "2024-01-15", count: 3 }],

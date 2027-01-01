@@ -84,7 +84,7 @@ export const CycleAppliedFiltersList = observer(function CycleAppliedFiltersList
                   type="button"
                   variant="ghost"
                   size="xs"
-                  aria-label={`${t("aria_labels.common.remove")}: ${filterLabel}`}
+                  aria-label={t("ui_copy.aria.remove_item", { label: filterLabel })}
                   onClick={() => handleRemoveFilter(filterKey, null)}
                   icon={<Icon icon={CloseOutline} />}
                 />

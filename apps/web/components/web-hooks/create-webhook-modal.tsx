@@ -111,7 +111,9 @@ export function CreateWebhookModal(props: ICreateWebhookModal) {
       <DialogContent
         size="md"
         aria-label={
-          generatedWebhook ? t("workspace_settings.key_created") : t("workspace_settings.settings.webhooks.modal.title")
+          generatedWebhook
+            ? t("ui_copy.webhook_secret_key.generated.title")
+            : t("workspace_settings.settings.webhooks.modal.title")
         }
       >
         {generatedWebhook ? (

@@ -219,7 +219,11 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
           <div className="flex gap-2">
             {/* Duration */}
             <Tooltip
-              label={userTimezoneDateRange ? `${t("project_cycles.in_your_timezone")}: ${userTimezoneDateRange}` : ""}
+              label={
+                userTimezoneDateRange
+                  ? t("ui_copy.cycles.in_your_timezone_range", { range: userTimezoneDateRange })
+                  : ""
+              }
               layout="stacked"
               disabled={!showUserTimezoneTooltip}
             >
@@ -249,7 +253,7 @@ export const CycleListItemAction = observer(function CycleListItemAction(props: 
                 to: getDate(cycleDetails.end_date) ?? null,
               }}
               onChange={() => {}}
-              placeholder={`${t("project_cycles.start_date")} - ${t("project_cycles.end_date")}`}
+              placeholder={t("ui_copy.cycles.date_range_placeholder")}
               showTooltip={showUserTimezoneTooltip}
               tooltipHeading={t("project_cycles.in_your_timezone")}
               tooltipContent={userTimezoneDateRange ?? ""}
