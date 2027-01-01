@@ -28,6 +28,7 @@ import { setToast } from "@plane/blocks/toast";
 // helpers
 import { authErrorHandler } from "@/helpers/authentication.helper";
 import type { EAuthenticationErrorCodes } from "@/helpers/authentication.helper";
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useUser } from "@/hooks/store/user";
 // services
@@ -119,7 +120,7 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
   const [confirmWith, setConfirmWith] = useState<"code" | "password">("code");
   // store hooks
   const { data: currentUser, signOut } = useUser();
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   const changeEmailT = (path: string, params?: Record<string, string>) =>
     t(`account_settings.profile.change_email_modal.${path}`, params);
   // form info
@@ -160,7 +161,7 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
       case "too_many_attempts":
         return changeEmailT(`form.code.errors.${reason}`);
       default:
-        return error || message || changeEmailT("form.code.errors.invalid");
+        return resolveLocalizedErrorMessage(error || message, changeEmailT("form.code.errors.invalid"), currentLocale);
     }
   };
 
@@ -227,7 +228,11 @@ export const ChangeEmailModal = observer(function ChangeEmailModal(props: Props)
         ? typeof errorInfo.message === "string"
           ? errorInfo.message
           : String(errorInfo.message)
-        : err?.error_message || changeEmailT("form.email.errors.validation_failed");
+        : resolveLocalizedErrorMessage(
+            err?.error_message,
+            changeEmailT("form.email.errors.validation_failed"),
+            currentLocale
+          );
 
       setError("email", { type: "custom", message: errorMessage });
     }

@@ -12,6 +12,7 @@ import type { TIssueLink, TIssueServiceType } from "@plane/types";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
+import { getLocalizedWorkItemErrorMessage } from "../../issue-layouts/filters/i18n-helpers";
 import type { TLinkOperations } from "../../issue-detail/links";
 
 export const useLinkOperations = (
@@ -37,7 +38,7 @@ export const useLinkOperations = (
           });
         } catch (error: any) {
           setToast({
-            message: error?.data?.error ?? t("links.toasts.not_created.message"),
+            message: getLocalizedWorkItemErrorMessage(t, error, t("links.toasts.not_created.message"), "link"),
             type: "error",
             title: t("links.toasts.not_created.title"),
           });
@@ -55,7 +56,7 @@ export const useLinkOperations = (
           });
         } catch (error: any) {
           setToast({
-            message: error?.data?.error ?? t("links.toasts.not_updated.message"),
+            message: getLocalizedWorkItemErrorMessage(t, error, t("links.toasts.not_updated.message"), "link"),
             type: "error",
             title: t("links.toasts.not_updated.title"),
           });

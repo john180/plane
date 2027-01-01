@@ -113,11 +113,15 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
 
         <div className="px-5">
           <p className="mt-0.5 stroke-[1.5] text-caption-sm-regular text-tertiary">
-            Added {calculateTimeAgo(linkDetail.created_at)}
+            {t("work_item_activity.link.added_ago", { time: calculateTimeAgo(linkDetail.created_at) })}
             <br />
             {createdByDetails && (
               <>
-                by {createdByDetails?.is_bot ? createdByDetails?.first_name + " Bot" : createdByDetails?.display_name}
+                {t("work_item_activity.link.added_by", {
+                  name: createdByDetails?.is_bot
+                    ? t("work_item_activity.common.bot_suffix", { name: createdByDetails?.first_name ?? "" })
+                    : (createdByDetails?.display_name ?? ""),
+                })}
               </>
             )}
           </p>

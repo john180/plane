@@ -9,9 +9,12 @@ import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 // types
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { IIssueLabel } from "@plane/types";
 // ui
 import { ConfirmDialog } from "@plane/blocks/dialog";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useLabel } from "@/hooks/store/use-label";
 
@@ -29,6 +32,7 @@ export const DeleteLabelModal = observer(function DeleteLabelModal(props: Props)
   const { deleteLabel } = useLabel();
   // states
   const [isDeleteLoading, setIsDeleteLoading] = useState(false);
+  const { t, currentLocale } = useTranslation();
 
   const handleClose = () => {
     onClose();
@@ -45,14 +49,11 @@ export const DeleteLabelModal = observer(function DeleteLabelModal(props: Props)
       handleClose();
     } catch (err) {
       setIsDeleteLoading(false);
-      const error =
-        err && typeof err === "object" && "error" in err && typeof err.error === "string" && err.error
-          ? err.error
-          : "Label could not be deleted. Please try again.";
+      const rawError = err && typeof err === "object" && "error" in err ? err.error : undefined;
       setToast({
         type: "error",
-        title: "Error!",
-        message: error,
+        title: t("error"),
+        message: resolveLocalizedErrorMessage(rawError, t("management.labels.delete.error"), currentLocale),
       });
     }
   };
@@ -63,13 +64,8 @@ export const DeleteLabelModal = observer(function DeleteLabelModal(props: Props)
       handleSubmit={handleDeletion}
       isSubmitting={isDeleteLoading}
       isOpen={isOpen}
-      title="Delete Label"
-      content={
-        <>
-          Are you sure you want to delete <span className="font-medium text-primary">{data?.name}</span>? This will
-          remove the label from all the work item and from any views where the label is being filtered upon.
-        </>
-      }
+      title={t("management.labels.delete.title")}
+      content={<>{t("management.labels.delete.confirm_description", { name: data?.name ?? "" })}</>}
     />
   );
 });

@@ -7,8 +7,11 @@
 import { observer } from "mobx-react";
 // plane imports
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 // components
 import { DataTable } from "@/components/common/data-table";
+// helpers
+import { resolveLocalizedErrorMessage } from "@/helpers/localized-error.helper";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUser, useUserPermissions } from "@/hooks/store/user";
@@ -31,6 +34,7 @@ export const ProjectMemberListItem = observer(function ProjectMemberListItem(pro
   const { memberDetails, projectId, workspaceSlug } = props;
   // router
   const router = useAppRouter();
+  const { t, currentLocale } = useTranslation();
   // store hooks
   const { leaveProject } = useUserPermissions();
   const { data: currentUser } = useUser();
@@ -55,16 +59,20 @@ export const ProjectMemberListItem = observer(function ProjectMemberListItem(pro
         .catch((err) => {
           setToast({
             type: "error",
-            title: "You can’t leave this project yet.",
-            message: err?.error || "Something went wrong. Please try again.",
+            title: t("management.project.members.leave.error_title"),
+            message: resolveLocalizedErrorMessage(
+              err?.error,
+              t("something_went_wrong_please_try_again"),
+              currentLocale
+            ),
           });
         });
     } else
       await removeMemberFromProject(workspaceSlug.toString(), projectId.toString(), memberId).catch((err) =>
         setToast({
           type: "error",
-          title: "You can't remove the member from this project yet.",
-          message: err?.error || "Something went wrong. Please try again.",
+          title: t("management.project.members.remove.error_title"),
+          message: resolveLocalizedErrorMessage(err?.error, t("something_went_wrong_please_try_again"), currentLocale),
         })
       );
   };

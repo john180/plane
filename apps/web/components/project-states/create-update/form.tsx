@@ -57,7 +57,7 @@ export function StateForm(props: TStateForm) {
     const name = formData?.name || undefined;
     if (!formData || !name) {
       let currentErrors: Partial<Record<keyof IState, string>> = {};
-      if (!name) currentErrors = { ...currentErrors, name: "Name is required" };
+      if (!name) currentErrors = { ...currentErrors, name: t("management.states.form.name_required") };
       setErrors(currentErrors);
       return;
     }
@@ -132,7 +132,7 @@ export function StateForm(props: TStateForm) {
           variant="secondary"
           size="md"
           stretch="auto"
-          label="Cancel"
+          label={t("common.cancel")}
           disabled={buttonDisabled}
           onClick={onCancel}
         />

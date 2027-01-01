@@ -215,7 +215,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-xs bg-[#203b80]" />
-                                Created
+                                {t("management.profile.stats.created")}
                               </div>
                               <div className="font-medium">
                                 {project.created_issues} {t("issues")}
@@ -224,7 +224,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-xs bg-[#3f76ff]" />
-                                Assigned
+                                {t("management.profile.stats.assigned")}
                               </div>
                               <div className="font-medium">
                                 {project.assigned_issues} {t("issues")}
@@ -233,7 +233,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-xs bg-[#f59e0b]" />
-                                Due
+                                {t("management.profile.stats.due")}
                               </div>
                               <div className="font-medium">
                                 {project.pending_issues} {t("issues")}
@@ -242,7 +242,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 <div className="h-2.5 w-2.5 rounded-xs bg-[#16a34a]" />
-                                Completed
+                                {t("common.completed")}
                               </div>
                               <div className="font-medium">
                                 {project.completed_issues} {t("issues")}

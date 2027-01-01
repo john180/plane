@@ -6,8 +6,10 @@
 
 // plane imports
 import type { TOAuthConfigs } from "@plane/types";
+// types
+import type { EAuthModes } from "@/types/auth";
 
-export const useExtendedOAuthConfig = (_oauthActionText: string): TOAuthConfigs => ({
+export const useExtendedOAuthConfig = (_authMode: EAuthModes): TOAuthConfigs => ({
   isOAuthEnabled: false,
   oAuthOptions: [],
 });

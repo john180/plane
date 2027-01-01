@@ -9,8 +9,10 @@ import { observer } from "mobx-react";
 // icons
 import { EIconSize } from "@plane/constants";
 import { StateGroupIcon } from "@plane/blocks/icons";
+import { useTranslation } from "@plane/i18n";
 import type { TStateGroups } from "@plane/types";
 import { RemovableChip } from "@/components/common/removable-chip";
+import { getLocalizedStateGroupLabel } from "../i18n-helpers";
 
 type Props = {
   handleRemove: (val: string) => void;
@@ -19,19 +21,23 @@ type Props = {
 
 export const AppliedStateGroupFilters = observer(function AppliedStateGroupFilters(props: Props) {
   const { handleRemove, values } = props;
+  const { t } = useTranslation();
 
   return (
     <>
-      {values.map((stateGroup) => (
-        <RemovableChip
-          key={stateGroup}
-          variant="soft"
-          icon={<StateGroupIcon stateGroup={stateGroup as TStateGroups} size={EIconSize.SM} />}
-          label={stateGroup}
-          ariaLabel={stateGroup}
-          onRemove={() => handleRemove(stateGroup)}
-        />
-      ))}
+      {values.map((stateGroup) => {
+        const label = getLocalizedStateGroupLabel(t, stateGroup);
+        return (
+          <RemovableChip
+            key={stateGroup}
+            variant="soft"
+            icon={<StateGroupIcon stateGroup={stateGroup as TStateGroups} size={EIconSize.SM} />}
+            label={label}
+            ariaLabel={label}
+            onRemove={() => handleRemove(stateGroup)}
+          />
+        );
+      })}
     </>
   );
 });
