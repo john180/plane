@@ -4,5 +4,5 @@
  * See the LICENSE file for details.
  */
 
-export { i18nInstance, initPromise } from "./instance";
+export { i18nInstance, initPromise, loadLanguageNamespace } from "./instance";
 export { resetLanguagePreference, setLanguage } from "./set-language";

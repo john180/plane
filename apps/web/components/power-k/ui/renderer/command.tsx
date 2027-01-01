@@ -4,16 +4,56 @@
  * See the LICENSE file for details.
  */
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Command } from "cmdk";
 // plane imports
-import { i18nInstance, useTranslation } from "@plane/i18n";
+import { i18nInstance, loadLanguageNamespace, useTranslation } from "@plane/i18n";
+import type { TLanguage, TNamespace } from "@plane/i18n";
 // local imports
 import type { TPowerKCommandConfig, TPowerKCommandGroup, TPowerKContext } from "../../core/types";
 import { PowerKModalCommandItem } from "../modal/command-item";
 import { CONTEXT_ENTITY_MAP } from "../pages/context-based";
 import { getPowerKCommandKeywords as buildPowerKCommandKeywords } from "./bilingual-search";
 import { POWER_K_GROUP_PRIORITY, POWER_K_GROUP_I18N_TITLES } from "./shared";
+
+const BILINGUAL_SEARCH_LANGUAGES: readonly TLanguage[] = ["en", "zh-CN"];
+const COMMAND_SEARCH_NAMESPACE: TNamespace = "power-k";
+
+const hasBilingualNamespace = (namespace: TNamespace): boolean =>
+  BILINGUAL_SEARCH_LANGUAGES.every((lng) => i18nInstance.hasResourceBundle(lng, namespace));
+
+/**
+ * Ensures the single required `namespace` is loaded for bilingual (`en` + `zh-CN`)
+ * Power K search without switching active language or preloading unrelated namespaces.
+ */
+export function usePowerKBilingualNamespace(namespace: TNamespace): boolean {
+  const [, setLoadedNamespace] = useState<string | null>(() => (hasBilingualNamespace(namespace) ? namespace : null));
+  const isReady = hasBilingualNamespace(namespace);
+
+  useEffect(() => {
+    if (hasBilingualNamespace(namespace)) return;
+    let isCancelled = false;
+    void (async () => {
+      try {
+        await Promise.all(
+          BILINGUAL_SEARCH_LANGUAGES.filter((lng) => !i18nInstance.hasResourceBundle(lng, namespace)).map((lng) =>
+            loadLanguageNamespace(lng, namespace)
+          )
+        );
+        if (!isCancelled) {
+          setLoadedNamespace(namespace);
+        }
+      } catch {
+        // Non-blocking: active-language and extra keyword search remain available
+      }
+    })();
+    return () => {
+      isCancelled = true;
+    };
+  }, [namespace]);
+
+  return isReady;
+}
 
 type Props = {
   commands: TPowerKCommandConfig[];
@@ -26,7 +66,19 @@ export const getPowerKCommandKeywords = (
   translatedTitle: string,
   extraKeywords?: string[]
 ): string[] =>
-  buildPowerKCommandKeywords(i18nTitle, translatedTitle, extraKeywords, (key, options) => i18nInstance.t(key, options));
+  buildPowerKCommandKeywords(i18nTitle, translatedTitle, extraKeywords, (key, options) => {
+    const targetLng = options?.lng;
+    if (targetLng) {
+      // Avoid calling t(key, { lng }) before the target language bundle is loaded;
+      // otherwise i18next falls back to English and i18next-icu caches the English
+      // fallback under the target language's cache key permanently.
+      if (!i18nInstance.exists(key, { lng: targetLng, fallbackLng: false })) {
+        return "";
+      }
+      return i18nInstance.t(key, { lng: targetLng, fallbackLng: false });
+    }
+    return i18nInstance.t(key);
+  });
 
 export function CommandRenderer(props: Props) {
   const { commands, context, onCommandSelect } = props;
@@ -34,6 +86,7 @@ export function CommandRenderer(props: Props) {
   const { activeContext } = context;
   // translation
   const { t } = useTranslation();
+  usePowerKBilingualNamespace(COMMAND_SEARCH_NAMESPACE);
   // Translated once here rather than per badge, so rows don't each subscribe to i18n
   const keySequenceSeparator = t("power_k.shortcuts_modal.sequence_separator");
 

@@ -31,10 +31,9 @@ export function ProfileStateDistribution({ stateDistribution, userProfile }: Pro
   if (!userProfile) return null;
 
   const getStateGroupLabel = (stateGroup: string) => {
-    const labelKey = STATE_GROUP_LABEL_KEYS[stateGroup];
-    return labelKey
-      ? t(labelKey)
-      : (STATE_GROUPS[stateGroup as keyof typeof STATE_GROUPS]?.label ?? capitalizeFirstLetter(stateGroup));
+    const labelKey =
+      STATE_GROUP_LABEL_KEYS[stateGroup] ?? STATE_GROUPS[stateGroup as keyof typeof STATE_GROUPS]?.i18n_label;
+    return labelKey ? t(labelKey) : capitalizeFirstLetter(stateGroup);
   };
 
   return (
