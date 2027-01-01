@@ -1,6 +1,10 @@
 {
   "timezone_selector": {
     "utc_search_alias": "Coordinated Universal Time",
+    "search_aliases": {
+      "asia_shanghai": "Shanghai",
+      "asia_yangon": "Yangon, Rangoon"
+    },
     "locations": {
       "africa_algiers": "Algiers",
       "africa_casablanca": "Casablanca",

@@ -1,6 +1,10 @@
 {
   "timezone_selector": {
     "utc_search_alias": "协调世界时",
+    "search_aliases": {
+      "asia_shanghai": "上海",
+      "asia_yangon": "仰光"
+    },
     "locations": {
       "africa_algiers": "阿尔及尔",
       "africa_casablanca": "卡萨布兰卡",
@@ -76,7 +80,7 @@
       "asia_ulaanbaatar": "乌兰巴托",
       "asia_vladivostok": "符拉迪沃斯托克",
       "asia_yakutsk": "雅库茨克",
-      "asia_yangon": "仰光（Rangoon）",
+      "asia_yangon": "仰光",
       "asia_yekaterinburg": "叶卡捷琳堡",
       "asia_yerevan": "埃里温",
       "atlantic_azores": "亚速尔群岛",

@@ -7,7 +7,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { createInstance } from "i18next";
+import ICU from "i18next-icu";
+import resourcesToBackend from "i18next-resources-to-backend";
 import { describe, expect, it } from "vitest";
+import { FALLBACK_LANGUAGE, LANGUAGE_BY_TAG } from "../constants/language";
 import { NAMESPACES } from "../constants/namespaces";
 import { i18nInstance, setLanguage } from "./index";
 
@@ -150,8 +154,8 @@ describe("Batch W: timezone selector localization and multi-alias search regress
     const enKeys = Object.keys(enTimezone).toSorted();
     const zhKeys = Object.keys(zhTimezone).toSorted();
     expect(zhKeys).toEqual(enKeys);
-    // 118 IANA locations + 1 UTC location + 1 UTC search alias = 120 keys
-    expect(enKeys).toHaveLength(120);
+    // 118 IANA locations + 1 UTC location + 1 UTC search alias + 2 search_aliases = 122 keys
+    expect(enKeys).toHaveLength(122);
 
     for (const key of zhKeys) {
       expect(zhTimezone[key]!.trim().length, `zh-CN value empty for ${key}`).toBeGreaterThan(0);
@@ -335,7 +339,10 @@ describe("Batch W: timezone selector localization and multi-alias search regress
     // Names with commas, parentheses, and apostrophes preserved without truncation
     expect(byValue.get("America/Mexico_City")?.displayLabel).toBe("UTC-06:00 瓜达拉哈拉、墨西哥城、蒙特雷");
     expect(byValue.get("Europe/Paris")?.displayLabel).toBe("UTC+01:00 中欧时间（柏林、罗马、巴黎）");
-    expect(byValue.get("Asia/Yangon")?.displayLabel).toBe("UTC+06:30 仰光（Rangoon）");
+    expect(byValue.get("Asia/Yangon")?.label).toBe("仰光");
+    expect(byValue.get("Asia/Yangon")?.displayLabel).toBe("UTC+06:30 仰光");
+    expect(byValue.get("Asia/Yangon")?.keywords).toContain("Yangon");
+    expect(byValue.get("Asia/Yangon")?.keywords).toContain("Rangoon");
     expect(byValue.get("Pacific/Tongatapu")?.displayLabel).toBe("UTC+13:00 努库阿洛法");
 
     await setLanguage("en");
@@ -400,33 +407,105 @@ describe("Batch W: timezone selector localization and multi-alias search regress
     await setLanguage("en");
   });
 
-  it("supports multi-alias search (Chinese, English alias, IANA, offsets) and en -> zh-CN -> en switching", async () => {
+  it("supports bidirectional search on English cold start without ICU zh-CN cache poisoning and across en -> zh-CN -> en", async () => {
     const helper = await loadHelper();
     const { filterPowerKCommand } = await loadPowerKSearch();
 
-    // Start in en
-    await setLanguage("en");
-    const enOptions = helper.buildTimezoneOptions(backendPayload, translate);
-    const enShanghai = enOptions.find((option) => option.value === "Asia/Shanghai")!;
-    const enUtc = enOptions.find((option) => option.value === "UTC")!;
-    expect(enShanghai.displayLabel).toBe("UTC+08:00 Beijing");
-    expect(enUtc.displayLabel).toBe("UTC");
-    expect(enUtc.query.toLowerCase()).toContain("coordinated universal time");
+    // Fresh i18next + ICU instance cold-starting in English with zh-CN NOT loaded yet
+    const coldI18n = createInstance();
+    await coldI18n
+      .use(ICU)
+      .use(
+        resourcesToBackend((language: string, namespace: string) => {
+          const resolvedLanguage = LANGUAGE_BY_TAG.get(language) ?? FALLBACK_LANGUAGE;
+          return import(`../locales/${resolvedLanguage}/${namespace}.json`);
+        })
+      )
+      .init({
+        lng: "en",
+        fallbackLng: FALLBACK_LANGUAGE,
+        supportedLngs: [...LANGUAGE_BY_TAG.keys()],
+        ns: ["timezone"],
+        defaultNS: "timezone",
+        keySeparator: ".",
+        nsSeparator: false,
+        interpolation: { escapeValue: false },
+        returnNull: false,
+        returnEmptyString: false,
+      });
 
-    // Switch to zh-CN
+    expect(coldI18n.hasResourceBundle("zh-CN", "timezone")).toBe(false);
+
+    const coldTranslate = (key: string, params?: Record<string, unknown>): string =>
+      params === undefined ? String(coldI18n.t(key)) : String(coldI18n.t(key, params));
+
+    // 1. English cold start: every one of the 118 IANA options + UTC must be searchable in Chinese
+    const coldEnOptions = helper.buildTimezoneOptions(backendPayload, coldTranslate);
+    expect(coldEnOptions).toHaveLength(119);
+    // Must NOT have loaded zh-CN bundle or invoked cross-language t(key, { lng: "zh-CN" })
+    expect(coldI18n.hasResourceBundle("zh-CN", "timezone")).toBe(false);
+
+    for (const option of coldEnOptions.slice(0, -1)) {
+      expect(
+        /[\u4e00-\u9fff]/.test(option.query),
+        `Expected Chinese search alias on English cold start for ${option.value}, got query="${option.query}"`
+      ).toBe(true);
+    }
+
+    const coldEnShanghai = coldEnOptions.find((option) => option.value === "Asia/Shanghai")!;
+    const coldEnYangon = coldEnOptions.find((option) => option.value === "Asia/Yangon")!;
+    const coldEnUtc = coldEnOptions.find((option) => option.value === "UTC")!;
+
+    expect(coldEnShanghai.displayLabel).toBe("UTC+08:00 Beijing");
+    for (const term of ["北京", "上海", "Beijing", "Shanghai", "Asia/Shanghai", "UTC+08:00", "GMT+08:00"]) {
+      expect(coldEnShanghai.query.toLowerCase()).toContain(term.toLowerCase());
+      expect(filterPowerKCommand(coldEnShanghai.value, term, coldEnShanghai.keywords)).toBe(1);
+    }
+
+    expect(coldEnYangon.displayLabel).toBe("UTC+06:30 Yangon (Rangoon)");
+    for (const term of ["仰光", "Yangon", "Rangoon", "Asia/Yangon", "UTC+06:30"]) {
+      expect(coldEnYangon.query.toLowerCase()).toContain(term.toLowerCase());
+      expect(filterPowerKCommand(coldEnYangon.value, term, coldEnYangon.keywords)).toBe(1);
+    }
+
+    expect(coldEnUtc.displayLabel).toBe("UTC");
+    for (const term of ["UTC", "Coordinated Universal Time", "协调世界时"]) {
+      expect(coldEnUtc.query.toLowerCase()).toContain(term.toLowerCase());
+      expect(filterPowerKCommand(coldEnUtc.value, term, coldEnUtc.keywords)).toBe(1);
+    }
+
+    // 2. Switch cold instance to zh-CN: verify NO ICU English fallback was cached
+    await coldI18n.changeLanguage("zh-CN");
+    const coldZhOptions = helper.buildTimezoneOptions(backendPayload, coldTranslate);
+    for (const option of coldZhOptions.slice(0, -1)) {
+      expect(
+        /[\u4e00-\u9fff]/.test(option.label),
+        `ICU cache regression: expected Chinese label after switching to zh-CN for ${option.value}, got "${option.label}"`
+      ).toBe(true);
+    }
+    expect(coldZhOptions.find((option) => option.value === "Asia/Yangon")?.displayLabel).toBe("UTC+06:30 仰光");
+    expect(coldZhOptions.find((option) => option.value === "Asia/Shanghai")?.displayLabel).toBe("UTC+08:00 北京");
+
+    // 3. Switch back to en on shared i18nInstance and verify en -> zh-CN -> en bidirectional search
     await setLanguage("zh-CN");
     const zhOptions = helper.buildTimezoneOptions(backendPayload, translate);
     const zhShanghai = zhOptions.find((option) => option.value === "Asia/Shanghai")!;
+    const zhYangon = zhOptions.find((option) => option.value === "Asia/Yangon")!;
     const zhKolkata = zhOptions.find((option) => option.value === "Asia/Kolkata")!;
     const zhUtc = zhOptions.find((option) => option.value === "UTC")!;
 
     expect(zhShanghai.displayLabel).toBe("UTC+08:00 北京");
+    expect(zhYangon.displayLabel).toBe("UTC+06:30 仰光");
     expect(zhUtc.displayLabel).toBe("UTC");
 
-    // ComboboxField substring search (query) + Power K filterPowerKCommand (value + keywords)
-    for (const term of ["北京", "Beijing", "Asia/Shanghai", "shanghai", "UTC+08:00", "GMT+08:00"]) {
+    for (const term of ["北京", "上海", "Beijing", "Shanghai", "Asia/Shanghai", "shanghai", "UTC+08:00", "GMT+08:00"]) {
       expect(zhShanghai.query.toLowerCase()).toContain(term.toLowerCase());
       expect(filterPowerKCommand(zhShanghai.value, term, zhShanghai.keywords)).toBe(1);
+    }
+
+    for (const term of ["仰光", "Yangon", "Rangoon", "Asia/Yangon", "UTC+06:30", "GMT+06:30"]) {
+      expect(zhYangon.query.toLowerCase()).toContain(term.toLowerCase());
+      expect(filterPowerKCommand(zhYangon.value, term, zhYangon.keywords)).toBe(1);
     }
 
     for (const term of ["新德里", "孟买", "New Delhi", "Mumbai", "Asia/Kolkata", "UTC+05:30"]) {
@@ -439,12 +518,25 @@ describe("Batch W: timezone selector localization and multi-alias search regress
       expect(filterPowerKCommand(zhUtc.value, term, zhUtc.keywords)).toBe(1);
     }
 
-    // Switch back to en
+    // Switch back to en: all 118 options + UTC must still support Chinese search
     await setLanguage("en");
     const enOptionsAgain = helper.buildTimezoneOptions(backendPayload, translate);
     expect(enOptionsAgain.find((option) => option.value === "Asia/Shanghai")?.displayLabel).toBe("UTC+08:00 Beijing");
     expect(enOptionsAgain.find((option) => option.value === "America/Los_Angeles")?.displayLabel).toBe(
       "UTC-08:00 Pacific Time (US and Canada)"
     );
+    for (const option of enOptionsAgain.slice(0, -1)) {
+      expect(
+        /[\u4e00-\u9fff]/.test(option.query),
+        `Expected Chinese search alias after switching back to en for ${option.value}, got query="${option.query}"`
+      ).toBe(true);
+    }
+    const enShanghaiAgain = enOptionsAgain.find((option) => option.value === "Asia/Shanghai")!;
+    const enUtcAgain = enOptionsAgain.find((option) => option.value === "UTC")!;
+    expect(enShanghaiAgain.query).toContain("北京");
+    expect(enShanghaiAgain.query).toContain("上海");
+    expect(filterPowerKCommand(enShanghaiAgain.value, "上海", enShanghaiAgain.keywords)).toBe(1);
+    expect(enUtcAgain.query).toContain("协调世界时");
+    expect(filterPowerKCommand(enUtcAgain.value, "协调世界时", enUtcAgain.keywords)).toBe(1);
   });
 });

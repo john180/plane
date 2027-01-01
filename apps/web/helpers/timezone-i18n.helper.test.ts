@@ -23,12 +23,8 @@ function resolveKey(root: Record<string, unknown>, key: string): string | undefi
 
 function createTranslator(locale: "en" | "zh-CN") {
   const primary = (locale === "zh-CN" ? zhTimezone : enTimezone) as Record<string, unknown>;
-  const english = enTimezone as Record<string, unknown>;
 
-  return (key: string, params?: Record<string, unknown>): string => {
-    const resource = params?.lng === "en" ? english : primary;
-    return resolveKey(resource, key) ?? key;
-  };
+  return (key: string): string => resolveKey(primary, key) ?? key;
 }
 
 describe("timezone-i18n.helper", () => {
@@ -88,6 +84,12 @@ describe("timezone-i18n.helper", () => {
       gmt_offset: "GMT+05:45",
     },
     {
+      value: "Asia/Yangon",
+      label: "Yangon (Rangoon)",
+      utc_offset: "UTC+06:30",
+      gmt_offset: "GMT+06:30",
+    },
+    {
       value: "Asia/Shanghai",
       label: "Beijing",
       utc_offset: "UTC+08:00",
@@ -99,7 +101,15 @@ describe("timezone-i18n.helper", () => {
     const grouped = groupTimezones(sampleBackendTimezones);
     assert.deepEqual(
       grouped.map((item) => item.value),
-      ["Pacific/Marquesas", "America/Los_Angeles", "America/Caracas", "Asia/Kolkata", "Asia/Kathmandu", "Asia/Shanghai"]
+      [
+        "Pacific/Marquesas",
+        "America/Los_Angeles",
+        "America/Caracas",
+        "Asia/Kolkata",
+        "Asia/Kathmandu",
+        "Asia/Yangon",
+        "Asia/Shanghai",
+      ]
     );
 
     const kolkata = grouped.find((item) => item.value === "Asia/Kolkata");
@@ -113,6 +123,8 @@ describe("timezone-i18n.helper", () => {
 
     assert.equal(enOptions.find((item) => item.value === "Asia/Shanghai")?.displayLabel, "UTC+08:00 Beijing");
     assert.equal(zhOptions.find((item) => item.value === "Asia/Shanghai")?.displayLabel, "UTC+08:00 北京");
+    assert.equal(enOptions.find((item) => item.value === "Asia/Yangon")?.displayLabel, "UTC+06:30 Yangon (Rangoon)");
+    assert.equal(zhOptions.find((item) => item.value === "Asia/Yangon")?.displayLabel, "UTC+06:30 仰光");
     assert.equal(zhOptions.find((item) => item.value === "Pacific/Marquesas")?.displayLabel, "UTC-09:30 马克萨斯群岛");
     assert.equal(zhOptions.find((item) => item.value === "Asia/Kathmandu")?.displayLabel, "UTC+05:45 加德满都");
     assert.equal(
@@ -124,12 +136,35 @@ describe("timezone-i18n.helper", () => {
       "UTC+05:30 钦奈、加尔各答、孟买、新德里"
     );
 
+    const enShanghai = enOptions.find((item) => item.value === "Asia/Shanghai");
+    assert.ok(enShanghai?.query.includes("北京"));
+    assert.ok(enShanghai?.query.includes("上海"));
+    assert.ok(enShanghai?.query.includes("Beijing"));
+    assert.ok(enShanghai?.query.includes("Asia/Shanghai"));
+
+    const enYangon = enOptions.find((item) => item.value === "Asia/Yangon");
+    assert.ok(enYangon?.query.includes("仰光"));
+    assert.ok(enYangon?.query.includes("Yangon"));
+    assert.ok(enYangon?.query.includes("Rangoon"));
+
+    const enUtc = enOptions.at(-1);
+    assert.equal(enUtc?.value, "UTC");
+    assert.ok(enUtc?.query.includes("协调世界时"));
+    assert.ok(enUtc?.query.toLowerCase().includes("coordinated universal time"));
+
     const zhShanghai = zhOptions.find((item) => item.value === "Asia/Shanghai");
     assert.ok(zhShanghai?.query.includes("北京"));
+    assert.ok(zhShanghai?.query.includes("上海"));
     assert.ok(zhShanghai?.query.includes("Beijing"));
     assert.ok(zhShanghai?.query.includes("Asia/Shanghai"));
     assert.ok(zhShanghai?.query.includes("GMT+08:00"));
     assert.ok(zhShanghai?.query.includes("UTC+08:00"));
+
+    const zhYangon = zhOptions.find((item) => item.value === "Asia/Yangon");
+    assert.ok(zhYangon?.query.includes("仰光"));
+    assert.ok(zhYangon?.query.includes("Yangon"));
+    assert.ok(zhYangon?.query.includes("Rangoon"));
+    assert.ok(zhYangon?.query.includes("UTC+06:30"));
 
     const zhUtc = zhOptions.at(-1);
     assert.equal(zhUtc?.value, "UTC");

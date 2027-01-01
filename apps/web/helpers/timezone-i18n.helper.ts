@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { getTimezoneSearchAliases } from "@plane/i18n";
 import type { TTimezoneObject } from "@plane/types";
 
 export type TTimezoneTranslateFn = (key: string, params?: Record<string, unknown>) => string;
@@ -26,8 +27,11 @@ export type TLocalizedTimezoneOption = {
   keywords: string[];
 };
 
-const UTC_LOCATION_KEY = "timezone_selector.locations.utc";
-const UTC_SEARCH_ALIAS_KEY = "timezone_selector.utc_search_alias";
+const LOCATION_KEY_PREFIX = "timezone_selector.locations.";
+const UTC_LOCATION_KEY = `${LOCATION_KEY_PREFIX}utc`;
+
+const extractLocationKey = (i18nKey: string): string =>
+  i18nKey.startsWith(LOCATION_KEY_PREFIX) ? i18nKey.slice(LOCATION_KEY_PREFIX.length) : i18nKey;
 
 const IANA_TIMEZONE_LOCATION_ENTRIES: ReadonlyArray<readonly [string, string]> = [
   ["Africa/Algiers", "timezone_selector.locations.africa_algiers"],
@@ -235,7 +239,7 @@ export const buildTimezoneOptions = (
     const i18nKey = TIMEZONE_LOCATION_KEY_BY_IANA.get(timezone.value);
     const label = getLocalizedTimezoneLabel(timezone.value, timezone.rawLabel, t);
     const displayLabel = timezone.utc_offset ? `${timezone.utc_offset} ${label}` : label;
-    const englishLabel = i18nKey ? safeTranslate(t, i18nKey, { lng: "en" }) : undefined;
+    const bilingualAliases = i18nKey ? getTimezoneSearchAliases(extractLocationKey(i18nKey)) : [];
 
     const keywords = dedupeNonEmptyTokens([
       displayLabel,
@@ -243,7 +247,7 @@ export const buildTimezoneOptions = (
       timezone.value,
       timezone.rawLabel,
       ...timezone.rawLabels,
-      englishLabel,
+      ...bilingualAliases,
       timezone.gmt_offset,
       timezone.utc_offset,
     ]);
@@ -260,9 +264,8 @@ export const buildTimezoneOptions = (
   });
 
   const utcLabel = safeTranslate(t, UTC_LOCATION_KEY) ?? "UTC";
-  const utcLocalizedAlias = safeTranslate(t, UTC_SEARCH_ALIAS_KEY);
-  const utcEnglishAlias = safeTranslate(t, UTC_SEARCH_ALIAS_KEY, { lng: "en" });
-  const utcKeywords = dedupeNonEmptyTokens([utcLabel, "UTC", utcLocalizedAlias, utcEnglishAlias]);
+  const utcAliases = getTimezoneSearchAliases("utc");
+  const utcKeywords = dedupeNonEmptyTokens([utcLabel, "UTC", ...utcAliases]);
 
   localizedOptions.push({
     value: "UTC",
