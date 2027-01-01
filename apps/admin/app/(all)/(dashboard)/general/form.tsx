@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { InputField } from "@makeplane/propel/components/input-field";
+import { useTranslation } from "@plane/i18n";
 import type { IInstance, IInstanceAdmin } from "@plane/types";
 // components
 import { ControllerInput } from "@/components/common/controller-input";
@@ -23,6 +24,7 @@ export interface IGeneralConfigurationForm {
 
 export const GeneralConfigurationForm = observer(function GeneralConfigurationForm(props: IGeneralConfigurationForm) {
   const { instance, instanceAdmins } = props;
+  const { t } = useTranslation();
   // hooks
   const { updateInstanceInfo } = useInstance();
 
@@ -47,8 +49,8 @@ export const GeneralConfigurationForm = observer(function GeneralConfigurationFo
       reset(formData);
       setToast({
         type: "success",
-        title: "Success",
-        message: "Settings updated successfully",
+        title: t("admin.common.success"),
+        message: t("admin.general.update_success"),
       });
     } catch (err) {
       console.error(err);
@@ -58,15 +60,15 @@ export const GeneralConfigurationForm = observer(function GeneralConfigurationFo
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <div className="text-body-md-medium text-primary">Instance details</div>
+        <div className="text-body-md-medium text-primary">{t("admin.general.section_title")}</div>
         <div className="grid-col grid w-full grid-cols-1 items-center justify-between gap-8 md:grid-cols-2 lg:grid-cols-3">
           <ControllerInput
             key="instance_name"
             name="instance_name"
             control={control}
             type="text"
-            label="Name of instance"
-            placeholder="Instance name"
+            label={t("admin.general.instance_name_label")}
+            placeholder={t("admin.general.instance_name_placeholder")}
             error={Boolean(errors.instance_name)}
             required
           />
@@ -77,9 +79,9 @@ export const GeneralConfigurationForm = observer(function GeneralConfigurationFo
             type="email"
             size="lg"
             orientation="vertical"
-            label="Email"
+            label={t("admin.common.email")}
             value={instanceAdmins[0]?.user_detail?.email ?? ""}
-            placeholder="Admin email"
+            placeholder={t("admin.general.admin_email_placeholder")}
             autoComplete="on"
             disabled
           />
@@ -90,7 +92,7 @@ export const GeneralConfigurationForm = observer(function GeneralConfigurationFo
             type="text"
             size="lg"
             orientation="vertical"
-            label="Instance ID"
+            label={t("admin.general.instance_id_label")}
             value={instance.instance_id}
             disabled
           />
@@ -107,7 +109,7 @@ export const GeneralConfigurationForm = observer(function GeneralConfigurationFo
           }}
           loading={isSubmitting}
           disabled={!isDirty}
-          label={isSubmitting ? "Saving" : "Save changes"}
+          label={isSubmitting ? t("admin.common.saving") : t("admin.common.save_changes")}
         />
       </div>
     </div>

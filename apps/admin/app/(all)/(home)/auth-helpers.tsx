@@ -8,7 +8,7 @@ import Link from "next/link";
 // plane packages
 import type { TAdminAuthErrorInfo } from "@plane/constants";
 import { SUPPORT_EMAIL, EAdminAuthErrorCodes, WEB_BASE_URL } from "@plane/constants";
-import { useTranslation } from "@plane/i18n";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 
 export enum EErrorAlertType {
   BANNER_ALERT = "BANNER_ALERT",
@@ -33,65 +33,88 @@ function PasswordSignInLimitedMessage() {
   );
 }
 
+function LinkedAdminAuthMessage(props: { prefixKey: string; linkKey: string; suffixKey: string }) {
+  const { prefixKey, linkKey, suffixKey } = props;
+  const { t } = useTranslation();
+  return (
+    <div>
+      {t(prefixKey)}&nbsp;
+      <Link className="font-medium underline underline-offset-4 transition-all hover:font-bold" href={`/admin`}>
+        {t(linkKey)}
+      </Link>
+      &nbsp;{t(suffixKey)}
+    </div>
+  );
+}
+
+function TranslatedAuthMessage(props: { messageKey: string; params?: Record<string, unknown> }) {
+  const { messageKey, params } = props;
+  const { t } = useTranslation();
+  return <>{t(messageKey, params)}</>;
+}
+
+function DeactivatedAdminMessage() {
+  const { t } = useTranslation();
+  const contact = SUPPORT_EMAIL ? SUPPORT_EMAIL : t("admin.auth.errors.admin_user_deactivated.administrator");
+  return <>{t("admin.auth.errors.admin_user_deactivated.message", { contact })}</>;
+}
+
 const errorCodeMessages: {
-  [key in EAdminAuthErrorCodes]: { title: string; message: (email?: string) => React.ReactNode };
+  [key in EAdminAuthErrorCodes]: { titleKey?: string; message: (email?: string) => React.ReactNode };
 } = {
   [EAdminAuthErrorCodes.PASSWORD_SIGN_IN_LIMITED]: {
-    title: "",
     message: () => <PasswordSignInLimitedMessage />,
   },
   // admin
   [EAdminAuthErrorCodes.ADMIN_ALREADY_EXIST]: {
-    title: `Admin already exists`,
-    message: () => `Admin already exists. Please try again.`,
+    titleKey: "admin.auth.errors.admin_already_exist.title",
+    message: () => <TranslatedAuthMessage messageKey="admin.auth.errors.admin_already_exist.message" />,
   },
   [EAdminAuthErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD_FIRST_NAME]: {
-    title: `Email, password and first name required`,
-    message: () => `Email, password and first name required. Please try again.`,
+    titleKey: "admin.auth.errors.required_admin_email_password_first_name.title",
+    message: () => (
+      <TranslatedAuthMessage messageKey="admin.auth.errors.required_admin_email_password_first_name.message" />
+    ),
   },
   [EAdminAuthErrorCodes.INVALID_ADMIN_EMAIL]: {
-    title: `Invalid admin email`,
-    message: () => `Invalid admin email. Please try again.`,
+    titleKey: "admin.auth.errors.invalid_admin_email.title",
+    message: () => <TranslatedAuthMessage messageKey="admin.auth.errors.invalid_admin_email.message" />,
   },
   [EAdminAuthErrorCodes.INVALID_ADMIN_PASSWORD]: {
-    title: `Invalid admin password`,
-    message: () => `Invalid admin password. Please try again.`,
+    titleKey: "admin.auth.errors.invalid_admin_password.title",
+    message: () => <TranslatedAuthMessage messageKey="admin.auth.errors.invalid_admin_password.message" />,
   },
   [EAdminAuthErrorCodes.REQUIRED_ADMIN_EMAIL_PASSWORD]: {
-    title: `Email and password required`,
-    message: () => `Email and password required. Please try again.`,
+    titleKey: "admin.auth.errors.required_admin_email_password.title",
+    message: () => <TranslatedAuthMessage messageKey="admin.auth.errors.required_admin_email_password.message" />,
   },
   [EAdminAuthErrorCodes.ADMIN_AUTHENTICATION_FAILED]: {
-    title: `Authentication failed`,
-    message: () => `Authentication failed. Please try again.`,
+    titleKey: "admin.auth.errors.admin_authentication_failed.title",
+    message: () => <TranslatedAuthMessage messageKey="admin.auth.errors.admin_authentication_failed.message" />,
   },
   [EAdminAuthErrorCodes.ADMIN_USER_ALREADY_EXIST]: {
-    title: `Admin user already exists`,
+    titleKey: "admin.auth.errors.admin_user_already_exist.title",
     message: () => (
-      <div>
-        Admin user already exists.&nbsp;
-        <Link className="font-medium underline underline-offset-4 transition-all hover:font-bold" href={`/admin`}>
-          Sign In
-        </Link>
-        &nbsp;now.
-      </div>
+      <LinkedAdminAuthMessage
+        prefixKey="admin.auth.errors.admin_user_already_exist.prefix"
+        linkKey="admin.auth.errors.admin_user_already_exist.link"
+        suffixKey="admin.auth.errors.admin_user_already_exist.suffix"
+      />
     ),
   },
   [EAdminAuthErrorCodes.ADMIN_USER_DOES_NOT_EXIST]: {
-    title: `Admin user does not exist`,
+    titleKey: "admin.auth.errors.admin_user_does_not_exist.title",
     message: () => (
-      <div>
-        Admin user does not exist.&nbsp;
-        <Link className="font-medium underline underline-offset-4 transition-all hover:font-bold" href={`/admin`}>
-          Sign In
-        </Link>
-        &nbsp;now.
-      </div>
+      <LinkedAdminAuthMessage
+        prefixKey="admin.auth.errors.admin_user_does_not_exist.prefix"
+        linkKey="admin.auth.errors.admin_user_does_not_exist.link"
+        suffixKey="admin.auth.errors.admin_user_does_not_exist.suffix"
+      />
     ),
   },
   [EAdminAuthErrorCodes.ADMIN_USER_DEACTIVATED]: {
-    title: `User account deactivated`,
-    message: () => `User account deactivated. Please contact ${SUPPORT_EMAIL ? SUPPORT_EMAIL : "administrator"}.`,
+    titleKey: "admin.auth.errors.admin_user_deactivated.title",
+    message: () => <DeactivatedAdminMessage />,
   },
 };
 
@@ -109,13 +132,15 @@ export const authErrorHandler = (errorCode: EAdminAuthErrorCodes, email?: string
     EAdminAuthErrorCodes.ADMIN_USER_DEACTIVATED,
   ];
 
-  if (bannerAlertErrorCodes.includes(errorCode))
+  if (bannerAlertErrorCodes.includes(errorCode)) {
+    const config = errorCodeMessages[errorCode];
     return {
       type: EErrorAlertType.BANNER_ALERT,
       code: errorCode,
-      title: errorCodeMessages[errorCode]?.title || "Error",
-      message: errorCodeMessages[errorCode]?.message(email) || "Something went wrong. Please try again.",
+      title: config?.titleKey ? i18nInstance.t(config.titleKey) : i18nInstance.t("admin.common.error"),
+      message: config?.message(email) || <TranslatedAuthMessage messageKey="admin.common.something_went_wrong_retry" />,
     };
+  }
 
   return undefined;
 };

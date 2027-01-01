@@ -4,11 +4,15 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 // local imports
-import { coreSidebarMenuLinks } from "./core";
+import { getCoreSidebarMenuLinks } from "./core";
 import type { TSidebarMenuItem } from "./types";
 
 export function useSidebarMenu(): TSidebarMenuItem[] {
+  const { t } = useTranslation();
+  const coreSidebarMenuLinks = getCoreSidebarMenuLinks(t);
+
   return [
     coreSidebarMenuLinks.general,
     coreSidebarMenuLinks.email,

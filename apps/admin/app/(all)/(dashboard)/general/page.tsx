@@ -5,23 +5,27 @@
  */
 
 import { observer } from "mobx-react";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // local imports
 import { GeneralConfigurationForm } from "./form";
 // types
 import type { Route } from "./+types/page";
 
 function GeneralPage() {
+  const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.general_title"));
   const { instance, instanceAdmins } = useInstance();
 
   return (
     <PageWrapper
       header={{
-        title: "General settings",
-        description: "Change the name of your instance and instance admin e-mail addresses.",
+        title: t("admin.general.title"),
+        description: t("admin.general.description"),
       }}
     >
       {instance && instanceAdmins && <GeneralConfigurationForm instance={instance} instanceAdmins={instanceAdmins} />}
@@ -29,6 +33,6 @@ function GeneralPage() {
   );
 }
 
-export const meta: Route.MetaFunction = () => [{ title: "General Settings - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.general_title") }];
 
 export default observer(GeneralPage);

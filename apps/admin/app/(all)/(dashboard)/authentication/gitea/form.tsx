@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useTranslation } from "@plane/i18n";
 import { isEmpty } from "lodash-es";
 import { useWatch } from "react-hook-form";
 // plane internal packages
@@ -26,10 +27,12 @@ type GiteaConfigFormValues = Record<TInstanceGiteaAuthenticationConfigurationKey
 
 const GITEA_FORM_SWITCH_FIELD: TControllerSwitchFormField<GiteaConfigFormValues> = {
   name: "ENABLE_GITEA_SYNC",
+  // i18n-ignore: third-party brand name
   label: "Gitea",
 };
 
 export function InstanceGiteaConfigForm(props: Props) {
+  const { t } = useTranslation();
   const { config } = props;
   // form data
   const {
@@ -51,10 +54,8 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_HOST",
       type: "text",
-      label: "Gitea Host",
-      description: (
-        <>Use the URL of your Gitea instance. For the official Gitea instance, use &quot;https://gitea.com&quot;.</>
-      ),
+      label: t("admin.authentication.oauth.gitea.host_label"),
+      description: <>{t("admin.authentication.oauth.gitea.host_description")}</>,
       placeholder: "https://gitea.com",
       error: Boolean(errors.GITEA_HOST),
       required: true,
@@ -62,17 +63,17 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: t("admin.authentication.oauth.client_id_label"),
       description: (
         <>
-          You will get this from your{" "}
+          {t("admin.authentication.oauth.gitea.client_id_prefix")}{" "}
           <a
             href="https://gitea.com/user/settings/applications"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            Gitea OAuth application settings.
+            {t("admin.authentication.oauth.gitea.settings_link")}
           </a>
         </>
       ),
@@ -83,17 +84,17 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: t("admin.authentication.oauth.client_secret_label"),
       description: (
         <>
-          Your client secret is also found in your{" "}
+          {t("admin.authentication.oauth.gitea.client_secret_prefix")}{" "}
           <a
             href="https://gitea.com/user/settings/applications"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            Gitea OAuth application settings.
+            {t("admin.authentication.oauth.gitea.settings_link")}
           </a>
         </>
       ),
@@ -106,20 +107,21 @@ export function InstanceGiteaConfigForm(props: Props) {
   const GITEA_SERVICE_FIELD: TCopyField[] = [
     {
       key: "Callback_URI",
-      label: "Callback URI",
+      label: t("admin.authentication.oauth.callback_uri_label"),
       url: `${originURL}/auth/gitea/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Callback URI</CodeBlock>{" "}
-          field{" "}
+          {t("admin.authentication.oauth.auto_generate_prefix")}{" "}
+          <CodeBlock darkerShade>{t("admin.authentication.oauth.gitea.callback_uri_field")}</CodeBlock>{" "}
+          {t("admin.authentication.oauth.gitea.callback_uri_suffix")}{" "}
           <a
             href={`${giteaHost || "https://gitea.com"}/user/settings/applications`}
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Gitea OAuth application settings"
+            aria-label={t("admin.authentication.oauth.gitea.settings_aria")}
           >
-            here.
+            {t("admin.authentication.oauth.here_link")}
           </a>
         </>
       ),

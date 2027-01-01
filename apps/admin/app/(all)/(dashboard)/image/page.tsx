@@ -6,17 +6,21 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { i18nInstance, useTranslation } from "@plane/i18n";
 // components
 import { PageWrapper } from "@/components/common/page-wrapper";
 import { Skeleton } from "@plane/blocks/skeleton";
 // hooks
 import { useInstance } from "@/hooks/store";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 // types
 import type { Route } from "./+types/page";
 // local
 import { InstanceImageConfigForm } from "./form";
 
 const InstanceImagePage = observer(function InstanceImagePage(_props: Route.ComponentProps) {
+  const { t } = useTranslation();
+  useDocumentTitle(t("admin.meta.image_title"));
   // store
   const { formattedConfig, fetchInstanceConfigurations } = useInstance();
 
@@ -25,8 +29,8 @@ const InstanceImagePage = observer(function InstanceImagePage(_props: Route.Comp
   return (
     <PageWrapper
       header={{
-        title: "Third-party image libraries",
-        description: "Let your users search and choose images from third-party libraries",
+        title: t("admin.image.title"),
+        description: t("admin.image.description"),
       }}
     >
       {formattedConfig ? (
@@ -41,6 +45,6 @@ const InstanceImagePage = observer(function InstanceImagePage(_props: Route.Comp
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Images Settings - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: i18nInstance.t("admin.meta.image_title") }];
 
 export default InstanceImagePage;
