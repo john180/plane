@@ -14,5 +14,5 @@ export const useInstanceVersionLabel = (): string | undefined => {
   const { t } = useTranslation();
   const { instance } = useInstance();
   const version = instance?.current_version;
-  return version ? `${t("version")}: ${formatInstanceVersion(version)}` : undefined;
+  return version ? t("ui_copy.instance.version_label", { version: formatInstanceVersion(version) }) : undefined;
 };

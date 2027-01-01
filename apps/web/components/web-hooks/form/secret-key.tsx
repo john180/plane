@@ -50,15 +50,15 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
       .then(() =>
         setToast({
           type: "success",
-          title: `${t("success")}`,
-          message: t("workspace_settings.settings.webhooks.toasts.secret_key_copied.message"),
+          title: t("success"),
+          message: t("ui_copy.webhook_secret_key.copied_message"),
         })
       )
       .catch(() =>
         setToast({
           type: "error",
-          title: `${t("error")}!`,
-          message: t("workspace_settings.settings.webhooks.toasts.secret_key_not_copied.message"),
+          title: t("toast.error"),
+          message: t("ui_copy.webhook_secret_key.copy_failed_message"),
         })
       );
   };
@@ -95,23 +95,26 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
 
   const SECRET_KEY_OPTIONS = [
     {
-      label: shouldShowKey ? t("management.webhooks.secret_key.hide") : t("management.webhooks.secret_key.view"),
+      label: shouldShowKey ? t("ui_copy.webhook_secret_key.hide_action") : t("ui_copy.webhook_secret_key.view_action"),
       Icon: shouldShowKey ? HideOutline : ShowOutline,
       onClick: toggleShowKey,
       key: "eye",
     },
-    { label: t("management.webhooks.secret_key.copy"), Icon: CopyOutline, onClick: handleCopySecretKey, key: "copy" },
+    {
+      label: t("ui_copy.webhook_secret_key.copy_action"),
+      Icon: CopyOutline,
+      onClick: handleCopySecretKey,
+      key: "copy",
+    },
   ];
 
   return (
     <>
       {(data || webhookSecretKey) && (
         <div className="space-y-2">
-          {webhookId && (
-            <div className="text-body-sm-medium">{t("workspace_settings.settings.webhooks.secret_key.title")}</div>
-          )}
+          {webhookId && <div className="text-body-sm-medium">{t("ui_copy.webhook_secret_key.label")}</div>}
           <div className="text-caption-sm-regular text-placeholder">
-            {t("workspace_settings.settings.webhooks.secret_key.message")}
+            {t("ui_copy.webhook_secret_key.signing_description")}
           </div>
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="min-w-0 flex-1 md:max-w-lg">
@@ -123,7 +126,7 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
                   value={webhookSecretKey ?? ""}
                   // without a key in hand (an existing webhook) only the mask is shown
                   placeholder={webhookSecretKey ? undefined : "•".repeat(30)}
-                  aria-label={t("workspace_settings.settings.webhooks.secret_key.title")}
+                  aria-label={t("ui_copy.webhook_secret_key.label")}
                 />
                 {webhookSecretKey &&
                   SECRET_KEY_OPTIONS.map((option) => (
@@ -147,7 +150,11 @@ export const WebhookSecretKey = observer(function WebhookSecretKey(props: Props)
                   variant="secondary"
                   size="md"
                   stretch="auto"
-                  label={isRegenerating ? `${t("re_generating")}...` : t("re_generate_key")}
+                  label={
+                    isRegenerating
+                      ? t("ui_copy.webhook_secret_key.regenerating_action")
+                      : t("ui_copy.webhook_secret_key.regenerate_action")
+                  }
                   onClick={handleRegenerateSecretKey}
                   loading={isRegenerating}
                   icon={<Icon icon={RefreshOutline} />}

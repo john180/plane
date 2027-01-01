@@ -42,8 +42,9 @@ export const IssueBlockLabels = observer(function IssueBlockLabels(props: Props)
   const isPillVariant = variant.startsWith("pill-");
 
   if (isPillVariant && selectedLabels.length > 1 && selectedLabels.length <= MAX_INDIVIDUAL_LABEL_PILLS) {
+    const labelSummary = selectedLabels.map((label) => label.name).join(t("ui_copy.list_separator"));
     return (
-      <Tooltip label={`${t("common.labels")}: ${selectedLabels.map((label) => label.name).join(", ")}`}>
+      <Tooltip label={t("ui_copy.labels.summary", { labels: labelSummary })}>
         <div className="flex max-w-full min-w-0 items-center gap-1 overflow-hidden">
           {selectedLabels.map((label) => (
             <LabelPill key={label.id} label={label} variant="outline" />

@@ -360,7 +360,10 @@ export const ProjectCard = observer(function ProjectCard(props: Props) {
               />
             )}
             {projectMembers.length > 0 && (
-              <Tooltip label={`${t("members")}: ${projectMembers.length}`} disabled={isMobile}>
+              <Tooltip
+                label={t("ui_copy.project_card.members_count", { count: projectMembers.length })}
+                disabled={isMobile}
+              >
                 <div className="flex shrink-0 cursor-pointer items-center">
                   <AvatarGroup size="xs" max={3}>
                     {projectMembers.map((member) => (

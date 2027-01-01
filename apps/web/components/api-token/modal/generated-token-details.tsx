@@ -37,8 +37,8 @@ export function GeneratedTokenDetails(props: Props) {
     copyTextToClipboard(token).then(() =>
       setToast({
         type: "success",
-        title: `${t("success")}!`,
-        message: t("workspace_settings.token_copied"),
+        title: t("toast.success"),
+        message: t("ui_copy.api_token.generated.copied_message"),
       })
     );
   };
@@ -48,18 +48,19 @@ export function GeneratedTokenDetails(props: Props) {
       <DialogMain>
         <DialogHeader>
           <DialogHeading>
-            <DialogTitle>{t("workspace_settings.key_created")}</DialogTitle>
-            <DialogDescription>{t("workspace_settings.copy_key")}</DialogDescription>
+            <DialogTitle>{t("ui_copy.api_token.generated.title")}</DialogTitle>
+            <DialogDescription>{t("ui_copy.api_token.generated.description")}</DialogDescription>
           </DialogHeading>
         </DialogHeader>
         <DialogBody>
           <button
             type="button"
+            aria-label={t("ui_copy.api_token.generated.copy_action")}
             onClick={() => copyApiToken(tokenDetails.token ?? "")}
             className="flex w-full items-center justify-between truncate rounded-md border-[0.5px] border-subtle px-3 py-2 text-body-xs-medium outline-none"
           >
             <span className="truncate pr-2">{tokenDetails.token}</span>
-            <Tooltip label={t("api_token.modal.copy_secret_key")} disabled={isMobile}>
+            <Tooltip label={t("ui_copy.api_token.generated.copy_action")} disabled={isMobile}>
               <CopyOutline className="h-4 w-4 flex-shrink-0 text-placeholder" />
             </Tooltip>
           </button>
