@@ -24,20 +24,74 @@ describe("resolveLocalizedErrorMessage", () => {
     assert.equal(resolveLocalizedErrorMessage(["Invalid token"], enFallback, "en"), "Invalid token");
   });
 
-  it("falls back to localized Chinese message for unlocalized English server errors in zh-CN", () => {
+  it("falls back to localized Chinese message for unlocalized English and mixed EN/ZH server errors in zh-CN", () => {
     assert.equal(resolveLocalizedErrorMessage("Role cannot be downgraded.", zhFallback, "zh-CN"), zhFallback);
     assert.equal(resolveLocalizedErrorMessage({ detail: "Permission denied." }, zhFallback, "zh-CN"), zhFallback);
     assert.equal(resolveLocalizedErrorMessage(["Token already revoked"], zhFallback, "zh-CN"), zhFallback);
-  });
-
-  it("preserves server errors that already contain Chinese text in zh-CN", () => {
+    // Mixed Chinese-English backend errors (e.g. Chinese entity name inside an English server error)
+    assert.equal(resolveLocalizedErrorMessage('Project "测试项目" already exists', zhFallback, "zh-CN"), zhFallback);
     assert.equal(
-      resolveLocalizedErrorMessage("该状态已存在，请更换名称。", zhFallback, "zh-CN"),
-      "该状态已存在，请更换名称。"
+      resolveLocalizedErrorMessage({ error: 'State "进行中" cannot be deleted.' }, zhFallback, "zh-CN"),
+      zhFallback
     );
     assert.equal(
-      resolveLocalizedErrorMessage({ message: "文件大小不能超过 5 MB。" }, zhFallback, "zh-CN"),
-      "文件大小不能超过 5 MB。"
+      resolveLocalizedErrorMessage({ detail: 'Label "高优先级" already exists in this project.' }, zhFallback, "zh-CN"),
+      zhFallback
+    );
+  });
+
+  it("maps explicit known business error codes to localized messages across locales", () => {
+    const knownErrorMessages = {
+      PROJECT_NAME_ALREADY_EXIST: "项目名称已被使用。",
+      LABEL_NAME_ALREADY_EXISTS: "标签名称已存在。",
+    };
+
+    assert.equal(
+      resolveLocalizedErrorMessage(
+        { error_code: "PROJECT_NAME_ALREADY_EXIST", error: 'Project "测试项目" already exists' },
+        zhFallback,
+        "zh-CN",
+        { knownErrorMessages }
+      ),
+      "项目名称已被使用。"
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ error: ["LABEL_NAME_ALREADY_EXISTS"] }, zhFallback, "zh-CN", {
+        knownErrorMessages,
+      }),
+      "标签名称已存在。"
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage(
+        { code: "PROJECT_NAME_ALREADY_EXIST", message: "Duplicate project" },
+        enFallback,
+        "en",
+        { knownErrorMessages: { PROJECT_NAME_ALREADY_EXIST: "Project name is already taken." } }
+      ),
+      "Project name is already taken."
+    );
+  });
+
+  it("blocks sensitive tokens, credentials, and raw stack traces in all locales", () => {
+    assert.equal(
+      resolveLocalizedErrorMessage("Invalid Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig", enFallback, "en"),
+      enFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ error: "Token plane_api_1234567890abcdef is invalid" }, enFallback, "en"),
+      enFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage({ message: "secret_key=super-secret-value" }, zhFallback, "zh-CN"),
+      zhFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage("Traceback (most recent call last):\n  File app.py", enFallback, "en"),
+      enFallback
+    );
+    assert.equal(
+      resolveLocalizedErrorMessage("<html><body>502 Bad Gateway</body></html>", enFallback, "en"),
+      enFallback
     );
   });
 

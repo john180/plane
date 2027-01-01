@@ -9,7 +9,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { useCallback, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
-import { estimateCount } from "@plane/constants";
+import { ESTIMATE_SYSTEMS, estimateCount } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { AddOutline } from "@makeplane/propel/icons";
@@ -111,9 +111,13 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
   };
 
   if (!workspaceSlug || !projectId) return <></>;
+  const estimateSystemLabel = ESTIMATE_SYSTEMS[estimateType]?.i18n_name
+    ? t(ESTIMATE_SYSTEMS[estimateType].i18n_name)
+    : estimateType;
+
   return (
     <div className="flex flex-col gap-2 px-1">
-      <div className="text-body-xs-medium text-secondary capitalize">{estimateType}</div>
+      <div className="text-body-xs-medium text-secondary">{estimateSystemLabel}</div>
 
       <div>
         <Sortable
@@ -173,7 +177,7 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
             variant="ghost"
             size="sm"
             stretch="auto"
-            label={t("common.add_item", { item: estimateType })}
+            label={t("common.add_item", { item: estimateSystemLabel })}
             icon={<Icon icon={AddOutline} />}
             iconPosition="start"
             onClick={handleCreate}

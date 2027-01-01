@@ -159,6 +159,15 @@
       },
       "preferences": {
         "start_of_week": {
+          "days": {
+            "friday": "星期五",
+            "monday": "星期一",
+            "saturday": "星期六",
+            "sunday": "星期日",
+            "thursday": "星期四",
+            "tuesday": "星期二",
+            "wednesday": "星期三"
+          },
           "description": "选择日历与日期选择器中每周的起始日。",
           "title": "每周起始日"
         },
@@ -255,8 +264,12 @@
       },
       "settings": {
         "archive_description": "归档项目会将其从侧边导航栏隐藏，但您仍可在项目页面中访问它。您可以随时恢复或删除该项目。",
+        "cover_image_alt": "项目封面图片",
+        "cover_image_error": "处理封面图片失败。",
         "delete_description": "删除项目将永久移除该项目中的所有数据和资源，且无法恢复。",
-        "identifier": "标识符"
+        "identifier": "标识符",
+        "name_max_length": "项目名称不能超过 255 个字符",
+        "project_id": "项目 ID"
       }
     },
     "projects": {

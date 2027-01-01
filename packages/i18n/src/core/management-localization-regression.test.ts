@@ -4,9 +4,13 @@
  * See the LICENSE file for details.
  */
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { NAMESPACES } from "../constants/namespaces";
+import enCommon from "../locales/en/common.json";
 import enManagement from "../locales/en/management.json";
+import zhCnCommon from "../locales/zh-CN/common.json";
 import zhCnManagement from "../locales/zh-CN/management.json";
 import { i18nInstance, initPromise, setLanguage } from "./index";
 
@@ -177,5 +181,102 @@ describe("management namespace localization regression (Batch F)", () => {
       "Dark high contrast",
       "Custom theme",
     ]);
+  });
+
+  it("localizes start-of-week weekday options while preserving enum values", async () => {
+    const startOfWeekEntries = [
+      { value: 0, key: "management.profile.preferences.start_of_week.days.sunday" },
+      { value: 1, key: "management.profile.preferences.start_of_week.days.monday" },
+      { value: 2, key: "management.profile.preferences.start_of_week.days.tuesday" },
+      { value: 3, key: "management.profile.preferences.start_of_week.days.wednesday" },
+      { value: 4, key: "management.profile.preferences.start_of_week.days.thursday" },
+      { value: 5, key: "management.profile.preferences.start_of_week.days.friday" },
+      { value: 6, key: "management.profile.preferences.start_of_week.days.saturday" },
+    ] as const;
+
+    await setLanguage("zh-CN");
+    expect(startOfWeekEntries.map((item) => ({ value: item.value, label: i18nInstance.t(item.key) }))).toEqual([
+      { value: 0, label: "星期日" },
+      { value: 1, label: "星期一" },
+      { value: 2, label: "星期二" },
+      { value: 3, label: "星期三" },
+      { value: 4, label: "星期四" },
+      { value: 5, label: "星期五" },
+      { value: 6, label: "星期六" },
+    ]);
+
+    await setLanguage("en");
+    expect(startOfWeekEntries.map((item) => ({ value: item.value, label: i18nInstance.t(item.key) }))).toEqual([
+      { value: 0, label: "Sunday" },
+      { value: 1, label: "Monday" },
+      { value: 2, label: "Tuesday" },
+      { value: 3, label: "Wednesday" },
+      { value: 4, label: "Thursday" },
+      { value: 5, label: "Friday" },
+      { value: 6, label: "Saturday" },
+    ]);
+  });
+
+  it("localizes estimate create template titles and system labels in both locales", async () => {
+    const templateKeys = [
+      "project_settings.estimates.systems.points.fibonacci",
+      "project_settings.estimates.systems.points.linear",
+      "project_settings.estimates.systems.points.squares",
+      "project_settings.estimates.systems.categories.t_shirt_sizes",
+      "project_settings.estimates.systems.categories.easy_to_hard",
+      "project_settings.estimates.systems.time.hours",
+    ] as const;
+
+    await setLanguage("zh-CN");
+    expect(templateKeys.map((key) => i18nInstance.t(key))).toEqual([
+      "斐波那契",
+      "线性",
+      "平方",
+      "T恤尺码",
+      "简单到困难",
+      "小时",
+    ]);
+    expect(i18nInstance.t("project_settings.estimates.systems.points.label")).toBe("点数");
+    expect(i18nInstance.t("project_settings.estimates.systems.categories.label")).toBe("类别");
+
+    await setLanguage("en");
+    expect(templateKeys.map((key) => i18nInstance.t(key))).toEqual([
+      "Fibonacci",
+      "Linear",
+      "Squares",
+      "T-Shirt Sizes",
+      "Easy to hard",
+      "Hours",
+    ]);
+  });
+
+  it("interpolates project_id_max_char max parameter and localizes project settings form keys", async () => {
+    const projectFormSource = readFileSync(
+      resolve(__dirname, "../../../../apps/web/components/project/form.tsx"),
+      "utf8"
+    );
+    expect(projectFormSource).toContain('t("project_id_max_char", { max: 10 })');
+    expect(zhCnCommon.project_id_max_char).toBe("项目ID最多只能有{max}个字符");
+    expect(enCommon.project_id_max_char).toBe("Project ID must at most be of {max} characters");
+
+    await setLanguage("zh-CN");
+    expect(["项目ID最多只能有10个字符", zhCnCommon.project_id_max_char]).toContain(
+      i18nInstance.t("project_id_max_char", { max: 10 })
+    );
+    expect(i18nInstance.t("management.project.settings.project_id")).toBe("项目 ID");
+    expect(i18nInstance.t("management.project.settings.cover_image_alt")).toBe("项目封面图片");
+    expect(i18nInstance.t("management.project.settings.cover_image_error")).toBe("处理封面图片失败。");
+    expect(i18nInstance.t("management.project.settings.name_max_length")).toBe("项目名称不能超过 255 个字符");
+
+    await setLanguage("en");
+    expect(["Project ID must at most be of 10 characters", enCommon.project_id_max_char]).toContain(
+      i18nInstance.t("project_id_max_char", { max: 10 })
+    );
+    expect(i18nInstance.t("management.project.settings.project_id")).toBe("Project ID");
+    expect(i18nInstance.t("management.project.settings.cover_image_alt")).toBe("Project cover image");
+    expect(i18nInstance.t("management.project.settings.cover_image_error")).toBe("Failed to process cover image.");
+    expect(i18nInstance.t("management.project.settings.name_max_length")).toBe(
+      "Project name should be less than 255 characters"
+    );
   });
 });
