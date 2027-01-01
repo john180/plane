@@ -11,6 +11,7 @@ import { InputGroup } from "@makeplane/propel/components/input";
 import { Input } from "@makeplane/propel/elements/input";
 import { SearchOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
+import { resolveEmojibaseUrl } from "./emojibase-url";
 
 /** Emoji cells per row; rows are a fixed grid of 32px cells so every column fits the picker. */
 const EMOJI_COLUMNS = 9;
@@ -21,13 +22,15 @@ type EmojiRootProps = {
   searchDisabled?: boolean;
   searchQuery?: string;
   onSearchQueryChange?: (query: string) => void;
+  emojibaseUrl?: string;
 };
 
 export function EmojiRoot(props: EmojiRootProps) {
-  const { onChange, searchPlaceholder, searchDisabled = false, searchQuery, onSearchQueryChange } = props;
+  const { onChange, searchPlaceholder, searchDisabled = false, searchQuery, onSearchQueryChange, emojibaseUrl } = props;
   const { t, currentLocale } = useTranslation();
   const searchLabel = searchPlaceholder ?? t("common.search.label");
   const frimousseLocale = currentLocale === "zh-CN" ? "zh" : "en";
+  const resolvedEmojibaseUrl = resolveEmojibaseUrl(emojibaseUrl);
   const searchWrapperRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const focusInput = () => {
@@ -47,6 +50,7 @@ export function EmojiRoot(props: EmojiRootProps) {
     <EmojiPicker.Root
       data-slot="emoji-picker"
       locale={frimousseLocale}
+      emojibaseUrl={resolvedEmojibaseUrl}
       columns={EMOJI_COLUMNS}
       className="isolate flex h-full w-full flex-col"
       onEmojiSelect={(val) => onChange(val.emoji)}

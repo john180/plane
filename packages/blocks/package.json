@@ -85,6 +85,7 @@
     "@types/lodash-es": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "emojibase-data": "17.0.0",
     "jsdom": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

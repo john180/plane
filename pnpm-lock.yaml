@@ -959,6 +959,9 @@ importers:
       dotenv:
         specifier: 'catalog:'
         version: 16.4.7
+      emojibase-data:
+        specifier: 17.0.0
+        version: 17.0.0(emojibase@16.0.0)
       typescript:
         specifier: 5.8.3
         version: 5.8.3
@@ -1152,6 +1155,9 @@ importers:
       dotenv:
         specifier: 'catalog:'
         version: 16.4.7
+      emojibase-data:
+        specifier: 17.0.0
+        version: 17.0.0(emojibase@16.0.0)
       typescript:
         specifier: 5.8.3
         version: 5.8.3
@@ -1246,6 +1252,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      emojibase-data:
+        specifier: 17.0.0
+        version: 17.0.0(emojibase@16.0.0)
       jsdom:
         specifier: 'catalog:'
         version: 23.2.0

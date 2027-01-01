@@ -51,10 +51,18 @@ vi.mock("recharts", async (importOriginal) => {
 
 vi.mock("frimousse", () => ({
   EmojiPicker: {
-    Root: ({ locale, children }: { locale?: string; children: React.ReactNode }) => {
+    Root: ({
+      locale,
+      emojibaseUrl,
+      children,
+    }: {
+      locale?: string;
+      emojibaseUrl?: string;
+      children: React.ReactNode;
+    }) => {
       if (locale) capturedEmojiLocales.push(locale);
       return (
-        <div data-testid="frimousse-root" data-locale={locale}>
+        <div data-testid="frimousse-root" data-locale={locale} data-emojibase-url={emojibaseUrl}>
           {children}
         </div>
       );
@@ -269,12 +277,14 @@ describe("@plane/blocks localization and live en <-> zh-CN switching", () => {
     );
 
     expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("en");
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe("/emojibase");
 
     await act(async () => {
       await setLanguage("zh-CN");
     });
 
     expect(screen.getByTestId("frimousse-root").getAttribute("data-locale")).toBe("zh");
+    expect(screen.getByTestId("frimousse-root").getAttribute("data-emojibase-url")).toBe("/emojibase");
   });
 
   it("formats blocks.emoji_reaction.users_more unambiguously in en and zh-CN", async () => {
